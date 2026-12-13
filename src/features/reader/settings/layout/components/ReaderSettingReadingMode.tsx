@@ -18,10 +18,12 @@ import type { SelectButtonDefaultableProps } from '@/base/components/buttons/Sel
 
 export const ReaderSettingReadingMode = ({
     readingMode,
+    label,
     setReadingMode,
     ...buttonSelectInputProps
 }: Pick<IReaderSettingsWithDefaultFlag, 'readingMode'> &
     Pick<SelectButtonDefaultableProps<ReadingMode>, 'isDefaultable' | 'onDefault'> & {
+        label?: string;
         setReadingMode: (mode: ReadingMode) => void;
     }) => {
     const { t } = useLingui();
@@ -29,7 +31,7 @@ export const ReaderSettingReadingMode = ({
     return (
         <ButtonSelectInput
             {...buttonSelectInputProps}
-            label={t`Reading mode`}
+            label={label ?? t`Reading mode`}
             value={readingMode.isDefault ? undefined : readingMode.value}
             defaultValue={readingMode.isDefault ? readingMode.value : undefined}
             values={READING_MODE_VALUES}

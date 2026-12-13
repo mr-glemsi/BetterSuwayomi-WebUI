@@ -20,10 +20,13 @@ export const ReaderSettingProfileSettings = ({
     title,
     updateSetting,
     isSeriesMode,
+    hideHeader,
+    hidePresets,
     ...props
-}: Pick<ComponentProps<typeof ReaderLayoutSettings>, 'updateSetting' | 'isSeriesMode'> & {
+}: Pick<ComponentProps<typeof ReaderLayoutSettings>, 'updateSetting' | 'isSeriesMode' | 'hidePresets'> & {
     profile: ReadingMode;
     title: string;
+    hideHeader?: boolean;
 }) => {
     const { settings } = useDefaultReaderSettingsWithDefaultFlag(profile);
 
@@ -40,17 +43,19 @@ export const ReaderSettingProfileSettings = ({
 
     return (
         <Stack sx={{ gap: 2 }}>
-            {!isSeriesMode ? (
-                <ListSubheader component="div" id={`${profile}-settings`}>
-                    {title}
-                </ListSubheader>
-            ) : (
-                <Typography>{title}</Typography>
-            )}
+            {!hideHeader &&
+                (!isSeriesMode ? (
+                    <ListSubheader component="div" id={`${profile}-settings`}>
+                        {title}
+                    </ListSubheader>
+                ) : (
+                    <Typography variant="subtitle2">{title}</Typography>
+                ))}
             <Stack sx={{ px: Number(!isSeriesMode) * 2 }}>
                 <ReaderLayoutSettings
                     {...props}
                     settings={adjustedSettings}
+                    hidePresets={hidePresets}
                     updateSetting={(setting, value, commit) => updateSetting(setting, value, commit, true, profile)}
                 />
             </Stack>

@@ -9,6 +9,7 @@
 import Box from '@mui/material/Box';
 import CardActionArea from '@mui/material/CardActionArea';
 import Card from '@mui/material/Card';
+import Checkbox from '@mui/material/Checkbox';
 import { Link } from 'react-router-dom';
 import { memo, useState } from 'react';
 import { DownloadStateIndicatorCircular } from '@/base/components/downloads/DownloadStateIndicatorCircular.tsx';
@@ -27,20 +28,50 @@ import Collapse from '@mui/material/Collapse';
 import { Virtuoso } from 'react-virtuoso';
 import Stack from '@mui/material/Stack';
 import { ChapterCardExpandButton } from '@/features/chapter/components/buttons/ChapterCardExpandButton.tsx';
+import { usePress } from '@/base/hooks/usePress.ts';
+import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
+import { MUIUtil } from '@/lib/mui/MUI.util.ts';
 
 export const ChapterHistoryCard = memo(
     ({
         chapter,
         otherChapters = STABLE_EMPTY_ARRAY,
+        selected = null,
+        indeterminate = false,
+        selectedChapterIds,
+        onToggleSelect,
     }: {
         chapter: ChapterHistoryListFieldsFragment;
         otherChapters?: ChapterHistoryListFieldsFragment[];
+        selected?: boolean | null;
+        indeterminate?: boolean;
+        selectedChapterIds?: Set<number>;
+        onToggleSelect?: (chapterIds: number[], shouldSelect: boolean) => void;
     }) => {
         const { manga } = chapter;
 
         const [isExpanded, setIsExpanded] = useState(false);
 
         const isGroup = !!otherChapters.length;
+        const isSelecting = selected !== null && selected !== undefined;
+        const cardChapterIds = [chapter.id, ...otherChapters.map((other) => other.id)];
+
+        const longPressBind = usePress({
+            onLongPress: (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                onToggleSelect?.(cardChapterIds, !selected);
+            },
+            onPress: (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (isSelecting) {
+                    onToggleSelect?.(cardChapterIds, !selected);
+                    return;
+                }
+                ReaderService.openReader(chapter);
+            },
+        });
 
         return (
             <Card>
@@ -48,14 +79,10 @@ export const ChapterHistoryCard = memo(
                     component={Link}
                     to={AppRoutes.reader.path(chapter.manga.id, chapter.sourceOrder)}
                     state={Chapters.getReaderOpenChapterLocationState(chapter)}
-                    onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        ReaderService.openReader(chapter);
-                    }}
-                    sx={{
+                    sx={MUIUtil.mergeSx(MediaQuery.preventMobileContextMenuSx(), {
                         color: (theme) => theme.vars.palette.text[chapter.isRead ? 'disabled' : 'primary'],
-                    }}
+                    })}
+                    {...longPressBind()}
                 >
                     <ListCardContent sx={{ justifyContent: 'space-between' }}>
                         <Box sx={{ display: 'flex', flexGrow: 1, gap: 1, alignItems: 'center' }}>
@@ -87,9 +114,19 @@ export const ChapterHistoryCard = memo(
                                 )}
                             </Stack>
                         </Box>
-                        <DownloadStateIndicatorCircular chapterId={chapter.id} />
-                        <ChapterDownloadRetryButton chapterId={chapter.id} />
-                        <ChapterDownloadButton chapterId={chapter.id} isDownloaded={chapter.isDownloaded} />
+                        {isSelecting ? (
+                            <Checkbox
+                                checked={!!selected}
+                                indeterminate={!!indeterminate && !selected}
+                                sx={{ pointerEvents: 'none' }}
+                            />
+                        ) : (
+                            <>
+                                <DownloadStateIndicatorCircular chapterId={chapter.id} />
+                                <ChapterDownloadRetryButton chapterId={chapter.id} />
+                                <ChapterDownloadButton chapterId={chapter.id} isDownloaded={chapter.isDownloaded} />
+                            </>
+                        )}
                     </ListCardContent>
                 </CardActionArea>
                 {isGroup && (
@@ -98,7 +135,14 @@ export const ChapterHistoryCard = memo(
                             useWindowScroll
                             data={otherChapters}
                             computeItemKey={(index) => otherChapters[index].id}
-                            itemContent={(_index, otherChapter) => <ChapterHistoryCard chapter={otherChapter} />}
+                            itemContent={(_index, otherChapter) => (
+                                <ChapterHistoryCard
+                                    chapter={otherChapter}
+                                    selected={isSelecting ? !!selectedChapterIds?.has(otherChapter.id) : null}
+                                    selectedChapterIds={selectedChapterIds}
+                                    onToggleSelect={onToggleSelect}
+                                />
+                            )}
                         />
                     </Collapse>
                 )}

@@ -6,6 +6,14 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import CheckBoxOutlinedIcon from '@mui/icons-material/CheckBoxOutlined';
+import CloseIcon from '@mui/icons-material/Close';
+import DeleteIcon from '@mui/icons-material/Delete';
+import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
+import DeselectIcon from '@mui/icons-material/Deselect';
+import SelectAllIcon from '@mui/icons-material/SelectAll';
+import IconButton from '@mui/material/IconButton';
+import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLingui } from '@lingui/react/macro';
@@ -20,17 +28,21 @@ import { VirtuosoUtil } from '@/lib/virtuoso/Virtuoso.util.tsx';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { ChapterHistoryCard } from '@/features/history/components/ChapterHistoryCard.tsx';
 import { Chapters } from '@/features/chapter/services/Chapters.ts';
-import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
+import { useAppTitleAndAction } from '@/features/navigation-bar/hooks/useAppTitleAndAction.ts';
 import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
 import uniqBy from 'lodash/fp/uniqBy';
 import mapValues from 'lodash/fp/mapValues';
 import { epochToDate, getDateString } from '@/base/utils/DateHelper.ts';
 import difference from 'lodash/fp/difference';
+import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
+import { Confirmation } from '@/base/AppAwaitableComponent.ts';
+import { Notifications } from '@/base/notification/Notifications.ts';
 
 export const History: React.FC = () => {
     const { t } = useLingui();
 
-    useAppTitle(t`History`);
+    const [isSelectionMode, setIsSelectionMode] = useState(false);
+    const [selectedIds, setSelectedIds] = useState<Set<number>>(() => new Set());
 
     const {
         data: chapterHistoryData,
@@ -45,6 +57,23 @@ export const History: React.FC = () => {
 
     const allReadEntries = chapterHistoryData?.chapters.nodes ?? STABLE_EMPTY_ARRAY;
     const readEntries = useMemo(() => uniqBy('mangaId', allReadEntries), [allReadEntries]);
+    const allLoadedChapterIds = useMemo(() => allReadEntries.map((entry) => entry.id), [allReadEntries]);
+
+    useEffect(() => {
+        const loadedSet = new Set(allLoadedChapterIds);
+        setSelectedIds((prev) => {
+            let changed = false;
+            const next = new Set<number>();
+            for (const id of prev) {
+                if (loadedSet.has(id)) {
+                    next.add(id);
+                } else {
+                    changed = true;
+                }
+            }
+            return changed ? next : prev;
+        });
+    }, [allLoadedChapterIds]);
 
     const [prevReadEntriesLength, setPrevReadEntriesLength] = useState(0);
 
@@ -129,6 +158,160 @@ export const History: React.FC = () => {
         }
     }, [filteredOutAllItemsOfFetchedPage, isLoading, hasNextPage, loadMore]);
 
+    const handleToggleSelect = useCallback((chapterIds: number[], shouldSelect: boolean) => {
+        setIsSelectionMode(true);
+        setSelectedIds((prev) => {
+            const next = new Set(prev);
+            for (const id of chapterIds) {
+                if (shouldSelect) {
+                    next.add(id);
+                } else {
+                    next.delete(id);
+                }
+            }
+            return next;
+        });
+    }, []);
+
+    const exitSelectionMode = useCallback(() => {
+        setIsSelectionMode(false);
+        setSelectedIds(new Set());
+    }, []);
+
+    const areAllSelected = allLoadedChapterIds.length > 0 && selectedIds.size >= allLoadedChapterIds.length;
+
+    const handleSelectAllToggle = useCallback(() => {
+        if (areAllSelected) {
+            setSelectedIds(new Set());
+            return;
+        }
+        setSelectedIds(new Set(allLoadedChapterIds));
+    }, [areAllSelected, allLoadedChapterIds]);
+
+    const handleDeleteSelected = useCallback(async () => {
+        if (!selectedIds.size) {
+            return;
+        }
+
+        try {
+            await Confirmation.show({
+                title: t`Remove from history`,
+                message: t`Remove ${selectedIds.size} selected entries from history? Chapters will remain marked as read.`,
+                actions: {
+                    confirm: {
+                        title: t`Remove`,
+                    },
+                },
+            });
+            const res = await requestManager.clearHistory([...selectedIds]).response;
+            if (res.error) {
+                throw res.error;
+            }
+            exitSelectionMode();
+            await refetch();
+            Notifications.info(t`History entries removed`);
+        } catch (err) {
+            if (err) {
+                Notifications.error(t`Failed to remove history entries`, getErrorMessage(err));
+            }
+        }
+    }, [selectedIds, t, exitSelectionMode, refetch]);
+
+    const handleClearAllHistory = useCallback(async () => {
+        try {
+            await Confirmation.show({
+                title: t`Clear all history`,
+                message: t`Remove all reading history? Chapters will remain marked as read.`,
+                actions: {
+                    confirm: {
+                        title: t`Clear`,
+                    },
+                },
+            });
+            const res = await requestManager.clearHistory().response;
+            if (res.error) {
+                throw res.error;
+            }
+            exitSelectionMode();
+            await refetch();
+            Notifications.info(t`History cleared`);
+        } catch (err) {
+            if (err) {
+                Notifications.error(t`Failed to clear history`, getErrorMessage(err));
+            }
+        }
+    }, [t, exitSelectionMode, refetch]);
+
+    const appBarTitle = isSelectionMode ? t`${selectedIds.size} selected` : t`History`;
+
+    const appBarAction = useMemo(() => {
+        if (isSelectionMode) {
+            return (
+                <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <CustomTooltip title={areAllSelected ? t`Deselect all` : t`Select all`}>
+                        <IconButton onClick={handleSelectAllToggle} color="inherit">
+                            {areAllSelected ? <DeselectIcon /> : <SelectAllIcon />}
+                        </IconButton>
+                    </CustomTooltip>
+                    <CustomTooltip title={t`Remove selected`} disabled={selectedIds.size === 0}>
+                        <span>
+                            <IconButton
+                                onClick={handleDeleteSelected}
+                                disabled={selectedIds.size === 0}
+                                color="inherit"
+                            >
+                                <DeleteIcon />
+                            </IconButton>
+                        </span>
+                    </CustomTooltip>
+                    <CustomTooltip title={t`Cancel`}>
+                        <IconButton onClick={exitSelectionMode} color="inherit">
+                            <CloseIcon />
+                        </IconButton>
+                    </CustomTooltip>
+                </Stack>
+            );
+        }
+
+        if (!readEntries.length) {
+            return null;
+        }
+
+        return (
+            <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
+                <CustomTooltip title={t`Select`}>
+                    <IconButton onClick={() => setIsSelectionMode(true)} color="inherit">
+                        <CheckBoxOutlinedIcon />
+                    </IconButton>
+                </CustomTooltip>
+                <CustomTooltip title={t`Clear history`}>
+                    <IconButton onClick={handleClearAllHistory} color="inherit">
+                        <DeleteSweepIcon />
+                    </IconButton>
+                </CustomTooltip>
+            </Stack>
+        );
+    }, [
+        isSelectionMode,
+        areAllSelected,
+        selectedIds.size,
+        readEntries.length,
+        handleSelectAllToggle,
+        handleDeleteSelected,
+        exitSelectionMode,
+        handleClearAllHistory,
+        t,
+    ]);
+
+    useAppTitleAndAction(appBarTitle, appBarAction, [appBarTitle, appBarAction]);
+
+    const virtuosoComponents = useMemo(
+        () => ({
+            Footer: () => (isLoading ? <LoadingPlaceholder usePadding /> : null),
+        }),
+        [isLoading],
+    );
+
     if (error) {
         return (
             <EmptyViewAbsoluteCentered
@@ -146,9 +329,7 @@ export const History: React.FC = () => {
     return (
         <StyledGroupedVirtuoso
             persistKey="history"
-            components={{
-                Footer: () => (isLoading ? <LoadingPlaceholder usePadding /> : null),
-            }}
+            components={virtuosoComponents}
             endReached={loadMore}
             groupCounts={lastReadEntriesGroupCounts}
             groupContent={(index) => (
@@ -159,18 +340,30 @@ export const History: React.FC = () => {
                 </StyledGroupHeader>
             )}
             computeItemKey={computeLastReadEntryItemKey}
-            itemContent={(index) => (
-                <StyledGroupItemWrapper>
-                    <ChapterHistoryCard
-                        chapter={lastReadEntries[index]}
-                        otherChapters={
-                            otherEntriesByMangaByGroup[
-                                getDateString(epochToDate(Number(lastReadEntries[index].lastReadAt)))
-                            ][lastReadEntries[index].mangaId]
-                        }
-                    />
-                </StyledGroupItemWrapper>
-            )}
+            itemContent={(index) => {
+                const entry = lastReadEntries[index];
+                const groupOtherChapters =
+                    otherEntriesByMangaByGroup[getDateString(epochToDate(Number(entry.lastReadAt)))][entry.mangaId] ??
+                    STABLE_EMPTY_ARRAY;
+                const cardChapterIds = [entry.id, ...groupOtherChapters.map((other) => other.id)];
+                const selectedInCardCount = cardChapterIds.filter((id) => selectedIds.has(id)).length;
+                const isCardSelected = isSelectionMode ? selectedInCardCount === cardChapterIds.length : null;
+                const isCardIndeterminate =
+                    isSelectionMode && selectedInCardCount > 0 && selectedInCardCount < cardChapterIds.length;
+
+                return (
+                    <StyledGroupItemWrapper>
+                        <ChapterHistoryCard
+                            chapter={entry}
+                            otherChapters={groupOtherChapters}
+                            selected={isCardSelected}
+                            indeterminate={isCardIndeterminate}
+                            selectedChapterIds={selectedIds}
+                            onToggleSelect={handleToggleSelect}
+                        />
+                    </StyledGroupItemWrapper>
+                );
+            }}
         />
     );
 };

@@ -12,7 +12,6 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import PopupState, { bindMenu, bindTrigger } from 'material-ui-popup-state';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import ClearIcon from '@mui/icons-material/Clear';
 import Stack from '@mui/material/Stack';
 import { useLingui } from '@lingui/react/macro';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
@@ -20,11 +19,11 @@ import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { CircularProgressWithText } from '@/base/components/feedback/CircularProgressWithText.tsx';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
 import { dateTimeFormatter } from '@/base/utils/DateHelper.ts';
-import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import type { CategoryIdInfo } from '@/features/category/Category.types.ts';
 
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
+import { LibraryRefreshDialog } from '@/features/updates/components/LibraryRefreshDialog.tsx';
 
 let lastRunningState = false;
 
@@ -36,9 +35,8 @@ export function UpdateChecker({
     handleFinishedUpdate?: () => void;
 }) {
     const { t } = useLingui();
-    const isTouchDevice = MediaQuery.useIsTouchDevice();
 
-    const [isHovered, setIsHovered] = useState(false);
+    const [refreshDialog, setRefreshDialog] = useState(false);
 
     const { data: lastUpdateTimestampData, refetch: reFetchLastTimestamp } =
         requestManager.useGetLastGlobalUpdateTimestamp();
@@ -47,10 +45,10 @@ export function UpdateChecker({
     const status = updaterData?.libraryUpdateStatus;
 
     const lastUpdateTimestamp = lastUpdateTimestampData?.lastUpdateTimestamp.timestamp;
-    const date = lastUpdateTimestamp ? dateTimeFormatter.format(+lastUpdateTimestamp) : '-';
+    const date = Number(lastUpdateTimestamp) > 0 ? dateTimeFormatter.format(Number(lastUpdateTimestamp)) : '-';
 
     const isRunning = !!status?.jobsInfo.isRunning;
-    const progress = status ? (status.jobsInfo.finishedJobs / status.jobsInfo.totalJobs) * 100 : 0;
+    const progress = status?.jobsInfo.totalJobs ? (status.jobsInfo.finishedJobs / status.jobsInfo.totalJobs) * 100 : 0;
 
     useEffect(() => {
         if (!lastRunningState && isRunning) {
@@ -81,7 +79,7 @@ export function UpdateChecker({
 
     const stopUpdate = async () => {
         try {
-            await requestManager.resetGlobalUpdate();
+            await requestManager.resetGlobalUpdate().response;
         } catch (e) {
             Notifications.error(t`Could not stop global update`, getErrorMessage(e));
         }
@@ -95,29 +93,22 @@ export function UpdateChecker({
         }
     };
 
+    const runningLabel = t`Update library / Library and trackers`;
     return (
         <PopupState variant="popover" popupId="library-update-checker-menu">
             {(popupState) => (
                 <>
-                    <CustomTooltip title={isRunning ? t`Stop global update` : t`Global update (last update: ${date})`}>
-                        <IconButton
-                            sx={{ position: 'relative' }}
-                            {...(categoryId !== undefined && !isRunning
-                                ? bindTrigger(popupState)
-                                : { onClick: () => onClick() })}
-                            onMouseEnter={() => setIsHovered(true)}
-                            onMouseLeave={() => setIsHovered(false)}
-                            color="inherit"
-                        >
+                    <CustomTooltip title={isRunning ? runningLabel : t`Global update (last update: ${date})`}>
+                        <IconButton sx={{ position: 'relative' }} {...bindTrigger(popupState)} color="inherit">
                             {!isRunning ? (
                                 <RefreshIcon />
                             ) : (
                                 <>
-                                    <ClearIcon sx={{ opacity: Number(isTouchDevice || isHovered) }} />
+                                    <RefreshIcon sx={{ opacity: 0.25 }} />
                                     <Stack sx={{ position: 'absolute' }}>
                                         <CircularProgressWithText
                                             progress={progress}
-                                            showText={!isTouchDevice && !isHovered}
+                                            showText
                                             progressProps={{ color: 'inherit' }}
                                         />
                                     </Stack>
@@ -132,17 +123,31 @@ export function UpdateChecker({
                                 onClick();
                             }}
                         >
-                            {t`Update library`}
+                            {isRunning ? t`Stop global update` : t`Update library`}
                         </MenuItem>
+                        {categoryId !== undefined && (
+                            <MenuItem
+                                disabled={isRunning}
+                                onClick={() => {
+                                    popupState.close();
+                                    onClick(categoryId);
+                                }}
+                            >
+                                {t`Update category`}
+                            </MenuItem>
+                        )}
                         <MenuItem
                             onClick={() => {
                                 popupState.close();
-                                onClick(categoryId);
+                                setRefreshDialog(true);
                             }}
                         >
-                            {t`Update category`}
+                            {t`Library and trackers`}
                         </MenuItem>
                     </Menu>
+                    {refreshDialog && (
+                        <LibraryRefreshDialog open={refreshDialog} onClose={() => setRefreshDialog(false)} />
+                    )}
                 </>
             )}
         </PopupState>

@@ -7,16 +7,21 @@
  */
 
 import Button from '@mui/material/Button';
-import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 import { useLingui } from '@lingui/react/macro';
 import type { IReaderSettings } from '@/features/reader/Reader.types.ts';
 import { READER_PAGE_SCALE_MODE_TO_SCALING_ALLOWED } from '@/features/reader/settings/ReaderSettings.constants.tsx';
+import { ResetButton } from '@/base/components/buttons/ResetButton.tsx';
 
 export const ReaderSettingStretchPage = ({
     pageScaleMode,
     shouldStretchPage,
     setShouldStretchPage,
+    isDefaultable,
+    onDefault,
 }: Pick<IReaderSettings, 'pageScaleMode' | 'shouldStretchPage'> & {
+    isDefaultable?: boolean;
+    onDefault?: () => void;
     setShouldStretchPage: (mode: IReaderSettings['shouldStretchPage']) => void;
 }) => {
     const { t } = useLingui();
@@ -26,13 +31,14 @@ export const ReaderSettingStretchPage = ({
     }
 
     return (
-        <Box>
+        <Stack sx={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
             <Button
                 onClick={() => setShouldStretchPage(!shouldStretchPage)}
                 variant={shouldStretchPage ? 'contained' : 'outlined'}
             >
                 {t`Stretch small pages`}
             </Button>
-        </Box>
+            {isDefaultable && onDefault && <ResetButton onClick={onDefault} variant="outlined" />}
+        </Stack>
     );
 };

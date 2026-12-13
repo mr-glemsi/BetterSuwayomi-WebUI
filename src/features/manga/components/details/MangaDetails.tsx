@@ -24,6 +24,7 @@ import { Mangas } from '@/features/manga/services/Mangas.ts';
 import { SpinnerImage } from '@/base/components/SpinnerImage.tsx';
 import { FlexWrapButton } from '@/base/components/buttons/FlexWrapButton.tsx';
 import { TrackMangaButton } from '@/features/manga/components/TrackMangaButton.tsx';
+import { NextReleaseButton } from '@/features/manga/components/buttons/NextReleaseButton.tsx';
 import { useManageMangaLibraryState } from '@/features/manga/hooks/useManageMangaLibraryState.tsx';
 import { Metadata as BaseMetadata } from '@/base/components/texts/Metadata.tsx';
 import type { MangaType, SourceType } from '@/lib/graphql/generated/graphql-base.types.ts';
@@ -145,6 +146,7 @@ const Metadata = (props: ComponentProps<typeof BaseMetadata>) => <BaseMetadata {
 
 const MangaButtonsContainer = styled('div')(({ theme }) => ({
     display: 'flex',
+    flexWrap: 'wrap',
     gap: theme.spacing(1),
 }));
 
@@ -288,6 +290,7 @@ export const MangaDetails = ({
                         {manga.inLibrary ? <FavoriteIcon /> : <FavoriteBorderIcon />}
                         {manga.inLibrary ? t`In Library` : t`Add To Library`}
                     </FlexWrapButton>
+                    <NextReleaseButton manga={manga} />
                     <TrackMangaButton manga={manga} />
                     <OpenSourceButton url={manga.realUrl} />
                 </MangaButtonsContainer>

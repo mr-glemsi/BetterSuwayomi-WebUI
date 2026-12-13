@@ -24,6 +24,11 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { sourceChecks, type SourceCheckState } from '@/features/cloudflare/SourceChecks.ts';
+import {
+    getGroupCheckState,
+    groupCloudflareSources,
+    type CloudflareSourceGroup,
+} from '@/features/cloudflare/SourceGrouping.ts';
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { useLingui } from '@lingui/react/macro';
@@ -95,12 +100,13 @@ const getBucketForState = (state?: SourceCheckState): Exclude<FilterKey, 'ALL'> 
 };
 
 export const CloudflareManager = () => {
-    const { t } = useLingui();
+    const { t, i18n } = useLingui();
 
     const { data, loading, error, refetch } = requestManager.useGetSourceList();
     const sources = data?.sources.nodes ?? STABLE_EMPTY_ARRAY;
 
     const httpSources = useMemo(() => sources.filter((source) => !Sources.isLocalSource(source)), [sources]);
+    const sourceGroups = useMemo(() => groupCloudflareSources(httpSources, i18n.locale), [httpSources, i18n.locale]);
 
     const { checkStates, isScanningAll, scanProgress } = useSyncExternalStore(
         sourceChecks.subscribe,
@@ -112,35 +118,38 @@ export const CloudflareManager = () => {
     const scanAll = useCallback(
         () =>
             sourceChecks.start(
-                httpSources.map(({ id }) => id),
+                sourceGroups.map((group) => group.primary.id),
                 requestCheck,
                 3,
             ),
-        [httpSources],
+        [sourceGroups],
     );
 
     const handleOpenWebView = useCallback(
-        async (source: SourceListItem) => {
-            const targetUrl = checkStates[source.id]?.result?.url ?? source.homeUrl;
+        async (group: CloudflareSourceGroup<SourceListItem>) => {
+            const targetId = group.primary.id;
+            const targetUrl = getGroupCheckState(group, checkStates)?.result?.url ?? group.primary.homeUrl;
             if (!targetUrl) {
                 Notifications.error(t`Source URL is unavailable`);
                 return;
             }
 
-            // Recheck once after Done or dismissal, and retry once if KCEF cookie flush is still finishing.
+            // Recheck once after Done or dismissal, and retry once if KCEF cookie flush or UA sync was still finishing.
             await WebViewModal.show({ url: targetUrl, hasRetry: true }).catch(() => undefined);
             await new Promise<void>((resolve) => {
                 setTimeout(resolve, 900);
             });
-            await checkOne(source.id);
+            await checkOne(targetId);
+            const latestState = sourceChecks.snapshot().checkStates[targetId];
             if (
-                sourceChecks.snapshot().checkStates[source.id]?.result?.status ===
-                SourceCloudflareStatus.CloudflareRequired
+                latestState?.error ||
+                latestState?.result?.status === SourceCloudflareStatus.CloudflareRequired ||
+                latestState?.result?.status === SourceCloudflareStatus.Error
             ) {
                 await new Promise<void>((resolve) => {
-                    setTimeout(resolve, 900);
+                    setTimeout(resolve, 1200);
                 });
-                await checkOne(source.id);
+                await checkOne(targetId);
             }
         },
         [checkStates, t],
@@ -148,44 +157,49 @@ export const CloudflareManager = () => {
 
     const counts = useMemo(() => {
         const result = {
-            ALL: httpSources.length,
+            ALL: sourceGroups.length,
             CLOUDFLARE: 0,
             OK: 0,
             ERROR: 0,
             UNSCANNED: 0,
         };
-        for (const source of httpSources) {
-            result[getBucketForState(checkStates[source.id])] += 1;
+        for (const group of sourceGroups) {
+            result[getBucketForState(getGroupCheckState(group, checkStates))] += 1;
         }
         return result;
-    }, [httpSources, checkStates]);
+    }, [sourceGroups, checkStates]);
 
-    const visibleSources = useMemo(() => {
+    const visibleGroups = useMemo(() => {
         const normalizedQuery = searchQuery.trim().toLowerCase();
-        return httpSources
-            .filter((source) => {
-                if (filter !== 'ALL' && getBucketForState(checkStates[source.id]) !== filter) {
+        return sourceGroups
+            .filter((group) => {
+                if (filter !== 'ALL' && getBucketForState(getGroupCheckState(group, checkStates)) !== filter) {
                     return false;
                 }
                 if (!normalizedQuery) {
                     return true;
                 }
                 return (
-                    source.displayName.toLowerCase().includes(normalizedQuery) ||
-                    source.name.toLowerCase().includes(normalizedQuery) ||
-                    source.lang.toLowerCase().includes(normalizedQuery) ||
-                    (source.homeUrl?.toLowerCase().includes(normalizedQuery) ?? false)
+                    group.title.toLowerCase().includes(normalizedQuery) ||
+                    (group.hostname?.includes(normalizedQuery) ?? false) ||
+                    group.sources.some(
+                        (source) =>
+                            source.displayName.toLowerCase().includes(normalizedQuery) ||
+                            source.name.toLowerCase().includes(normalizedQuery) ||
+                            source.lang.toLowerCase().includes(normalizedQuery) ||
+                            (source.homeUrl?.toLowerCase().includes(normalizedQuery) ?? false),
+                    )
                 );
             })
             .toSorted((a, b) => {
-                const rankA = getRankForState(checkStates[a.id]);
-                const rankB = getRankForState(checkStates[b.id]);
+                const rankA = getRankForState(getGroupCheckState(a, checkStates));
+                const rankB = getRankForState(getGroupCheckState(b, checkStates));
                 if (rankA !== rankB) {
                     return rankA - rankB;
                 }
-                return a.displayName.localeCompare(b.displayName);
+                return a.title.localeCompare(b.title);
             });
-    }, [httpSources, checkStates, filter, searchQuery]);
+    }, [sourceGroups, checkStates, filter, searchQuery]);
 
     useAppTitleAndAction(
         t`Cloudflare`,
@@ -195,11 +209,11 @@ export const CloudflareManager = () => {
             color={isScanningAll ? 'warning' : 'primary'}
             startIcon={isScanningAll ? <StopIcon /> : <ShieldIcon />}
             onClick={isScanningAll ? stopScan : scanAll}
-            disabled={!httpSources.length}
+            disabled={!sourceGroups.length}
         >
             {isScanningAll ? t`Stop scan` : t`Scan all`}
         </Button>,
-        [t, isScanningAll, httpSources.length, scanAll, stopScan],
+        [t, isScanningAll, sourceGroups.length, scanAll, stopScan],
     );
 
     if (loading) {
@@ -216,7 +230,7 @@ export const CloudflareManager = () => {
         );
     }
 
-    if (!httpSources.length) {
+    if (!sourceGroups.length) {
         return <EmptyViewAbsoluteCentered message={t`No extensions installed`} />;
     }
 
@@ -306,7 +320,7 @@ export const CloudflareManager = () => {
                                 sx={{ minWidth: 0, fontVariantNumeric: 'tabular-nums' }}
                             >
                                 {t`Scanning ${scanProgress.done} / ${scanProgress.total}...`}{' '}
-                                {httpSources.find((source) => checkStates[source.id]?.checking)?.displayName}
+                                {sourceGroups.find((group) => checkStates[group.primary.id]?.checking)?.title}
                             </Typography>
                             <Button size="small" color="warning" onClick={stopScan} sx={{ flexShrink: 0 }}>
                                 {t`Stop`}
@@ -316,14 +330,15 @@ export const CloudflareManager = () => {
                     </Stack>
                 )}
 
-                {!visibleSources.length ? (
+                {!visibleGroups.length ? (
                     <Typography variant="body2" color="text.secondary" sx={{ py: 4, textAlign: 'center' }}>
                         {t`No sources match the selected filter`}
                     </Typography>
                 ) : (
                     <Stack sx={{ gap: 1 }}>
-                        {visibleSources.map((source) => {
-                            const state = checkStates[source.id];
+                        {visibleGroups.map((group) => {
+                            const source = group.primary;
+                            const state = getGroupCheckState(group, checkStates);
                             const result = state?.result;
                             const isChecking = !!state?.checking;
                             const isCloudflare = result?.status === SourceCloudflareStatus.CloudflareRequired;
@@ -332,11 +347,11 @@ export const CloudflareManager = () => {
                                 state?.error ?? (result?.status !== SourceCloudflareStatus.Ok ? result?.message : null);
 
                             return (
-                                <Card key={source.id}>
+                                <Card key={group.key}>
                                     <ListCardContent sx={{ flexWrap: 'wrap', gap: 1.5 }}>
                                         <ListCardAvatar
                                             iconUrl={requestManager.getValidImgUrlFor(source.iconUrl)}
-                                            alt={source.displayName}
+                                            alt={group.title}
                                             slots={{
                                                 spinnerImageProps: {
                                                     ignoreQueue: true,
@@ -354,13 +369,24 @@ export const CloudflareManager = () => {
                                                 }}
                                             >
                                                 <Typography variant="subtitle1" noWrap sx={{ maxWidth: '100%' }}>
-                                                    {source.displayName}
+                                                    {group.title}
                                                 </Typography>
-                                                <Chip
-                                                    size="small"
-                                                    label={source.lang.toUpperCase()}
-                                                    variant="outlined"
-                                                />
+                                                {group.langs.length > 0 &&
+                                                    (group.langs.length > 1 ? (
+                                                        <CustomTooltip title={group.langs.join(', ')}>
+                                                            <Chip
+                                                                size="small"
+                                                                label={group.langChipLabel}
+                                                                variant="outlined"
+                                                            />
+                                                        </CustomTooltip>
+                                                    ) : (
+                                                        <Chip
+                                                            size="small"
+                                                            label={group.langChipLabel}
+                                                            variant="outlined"
+                                                        />
+                                                    ))}
                                             </Stack>
                                             {targetUrl && (
                                                 <Typography variant="caption" color="text.secondary" noWrap>
@@ -467,7 +493,7 @@ export const CloudflareManager = () => {
                                                 variant={isCloudflare ? 'contained' : 'outlined'}
                                                 startIcon={<IconWebView />}
                                                 disabled={!targetUrl || isChecking}
-                                                onClick={() => handleOpenWebView(source)}
+                                                onClick={() => handleOpenWebView(group)}
                                             >
                                                 {t`Open in WebView`}
                                             </Button>

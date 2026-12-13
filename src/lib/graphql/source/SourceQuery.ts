@@ -70,3 +70,16 @@ export const GET_MIGRATABLE_SOURCES = gql`
         }
     }
 `;
+
+export const CHECK_SOURCE_CLOUDFLARE_STATUS = gql`
+    query CHECK_SOURCE_CLOUDFLARE_STATUS($sourceId: LongString!) {
+        checkSourceCloudflareStatus(sourceId: $sourceId) {
+            sourceId
+            url
+            status
+            httpCode
+            hasClearanceCookie
+            message
+        }
+    }
+`;

@@ -163,6 +163,7 @@ export type ChapterTypeKeySpecifier = (
     | 'sourceOrder'
     | 'uploadDate'
     | 'url'
+    | 'user'
     | ChapterTypeKeySpecifier
 )[];
 export type ChapterTypeFieldPolicy = {
@@ -184,6 +185,24 @@ export type ChapterTypeFieldPolicy = {
     sourceOrder?: FieldPolicy<any> | FieldReadFunction<any>;
     uploadDate?: FieldPolicy<any> | FieldReadFunction<any>;
     url?: FieldPolicy<any> | FieldReadFunction<any>;
+    user?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type ChapterUserTypeKeySpecifier = (
+    | 'chapterId'
+    | 'isBookmarked'
+    | 'isDownloaded'
+    | 'isRead'
+    | 'lastPageRead'
+    | 'lastReadAt'
+    | ChapterUserTypeKeySpecifier
+)[];
+export type ChapterUserTypeFieldPolicy = {
+    chapterId?: FieldPolicy<any> | FieldReadFunction<any>;
+    isBookmarked?: FieldPolicy<any> | FieldReadFunction<any>;
+    isDownloaded?: FieldPolicy<any> | FieldReadFunction<any>;
+    isRead?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastPageRead?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastReadAt?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type CheckBoxFilterKeySpecifier = ('default' | 'name' | CheckBoxFilterKeySpecifier)[];
 export type CheckBoxFilterFieldPolicy = {
@@ -246,6 +265,11 @@ export type ClearDownloaderPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     downloadStatus?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type ClearHistoryPayloadKeySpecifier = ('clearedCount' | 'clientMutationId' | ClearHistoryPayloadKeySpecifier)[];
+export type ClearHistoryPayloadFieldPolicy = {
+    clearedCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type CreateBackupPayloadKeySpecifier = ('clientMutationId' | 'url' | CreateBackupPayloadKeySpecifier)[];
 export type CreateBackupPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -255,6 +279,28 @@ export type CreateCategoryPayloadKeySpecifier = ('category' | 'clientMutationId'
 export type CreateCategoryPayloadFieldPolicy = {
     category?: FieldPolicy<any> | FieldReadFunction<any>;
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type CreateRecoveryCodePayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'code'
+    | 'expiresAt'
+    | CreateRecoveryCodePayloadKeySpecifier
+)[];
+export type CreateRecoveryCodePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    code?: FieldPolicy<any> | FieldReadFunction<any>;
+    expiresAt?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type CreateRegistrationCodePayloadKeySpecifier = (
+    | 'clientMutationId'
+    | 'code'
+    | 'expiresAt'
+    | CreateRegistrationCodePayloadKeySpecifier
+)[];
+export type CreateRegistrationCodePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    code?: FieldPolicy<any> | FieldReadFunction<any>;
+    expiresAt?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type DeleteCategoryMetaPayloadKeySpecifier = (
     | 'category'
@@ -430,6 +476,7 @@ export type DownloadStatusFieldPolicy = {
 };
 export type DownloadTypeKeySpecifier = (
     | 'chapter'
+    | 'errorMessage'
     | 'manga'
     | 'position'
     | 'progress'
@@ -439,6 +486,7 @@ export type DownloadTypeKeySpecifier = (
 )[];
 export type DownloadTypeFieldPolicy = {
     chapter?: FieldPolicy<any> | FieldReadFunction<any>;
+    errorMessage?: FieldPolicy<any> | FieldReadFunction<any>;
     manga?: FieldPolicy<any> | FieldReadFunction<any>;
     position?: FieldPolicy<any> | FieldReadFunction<any>;
     progress?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -887,6 +935,7 @@ export type MangaTypeKeySpecifier = (
     | 'unreadCount'
     | 'updateStrategy'
     | 'url'
+    | 'user'
     | MangaTypeKeySpecifier
 )[];
 export type MangaTypeFieldPolicy = {
@@ -925,11 +974,35 @@ export type MangaTypeFieldPolicy = {
     unreadCount?: FieldPolicy<any> | FieldReadFunction<any>;
     updateStrategy?: FieldPolicy<any> | FieldReadFunction<any>;
     url?: FieldPolicy<any> | FieldReadFunction<any>;
+    user?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type MangaUpdateTypeKeySpecifier = ('manga' | 'status' | MangaUpdateTypeKeySpecifier)[];
 export type MangaUpdateTypeFieldPolicy = {
     manga?: FieldPolicy<any> | FieldReadFunction<any>;
     status?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type MangaUserTypeKeySpecifier = (
+    | 'bookmarkCount'
+    | 'downloadCount'
+    | 'firstUnreadChapter'
+    | 'inLibrary'
+    | 'inLibraryAt'
+    | 'lastReadChapter'
+    | 'latestReadChapter'
+    | 'mangaId'
+    | 'unreadCount'
+    | MangaUserTypeKeySpecifier
+)[];
+export type MangaUserTypeFieldPolicy = {
+    bookmarkCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    downloadCount?: FieldPolicy<any> | FieldReadFunction<any>;
+    firstUnreadChapter?: FieldPolicy<any> | FieldReadFunction<any>;
+    inLibrary?: FieldPolicy<any> | FieldReadFunction<any>;
+    inLibraryAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    lastReadChapter?: FieldPolicy<any> | FieldReadFunction<any>;
+    latestReadChapter?: FieldPolicy<any> | FieldReadFunction<any>;
+    mangaId?: FieldPolicy<any> | FieldReadFunction<any>;
+    unreadCount?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type MetaEdgeKeySpecifier = ('cursor' | 'node' | MetaEdgeKeySpecifier)[];
 export type MetaEdgeFieldPolicy = {
@@ -975,9 +1048,12 @@ export type MutationKeySpecifier = (
     | 'clearCachedImages'
     | 'clearCookiesAndCache'
     | 'clearDownloader'
+    | 'clearHistory'
     | 'connectKoSyncAccount'
     | 'createBackup'
     | 'createCategory'
+    | 'createRecoveryCode'
+    | 'createRegistrationCode'
     | 'deleteCategory'
     | 'deleteCategoryMeta'
     | 'deleteCategoryMetas'
@@ -1010,7 +1086,10 @@ export type MutationKeySpecifier = (
     | 'logoutTracker'
     | 'pullKoSyncProgress'
     | 'pushKoSyncProgress'
+    | 'redeemRecoveryCode'
+    | 'redeemRegistrationCode'
     | 'refreshToken'
+    | 'register'
     | 'removeExtensionStore'
     | 'reorderChapterDownload'
     | 'reorderChapterDownloads'
@@ -1018,6 +1097,7 @@ export type MutationKeySpecifier = (
     | 'resetUserSettings'
     | 'resetWebUIUpdateStatus'
     | 'restoreBackup'
+    | 'revokeUserCode'
     | 'setCategoryMeta'
     | 'setCategoryMetas'
     | 'setChapterMeta'
@@ -1026,13 +1106,16 @@ export type MutationKeySpecifier = (
     | 'setGlobalMetas'
     | 'setMangaMeta'
     | 'setMangaMetas'
+    | 'setPassword'
     | 'setSettings'
     | 'setSourceMeta'
     | 'setSourceMetas'
     | 'setUserSettings'
     | 'startDownloader'
     | 'startSync'
+    | 'startTrackerRefresh'
     | 'stopDownloader'
+    | 'stopTrackerRefresh'
     | 'trackProgress'
     | 'unbindTrack'
     | 'updateCategories'
@@ -1052,6 +1135,7 @@ export type MutationKeySpecifier = (
     | 'updateSourcePreference'
     | 'updateStop'
     | 'updateTrack'
+    | 'updateUser'
     | 'updateWebUI'
     | MutationKeySpecifier
 )[];
@@ -1062,9 +1146,12 @@ export type MutationFieldPolicy = {
     clearCachedImages?: FieldPolicy<any> | FieldReadFunction<any>;
     clearCookiesAndCache?: FieldPolicy<any> | FieldReadFunction<any>;
     clearDownloader?: FieldPolicy<any> | FieldReadFunction<any>;
+    clearHistory?: FieldPolicy<any> | FieldReadFunction<any>;
     connectKoSyncAccount?: FieldPolicy<any> | FieldReadFunction<any>;
     createBackup?: FieldPolicy<any> | FieldReadFunction<any>;
     createCategory?: FieldPolicy<any> | FieldReadFunction<any>;
+    createRecoveryCode?: FieldPolicy<any> | FieldReadFunction<any>;
+    createRegistrationCode?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteCategory?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteCategoryMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     deleteCategoryMetas?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1097,7 +1184,10 @@ export type MutationFieldPolicy = {
     logoutTracker?: FieldPolicy<any> | FieldReadFunction<any>;
     pullKoSyncProgress?: FieldPolicy<any> | FieldReadFunction<any>;
     pushKoSyncProgress?: FieldPolicy<any> | FieldReadFunction<any>;
+    redeemRecoveryCode?: FieldPolicy<any> | FieldReadFunction<any>;
+    redeemRegistrationCode?: FieldPolicy<any> | FieldReadFunction<any>;
     refreshToken?: FieldPolicy<any> | FieldReadFunction<any>;
+    register?: FieldPolicy<any> | FieldReadFunction<any>;
     removeExtensionStore?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderChapterDownload?: FieldPolicy<any> | FieldReadFunction<any>;
     reorderChapterDownloads?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1105,6 +1195,7 @@ export type MutationFieldPolicy = {
     resetUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     resetWebUIUpdateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     restoreBackup?: FieldPolicy<any> | FieldReadFunction<any>;
+    revokeUserCode?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setCategoryMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     setChapterMeta?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1113,13 +1204,16 @@ export type MutationFieldPolicy = {
     setGlobalMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     setMangaMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setMangaMetas?: FieldPolicy<any> | FieldReadFunction<any>;
+    setPassword?: FieldPolicy<any> | FieldReadFunction<any>;
     setSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     setSourceMeta?: FieldPolicy<any> | FieldReadFunction<any>;
     setSourceMetas?: FieldPolicy<any> | FieldReadFunction<any>;
     setUserSettings?: FieldPolicy<any> | FieldReadFunction<any>;
     startDownloader?: FieldPolicy<any> | FieldReadFunction<any>;
     startSync?: FieldPolicy<any> | FieldReadFunction<any>;
+    startTrackerRefresh?: FieldPolicy<any> | FieldReadFunction<any>;
     stopDownloader?: FieldPolicy<any> | FieldReadFunction<any>;
+    stopTrackerRefresh?: FieldPolicy<any> | FieldReadFunction<any>;
     trackProgress?: FieldPolicy<any> | FieldReadFunction<any>;
     unbindTrack?: FieldPolicy<any> | FieldReadFunction<any>;
     updateCategories?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1139,6 +1233,7 @@ export type MutationFieldPolicy = {
     updateSourcePreference?: FieldPolicy<any> | FieldReadFunction<any>;
     updateStop?: FieldPolicy<any> | FieldReadFunction<any>;
     updateTrack?: FieldPolicy<any> | FieldReadFunction<any>;
+    updateUser?: FieldPolicy<any> | FieldReadFunction<any>;
     updateWebUI?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type NodeListKeySpecifier = ('edges' | 'nodes' | 'pageInfo' | 'totalCount' | NodeListKeySpecifier)[];
@@ -1475,6 +1570,7 @@ export type QueryKeySpecifier = (
     | 'chapters'
     | 'checkForServerUpdates'
     | 'checkForWebUIUpdate'
+    | 'checkSourceCloudflareStatus'
     | 'downloadStatus'
     | 'extension'
     | 'extensionStore'
@@ -1497,9 +1593,13 @@ export type QueryKeySpecifier = (
     | 'trackRecord'
     | 'trackRecords'
     | 'tracker'
+    | 'trackerRefreshStatus'
     | 'trackers'
     | 'updateStatus'
+    | 'user'
+    | 'userCodes'
     | 'userSettings'
+    | 'users'
     | 'validateBackup'
     | QueryKeySpecifier
 )[];
@@ -1512,6 +1612,7 @@ export type QueryFieldPolicy = {
     chapters?: FieldPolicy<any> | FieldReadFunction<any>;
     checkForServerUpdates?: FieldPolicy<any> | FieldReadFunction<any>;
     checkForWebUIUpdate?: FieldPolicy<any> | FieldReadFunction<any>;
+    checkSourceCloudflareStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     downloadStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     extension?: FieldPolicy<any> | FieldReadFunction<any>;
     extensionStore?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -1534,14 +1635,48 @@ export type QueryFieldPolicy = {
     trackRecord?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecords?: FieldPolicy<any> | FieldReadFunction<any>;
     tracker?: FieldPolicy<any> | FieldReadFunction<any>;
+    trackerRefreshStatus?: FieldPolicy<any> | FieldReadFunction<any>;
     trackers?: FieldPolicy<any> | FieldReadFunction<any>;
     updateStatus?: FieldPolicy<any> | FieldReadFunction<any>;
+    user?: FieldPolicy<any> | FieldReadFunction<any>;
+    userCodes?: FieldPolicy<any> | FieldReadFunction<any>;
     userSettings?: FieldPolicy<any> | FieldReadFunction<any>;
+    users?: FieldPolicy<any> | FieldReadFunction<any>;
     validateBackup?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type RedeemRecoveryCodePayloadKeySpecifier = (
+    | 'accessToken'
+    | 'clientMutationId'
+    | 'refreshToken'
+    | 'user'
+    | RedeemRecoveryCodePayloadKeySpecifier
+)[];
+export type RedeemRecoveryCodePayloadFieldPolicy = {
+    accessToken?: FieldPolicy<any> | FieldReadFunction<any>;
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    refreshToken?: FieldPolicy<any> | FieldReadFunction<any>;
+    user?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type RedeemRegistrationCodePayloadKeySpecifier = (
+    | 'accessToken'
+    | 'clientMutationId'
+    | 'refreshToken'
+    | 'user'
+    | RedeemRegistrationCodePayloadKeySpecifier
+)[];
+export type RedeemRegistrationCodePayloadFieldPolicy = {
+    accessToken?: FieldPolicy<any> | FieldReadFunction<any>;
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    refreshToken?: FieldPolicy<any> | FieldReadFunction<any>;
+    user?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type RefreshTokenPayloadKeySpecifier = ('accessToken' | 'clientMutationId' | RefreshTokenPayloadKeySpecifier)[];
 export type RefreshTokenPayloadFieldPolicy = {
     accessToken?: FieldPolicy<any> | FieldReadFunction<any>;
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type RegisterPayloadKeySpecifier = ('clientMutationId' | RegisterPayloadKeySpecifier)[];
+export type RegisterPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type RemoveExtensionStorePayloadKeySpecifier = (
@@ -1586,6 +1721,10 @@ export type RestoreBackupPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     id?: FieldPolicy<any> | FieldReadFunction<any>;
     status?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type RevokeUserCodePayloadKeySpecifier = ('clientMutationId' | RevokeUserCodePayloadKeySpecifier)[];
+export type RevokeUserCodePayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type SearchTrackerPayloadKeySpecifier = ('trackSearches' | SearchTrackerPayloadKeySpecifier)[];
 export type SearchTrackerPayloadFieldPolicy = {
@@ -1658,6 +1797,10 @@ export type SetMangaMetasPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     mangas?: FieldPolicy<any> | FieldReadFunction<any>;
     metas?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type SetPasswordPayloadKeySpecifier = ('clientMutationId' | SetPasswordPayloadKeySpecifier)[];
+export type SetPasswordPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type SetSettingsPayloadKeySpecifier = ('clientMutationId' | 'settings' | SetSettingsPayloadKeySpecifier)[];
 export type SetSettingsPayloadFieldPolicy = {
@@ -2158,6 +2301,23 @@ export type SortSelectionFieldPolicy = {
     ascending?: FieldPolicy<any> | FieldReadFunction<any>;
     index?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type SourceCloudflareCheckTypeKeySpecifier = (
+    | 'hasClearanceCookie'
+    | 'httpCode'
+    | 'message'
+    | 'sourceId'
+    | 'status'
+    | 'url'
+    | SourceCloudflareCheckTypeKeySpecifier
+)[];
+export type SourceCloudflareCheckTypeFieldPolicy = {
+    hasClearanceCookie?: FieldPolicy<any> | FieldReadFunction<any>;
+    httpCode?: FieldPolicy<any> | FieldReadFunction<any>;
+    message?: FieldPolicy<any> | FieldReadFunction<any>;
+    sourceId?: FieldPolicy<any> | FieldReadFunction<any>;
+    status?: FieldPolicy<any> | FieldReadFunction<any>;
+    url?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type SourceEdgeKeySpecifier = ('cursor' | 'node' | SourceEdgeKeySpecifier)[];
 export type SourceEdgeFieldPolicy = {
     cursor?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -2432,6 +2592,21 @@ export type TrackerNodeListFieldPolicy = {
     pageInfo?: FieldPolicy<any> | FieldReadFunction<any>;
     totalCount?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type TrackerRefreshStatusKeySpecifier = (
+    | 'failed'
+    | 'skipped'
+    | 'state'
+    | 'total'
+    | 'updated'
+    | TrackerRefreshStatusKeySpecifier
+)[];
+export type TrackerRefreshStatusFieldPolicy = {
+    failed?: FieldPolicy<any> | FieldReadFunction<any>;
+    skipped?: FieldPolicy<any> | FieldReadFunction<any>;
+    state?: FieldPolicy<any> | FieldReadFunction<any>;
+    total?: FieldPolicy<any> | FieldReadFunction<any>;
+    updated?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type TrackerTypeKeySpecifier = (
     | 'authUrl'
     | 'icon'
@@ -2626,6 +2801,11 @@ export type UpdateTrackPayloadFieldPolicy = {
     clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
     trackRecord?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type UpdateUserPayloadKeySpecifier = ('clientMutationId' | 'user' | UpdateUserPayloadKeySpecifier)[];
+export type UpdateUserPayloadFieldPolicy = {
+    clientMutationId?: FieldPolicy<any> | FieldReadFunction<any>;
+    user?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type UpdaterJobsInfoTypeKeySpecifier = (
     | 'finishedJobs'
     | 'isRunning'
@@ -2655,6 +2835,37 @@ export type UpdaterUpdatesFieldPolicy = {
     jobsInfo?: FieldPolicy<any> | FieldReadFunction<any>;
     mangaUpdates?: FieldPolicy<any> | FieldReadFunction<any>;
     omittedUpdates?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type UserCodeTypeKeySpecifier = (
+    | 'createdAt'
+    | 'createdBy'
+    | 'expiresAt'
+    | 'id'
+    | 'permissions'
+    | 'purpose'
+    | 'user'
+    | UserCodeTypeKeySpecifier
+)[];
+export type UserCodeTypeFieldPolicy = {
+    createdAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    createdBy?: FieldPolicy<any> | FieldReadFunction<any>;
+    expiresAt?: FieldPolicy<any> | FieldReadFunction<any>;
+    id?: FieldPolicy<any> | FieldReadFunction<any>;
+    permissions?: FieldPolicy<any> | FieldReadFunction<any>;
+    purpose?: FieldPolicy<any> | FieldReadFunction<any>;
+    user?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type UserEdgeKeySpecifier = ('cursor' | 'node' | UserEdgeKeySpecifier)[];
+export type UserEdgeFieldPolicy = {
+    cursor?: FieldPolicy<any> | FieldReadFunction<any>;
+    node?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type UserNodeListKeySpecifier = ('edges' | 'nodes' | 'pageInfo' | 'totalCount' | UserNodeListKeySpecifier)[];
+export type UserNodeListFieldPolicy = {
+    edges?: FieldPolicy<any> | FieldReadFunction<any>;
+    nodes?: FieldPolicy<any> | FieldReadFunction<any>;
+    pageInfo?: FieldPolicy<any> | FieldReadFunction<any>;
+    totalCount?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type UserSettingsKeySpecifier = (
     | 'autoDownloadIgnoreReUploads'
@@ -2790,6 +3001,13 @@ export type UserSettingsTypeFieldPolicy = {
     syncYomiHost?: FieldPolicy<any> | FieldReadFunction<any>;
     updateMangas?: FieldPolicy<any> | FieldReadFunction<any>;
 };
+export type UserTypeKeySpecifier = ('id' | 'permissions' | 'roles' | 'username' | UserTypeKeySpecifier)[];
+export type UserTypeFieldPolicy = {
+    id?: FieldPolicy<any> | FieldReadFunction<any>;
+    permissions?: FieldPolicy<any> | FieldReadFunction<any>;
+    roles?: FieldPolicy<any> | FieldReadFunction<any>;
+    username?: FieldPolicy<any> | FieldReadFunction<any>;
+};
 export type ValidateBackupResultKeySpecifier = (
     | 'missingSources'
     | 'missingTrackers'
@@ -2894,6 +3112,10 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | ChapterTypeKeySpecifier | (() => undefined | ChapterTypeKeySpecifier);
         fields?: ChapterTypeFieldPolicy;
     };
+    ChapterUserType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ChapterUserTypeKeySpecifier | (() => undefined | ChapterUserTypeKeySpecifier);
+        fields?: ChapterUserTypeFieldPolicy;
+    };
     CheckBoxFilter?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | CheckBoxFilterKeySpecifier | (() => undefined | CheckBoxFilterKeySpecifier);
         fields?: CheckBoxFilterFieldPolicy;
@@ -2927,6 +3149,10 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | ClearDownloaderPayloadKeySpecifier | (() => undefined | ClearDownloaderPayloadKeySpecifier);
         fields?: ClearDownloaderPayloadFieldPolicy;
     };
+    ClearHistoryPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | ClearHistoryPayloadKeySpecifier | (() => undefined | ClearHistoryPayloadKeySpecifier);
+        fields?: ClearHistoryPayloadFieldPolicy;
+    };
     CreateBackupPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | CreateBackupPayloadKeySpecifier | (() => undefined | CreateBackupPayloadKeySpecifier);
         fields?: CreateBackupPayloadFieldPolicy;
@@ -2934,6 +3160,20 @@ export type StrictTypedTypePolicies = {
     CreateCategoryPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | CreateCategoryPayloadKeySpecifier | (() => undefined | CreateCategoryPayloadKeySpecifier);
         fields?: CreateCategoryPayloadFieldPolicy;
+    };
+    CreateRecoveryCodePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | CreateRecoveryCodePayloadKeySpecifier
+            | (() => undefined | CreateRecoveryCodePayloadKeySpecifier);
+        fields?: CreateRecoveryCodePayloadFieldPolicy;
+    };
+    CreateRegistrationCodePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | CreateRegistrationCodePayloadKeySpecifier
+            | (() => undefined | CreateRegistrationCodePayloadKeySpecifier);
+        fields?: CreateRegistrationCodePayloadFieldPolicy;
     };
     DeleteCategoryMetaPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
@@ -3240,6 +3480,10 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | MangaUpdateTypeKeySpecifier | (() => undefined | MangaUpdateTypeKeySpecifier);
         fields?: MangaUpdateTypeFieldPolicy;
     };
+    MangaUserType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | MangaUserTypeKeySpecifier | (() => undefined | MangaUserTypeKeySpecifier);
+        fields?: MangaUserTypeFieldPolicy;
+    };
     MetaEdge?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | MetaEdgeKeySpecifier | (() => undefined | MetaEdgeKeySpecifier);
         fields?: MetaEdgeFieldPolicy;
@@ -3304,9 +3548,27 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | QueryKeySpecifier | (() => undefined | QueryKeySpecifier);
         fields?: QueryFieldPolicy;
     };
+    RedeemRecoveryCodePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | RedeemRecoveryCodePayloadKeySpecifier
+            | (() => undefined | RedeemRecoveryCodePayloadKeySpecifier);
+        fields?: RedeemRecoveryCodePayloadFieldPolicy;
+    };
+    RedeemRegistrationCodePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | RedeemRegistrationCodePayloadKeySpecifier
+            | (() => undefined | RedeemRegistrationCodePayloadKeySpecifier);
+        fields?: RedeemRegistrationCodePayloadFieldPolicy;
+    };
     RefreshTokenPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | RefreshTokenPayloadKeySpecifier | (() => undefined | RefreshTokenPayloadKeySpecifier);
         fields?: RefreshTokenPayloadFieldPolicy;
+    };
+    RegisterPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | RegisterPayloadKeySpecifier | (() => undefined | RegisterPayloadKeySpecifier);
+        fields?: RegisterPayloadFieldPolicy;
     };
     RemoveExtensionStorePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?:
@@ -3336,6 +3598,10 @@ export type StrictTypedTypePolicies = {
     RestoreBackupPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | RestoreBackupPayloadKeySpecifier | (() => undefined | RestoreBackupPayloadKeySpecifier);
         fields?: RestoreBackupPayloadFieldPolicy;
+    };
+    RevokeUserCodePayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | RevokeUserCodePayloadKeySpecifier | (() => undefined | RevokeUserCodePayloadKeySpecifier);
+        fields?: RevokeUserCodePayloadFieldPolicy;
     };
     SearchTrackerPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SearchTrackerPayloadKeySpecifier | (() => undefined | SearchTrackerPayloadKeySpecifier);
@@ -3383,6 +3649,10 @@ export type StrictTypedTypePolicies = {
     SetMangaMetasPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SetMangaMetasPayloadKeySpecifier | (() => undefined | SetMangaMetasPayloadKeySpecifier);
         fields?: SetMangaMetasPayloadFieldPolicy;
+    };
+    SetPasswordPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | SetPasswordPayloadKeySpecifier | (() => undefined | SetPasswordPayloadKeySpecifier);
+        fields?: SetPasswordPayloadFieldPolicy;
     };
     SetSettingsPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SetSettingsPayloadKeySpecifier | (() => undefined | SetSettingsPayloadKeySpecifier);
@@ -3443,6 +3713,13 @@ export type StrictTypedTypePolicies = {
     SortSelection?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SortSelectionKeySpecifier | (() => undefined | SortSelectionKeySpecifier);
         fields?: SortSelectionFieldPolicy;
+    };
+    SourceCloudflareCheckType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?:
+            | false
+            | SourceCloudflareCheckTypeKeySpecifier
+            | (() => undefined | SourceCloudflareCheckTypeKeySpecifier);
+        fields?: SourceCloudflareCheckTypeFieldPolicy;
     };
     SourceEdge?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | SourceEdgeKeySpecifier | (() => undefined | SourceEdgeKeySpecifier);
@@ -3523,6 +3800,10 @@ export type StrictTypedTypePolicies = {
     TrackerNodeList?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | TrackerNodeListKeySpecifier | (() => undefined | TrackerNodeListKeySpecifier);
         fields?: TrackerNodeListFieldPolicy;
+    };
+    TrackerRefreshStatus?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | TrackerRefreshStatusKeySpecifier | (() => undefined | TrackerRefreshStatusKeySpecifier);
+        fields?: TrackerRefreshStatusFieldPolicy;
     };
     TrackerType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | TrackerTypeKeySpecifier | (() => undefined | TrackerTypeKeySpecifier);
@@ -3643,6 +3924,10 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | UpdateTrackPayloadKeySpecifier | (() => undefined | UpdateTrackPayloadKeySpecifier);
         fields?: UpdateTrackPayloadFieldPolicy;
     };
+    UpdateUserPayload?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | UpdateUserPayloadKeySpecifier | (() => undefined | UpdateUserPayloadKeySpecifier);
+        fields?: UpdateUserPayloadFieldPolicy;
+    };
     UpdaterJobsInfoType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | UpdaterJobsInfoTypeKeySpecifier | (() => undefined | UpdaterJobsInfoTypeKeySpecifier);
         fields?: UpdaterJobsInfoTypeFieldPolicy;
@@ -3651,6 +3936,18 @@ export type StrictTypedTypePolicies = {
         keyFields?: false | UpdaterUpdatesKeySpecifier | (() => undefined | UpdaterUpdatesKeySpecifier);
         fields?: UpdaterUpdatesFieldPolicy;
     };
+    UserCodeType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | UserCodeTypeKeySpecifier | (() => undefined | UserCodeTypeKeySpecifier);
+        fields?: UserCodeTypeFieldPolicy;
+    };
+    UserEdge?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | UserEdgeKeySpecifier | (() => undefined | UserEdgeKeySpecifier);
+        fields?: UserEdgeFieldPolicy;
+    };
+    UserNodeList?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | UserNodeListKeySpecifier | (() => undefined | UserNodeListKeySpecifier);
+        fields?: UserNodeListFieldPolicy;
+    };
     UserSettings?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | UserSettingsKeySpecifier | (() => undefined | UserSettingsKeySpecifier);
         fields?: UserSettingsFieldPolicy;
@@ -3658,6 +3955,10 @@ export type StrictTypedTypePolicies = {
     UserSettingsType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | UserSettingsTypeKeySpecifier | (() => undefined | UserSettingsTypeKeySpecifier);
         fields?: UserSettingsTypeFieldPolicy;
+    };
+    UserType?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
+        keyFields?: false | UserTypeKeySpecifier | (() => undefined | UserTypeKeySpecifier);
+        fields?: UserTypeFieldPolicy;
     };
     ValidateBackupResult?: Omit<TypePolicy, 'fields' | 'keyFields'> & {
         keyFields?: false | ValidateBackupResultKeySpecifier | (() => undefined | ValidateBackupResultKeySpecifier);

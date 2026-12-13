@@ -32,8 +32,11 @@ import type {
     CheckForServerUpdatesQueryVariables,
     CheckForWebuiUpdateQuery,
     CheckForWebuiUpdateQueryVariables,
+    CheckSourceCloudflareStatusQuery,
     ClearDownloaderMutation,
     ClearDownloaderMutationVariables,
+    ClearHistoryMutation,
+    ClearHistoryMutationVariables,
     ClearServerCacheMutation,
     ClearServerCacheMutationVariables,
     CreateBackupMutation,
@@ -106,6 +109,10 @@ import type {
     GetSyncStatusQueryVariables,
     GetUpdateStatusQuery,
     GetUpdateStatusQueryVariables,
+    GetTrackerRefreshStatusQuery,
+    GetTrackerRefreshStatusQueryVariables,
+    StartTrackerRefreshMutation,
+    StopTrackerRefreshMutation,
     GetUserSettingsQuery,
     GetUserSettingsQueryVariables,
     GetWebuiUpdateStatusQuery,
@@ -257,7 +264,11 @@ import {
     UPDATE_EXTENSION,
     UPDATE_EXTENSIONS,
 } from '@/lib/graphql/extension/ExtensionMutation.ts';
-import { GET_MIGRATABLE_SOURCES, GET_SOURCES_LIST } from '@/lib/graphql/source/SourceQuery.ts';
+import {
+    CHECK_SOURCE_CLOUDFLARE_STATUS,
+    GET_MIGRATABLE_SOURCES,
+    GET_SOURCES_LIST,
+} from '@/lib/graphql/source/SourceQuery.ts';
 import {
     GET_MANGA_TO_MIGRATE_TO_FETCH,
     REFRESH_MANGA,
@@ -298,6 +309,7 @@ import {
     GET_CHAPTERS_UPDATES,
 } from '@/lib/graphql/chapter/ChapterQuery.ts';
 import {
+    CLEAR_HISTORY,
     GET_CHAPTER_PAGES_FETCH,
     UPDATE_CHAPTER,
     UPDATE_CHAPTER_METADATA,
@@ -310,9 +322,21 @@ import {
     UPDATE_CATEGORY_METADATA,
     UPDATE_CATEGORY_ORDER,
 } from '@/lib/graphql/category/CategoryMutation.ts';
-import { STOP_UPDATER, UPDATE_LIBRARY } from '@/lib/graphql/updater/UpdaterMutation.ts';
-import { GET_LAST_UPDATE_TIMESTAMP, GET_UPDATE_STATUS } from '@/lib/graphql/updater/UpdaterQuery.ts';
+import {
+    START_TRACKER_REFRESH,
+    STOP_TRACKER_REFRESH,
+    STOP_UPDATER,
+    UPDATE_LIBRARY,
+} from '@/lib/graphql/updater/UpdaterMutation.ts';
+import {
+    GET_LAST_UPDATE_TIMESTAMP,
+    GET_TRACKER_REFRESH_STATUS,
+    GET_UPDATE_STATUS,
+} from '@/lib/graphql/updater/UpdaterQuery.ts';
 import { CustomCache } from '@/lib/storage/CustomCache.ts';
+import { DiscoveryCache } from '@/lib/storage/DiscoveryCache.ts';
+import { clearAllFeeds } from '@/features/browse/discover/FeedStorage.ts';
+import { sourceChecks } from '@/features/cloudflare/SourceChecks.ts';
 import { CREATE_BACKUP, RESTORE_BACKUP } from '@/lib/graphql/backup/BackupMutation.ts';
 import { GET_RESTORE_STATUS, VALIDATE_BACKUP } from '@/lib/graphql/backup/BackupQuery.ts';
 import { DOWNLOAD_STATUS_SUBSCRIPTION } from '@/lib/graphql/download/DownloaderSubscription.ts';
@@ -490,6 +514,9 @@ export class RequestManager {
     private readonly restClient: RestClient = new RestClient(this.refreshAccessToken.bind(this));
 
     private readonly cache = new CustomCache();
+    private readonly discoveryCache = new DiscoveryCache<
+        NonNullable<GetSourceMangasFetchMutation['fetchSourceManga']>
+    >();
 
     private readonly imageQueue: SourceAwareQueue;
 
@@ -498,6 +525,7 @@ export class RequestManager {
         const isHttp2 = isHttps && this.detectHttp2();
 
         this.imageQueue = new SourceAwareQueue(!isHttp2, 5);
+        sourceChecks.setScope(this.getBaseUrl());
 
         BaseClient.setTokenRefreshCompleteCallback(() => {
             this.processQueues();
@@ -521,6 +549,7 @@ export class RequestManager {
     public updateClient(config: RequestInit): void {
         this.restClient.updateConfig(config);
         this.graphQLClient.updateConfig();
+        sourceChecks.setScope(this.getBaseUrl());
     }
 
     public reset(): void {
@@ -532,6 +561,9 @@ export class RequestManager {
         this.restClient.reset();
 
         this.cache.clear();
+        this.discoveryCache.clear();
+        void clearAllFeeds();
+        sourceChecks.reset();
         this.imageQueue.clear();
     }
 
@@ -553,10 +585,11 @@ export class RequestManager {
     }
 
     public getWebviewUrl(url: string): string {
-        return `${this.getValidUrlFor('webview')}#${url}`;
+        return `${this.getValidUrlFor('webview')}#${encodeURIComponent(url)}`;
     }
 
     public clearBrowseCacheFor(sourceId: string) {
+        this.discoveryCache.clear(sourceId);
         const cacheKeys = this.cache.getMatchingKeys(
             new RegExp(`${CACHE_INITIAL_PAGES_FETCHING_KEY}|${CACHE_PAGES_KEY}|${CACHE_RESULTS_KEY}.*${sourceId}`),
         );
@@ -565,6 +598,7 @@ export class RequestManager {
     }
 
     public clearExtensionCache() {
+        this.discoveryCache.clear();
         this.cache.clearFor(this.cache.getKeyFor(EXTENSION_LIST_CACHE_KEY, undefined));
     }
 
@@ -1795,6 +1829,7 @@ export class RequestManager {
                 return;
             }
 
+            this.discoveryCache.clear();
             this.graphQLClient.client.cache.evict({ fieldName: 'sources' });
             const cachedExtensions = this.cache.getResponseFor<useMutation.Result<GetExtensionsFetchMutation>>(
                 EXTENSION_LIST_CACHE_KEY,
@@ -1874,6 +1909,7 @@ export class RequestManager {
                 return;
             }
 
+            this.discoveryCache.clear();
             this.graphQLClient.client.cache.evict({ fieldName: 'sources' });
             const cachedExtensions = this.cache.getResponseFor<useMutation.Result<GetExtensionsFetchMutation>>(
                 EXTENSION_LIST_CACHE_KEY,
@@ -1940,6 +1976,7 @@ export class RequestManager {
                 return;
             }
 
+            this.discoveryCache.clear();
             this.graphQLClient.client.cache.evict({ fieldName: 'sources' });
             const cachedExtensions = this.cache.getResponseFor<useMutation.Result<GetExtensionsFetchMutation>>(
                 EXTENSION_LIST_CACHE_KEY,
@@ -1999,6 +2036,18 @@ export class RequestManager {
         options?: QueryHookOptions<GetSourcesListQuery, GetSourcesListQueryVariables>,
     ): AbortableApolloUseQueryResponse<GetSourcesListQuery, GetSourcesListQueryVariables> {
         return this.doRequest(GQLMethod.USE_QUERY, GET_SOURCES_LIST, {}, options);
+    }
+
+    public checkSourceCloudflareStatus(
+        sourceId: string,
+        signal?: AbortSignal,
+    ): AbortabaleApolloQueryResponse<CheckSourceCloudflareStatusQuery> {
+        return this.doRequest(
+            GQLMethod.QUERY,
+            CHECK_SOURCE_CLOUDFLARE_STATUS,
+            { sourceId },
+            { fetchPolicy: 'no-cache', context: { queryDeduplication: false, fetchOptions: { signal } } },
+        );
     }
 
     public useGetSource<Data, Variables extends OperationVariables>(
@@ -2152,6 +2201,20 @@ export class RequestManager {
                 ...options,
             },
         );
+    }
+
+    public async getDiscoveryPage(input: FetchSourceMangaInput, signal: AbortSignal, refresh = false) {
+        return this.discoveryCache.load(input, refresh, signal, async () => {
+            const { data, error } = await this.doRequest<
+                GetSourceMangasFetchMutation,
+                GetSourceMangasFetchMutationVariables
+            >(GQLMethod.MUTATION, GET_SOURCE_MANGAS_FETCH, { input }, { context: { fetchOptions: { signal } } })
+                .response;
+            if (error || !data?.fetchSourceManga) {
+                throw error ?? new Error('Missing source page');
+            }
+            return data.fetchSourceManga;
+        });
     }
 
     public useGetSourceMangas(
@@ -3084,6 +3147,12 @@ export class RequestManager {
         );
     }
 
+    public clearHistory(chapterIds?: number[]): AbortableApolloMutationResponse<ClearHistoryMutation> {
+        return this.doRequest<ClearHistoryMutation, ClearHistoryMutationVariables>(GQLMethod.MUTATION, CLEAR_HISTORY, {
+            input: chapterIds?.length ? { chapterIds } : {},
+        });
+    }
+
     public useGetCategories<Data, Variables extends OperationVariables>(
         document: DocumentNode | TypedDocumentNode<Data, Variables>,
         options?: QueryHookOptions<Data, Variables>,
@@ -3724,6 +3793,29 @@ export class RequestManager {
             {},
             options,
         );
+    }
+
+    public useTrackerRefreshStatus(
+        options?: QueryHookOptions<GetTrackerRefreshStatusQuery, GetTrackerRefreshStatusQueryVariables>,
+    ) {
+        return this.doRequest<GetTrackerRefreshStatusQuery, GetTrackerRefreshStatusQueryVariables>(
+            GQLMethod.USE_QUERY,
+            GET_TRACKER_REFRESH_STATUS,
+            {},
+            options,
+        );
+    }
+
+    public setTrackerRefreshRunning(running: boolean) {
+        return this.doRequest<StartTrackerRefreshMutation | StopTrackerRefreshMutation>(
+            GQLMethod.MUTATION,
+            running ? START_TRACKER_REFRESH : STOP_TRACKER_REFRESH,
+            {},
+        );
+    }
+
+    public refreshTrackedMangas() {
+        return this.graphQLClient.client.refetchQueries({ include: [GET_MANGAS_LIBRARY, GET_MANGA_TRACK_RECORDS] });
     }
 
     public useGetGlobalUpdateSummary(

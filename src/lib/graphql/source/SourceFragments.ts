@@ -33,6 +33,7 @@ export const SOURCE_LIST_FIELDS = gql`
     fragment SOURCE_LIST_FIELDS on SourceType {
         ...SOURCE_BASE_FIELDS
 
+        homeUrl
         lang
         iconUrl
         contentWarning

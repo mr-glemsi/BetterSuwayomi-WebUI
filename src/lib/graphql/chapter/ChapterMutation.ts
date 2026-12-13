@@ -177,3 +177,11 @@ export const UPDATE_CHAPTER_METADATA = gql`
         }
     }
 `;
+
+export const CLEAR_HISTORY = gql`
+    mutation CLEAR_HISTORY($input: ClearHistoryInput) {
+        clearHistory(input: $input) {
+            clearedCount
+        }
+    }
+`;

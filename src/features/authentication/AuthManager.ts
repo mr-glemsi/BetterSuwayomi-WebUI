@@ -21,7 +21,7 @@ export class AuthManager {
 
     private static subscribers = new Map<string, () => void>();
 
-    private static accessToken: TokenPayload | null = null;
+    private static accessToken: (TokenPayload & { subject?: string }) | null = null;
 
     private static authInitialized: boolean = false;
 
@@ -164,12 +164,13 @@ export class AuthManager {
 
     static setAccessToken(token: string): void {
         const {
-            payload: { exp },
+            payload: { exp, sub },
         } = AuthManager.decodeToken(token);
 
         assertIsDefined(exp);
 
         AuthManager.accessToken = {
+            subject: sub,
             token,
             expireTimestamp: epochToDate(exp).valueOf(),
         };

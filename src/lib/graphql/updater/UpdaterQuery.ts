@@ -9,6 +9,18 @@
 import gql from 'graphql-tag';
 import { UPDATER_STATUS_FIELDS } from '@/lib/graphql/updater/UpdaterFragments.ts';
 
+export const GET_TRACKER_REFRESH_STATUS = gql`
+    query GET_TRACKER_REFRESH_STATUS {
+        trackerRefreshStatus {
+            state
+            total
+            updated
+            failed
+            skipped
+        }
+    }
+`;
+
 export const GET_UPDATE_STATUS = gql`
     ${UPDATER_STATUS_FIELDS}
 

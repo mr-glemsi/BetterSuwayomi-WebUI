@@ -142,8 +142,9 @@ const typePolicies: TypedTypePolicies = {
             updateStatus(_, { toReference }) {
                 return toReference({ __typename: 'UpdateStatus', key: {} });
             },
-            lastSyncStatus(_, { toReference }) {
-                return toReference({ __typename: 'SyncStatus', key: {} });
+            lastSyncStatus(existing, { toReference, canRead }) {
+                const reference = toReference({ __typename: 'SyncStatus', key: {} });
+                return reference && canRead(reference) ? reference : existing;
             },
             tracker(_, { toReference }) {
                 return toReference({ __typename: 'TrackerType', key: {} });
@@ -347,9 +348,15 @@ export class GraphQLClient extends BaseClient<ApolloClient, ApolloClient.Options
     private createErrorLink() {
         return new ErrorLink(({ error, operation, forward }) => {
             if (this.isRateLimitError(error)) {
+                const retryCount = (operation.getContext()?.rateLimitRetries ?? 0) as number;
+                if (retryCount >= 3) {
+                    return undefined;
+                }
+                operation.setContext({ rateLimitRetries: retryCount + 1 });
+
                 this.addRateLimit(
                     this.getRateLimitOrigin(operation),
-                    operation.getContext()?.headers?.get?.('Retry-After'),
+                    operation.getContext()?.response?.headers?.get?.('Retry-After'),
                 );
 
                 return from(this.awaitRateLimit(this.getRateLimitOrigin(operation))).pipe(
@@ -416,7 +423,7 @@ export class GraphQLClient extends BaseClient<ApolloClient, ApolloClient.Options
 
         this.wsClient = createClient({
             lazy,
-            url: () => this.getBaseUrl().replaceAll(/http(|s)/g, 'ws'),
+            url: () => this.getBaseUrl().replace(/^http/i, 'ws'),
             keepAlive: heartbeatInterval,
             retryAttempts: Number.MAX_SAFE_INTEGER,
             shouldRetry: () => true,

@@ -715,6 +715,15 @@ export type UpdateChapterMetadataMutation = {
     } | null;
 };
 
+export type ClearHistoryMutationVariables = Exact<{
+    input?: Types.ClearHistoryInput | null | undefined;
+}>;
+
+export type ClearHistoryMutation = {
+    __typename: 'Mutation';
+    clearHistory: { __typename: 'ClearHistoryPayload'; clearedCount: number };
+};
+
 export type GetChaptersReaderQueryVariables = Exact<{
     after?: string | null | undefined;
     before?: string | null | undefined;
@@ -3429,6 +3438,7 @@ export type SourceBaseFieldsFragment = {
 
 export type SourceListFieldsFragment = {
     __typename: 'SourceType';
+    homeUrl: string | null;
     lang: string;
     iconUrl: string;
     contentWarning: Types.ContentWarning;
@@ -4147,6 +4157,7 @@ export type GetSourcesListQuery = {
         __typename: 'SourceNodeList';
         nodes: Array<{
             __typename: 'SourceType';
+            homeUrl: string | null;
             lang: string;
             iconUrl: string;
             contentWarning: Types.ContentWarning;
@@ -4184,6 +4195,23 @@ export type GetMigratableSourcesQuery = {
                 iconUrl: string;
             } | null;
         }>;
+    };
+};
+
+export type CheckSourceCloudflareStatusQueryVariables = Exact<{
+    sourceId: string;
+}>;
+
+export type CheckSourceCloudflareStatusQuery = {
+    __typename: 'Query';
+    checkSourceCloudflareStatus: {
+        __typename: 'SourceCloudflareCheckType';
+        sourceId: string;
+        url: string | null;
+        status: Types.SourceCloudflareStatus;
+        httpCode: number | null;
+        hasClearanceCookie: boolean;
+        message: string | null;
     };
 };
 
@@ -4789,6 +4817,20 @@ export type UpdaterSubscriptionFieldsFragment = {
 
 export type UpdaterStartStopFieldsFragment = { __typename: 'UpdateStatus'; isRunning: boolean };
 
+export type StartTrackerRefreshMutationVariables = Exact<{ [key: string]: never }>;
+
+export type StartTrackerRefreshMutation = {
+    __typename: 'Mutation';
+    startTrackerRefresh: { __typename: 'TrackerRefreshStatus'; state: Types.TrackerRefreshState };
+};
+
+export type StopTrackerRefreshMutationVariables = Exact<{ [key: string]: never }>;
+
+export type StopTrackerRefreshMutation = {
+    __typename: 'Mutation';
+    stopTrackerRefresh: { __typename: 'TrackerRefreshStatus'; state: Types.TrackerRefreshState };
+};
+
 export type UpdateLibraryMutationVariables = Exact<{
     input?: Types.UpdateLibraryInput | null | undefined;
 }>;
@@ -4863,6 +4905,20 @@ export type StopUpdaterMutationVariables = Exact<{
 export type StopUpdaterMutation = {
     __typename: 'Mutation';
     updateStop: { __typename: 'UpdateStopPayload'; clientMutationId: string | null };
+};
+
+export type GetTrackerRefreshStatusQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetTrackerRefreshStatusQuery = {
+    __typename: 'Query';
+    trackerRefreshStatus: {
+        __typename: 'TrackerRefreshStatus';
+        state: Types.TrackerRefreshState;
+        total: number;
+        updated: number;
+        failed: number;
+        skipped: number;
+    };
 };
 
 export type GetUpdateStatusQueryVariables = Exact<{ [key: string]: never }>;

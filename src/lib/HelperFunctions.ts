@@ -141,3 +141,13 @@ export const getUniqueId = (): string => {
 
     return [Date.now().toString(36), sessionId, (counter++).toString(36)].join('-');
 };
+
+const CLOUDFLARE_WEBVIEW_URL_REGEX = /Open in WebView:\s*(https?:\/\/[^\s\r\n"'<>]+)/i;
+export const extractCloudflareWebViewUrl = (error: ReactNode | string): string | null => {
+    if (typeof error !== 'string') {
+        return null;
+    }
+
+    const match = error.match(CLOUDFLARE_WEBVIEW_URL_REGEX);
+    return match?.[1] ?? null;
+};

@@ -19,8 +19,8 @@ import { useLingui } from '@lingui/react/macro';
 import { msg } from '@lingui/core/macro';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
-import { extractGraphqlExceptionInfo } from '@/lib/HelperFunctions.ts';
-import { Confirmation } from '@/base/AppAwaitableComponent.ts';
+import { extractCloudflareWebViewUrl, extractGraphqlExceptionInfo } from '@/lib/HelperFunctions.ts';
+import { Confirmation, WebViewModal } from '@/base/AppAwaitableComponent.ts';
 
 const MAX_DESCRIPTION_LENGTH = 200;
 
@@ -51,6 +51,7 @@ export const SnackbarWithDescription = memo(
         const finalAction = typeof action === 'function' ? action(id) : action;
 
         const { isGraphqlException, graphqlError, graphqlStackTrace } = extractGraphqlExceptionInfo(description);
+        const cloudflareUrl = extractCloudflareWebViewUrl(description);
 
         const finalDescription = isGraphqlException ? graphqlError : description;
         const isDescriptionTooLong = (finalDescription?.length ?? 0) > MAX_DESCRIPTION_LENGTH;
@@ -83,6 +84,17 @@ export const SnackbarWithDescription = memo(
                 >
                     <TitleComponent>{message}</TitleComponent>
                     {actualDescription}
+                    {cloudflareUrl && (
+                        <Button
+                            onClick={() => {
+                                closeSnackbar(id);
+                                WebViewModal.show({ url: cloudflareUrl }).catch(() => {});
+                            }}
+                            size="small"
+                        >
+                            {t`Open in WebView`}
+                        </Button>
+                    )}
                     {(isDescriptionTooLong || (isGraphqlException && graphqlStackTrace)) && (
                         <Button
                             onClick={() => {

@@ -15,8 +15,10 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Collapse from '@mui/material/Collapse';
 import { useLingui } from '@lingui/react/macro';
-import { extractGraphqlExceptionInfo } from '@/lib/HelperFunctions.ts';
+import { extractCloudflareWebViewUrl, extractGraphqlExceptionInfo } from '@/lib/HelperFunctions.ts';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
+import { IconWebView } from '@/assets/icons/IconWebView.tsx';
+import { WebViewModal } from '@/base/AppAwaitableComponent.ts';
 
 const ERROR_FACES = ['(･o･;)', 'Σ(ಠ_ಠ)', 'ಥ_ಥ', '(˘･_･˘)', '(；￣Д￣)', '(･Д･。'];
 
@@ -90,6 +92,25 @@ export function EmptyView({ message, messageExtra, retry, noFaces, sx }: EmptyVi
     const { t } = useLingui();
 
     const errorFace = useMemo(() => getRandomErrorFace(), []);
+    const cloudflareUrl = useMemo(() => extractCloudflareWebViewUrl(messageExtra), [messageExtra]);
+
+    const handleOpenWebView = async () => {
+        if (!cloudflareUrl) {
+            return;
+        }
+
+        try {
+            await WebViewModal.show({ url: cloudflareUrl, hasRetry: !!retry });
+            if (retry) {
+                await new Promise((resolve) => {
+                    setTimeout(resolve, 400);
+                });
+                retry();
+            }
+        } catch {
+            // Dismissed by user
+        }
+    };
 
     return (
         <Stack
@@ -116,10 +137,24 @@ export function EmptyView({ message, messageExtra, retry, noFaces, sx }: EmptyVi
                 {message}
             </Typography>
             <ExtraMessage messageExtra={messageExtra} />
-            {retry && (
-                <Button onClick={retry} sx={{ pointerEvents: 'all' }}>
-                    {t`Retry`}
-                </Button>
+            {(cloudflareUrl || retry) && (
+                <Stack sx={{ flexDirection: 'row', gap: 1, mt: 1, flexWrap: 'wrap', justifyContent: 'center' }}>
+                    {cloudflareUrl && (
+                        <Button
+                            variant="contained"
+                            startIcon={<IconWebView />}
+                            onClick={handleOpenWebView}
+                            sx={{ pointerEvents: 'all' }}
+                        >
+                            {t`Open in WebView`}
+                        </Button>
+                    )}
+                    {retry && (
+                        <Button onClick={retry} sx={{ pointerEvents: 'all' }}>
+                            {t`Retry`}
+                        </Button>
+                    )}
+                </Stack>
             )}
         </Stack>
     );

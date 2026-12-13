@@ -8,5 +8,7 @@
 
 import { AwaitableComponent } from 'awaitable-component';
 import { ConfirmDialog } from '@/base/components/modals/ConfirmDialog.tsx';
+import { WebViewDialog } from '@/base/components/modals/WebViewDialog.tsx';
 
 export const Confirmation = AwaitableComponent.create(ConfirmDialog);
+export const WebViewModal = AwaitableComponent.create(WebViewDialog);

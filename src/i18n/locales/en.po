@@ -134,6 +134,16 @@ msgstr "{0} / {1}"
 msgid "{0} / {1}{2}"
 msgstr "{0} / {1}{2}"
 
+#. placeholder {0}: overriddenLayoutKeys.length
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "{0} custom"
+msgstr "{0} custom"
+
+#. placeholder {0}: selectedIds.size
+#: src/features/history/screens/History.tsx
+msgid "{0} selected"
+msgstr "{0} selected"
+
 #. placeholder {0}: updateStatus.progress
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "{0}% | Updating…"
@@ -146,6 +156,10 @@ msgstr "{availableUpdates, plural, one {# update available} other {# updates ava
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "{categoryCount, plural, one {# category} other {# categories}}"
 msgstr "{categoryCount, plural, one {# category} other {# categories}}"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "{choiceLabel} · {count}/{totalSourcesCount}"
+msgstr "{choiceLabel} · {count}/{totalSourcesCount}"
 
 #: src/features/updates/LibraryUpdateNotifier.ts
 msgid "{count, plural, one {# new chapter} other {# new chapters}}"
@@ -309,6 +323,10 @@ msgstr "{count, plural, one {You are about to remove one entry from your library
 msgid "{count} remaining"
 msgstr "{count} remaining"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "{count}/{totalSourcesCount} sources"
+msgstr "{count}/{totalSourcesCount} sources"
+
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsInterval.tsx
 msgid "{currentAutoUpdateIntervalHours}h"
 msgstr "{currentAutoUpdateIntervalHours}h"
@@ -317,9 +335,26 @@ msgstr "{currentAutoUpdateIntervalHours}h"
 msgid "{currentDownloadAheadLimit, plural, one {# Chapter} other {# Chapters}}"
 msgstr "{currentDownloadAheadLimit, plural, one {# Chapter} other {# Chapters}}"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "{done} / {total} records"
+msgstr "{done} / {total} records"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "{doneCount} / {totalCount}"
+msgstr "{doneCount} / {totalCount}"
+
 #: src/features/updates/LibraryUpdateNotifier.ts
 msgid "{entryCount, plural, one {in # entry} other {in # entries}}"
 msgstr "{entryCount, plural, one {in # entry} other {in # entries}}"
+
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+msgid "{entryCount} sources"
+msgstr "{entryCount} sources"
+
+#. placeholder {0}: estimate.intervalDays
+#: src/features/manga/components/buttons/NextReleaseButton.tsx
+msgid "{expectedDateStr} (~every {0}d)"
+msgstr "{expectedDateStr} (~every {0}d)"
 
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "{extensionCount, plural, one {# extension} other {# extensions}}"
@@ -329,9 +364,17 @@ msgstr "{extensionCount, plural, one {# extension} other {# extensions}}"
 msgid "{extensionStoreCount, plural, one {# extension store} other {# extension stores}}"
 msgstr "{extensionStoreCount, plural, one {# extension store} other {# extension stores}}"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "{finishedJobs} / {totalJobs} entries"
+msgstr "{finishedJobs} / {totalJobs} entries"
+
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "{installedExtensionCount, plural, one {# installed} other {# installed}}"
 msgstr "{installedExtensionCount, plural, one {# installed} other {# installed}}"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "{itemCount} titles · {sourceCount} sources"
+msgstr "{itemCount} titles · {sourceCount} sources"
 
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "{libraryMangaCount, plural, one {# entry in library} other {# entries in library}}"
@@ -350,6 +393,15 @@ msgstr "{otherResultsCount, plural, one {# more match} other {# more matches}}"
 #: src/features/app-updates/components/VersionInfo.tsx
 msgid "{progress}% | Updating…"
 msgstr "{progress}% | Updating…"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "{skippedMangasCount} completed skipped"
+msgstr "{skippedMangasCount} completed skipped"
+
+#: src/features/manga/components/cards/MangaGridCard.tsx
+#: src/features/manga/components/cards/MangaListCard.tsx
+msgid "{sourceCount} sources"
+msgstr "{sourceCount} sources"
 
 #: src/features/backup/Backup.utils.ts
 msgid "{ttl, plural, one {Delete backups that are older than # day} other {Delete backups that are older than # days}}"
@@ -434,6 +486,10 @@ msgstr "Add extension store"
 msgid "Add notes"
 msgstr "Add notes"
 
+#: src/features/browse/extensions/components/ExtensionCard.tsx
+msgid "Add to favorites"
+msgstr "Add to favorites"
+
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/reader/overlay/navigation/components/ReaderLibraryButton.tsx
@@ -451,6 +507,10 @@ msgstr "Added manga to library!"
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Advanced"
 msgstr "Advanced"
+
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Advanced layout"
+msgstr "Advanced layout"
 
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "Advanced search mode"
@@ -471,6 +531,17 @@ msgstr "Age rating"
 msgid "All"
 msgstr "All"
 
+#. placeholder {0}: counts.ALL
+#. placeholder {0}: filterCounts.all
+#: src/features/browse/extensions/Extensions.tsx
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "All ({0})"
+msgstr "All ({0})"
+
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+msgid "All profiles"
+msgstr "All profiles"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Allow deleting bookmarked chapters"
 msgstr "Allow deleting bookmarked chapters"
@@ -483,6 +554,10 @@ msgstr "Alpha"
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Also remove from {0}"
 msgstr "Also remove from {0}"
+
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+msgid "Alternative titles:"
+msgstr "Alternative titles:"
 
 #: src/features/category/components/CategorySelect.tsx
 msgid "An entry can not be in the Default category and other categories at the same time"
@@ -663,9 +738,17 @@ msgstr "Basic Authentication"
 msgid "Basic Authentication deprecation"
 msgstr "Basic Authentication deprecation"
 
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Basic layout"
+msgstr "Basic layout"
+
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Behaviour"
 msgstr "Behaviour"
+
+#: src/features/theme/Themes.ts
+msgid "BetterSuwayomi"
+msgstr "BetterSuwayomi"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Binary"
@@ -719,6 +802,7 @@ msgstr "Bright Pink"
 
 #: src/features/browse/screens/Browse.tsx
 #: src/features/browse/screens/BrowseSettings.tsx
+#: src/features/cloudflare/screens/CloudflareManager.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
 msgid "Browse"
@@ -753,6 +837,7 @@ msgid "By manga count"
 msgstr "By manga count"
 
 #: src/features/chapter/Chapter.constants.ts
+#: src/features/global-search/screens/SearchAll.tsx
 msgid "By source"
 msgstr "By source"
 
@@ -777,6 +862,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/base/components/inputs/LanguageSelect.tsx
 #: src/base/components/modals/ConfirmDialog.tsx
 #: src/base/components/modals/LoginDialog.tsx
+#: src/base/components/modals/WebViewDialog.tsx
 #: src/base/components/settings/CheckboxListSetting.tsx
 #: src/base/components/settings/DateSetting.tsx
 #: src/base/components/settings/MutableListSetting.tsx
@@ -786,10 +872,13 @@ msgstr "Can't migrate an entry to itself"
 #: src/base/components/settings/TimeSetting.tsx
 #: src/features/backup/component/BackupFlagInclusionDialog.tsx
 #: src/features/backup/component/BackupValidationDialog.tsx
+#: src/features/backup/component/ExtensionBackupActions.tsx
+#: src/features/browse/discover/Discover.tsx
 #: src/features/category/components/CategoriesInclusionSetting.tsx
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
+#: src/features/history/screens/History.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 #: src/features/migration/components/MigrationOptionsDialog.tsx
@@ -817,8 +906,10 @@ msgstr "Cancel download"
 msgid "Cancel downloads of selected"
 msgstr "Cancel downloads of selected"
 
+#: src/features/browse/discover/Discover.tsx
 #: src/features/manga/Manga.constants.ts
 #: src/features/tracker/Tracker.constants.ts
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Cancelled"
 msgstr "Cancelled"
 
@@ -862,6 +953,10 @@ msgstr "Change categories of selected"
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Changelog"
 msgstr "Changelog"
+
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Changes here only apply to settings not customized for this series."
+msgstr "Changes here only apply to settings not customized for this series."
 
 #: src/features/settings/screens/Appearance.tsx
 msgid "Changes the theme colors on the manga page based on the thumbnail"
@@ -921,6 +1016,10 @@ msgstr "Check for new cover and details when updating library"
 msgid "Check out"
 msgstr "Check out"
 
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+msgid "Check remaining enabled sources using primary and AniList alternative titles."
+msgstr "Check remaining enabled sources using primary and AniList alternative titles."
+
 #: src/base/AppInitializer.ts
 msgid "Checking for authentication…"
 msgstr "Checking for authentication…"
@@ -929,25 +1028,56 @@ msgstr "Checking for authentication…"
 msgid "Checking for update"
 msgstr "Checking for update"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Checks library entries for new chapters and metadata changes."
+msgstr "Checks library entries for new chapters and metadata changes."
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Choose sources to browse their titles together."
+msgstr "Choose sources to browse their titles together."
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Choose the order in which chapters are displayed."
 msgstr "Choose the order in which chapters are displayed."
+
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Classic (LTR)"
+msgstr "Classic (LTR)"
 
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Cleanup database"
 msgstr "Cleanup database"
 
 #: src/base/collection/components/SelectableCollectionSelectAll.tsx
+#: src/features/browse/discover/Discover.tsx
+#: src/features/history/screens/History.tsx
 msgid "Clear"
 msgstr "Clear"
+
+#: src/features/history/screens/History.tsx
+msgid "Clear all history"
+msgstr "Clear all history"
 
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Clear cache"
 msgstr "Clear cache"
 
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Clear cached scan results"
+msgstr "Clear cached scan results"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Clear cookies and cache"
 msgstr "Clear cookies and cache"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Clear filters"
+msgstr "Clear filters"
+
+#: src/features/history/screens/History.tsx
+msgid "Clear history"
+msgstr "Clear history"
 
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Clear notes"
@@ -965,6 +1095,10 @@ msgstr "Cleared WebView cookies and cache"
 msgid "Click key to remove binding"
 msgstr "Click key to remove binding"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Click to include · click again to exclude"
+msgstr "Click to include · click again to exclude"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Client"
 msgstr "Client"
@@ -975,14 +1109,27 @@ msgid "Client data"
 msgstr "Client data"
 
 #: src/base/components/feedback/SnackbarWithDescription.tsx
+#: src/base/components/modals/WebViewDialog.tsx
 #: src/features/app-updates/components/VersionUpdateInfoDialog.tsx
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+#: src/features/browse/discover/Discover.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Close"
 msgstr "Close"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+#: src/features/navigation-bar/NavigationBar.constants.ts
+msgid "Cloudflare"
+msgstr "Cloudflare"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Cloudflare bypass"
 msgstr "Cloudflare bypass"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Cloudflare Required"
+msgstr "Cloudflare Required"
 
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Color filter blend mode"
@@ -1008,7 +1155,12 @@ msgstr "Compact grid"
 msgid "Compatible"
 msgstr "Compatible"
 
+#: src/base/components/modals/WebViewDialog.tsx
+msgid "Complete the verification above, then click Done to sync cookies."
+msgstr "Complete the verification above, then click Done to sync cookies."
+
 #: src/features/manga/Manga.constants.ts
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Completed"
 msgstr "Completed"
 
@@ -1104,6 +1256,7 @@ msgstr "Could not check for duplicated manga in your library.\n"
 msgid "Could not check for update"
 msgstr "Could not check for update"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Could not check for updates"
 msgstr "Could not check for updates"
@@ -1225,6 +1378,7 @@ msgstr "Could not remove non library manga from categories"
 msgid "Could not reset filters"
 msgstr "Could not reset filters"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
 #: src/features/backup/screens/Backup.tsx
 msgid "Could not restore backup"
 msgstr "Could not restore backup"
@@ -1427,6 +1581,7 @@ msgstr "Decrease auto scroll speed"
 #: src/features/browse/screens/BrowseSettings.tsx
 #: src/features/device/screens/DeviceSetting.tsx
 #: src/features/downloads/screens/DownloadSettings.tsx
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 #: src/features/settings/screens/WebUISettings.tsx
 #: src/features/theme/Themes.ts
@@ -1440,6 +1595,10 @@ msgstr "Default (Suwayomi)"
 #: src/features/category/components/CreateOrEditCategoryDialog.tsx
 msgid "Default category when adding new manga to the library"
 msgstr "Default category when adding new manga to the library"
+
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+msgid "Default reading mode"
+msgstr "Default reading mode"
 
 #: src/base/components/AppbarSearch.tsx
 #: src/base/components/settings/MutableListSetting.tsx
@@ -1504,6 +1663,11 @@ msgstr "Descending"
 msgid "Deselect"
 msgstr "Deselect"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+#: src/features/history/screens/History.tsx
+msgid "Deselect all"
+msgstr "Deselect all"
+
 #: src/features/reader/overlay/settings/ReaderSettingOverlayMode.tsx
 msgid "Desktop"
 msgstr "Desktop"
@@ -1521,6 +1685,10 @@ msgstr "Device"
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Devices"
 msgstr "Devices"
+
+#: src/features/global-search/screens/SearchAll.tsx
+msgid "Did you mean:"
+msgstr "Did you mean:"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Disable authentication"
@@ -1543,6 +1711,11 @@ msgstr "Disconnected"
 #: src/features/settings/screens/About.tsx
 msgid "Discord"
 msgstr "Discord"
+
+#: src/features/browse/discover/Discover.tsx
+#: src/features/navigation-bar/NavigationBar.constants.ts
+msgid "Discover"
+msgstr "Discover"
 
 #: src/base/components/GridLayouts.tsx
 #: src/features/chapter/components/ChapterOptions.tsx
@@ -1571,10 +1744,17 @@ msgstr "Does not work when marking multiple manga as read at once"
 msgid "Don't show this dialog again"
 msgstr "Don't show this dialog again"
 
+#: src/base/components/modals/WebViewDialog.tsx
 #: src/features/migration/screens/MigrationExecute.tsx
 msgid "Done"
 msgstr "Done"
 
+#: src/base/components/modals/WebViewDialog.tsx
+msgid "Done & Retry"
+msgstr "Done & Retry"
+
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Double page"
 msgstr "Double page"
@@ -1677,6 +1857,10 @@ msgstr "Edit categories"
 msgid "Edit category"
 msgstr "Edit category"
 
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Edit defaults for all series using this mode"
+msgstr "Edit defaults for all series using this mode"
+
 #: src/features/manga/components/MangaToolbarMenu.tsx
 msgid "Edit manga categories"
 msgstr "Edit manga categories"
@@ -1743,10 +1927,17 @@ msgstr "Entry \"{id}\" not found"
 
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 #: src/base/components/feedback/SnackbarWithDescription.tsx
+#: src/features/cloudflare/screens/CloudflareManager.tsx
 #: src/features/downloads/components/DownloadQueueChapterCard.tsx
 #: src/features/settings/Settings.constants.ts
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Error"
 msgstr "Error"
+
+#. placeholder {0}: counts.ERROR
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Error ({0})"
+msgstr "Error ({0})"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Every 12 hours"
@@ -1806,9 +1997,17 @@ msgstr "Exit to manga page"
 msgid "Exit to previous page"
 msgstr "Exit to previous page"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Export extensions and favorites"
+msgstr "Export extensions and favorites"
+
 #: src/features/browse/screens/Browse.tsx
 msgid "Extension"
 msgstr "Extension"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Extension backup failed"
+msgstr "Extension backup failed"
 
 #: src/features/extension/info/screens/ExtensionInfo.tsx
 msgid "Extension info"
@@ -1818,10 +2017,22 @@ msgstr "Extension info"
 msgid "Extension installed"
 msgstr "Extension installed"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Extension restore complete"
+msgstr "Extension restore complete"
+
 #: src/features/browse/screens/BrowseSettings.tsx
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Extension stores"
 msgstr "Extension stores"
+
+#: src/features/backup/screens/Backup.tsx
+msgid "Extensions"
+msgstr "Extensions"
+
+#: src/features/history/screens/History.tsx
+msgid "Failed to clear history"
+msgstr "Failed to clear history"
 
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to connect to KOReader Sync server."
@@ -1830,6 +2041,10 @@ msgstr "Failed to connect to KOReader Sync server."
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to disconnect from KOReader Sync server."
 msgstr "Failed to disconnect from KOReader Sync server."
+
+#: src/features/history/screens/History.tsx
+msgid "Failed to remove history entries"
+msgstr "Failed to remove history entries"
 
 #: src/features/backup/screens/Backup.tsx
 #: src/features/browse/extensions/Extensions.tsx
@@ -1862,8 +2077,22 @@ msgstr "Failed to disconnect from KOReader Sync server."
 #: src/features/theme/AppThemeContext.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/screens/TrackingSettings.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Failed to save changes"
 msgstr "Failed to save changes"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Failed:"
+msgstr "Failed:"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Favorites"
+msgstr "Favorites"
+
+#. placeholder {0}: filterCounts.favorites
+#: src/features/browse/extensions/Extensions.tsx
+msgid "Favorites ({0})"
+msgstr "Favorites ({0})"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Features and changes in this version might not be completely ready yet and can cause bugs.\n"
@@ -1879,9 +2108,17 @@ msgstr "Features and changes in this version might not be completely ready yet a
 msgid "Feel free to translate the project on Weblate (<0>WebUI</0> and <1>Server</1>)"
 msgstr "Feel free to translate the project on Weblate (<0>WebUI</0> and <1>Server</1>)"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Fetch tracker records without sending reading progress or changing chapter history."
+msgstr "Fetch tracker records without sending reading progress or changing chapter history."
+
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Fifth to last read chapter"
 msgstr "Fifth to last read chapter"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "File size must be under 2 MiB"
+msgstr "File size must be under 2 MiB"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Filename"
@@ -1909,6 +2146,19 @@ msgstr "Filter manga feed to display only chapters you haven’t read yet."
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Filter mode"
 msgstr "Filter mode"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Filtered search"
+msgstr "Filtered search"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Filters"
+msgstr "Filters"
+
+#: src/features/manga/components/cards/MangaGridCard.tsx
+#: src/features/manga/components/cards/MangaListCard.tsx
+msgid "Find in other sources"
+msgstr "Find in other sources"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Finish date"
@@ -1991,6 +2241,7 @@ msgstr "Fullscreen"
 msgid "Fuzzy search"
 msgstr "Fuzzy search"
 
+#: src/features/browse/discover/Discover.tsx
 #: src/features/library/screens/LibrarySettings.tsx
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "General"
@@ -2029,6 +2280,10 @@ msgstr "Grayscale"
 msgid "Green"
 msgstr "Green"
 
+#: src/features/global-search/screens/SearchAll.tsx
+msgid "Grouped"
+msgstr "Grouped"
+
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsInterval.tsx
 #: src/features/settings/components/webUI/WebUIUpdateIntervalSetting.tsx
 msgid "h"
@@ -2060,6 +2315,10 @@ msgstr "Hiatus"
 msgid "Hidden"
 msgstr "Hidden"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Hide"
+msgstr "Hide"
+
 #: src/features/browse/screens/BrowseSettings.tsx
 msgid "Hide entries already in library"
 msgstr "Hide entries already in library"
@@ -2083,6 +2342,14 @@ msgstr "Hikari max pool size"
 #: src/features/settings/screens/Settings.tsx
 msgid "History"
 msgstr "History"
+
+#: src/features/history/screens/History.tsx
+msgid "History cleared"
+msgstr "History cleared"
+
+#: src/features/history/screens/History.tsx
+msgid "History entries removed"
+msgstr "History entries removed"
 
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneInvertMode.tsx
 msgid "Horizontal"
@@ -2162,12 +2429,18 @@ msgstr "Images"
 msgid "Improves performance, but may cause issues for some installations where data cannot be read from the database"
 msgstr "Improves performance, but may cause issues for some installations where data cannot be read from the database"
 
+#. placeholder {0}: estimate.daysUntil
+#: src/features/manga/components/buttons/NextReleaseButton.tsx
+msgid "In {0} days"
+msgstr "In {0} days"
+
 #: src/features/settings/screens/ImageProcessingSetting.tsx
 msgid "In case no MIME-Type is defined, the \"default\" one will be used for the processing.\n"
 "Set the target mode to disabled to prevent processing for a MIME-Type"
 msgstr "In case no MIME-Type is defined, the \"default\" one will be used for the processing.\n"
 "Set the target mode to disabled to prevent processing for a MIME-Type"
 
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/migration/components/migration-entry/MigrationEntryThumbnail.tsx
@@ -2228,6 +2501,11 @@ msgstr "Install external extension"
 #: src/features/extension/Extensions.constants.ts
 msgid "Installed"
 msgstr "Installed"
+
+#. placeholder {0}: filterCounts.installed
+#: src/features/browse/extensions/Extensions.tsx
+msgid "Installed ({0})"
+msgstr "Installed ({0})"
 
 #: src/features/extension/Extensions.constants.ts
 msgid "Installing"
@@ -2354,6 +2632,7 @@ msgstr "Last update: {date}"
 msgid "Last used"
 msgstr "Last used"
 
+#: src/features/browse/discover/Discover.tsx
 #: src/features/browse/sources/components/SourceCard.tsx
 #: src/features/source/browse/screens/SourceMangas.tsx
 msgid "Latest"
@@ -2379,6 +2658,10 @@ msgstr "Lavender"
 msgid "Layout"
 msgstr "Layout"
 
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+msgid "Layout profile"
+msgstr "Layout profile"
+
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Left"
@@ -2402,8 +2685,14 @@ msgstr "legacy backups are not supported!"
 #: src/features/library/screens/LibrarySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Library"
 msgstr "Library"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+#: src/features/updates/components/UpdateChecker.tsx
+msgid "Library and trackers"
+msgstr "Library and trackers"
 
 #: src/features/backup/Backup.constants.ts
 msgid "Library entries"
@@ -2438,13 +2727,29 @@ msgstr "Links"
 msgid "List"
 msgstr "List"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Load more"
+msgstr "Load more"
+
 #: src/base/AppInitializer.ts
 msgid "Loading client settings…"
 msgstr "Loading client settings…"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Loading filters: {filterDone}/{filterTotal}"
+msgstr "Loading filters: {filterDone}/{filterTotal}"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Loading more..."
+msgstr "Loading more..."
+
 #: src/base/AppInitializer.ts
 msgid "Loading server settings…"
 msgstr "Loading server settings…"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Loading sources"
+msgstr "Loading sources"
 
 #: src/features/theme/components/ThemePreview.tsx
 msgid "Loading theme fonts…"
@@ -2530,6 +2835,11 @@ msgstr "Manga"
 msgid "entry-type-detection-manga"
 msgstr "Manga"
 
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Manga (RTL)"
+msgstr "Manga (RTL)"
+
 #: src/features/settings/screens/Appearance.tsx
 msgid "Manga item width"
 msgstr "Manga item width"
@@ -2612,6 +2922,10 @@ msgstr "Match the library search even with typos or words in a different order, 
 msgid "Matches"
 msgstr "Matches"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Matching sources: {compatibleCount}/{totalSourcesCount}"
+msgstr "Matching sources: {compatibleCount}/{totalSourcesCount}"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Maximum log file size"
 msgstr "Maximum log file size"
@@ -2627,6 +2941,11 @@ msgstr "Medium"
 #: src/features/reader/tap-zones/ReaderTapZone.constants.ts
 msgid "Menu"
 msgstr "Menu"
+
+#. placeholder {0}: plan.favorites.length
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Merge favorites ({0})"
+msgstr "Merge favorites ({0})"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Merging"
@@ -2749,6 +3068,11 @@ msgstr "Multiply"
 msgid "Name"
 msgstr "Name"
 
+#. placeholder {0}: counts.CLOUDFLARE
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Needs Verification ({0})"
+msgstr "Needs Verification ({0})"
+
 #: src/features/backup/Backup.utils.ts
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Never"
@@ -2776,6 +3100,10 @@ msgstr "Next page"
 msgid "Next:"
 msgstr "Next:"
 
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+msgid "No additional sources found"
+msgstr "No additional sources found"
+
 #: src/features/chapter/components/ChapterList.tsx
 msgid "No chapters found"
 msgstr "No chapters found"
@@ -2788,6 +3116,15 @@ msgstr "No chapters matching filter"
 msgid "No downloads"
 msgstr "No downloads"
 
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "No extensions installed"
+msgstr "No extensions installed"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "No linked trackers in your library"
+msgstr "No linked trackers in your library"
+
+#: src/features/browse/discover/Discover.tsx
 #: src/features/global-search/screens/SearchAll.tsx
 #: src/features/manga/components/MangaGrid.tsx
 #: src/features/source/browse/screens/SourceMangas.tsx
@@ -2803,6 +3140,22 @@ msgstr "No manga matches this filter"
 #: src/features/migration/Migration.constants.ts
 msgid "No match found"
 msgstr "No match found"
+
+#: src/features/browse/extensions/Extensions.tsx
+msgid "No matching extensions"
+msgstr "No matching extensions"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "No matching filters"
+msgstr "No matching filters"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "No matching sources"
+msgstr "No matching sources"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "No missing extensions"
+msgstr "No missing extensions"
 
 #: src/features/reader/viewer/ReaderChapterViewer.tsx
 msgid "No pages found"
@@ -2820,6 +3173,22 @@ msgstr "No sources found. Install Some extensions first."
 msgid "No sources installed"
 msgstr "No sources installed"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "No sources match all selected filters ({compatibleCount}/{totalSourcesCount})"
+msgstr "No sources match all selected filters ({compatibleCount}/{totalSourcesCount})"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "No sources match the selected filter"
+msgstr "No sources match the selected filter"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "No sources support the selected filters"
+msgstr "No sources support the selected filters"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "No tracker account is signed in. Sign in to AniList or MyAnimeList in Tracking settings to sync records."
+msgstr "No tracker account is signed in. Sign in to AniList or MyAnimeList in Tracking settings to sync records."
+
 #: src/features/backup/Backup.utils.ts
 #: src/features/category/components/CategoriesInclusionSetting.tsx
 #: src/features/downloads/screens/DownloadSettings.tsx
@@ -2828,6 +3197,20 @@ msgstr "No sources installed"
 #: src/features/settings/Settings.constants.ts
 msgid "None"
 msgstr "None"
+
+#. placeholder {0}: filterCounts.available
+#: src/features/browse/extensions/Extensions.tsx
+msgid "Not installed ({0})"
+msgstr "Not installed ({0})"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Not scanned"
+msgstr "Not scanned"
+
+#. placeholder {0}: counts.UNSCANNED
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Not Scanned ({0})"
+msgstr "Not Scanned ({0})"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Not yet published"
@@ -2876,6 +3259,11 @@ msgstr "Number of unread chapters to download"
 msgid "Obsolete"
 msgstr "Obsolete"
 
+#. placeholder {0}: filterCounts.obsolete
+#: src/features/browse/extensions/Extensions.tsx
+msgid "Obsolete ({0})"
+msgstr "Obsolete ({0})"
+
 #: src/features/tracker/Tracker.constants.ts
 msgid "OEL"
 msgstr "OEL"
@@ -2911,6 +3299,15 @@ msgstr "Offset double spreads"
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Ok"
 msgstr "Ok"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "OK"
+msgstr "OK"
+
+#. placeholder {0}: counts.OK
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "OK ({0})"
+msgstr "OK ({0})"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Oneshot"
@@ -2956,7 +3353,14 @@ msgstr "Open discord"
 msgid "Open in browser"
 msgstr "Open in browser"
 
+#: src/base/components/modals/WebViewDialog.tsx
+msgid "Open in new tab"
+msgstr "Open in new tab"
+
+#: src/base/components/feedback/EmptyView.tsx
+#: src/base/components/feedback/SnackbarWithDescription.tsx
 #: src/features/chapter/components/actions/ChapterActionMenuItems.tsx
+#: src/features/cloudflare/screens/CloudflareManager.tsx
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/reader/overlay/mobile/ReaderOverlayHeaderMobile.tsx
 #: src/features/reader/overlay/navigation/desktop/components/ReaderNavBarDesktopActions.tsx
@@ -3011,6 +3415,10 @@ msgstr "Overlay"
 msgid "Overlay mode"
 msgstr "Overlay mode"
 
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Overridden series settings above take priority for this series."
+msgstr "Overridden series settings above take priority for this series."
+
 #: src/features/reader/overlay/navigation/desktop/components/ReaderNavBarDesktopPageNavigation.tsx
 msgid "Page"
 msgstr "Page"
@@ -3059,6 +3467,7 @@ msgstr "Pin source"
 msgid "Pinned"
 msgstr "Pinned"
 
+#: src/features/browse/discover/Discover.tsx
 #: src/features/source/browse/screens/SourceMangas.tsx
 msgid "Popular"
 msgstr "Popular"
@@ -3139,13 +3548,25 @@ msgstr "px"
 msgid "Queued"
 msgstr "Queued"
 
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Quick presets"
+msgstr "Quick presets"
+
 #: src/features/reader/overlay/navigation/mobile/ReaderBottomBarMobile.tsx
 msgid "Quick settings"
 msgstr "Quick settings"
 
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+msgid "Quick setup presets"
+msgstr "Quick setup presets"
+
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Random"
 msgstr "Random"
+
+#: src/features/global-search/screens/SearchAll.tsx
+msgid "Re-rank source results by title similarity"
+msgstr "Re-rank source results by title similarity"
 
 #: src/features/reader/settings/screens/GlobalReaderSettings.tsx
 #: src/features/settings/screens/Settings.tsx
@@ -3169,6 +3590,19 @@ msgstr "Reading direction"
 #: src/features/reader/settings/layout/components/ReaderSettingReadingMode.tsx
 msgid "Reading mode"
 msgstr "Reading mode"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Ready"
+msgstr "Ready"
+
+#. placeholder {0}: plan.available.length
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Ready to install ({0})"
+msgstr "Ready to install ({0})"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Ready to refresh"
+msgstr "Ready to refresh"
 
 #: src/base/components/AppbarSearch.tsx
 msgid "Recent searches"
@@ -3196,8 +3630,14 @@ msgid "Red"
 msgstr "Red"
 
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
+#: src/features/browse/discover/Discover.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Refresh"
 msgstr "Refresh"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Refresh covers & metadata"
+msgstr "Refresh covers & metadata"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Releasing"
@@ -3212,15 +3652,25 @@ msgid "Remind later"
 msgstr "Remind later"
 
 #: src/base/components/settings/DateSetting.tsx
+#: src/features/history/screens/History.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Remove"
 msgstr "Remove"
 
+#. placeholder {0}: selectedIds.size
+#: src/features/history/screens/History.tsx
+msgid "Remove {0} selected entries from history? Chapters will remain marked as read."
+msgstr "Remove {0} selected entries from history? Chapters will remain marked as read."
+
 #. placeholder {0}: tracker.name
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Remove {0} tracking?"
 msgstr "Remove {0} tracking?"
+
+#: src/features/history/screens/History.tsx
+msgid "Remove all reading history? Chapters will remain marked as read."
+msgstr "Remove all reading history? Chapters will remain marked as read."
 
 #: src/features/chapter/Chapter.constants.ts
 msgid "Remove bookmark"
@@ -3229,6 +3679,14 @@ msgstr "Remove bookmark"
 #: src/features/chapter/Chapter.constants.ts
 msgid "Remove bookmarks from selected"
 msgstr "Remove bookmarks from selected"
+
+#: src/features/browse/extensions/components/ExtensionCard.tsx
+msgid "Remove from favorites"
+msgstr "Remove from favorites"
+
+#: src/features/history/screens/History.tsx
+msgid "Remove from history"
+msgstr "Remove from history"
 
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/manga/Manga.constants.ts
@@ -3243,6 +3701,10 @@ msgstr "Remove manga from categories when removing them from the library"
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Remove non library manga from categories"
 msgstr "Remove non library manga from categories"
+
+#: src/features/history/screens/History.tsx
+msgid "Remove selected"
+msgstr "Remove selected"
 
 #: src/features/manga/Manga.constants.ts
 msgid "Remove selected from the library"
@@ -3259,6 +3721,14 @@ msgstr "Removed non library manga from categories"
 msgid "Reset"
 msgstr "Reset"
 
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Reset all"
+msgstr "Reset all"
+
+#: src/features/browse/extensions/Extensions.tsx
+msgid "Reset filters"
+msgstr "Reset filters"
+
 #: src/base/components/settings/DateSetting.tsx
 #: src/base/components/settings/NumberSetting.tsx
 #: src/base/components/settings/TimeSetting.tsx
@@ -3270,12 +3740,17 @@ msgid "Response fallback"
 msgstr "Response fallback"
 
 #: src/features/backup/component/BackupValidationDialog.tsx
+#: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Restore"
 msgstr "Restore"
 
 #: src/features/backup/screens/Backup.tsx
 msgid "Restore Backup"
 msgstr "Restore Backup"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Restore extensions and favorites"
+msgstr "Restore extensions and favorites"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Restoring"
@@ -3285,15 +3760,22 @@ msgstr "Restoring"
 msgid "Restoring backup…"
 msgstr "Restoring backup…"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Restoring..."
+msgstr "Restoring..."
+
+#: src/features/browse/discover/Discover.tsx
 #: src/features/manga/components/ResumeFAB.tsx
 msgid "Resume"
 msgstr "Resume"
 
 #: src/base/components/feedback/EmptyView.tsx
 #: src/base/components/SpinnerImage.tsx
+#: src/features/browse/discover/Discover.tsx
 #: src/features/chapter/components/buttons/ChapterDownloadRetryButton.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Retry"
 msgstr "Retry"
 
@@ -3304,6 +3786,14 @@ msgstr "Retry all"
 #: src/features/reader/overlay/navigation/desktop/components/ReaderNavBarDesktopActions.tsx
 msgid "Retry errored pages"
 msgstr "Retry errored pages"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Retry loading filters ({failedCount})"
+msgstr "Retry loading filters ({failedCount})"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Review missing extensions before installing"
+msgstr "Review missing extensions before installing"
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
@@ -3328,6 +3818,10 @@ msgstr "Rosegold"
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Save"
 msgstr "Save"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Save a JSON list without extension files"
+msgstr "Save a JSON list without extension files"
 
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Save as CBZ archive"
@@ -3359,9 +3853,37 @@ msgstr "Saving theme changes…"
 msgid "Scale type"
 msgstr "Scale type"
 
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Scan all"
+msgstr "Scan all"
+
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+msgid "Scan finished · {foundExtraCount} additional entries found"
+msgstr "Scan finished · {foundExtraCount} additional entries found"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Scan source"
+msgstr "Scan source"
+
 #: src/features/chapter/components/ChapterExcludeSanlatorsFilter.tsx
 msgid "Scanlator"
 msgstr "Scanlator"
+
+#. placeholder {0}: scanProgress.done
+#. placeholder {1}: scanProgress.total
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+msgid "Scanning {0} / {1} sources..."
+msgstr "Scanning {0} / {1} sources..."
+
+#. placeholder {0}: scanProgress.done
+#. placeholder {1}: scanProgress.total
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Scanning {0} / {1}..."
+msgstr "Scanning {0} / {1}..."
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Scanning..."
+msgstr "Scanning..."
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Schema"
@@ -3398,6 +3920,10 @@ msgstr "Search"
 msgid "Search failed"
 msgstr "Search failed"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Search filters..."
+msgstr "Search filters..."
+
 #: src/features/library/screens/Library.tsx
 msgid "Search for \"{query}\" globally"
 msgstr "Search for \"{query}\" globally"
@@ -3412,9 +3938,17 @@ msgid "Search for a ID via \"id:<ID>\" (e.g. \"id:13\")\n"
 msgstr "Search for a ID via \"id:<ID>\" (e.g. \"id:13\")\n"
 "Limit search to your lists via \"my:<Title>\" (e.g. \"my:One Piece\")"
 
+#: src/features/global-search/screens/SearchAll.tsx
+msgid "Search for titles across your enabled sources."
+msgstr "Search for titles across your enabled sources."
+
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "Search options"
 msgstr "Search options"
+
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+msgid "Search other extensions"
+msgstr "Search other extensions"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Search parameters"
@@ -3432,6 +3966,14 @@ msgstr "Search results"
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Search results will include manga that do not match the current filters"
 msgstr "Search results will include manga that do not match the current filters"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Search sources..."
+msgstr "Search sources..."
+
+#: src/features/global-search/screens/SearchAll.tsx
+msgid "Searching {doneSearchSources} / {totalSearchSources} sources..."
+msgstr "Searching {doneSearchSources} / {totalSearchSources} sources..."
 
 #: src/features/migration/Migration.constants.ts
 msgid "Searching…"
@@ -3456,6 +3998,7 @@ msgstr "See the official <0>MUI documentation</0> for how to customize the theme
 
 #: src/features/chapter/components/actions/ChapterActionMenuItems.tsx
 #: src/features/chapter/components/cards/ChapterCard.tsx
+#: src/features/history/screens/History.tsx
 #: src/features/manga/components/cards/MangaCard.tsx
 #: src/features/manga/components/MangaActionMenuItems.tsx
 #: src/features/manga/components/MangaOptionButton.tsx
@@ -3470,6 +4013,9 @@ msgstr "Select a device to use its server stored UI settings"
 #: src/base/collection/components/SelectableCollectionSelectAll.tsx
 #: src/base/collection/components/SelectableCollectionSelectMode.tsx
 #: src/base/components/settings/CheckboxListSetting.tsx
+#: src/features/backup/component/ExtensionBackupActions.tsx
+#: src/features/browse/discover/Discover.tsx
+#: src/features/history/screens/History.tsx
 msgid "Select all"
 msgstr "Select all"
 
@@ -3492,10 +4038,6 @@ msgstr "Selected"
 #: src/features/reader/filters/settings/components/ReaderSettingSepia.tsx
 msgid "Sepia"
 msgstr "Sepia"
-
-#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
-msgid "Series settings"
-msgstr "Series settings"
 
 #: src/features/settings/screens/About.tsx
 #: src/features/settings/screens/ServerSettings.tsx
@@ -3535,6 +4077,10 @@ msgstr "Server was updated to version {version} ({0})"
 msgid "Set as active theme"
 msgstr "Set as active theme"
 
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+msgid "Set as default reading mode"
+msgstr "Set as default reading mode"
+
 #: src/features/category/components/CategorySelect.tsx
 msgid "Set categories"
 msgstr "Set categories"
@@ -3542,6 +4088,10 @@ msgstr "Set categories"
 #: src/features/settings/screens/Appearance.tsx
 msgid "Sets the manga thumbnail as the background image on the manga page"
 msgstr "Sets the manga thumbnail as the background image on the manga page"
+
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+msgid "Sets your default reading mode and configures that mode's layout in one click."
+msgstr "Sets your default reading mode and configures that mode's layout in one click."
 
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Setting can not be changed while the reader is opened"
@@ -3567,9 +4117,14 @@ msgstr "Settings"
 msgid "Share"
 msgstr "Share"
 
+#: src/features/browse/discover/Discover.tsx
 #: src/features/settings/components/DebugInformation.tsx
 msgid "Show"
 msgstr "Show"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Show all ({groupCount})"
+msgstr "Show all ({groupCount})"
 
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Show all duplicated entries in your library"
@@ -3594,6 +4149,7 @@ msgid "Show in sources and extensions lists"
 msgstr "Show in sources and extensions lists"
 
 #: src/base/components/feedback/EmptyView.tsx
+#: src/features/browse/discover/Discover.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Show less"
 msgstr "Show less"
@@ -3651,6 +4207,14 @@ msgstr "Shows a dialog in case the version got updated. This dialog will be show
 msgid "Shows a dialog in case the version of the server has changed"
 msgstr "Shows a dialog in case the version of the server has changed"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Sign in"
+msgstr "Sign in"
+
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Signed in: {activeTrackersText}"
+msgstr "Signed in: {activeTrackersText}"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Simple Login"
 msgstr "Simple Login"
@@ -3675,9 +4239,17 @@ msgstr "Skip filtered chapters"
 msgid "Skip updating entries"
 msgstr "Skip updating entries"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Skipped entries use an unlogged tracker or are not on your list."
+msgstr "Skipped entries use an unlogged tracker or are not on your list."
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Small"
 msgstr "Small"
+
+#: src/features/global-search/screens/SearchAll.tsx
+msgid "Smart search"
+msgstr "Smart search"
 
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Smartphone_Name-1 | length: 16, chars: letters, numbers, -, _"
@@ -3717,6 +4289,11 @@ msgid "Something went wrong\n"
 msgstr "Something went wrong\n"
 "An error occurred that we cannot recover from"
 
+#: src/features/manga/components/buttons/NextReleaseButton.tsx
+msgid "Soon"
+msgstr "Soon"
+
+#: src/features/browse/discover/Discover.tsx
 #: src/features/chapter/components/ChapterOptions.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Sort"
@@ -3742,6 +4319,11 @@ msgstr "Source entry — {sourceTitle}"
 msgid "Source title"
 msgstr "Source title"
 
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Source URL is unavailable"
+msgstr "Source URL is unavailable"
+
+#: src/features/browse/discover/Discover.tsx
 #: src/features/browse/screens/BrowseSettings.tsx
 msgid "Sources"
 msgstr "Sources"
@@ -3800,13 +4382,20 @@ msgstr "Static navigation"
 msgid "Status"
 msgstr "Status"
 
+#: src/features/browse/components/SeriesSourcePickerDialog.tsx
+#: src/features/cloudflare/screens/CloudflareManager.tsx
 #: src/features/downloads/screens/DownloadQueue.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Stop"
 msgstr "Stop"
 
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Stop global update"
 msgstr "Stop global update"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Stop scan"
+msgstr "Stop scan"
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageScale.tsx
 #: src/features/reader/settings/layout/components/ReaderSettingStretchPage.tsx
@@ -3907,6 +4496,10 @@ msgstr "Tap zones"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Target mode"
 msgstr "Target mode"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Text"
+msgstr "Text"
 
 #: src/features/settings/Settings.constants.ts
 msgid "That haven't been started"
@@ -4034,6 +4627,10 @@ msgstr "This is the latest version"
 msgid "This mode is deprecated and will be removed in the future"
 msgstr "This mode is deprecated and will be removed in the future"
 
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "This series only"
+msgstr "This series only"
+
 #: src/features/source/browse/components/SourceOptions.tsx
 msgid "This will delete the saved search \"{savedSearch}\""
 msgstr "This will delete the saved search \"{savedSearch}\""
@@ -4069,6 +4666,10 @@ msgstr "Toggle offset double spreads"
 #: src/features/reader/hotkeys/settings/components/ReaderSettingHotkey.tsx
 msgid "Toggle stretch image"
 msgstr "Toggle stretch image"
+
+#: src/features/manga/components/buttons/NextReleaseButton.tsx
+msgid "Tomorrow"
+msgstr "Tomorrow"
 
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Top"
@@ -4106,6 +4707,7 @@ msgid "Tracked manga"
 msgstr "Tracked manga"
 
 #: src/features/tracker/screens/TrackingSettings.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Trackers"
 msgstr "Trackers"
 
@@ -4138,7 +4740,9 @@ msgstr "Unable to determine authentication"
 msgid "Unable to load client settings"
 msgstr "Unable to load client settings"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
 #: src/features/backup/screens/Backup.tsx
+#: src/features/browse/discover/Discover.tsx
 #: src/features/browse/extensions/Extensions.tsx
 #: src/features/browse/screens/BrowseSettings.tsx
 #: src/features/browse/sources/Sources.tsx
@@ -4183,6 +4787,7 @@ msgstr "Unable to load extension stores"
 msgid "Unable to load server settings"
 msgstr "Unable to load server settings"
 
+#: src/features/cloudflare/screens/CloudflareManager.tsx
 #: src/features/migration/screens/MigrationSelectDestinationSources.tsx
 msgid "Unable to load sources"
 msgstr "Unable to load sources"
@@ -4190,6 +4795,11 @@ msgstr "Unable to load sources"
 #: src/base/AppInitializer.ts
 msgid "Unable to load user settings"
 msgstr "Unable to load user settings"
+
+#. placeholder {0}: plan.unavailable.length
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Unavailable or different store ({0})"
+msgstr "Unavailable or different store ({0})"
 
 #: src/features/migration/MigrationManager.ts
 #: src/features/settings/screens/ServerSettings.tsx
@@ -4252,6 +4862,10 @@ msgstr "Update all"
 msgid "Update available"
 msgstr "Update available"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Update both"
+msgstr "Update both"
+
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Update category"
 msgstr "Update category"
@@ -4264,9 +4878,14 @@ msgstr "Update failed"
 msgid "Update interval"
 msgstr "Update interval"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Update library"
 msgstr "Update library"
+
+#: src/features/updates/components/UpdateChecker.tsx
+msgid "Update library / Library and trackers"
+msgstr "Update library / Library and trackers"
 
 #: src/features/extension/Extensions.constants.ts
 msgid "Update pending"
@@ -4280,6 +4899,10 @@ msgstr "Update progress after manually marking as read"
 msgid "Update progress after reading"
 msgstr "Update progress after reading"
 
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Updated {updatedCount} · Skipped {skippedCount} · Failed {failedCount}"
+msgstr "Updated {updatedCount} · Skipped {skippedCount} · Failed {failedCount}"
+
 #: src/features/app-updates/components/ServerUpdateChecker.tsx
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Updated version"
@@ -4290,7 +4913,13 @@ msgstr "Updated version"
 msgid "Updates"
 msgstr "Updates"
 
+#. placeholder {0}: filterCounts.updates
+#: src/features/browse/extensions/Extensions.tsx
+msgid "Updates ({0})"
+msgstr "Updates ({0})"
+
 #: src/features/extension/Extensions.constants.ts
+#: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Updating"
 msgstr "Updating"
 
@@ -4342,9 +4971,21 @@ msgstr "User settings"
 msgid "Username"
 msgstr "Username"
 
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Using mode defaults"
+msgstr "Using mode defaults"
+
 #: src/features/settings/components/images/KeyValueItem.tsx
 msgid "Value"
 msgstr "Value"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Verified"
+msgstr "Verified"
+
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Verified (cf_clearance)"
+msgstr "Verified (cf_clearance)"
 
 #: src/features/theme/Themes.ts
 msgid "Veronica"
@@ -4376,6 +5017,11 @@ msgstr "Webtoon"
 msgid "entry-type-detection-webtoon"
 msgstr "Webtoon"
 
+#: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
+#: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
+msgid "Webtoon / Manhwa"
+msgstr "Webtoon / Manhwa"
+
 #: src/features/settings/screens/About.tsx
 #: src/features/settings/screens/Settings.tsx
 #: src/features/settings/screens/WebUISettings.tsx
@@ -4406,6 +5052,7 @@ msgstr "WebUI version {0} ({1}) available for download"
 msgid "WebUI was updated to version {newVersion} ({0})"
 msgstr "WebUI was updated to version {newVersion} ({0})"
 
+#: src/base/components/modals/WebViewDialog.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "WebView"
 msgstr "WebView"

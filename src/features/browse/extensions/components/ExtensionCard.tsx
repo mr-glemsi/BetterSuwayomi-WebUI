@@ -135,6 +135,7 @@ export function ExtensionCard(props: IProps) {
                         sx={{
                             justifyContent: 'center',
                             flex: '1 1 7rem',
+                            minWidth: 0,
                             wordBreak: 'break-word',
                         }}
                     >
@@ -142,9 +143,11 @@ export function ExtensionCard(props: IProps) {
                             {name}
                         </Typography>
                         {showSourceStore && !!extensionStore && (
-                            <Typography variant="caption">{extensionStore.name}</Typography>
+                            <Typography variant="caption" color="text.secondary">
+                                {extensionStore.name}
+                            </Typography>
                         )}
-                        <Typography variant="caption">
+                        <Typography variant="caption" color="text.secondary">
                             {isInstalled ? `${languageCodeToName(lang)}` : ''}
                             {isInstalled ? (
                                 <Typography variant="caption" sx={{ px: 0.5 }}>

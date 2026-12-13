@@ -43,12 +43,20 @@ export const WebViewDialog = ({
             fullWidth
             slotProps={{
                 paper: {
-                    sx: { height: '85dvh' },
+                    sx: { height: '85dvh', maxHeight: '85dvh' },
                 },
             }}
         >
             <DialogTitle sx={{ py: 1.5, px: 2 }}>
-                <Stack sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
+                <Stack
+                    sx={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        flexWrap: 'wrap',
+                        gap: 1,
+                    }}
+                >
                     <Typography variant="h6" component="span">
                         {t`WebView`}
                     </Typography>

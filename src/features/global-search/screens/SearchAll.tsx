@@ -237,8 +237,10 @@ const SourceSearchPreview = React.memo(
                         })}
                         sx={{ p: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
                     >
-                        <Box>
-                            <Typography variant="h5">{name}</Typography>
+                        <Box sx={{ minWidth: 0, flex: 1 }}>
+                            <Typography variant="h5" noWrap>
+                                {name}
+                            </Typography>
                             <Typography variant="caption">
                                 {translateExtensionLanguage(lang)}
                                 {libraryMangaCount &&
@@ -249,7 +251,7 @@ const SourceSearchPreview = React.memo(
                             </Typography>
                         </Box>
                         <CustomTooltip title={t`Show more`}>
-                            <IconButton {...MUIUtil.preventRippleProp()}>
+                            <IconButton {...MUIUtil.preventRippleProp()} aria-label={t`Show more`}>
                                 <ArrowForwardIcon />
                             </IconButton>
                         </CustomTooltip>
@@ -509,7 +511,7 @@ export const SearchAll = ({
                     top: topOffset,
                     position: 'sticky',
                     zIndex: 1,
-                    p: 1,
+                    p: 1.25,
                     mt: 1,
                     mb: 2,
                 }}
@@ -622,6 +624,7 @@ export const SearchAll = ({
                                     size="small"
                                     clickable
                                     label={titleSuggestion}
+                                    sx={{ maxWidth: '100%' }}
                                     onClick={() =>
                                         navigate(AppRoutes.sources.children.searchAll.path(titleSuggestion), { state })
                                     }
@@ -663,7 +666,11 @@ export const SearchAll = ({
                     <Stack sx={{ gap: 1.5 }}>
                         {isGroupedSearching && (
                             <Stack sx={{ gap: 0.5 }}>
-                                <Typography variant="caption" color="text.secondary">
+                                <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    sx={{ fontVariantNumeric: 'tabular-nums' }}
+                                >
                                     {t`Searching ${doneSearchSources} / ${totalSearchSources} sources...`}
                                 </Typography>
                                 <LinearProgress

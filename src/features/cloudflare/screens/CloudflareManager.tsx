@@ -246,6 +246,7 @@ export const CloudflareManager = () => {
                             <Chip
                                 key={key}
                                 label={label}
+                                sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}
                                 aria-pressed={filter === key}
                                 color={filter === key ? 'primary' : 'default'}
                                 variant={filter === key ? 'filled' : 'outlined'}
@@ -260,6 +261,9 @@ export const CloudflareManager = () => {
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder={t`Search sources...`}
                             slotProps={{
+                                htmlInput: {
+                                    'aria-label': t`Search sources...`,
+                                },
                                 input: {
                                     startAdornment: (
                                         <InputAdornment position="start">
@@ -287,12 +291,26 @@ export const CloudflareManager = () => {
 
                 {isScanningAll && (
                     <Stack sx={{ gap: 0.5 }}>
-                        <Stack sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <Typography variant="caption" color="text.secondary">
+                        <Stack
+                            sx={{
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: 1,
+                            }}
+                        >
+                            <Typography
+                                variant="caption"
+                                color="text.secondary"
+                                noWrap
+                                sx={{ minWidth: 0, fontVariantNumeric: 'tabular-nums' }}
+                            >
                                 {t`Scanning ${scanProgress.done} / ${scanProgress.total}...`}{' '}
                                 {httpSources.find((source) => checkStates[source.id]?.checking)?.displayName}
                             </Typography>
-                            <Button size="small" color="warning" onClick={stopScan}>{t`Stop`}</Button>
+                            <Button size="small" color="warning" onClick={stopScan} sx={{ flexShrink: 0 }}>
+                                {t`Stop`}
+                            </Button>
                         </Stack>
                         <LinearProgress variant="determinate" value={progressPercent} />
                     </Stack>
@@ -332,9 +350,10 @@ export const CloudflareManager = () => {
                                                     alignItems: 'center',
                                                     gap: 1,
                                                     flexWrap: 'wrap',
+                                                    minWidth: 0,
                                                 }}
                                             >
-                                                <Typography variant="subtitle1" noWrap>
+                                                <Typography variant="subtitle1" noWrap sx={{ maxWidth: '100%' }}>
                                                     {source.displayName}
                                                 </Typography>
                                                 <Chip

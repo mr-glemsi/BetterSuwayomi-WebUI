@@ -270,6 +270,7 @@ export function Extensions({ tabsMenuHeight }: { tabsMenuHeight: number }) {
             <AppbarSearch searchHistoryKey="extensions" suggestions={visibleExtensionNames} />
             <CustomTooltip title={t`Install external extension`}>
                 <IconButton
+                    aria-label={t`Install external extension`}
                     onClick={() => {
                         const input = document.createElement('input');
                         input.style.display = 'none';
@@ -387,7 +388,7 @@ export function Extensions({ tabsMenuHeight }: { tabsMenuHeight: number }) {
                         <Chip
                             key={value}
                             label={label}
-                            sx={{ flexShrink: 0 }}
+                            sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}
                             aria-pressed={filter === value}
                             color={filter === value ? 'primary' : 'default'}
                             variant={filter === value ? 'filled' : 'outlined'}

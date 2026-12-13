@@ -249,7 +249,11 @@ export const History: React.FC = () => {
             return (
                 <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
                     <CustomTooltip title={areAllSelected ? t`Deselect all` : t`Select all`}>
-                        <IconButton onClick={handleSelectAllToggle} color="inherit">
+                        <IconButton
+                            onClick={handleSelectAllToggle}
+                            color="inherit"
+                            aria-label={areAllSelected ? t`Deselect all` : t`Select all`}
+                        >
                             {areAllSelected ? <DeselectIcon /> : <SelectAllIcon />}
                         </IconButton>
                     </CustomTooltip>
@@ -259,13 +263,14 @@ export const History: React.FC = () => {
                                 onClick={handleDeleteSelected}
                                 disabled={selectedIds.size === 0}
                                 color="inherit"
+                                aria-label={t`Remove selected`}
                             >
                                 <DeleteIcon />
                             </IconButton>
                         </span>
                     </CustomTooltip>
                     <CustomTooltip title={t`Cancel`}>
-                        <IconButton onClick={exitSelectionMode} color="inherit">
+                        <IconButton onClick={exitSelectionMode} color="inherit" aria-label={t`Cancel`}>
                             <CloseIcon />
                         </IconButton>
                     </CustomTooltip>
@@ -280,12 +285,12 @@ export const History: React.FC = () => {
         return (
             <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
                 <CustomTooltip title={t`Select`}>
-                    <IconButton onClick={() => setIsSelectionMode(true)} color="inherit">
+                    <IconButton onClick={() => setIsSelectionMode(true)} color="inherit" aria-label={t`Select`}>
                         <CheckBoxOutlinedIcon />
                     </IconButton>
                 </CustomTooltip>
                 <CustomTooltip title={t`Clear history`}>
-                    <IconButton onClick={handleClearAllHistory} color="inherit">
+                    <IconButton onClick={handleClearAllHistory} color="inherit" aria-label={t`Clear history`}>
                         <DeleteSweepIcon />
                     </IconButton>
                 </CustomTooltip>

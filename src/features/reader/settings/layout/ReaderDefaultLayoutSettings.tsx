@@ -160,6 +160,7 @@ export const ReaderDefaultLayoutSettings = ({
                                     <Chip
                                         key={profile}
                                         clickable
+                                        aria-pressed={isCurrent}
                                         icon={READING_MODE_VALUE_TO_DISPLAY_DATA[profile].icon}
                                         label={isGlobalDefault ? `${title} · ${t`Default`}` : title}
                                         color={isCurrent ? 'primary' : 'default'}
@@ -170,6 +171,7 @@ export const ReaderDefaultLayoutSettings = ({
                             })}
                             <Chip
                                 clickable
+                                aria-pressed={activeProfile === 'all'}
                                 label={t`All profiles`}
                                 color={activeProfile === 'all' ? 'primary' : 'default'}
                                 variant={activeProfile === 'all' ? 'filled' : 'outlined'}

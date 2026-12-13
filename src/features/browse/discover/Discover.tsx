@@ -330,7 +330,12 @@ function DiscoveryFeed({
                     <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
                         {progress ? (
                             <>
-                                <Typography variant="caption" color="text.secondary" role="status">
+                                <Typography
+                                    variant="caption"
+                                    color="text.secondary"
+                                    role="status"
+                                    sx={{ fontVariantNumeric: 'tabular-nums' }}
+                                >
                                     {t`${doneCount} / ${totalCount}`}
                                 </Typography>
                                 <Button size="small" color="warning" onClick={() => run.current?.abort()}>
@@ -636,6 +641,9 @@ function FilterPanelContent({
                     value={filterQuery}
                     onChange={(e) => setFilterQuery(e.target.value)}
                     slotProps={{
+                        htmlInput: {
+                            'aria-label': t`Search filters...`,
+                        },
                         input: {
                             startAdornment: (
                                 <InputAdornment position="start">
@@ -659,7 +667,7 @@ function FilterPanelContent({
                 />
 
                 {catalogProgress && filterTotal > 0 && (
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" color="text.secondary" sx={{ fontVariantNumeric: 'tabular-nums' }}>
                         {t`Loading filters: ${filterDone}/${filterTotal}`}
                     </Typography>
                 )}
@@ -715,6 +723,7 @@ function FilterPanelContent({
                                                     color={isActive ? 'primary' : 'default'}
                                                     variant={isActive ? 'filled' : 'outlined'}
                                                     onClick={() => toggleSortChoice(choice)}
+                                                    sx={{ maxWidth: '100%' }}
                                                 />
                                             </CustomTooltip>
                                         );
@@ -741,7 +750,7 @@ function FilterPanelContent({
                                             key={group.title}
                                             sx={{
                                                 p: 1.25,
-                                                borderRadius: 1.5,
+                                                borderRadius: '10px',
                                                 border: 1,
                                                 borderColor: 'divider',
                                                 bgcolor: 'background.default',
@@ -752,12 +761,15 @@ function FilterPanelContent({
                                                     flexDirection: 'row',
                                                     alignItems: 'center',
                                                     justifyContent: 'space-between',
+                                                    gap: 1,
                                                     mb: 1,
                                                 }}
                                             >
                                                 <Typography
                                                     variant="caption"
+                                                    noWrap
                                                     sx={{
+                                                        minWidth: 0,
                                                         fontWeight: 700,
                                                         textTransform: 'uppercase',
                                                         letterSpacing: 0.5,
@@ -765,7 +777,11 @@ function FilterPanelContent({
                                                 >
                                                     {group.title}
                                                 </Typography>
-                                                <Typography variant="caption" color="text.secondary">
+                                                <Typography
+                                                    variant="caption"
+                                                    color="text.secondary"
+                                                    sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}
+                                                >
                                                     {groupCount}
                                                 </Typography>
                                             </Stack>
@@ -797,6 +813,7 @@ function FilterPanelContent({
                                                                 color={chipColor}
                                                                 variant={incActive || excActive ? 'filled' : 'outlined'}
                                                                 onClick={() => cycleTagPair(pair)}
+                                                                sx={{ maxWidth: '100%' }}
                                                             />
                                                         </CustomTooltip>
                                                     );
@@ -811,7 +828,7 @@ function FilterPanelContent({
                                                             [group.title]: !isExpanded,
                                                         }))
                                                     }
-                                                    sx={{ mt: 1, textTransform: 'none', px: 0.75 }}
+                                                    sx={{ mt: 1, px: 0.75 }}
                                                 >
                                                     {isExpanded ? t`Show less` : t`Show all (${groupCount})`}
                                                 </Button>
@@ -873,7 +890,11 @@ function FilterPanelContent({
                         <Stack
                             sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}
                         >
-                            <Typography variant="caption" color={eligible.length ? 'text.secondary' : 'warning.main'}>
+                            <Typography
+                                variant="caption"
+                                color={eligible.length ? 'text.secondary' : 'warning.main'}
+                                sx={{ minWidth: 0, fontVariantNumeric: 'tabular-nums' }}
+                            >
                                 {eligible.length
                                     ? t`Matching sources: ${compatibleCount}/${totalSourcesCount}`
                                     : t`No sources match all selected filters (${compatibleCount}/${totalSourcesCount})`}
@@ -883,7 +904,7 @@ function FilterPanelContent({
                                     size="small"
                                     endIcon={showSources ? <ExpandLessIcon /> : <ExpandMoreIcon />}
                                     onClick={() => setShowSources((open) => !open)}
-                                    sx={{ minWidth: 'auto', px: 1, textTransform: 'none' }}
+                                    sx={{ minWidth: 'auto', px: 1, flexShrink: 0 }}
                                 >
                                     {showSources ? t`Hide` : t`Show`}
                                 </Button>
@@ -1100,7 +1121,6 @@ function FilteredDiscovery({
                         variant="outlined"
                         sx={{
                             p: 1.25,
-                            borderRadius: 2,
                             display: 'flex',
                             flexWrap: 'wrap',
                             alignItems: 'center',
@@ -1133,7 +1153,7 @@ function FilteredDiscovery({
                                 setDraftTexts({});
                                 setSelected([]);
                             }}
-                            sx={{ ml: 'auto', textTransform: 'none' }}
+                            sx={{ ml: 'auto' }}
                         >
                             {t`Clear filters`}
                         </Button>
@@ -1179,7 +1199,6 @@ function FilteredDiscovery({
                         display: 'flex',
                         flexDirection: 'column',
                         overflow: 'hidden',
-                        borderRadius: 2,
                     }}
                 >
                     {filterPanel}
@@ -1250,7 +1269,7 @@ export function Discover() {
 
     return (
         <Stack sx={{ gap: 2, p: 2 }}>
-            <Paper variant="outlined" sx={{ p: 1.5, borderRadius: 2 }}>
+            <Paper variant="outlined" sx={{ p: 1.5 }}>
                 <Stack
                     sx={{
                         flexDirection: { xs: 'column', md: 'row' },
@@ -1270,9 +1289,7 @@ export function Discover() {
                         sx={{
                             flexShrink: 0,
                             '& .MuiToggleButton-root': {
-                                textTransform: 'none',
                                 px: 1.75,
-                                fontWeight: 600,
                             },
                         }}
                     >
@@ -1301,12 +1318,11 @@ export function Discover() {
                             variant="outlined"
                             disabled={!options.length || selected.length === options.length}
                             onClick={() => setIds(options.map((source) => source.id))}
-                            sx={{ textTransform: 'none' }}
                         >
                             {t`Select all`}
                         </Button>
                         {!!selected.length && (
-                            <Button size="small" onClick={() => setIds([])} sx={{ textTransform: 'none' }}>
+                            <Button size="small" onClick={() => setIds([])}>
                                 {t`Clear`}
                             </Button>
                         )}
@@ -1317,7 +1333,6 @@ export function Discover() {
                                 startIcon={<FilterListIcon />}
                                 disabled={!selected.length}
                                 onClick={() => setFilterOpen((open) => !open)}
-                                sx={{ textTransform: 'none' }}
                             >
                                 {t`Filters`}
                             </Button>

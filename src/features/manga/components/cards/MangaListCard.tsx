@@ -93,6 +93,7 @@ export const MangaListCard = memo(
                                 display: 'flex',
                                 flexDirection: 'row',
                                 flexGrow: 1,
+                                minWidth: 0,
                                 width: 'min-content',
                             }}
                         >
@@ -107,6 +108,7 @@ export const MangaListCard = memo(
                             sx={{
                                 alignItems: 'center',
                                 gap: 0.5,
+                                flexShrink: 0,
                             }}
                         >
                             {mangaBadges}
@@ -115,6 +117,7 @@ export const MangaListCard = memo(
                                     size="small"
                                     color="primary"
                                     label={t`${sourceCount} sources`}
+                                    sx={{ fontVariantNumeric: 'tabular-nums' }}
                                     onClick={(e) => {
                                         e.preventDefault();
                                         e.stopPropagation();

@@ -195,6 +195,7 @@ export const ReaderLayoutSettings = ({
                                     <Chip
                                         key={preset.id}
                                         clickable
+                                        aria-pressed={active}
                                         icon={active ? <CheckIcon /> : undefined}
                                         label={t(preset.label)}
                                         color={active ? 'primary' : 'default'}
@@ -246,6 +247,7 @@ export const ReaderLayoutSettings = ({
                 disableGutters
                 elevation={0}
                 defaultExpanded={!isSeriesMode || overriddenAdvancedCount > 0}
+                sx={{ borderRadius: '12px', overflow: 'hidden' }}
             >
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                     <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>

@@ -218,9 +218,14 @@ export function SeriesSourcePickerDialog({
                         <Typography variant="h6" noWrap sx={{ fontWeight: 700 }}>
                             {group?.primary.title}
                         </Typography>
-                        <Chip size="small" color="primary" label={t`${entryCount} sources`} />
+                        <Chip
+                            size="small"
+                            color="primary"
+                            label={t`${entryCount} sources`}
+                            sx={{ flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}
+                        />
                     </Stack>
-                    <IconButton size="small" aria-label={t`Close`} onClick={onClose}>
+                    <IconButton size="small" aria-label={t`Close`} onClick={onClose} sx={{ flexShrink: 0 }}>
                         <CloseIcon fontSize="small" />
                     </IconButton>
                 </Stack>
@@ -232,7 +237,7 @@ export function SeriesSourcePickerDialog({
                         const src = sourceById.get(entry.sourceId);
                         const sourceLabel = src?.displayName ?? entry.sourceId;
                         return (
-                            <Card key={`${entry.sourceId}:${entry.id}`} variant="outlined" sx={{ borderRadius: 2 }}>
+                            <Card key={`${entry.sourceId}:${entry.id}`} variant="outlined">
                                 <CardActionArea
                                     component={Link}
                                     to={AppRoutes.manga.path(entry.id)}
@@ -245,7 +250,7 @@ export function SeriesSourcePickerDialog({
                                                 width: 48,
                                                 height: 68,
                                                 flexShrink: 0,
-                                                borderRadius: 1,
+                                                borderRadius: '6px',
                                                 overflow: 'hidden',
                                                 bgcolor: 'action.hover',
                                             }}
@@ -267,7 +272,17 @@ export function SeriesSourcePickerDialog({
                                             />
                                         </Box>
                                         <Stack sx={{ flex: 1, minWidth: 0, gap: 0.75 }}>
-                                            <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+                                            <Typography
+                                                variant="subtitle2"
+                                                sx={{
+                                                    fontWeight: 600,
+                                                    display: '-webkit-box',
+                                                    WebkitLineClamp: 2,
+                                                    WebkitBoxOrient: 'vertical',
+                                                    overflow: 'hidden',
+                                                    overflowWrap: 'anywhere',
+                                                }}
+                                            >
                                                 {entry.title}
                                             </Typography>
                                             <Stack
@@ -278,7 +293,12 @@ export function SeriesSourcePickerDialog({
                                                     gap: 0.75,
                                                 }}
                                             >
-                                                <Typography variant="caption" color="text.secondary">
+                                                <Typography
+                                                    variant="caption"
+                                                    color="text.secondary"
+                                                    noWrap
+                                                    sx={{ minWidth: 0 }}
+                                                >
                                                     {sourceLabel}
                                                 </Typography>
                                                 {src?.lang && (
@@ -312,7 +332,7 @@ export function SeriesSourcePickerDialog({
                             gap: 1,
                         }}
                     >
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" color="text.secondary" sx={{ flex: '1 1 12rem' }}>
                             {t`Check remaining enabled sources using primary and AniList alternative titles.`}
                         </Typography>
                         <Button
@@ -322,7 +342,7 @@ export function SeriesSourcePickerDialog({
                             startIcon={scanning ? <StopIcon /> : <TravelExploreIcon />}
                             disabled={!scanning && !remainingSources.length}
                             onClick={scanning ? stopScan : () => void startOtherExtensionsScan()}
-                            sx={{ textTransform: 'none' }}
+                            sx={{ flexShrink: 0 }}
                         >
                             {scanning ? t`Stop` : t`Search other extensions`}
                         </Button>
@@ -330,7 +350,11 @@ export function SeriesSourcePickerDialog({
 
                     {scanning && (
                         <Stack sx={{ gap: 0.5 }}>
-                            <Typography variant="caption" color="text.secondary">
+                            <Typography
+                                variant="caption"
+                                color="text.secondary"
+                                sx={{ fontVariantNumeric: 'tabular-nums' }}
+                            >
                                 {t`Scanning ${scanProgress.done} / ${scanProgress.total} sources...`}
                             </Typography>
                             <LinearProgress
@@ -360,6 +384,7 @@ export function SeriesSourcePickerDialog({
                                     variant="outlined"
                                     clickable
                                     label={alt}
+                                    sx={{ maxWidth: '100%' }}
                                     onClick={() => {
                                         onClose();
                                         navigate(AppRoutes.sources.children.searchAll.path(alt));

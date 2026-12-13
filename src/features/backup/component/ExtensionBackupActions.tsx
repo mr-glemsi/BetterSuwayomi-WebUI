@@ -192,6 +192,7 @@ export function useExtensionBackup() {
                                             flexDirection: 'row',
                                             alignItems: 'center',
                                             justifyContent: 'space-between',
+                                            flexWrap: 'wrap',
                                             gap: 1,
                                         }}
                                     >
@@ -254,7 +255,12 @@ export function useExtensionBackup() {
                                         {t`Unavailable or different store (${plan.unavailable.length})`}
                                     </Typography>
                                     {plan.unavailable.map((id) => (
-                                        <Typography key={id} variant="body2" color="text.secondary">
+                                        <Typography
+                                            key={id}
+                                            variant="body2"
+                                            color="text.secondary"
+                                            sx={{ fontFamily: 'monospace' }}
+                                        >
                                             {id}
                                         </Typography>
                                     ))}

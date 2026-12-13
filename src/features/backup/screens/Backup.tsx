@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import List from '@mui/material/List';
+import Divider from '@mui/material/Divider';
 import ListItemText from '@mui/material/ListItemText';
 import { fromEvent } from 'file-selector';
 import ListItemButton from '@mui/material/ListItemButton';
@@ -38,6 +39,8 @@ import {
 } from '@/features/backup/Backup.utils.ts';
 import type { BackupSettingsType } from '@/features/backup/Backup.types.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
+import { parseExtensionBackup } from '@/features/backup/ExtensionBackup.ts';
+import { useExtensionBackup } from '@/features/backup/component/ExtensionBackupActions.tsx';
 
 let backupRestoreId: string | undefined;
 
@@ -50,6 +53,7 @@ const resetBackupState = () => {
 
 export function Backup() {
     const { t } = useLingui();
+    const extensionBackup = useExtensionBackup();
 
     useAppTitle(t`Backup`);
 
@@ -195,13 +199,30 @@ export function Backup() {
         }
     };
 
-    const submitBackup = async (file: File) => {
-        if (file.name.toLowerCase().endsWith('json')) {
+    const submitBackup = async (file?: File) => {
+        if (!file) {
+            return;
+        }
+        const lowerName = file.name.toLowerCase();
+        if (lowerName.endsWith('.extensions.json')) {
+            await extensionBackup.prepare(file);
+            return;
+        }
+        if (lowerName.endsWith('.json')) {
+            if (file.size <= 2 * 1024 * 1024) {
+                try {
+                    parseExtensionBackup(await file.text());
+                    await extensionBackup.prepare(file);
+                    return;
+                } catch {
+                    // Not an extension backup JSON; report legacy backup error below.
+                }
+            }
             Notifications.error(t`legacy backups are not supported!`);
             return;
         }
 
-        const isValidFilename = file.name.toLowerCase().match(/proto\.gz$|tachibk$/g);
+        const isValidFilename = lowerName.match(/proto\.gz$|tachibk$/g);
         if (!isValidFilename) {
             Notifications.error(t`Invalid filetype`);
             return;
@@ -216,15 +237,22 @@ export function Backup() {
     useWindowEvent('drop', async (e) => {
         e.preventDefault();
         const files = await fromEvent(e);
-
-        submitBackup(files[0] as File);
+        const file = files[0] as File | undefined;
+        if (!file) {
+            return;
+        }
+        await submitBackup(file);
     });
     useWindowEvent('dragover', (e) => {
         e.preventDefault();
     });
     const inputEventListenerRef = useEventListener('change', async (event) => {
         const files = await fromEvent(event);
-        submitBackup(files[0] as File);
+        const file = files[0] as File | undefined;
+        if (!file) {
+            return;
+        }
+        await submitBackup(file);
     });
     const mergedInputRef = useMergedRef(inputRef, inputEventListenerRef);
 
@@ -265,6 +293,11 @@ export function Backup() {
                         </ListItemIcon>
                     ) : null}
                 </ListItemButton>
+                <Divider sx={{ my: 1 }} />
+                <ListSubheader component="div" id="extension-backup">
+                    {t`Extensions`}
+                </ListSubheader>
+                {extensionBackup.controls}
                 <List
                     subheader={
                         <ListSubheader component="div" id="backup-settings">

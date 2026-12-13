@@ -20,7 +20,6 @@ import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import type { GetSourcesListQuery } from '@/lib/graphql/generated/graphql.ts';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
-import { MUIUtil } from '@/lib/mui/MUI.util.ts';
 import { Sources } from '@/features/source/services/Sources.ts';
 import { ListCardAvatar } from '@/base/components/lists/cards/ListCardAvatar.tsx';
 import { ListCardContent } from '@/base/components/lists/cards/ListCardContent.tsx';
@@ -55,14 +54,16 @@ export const SourceCard: React.FC<IProps> = (props: IProps) => {
     const { isPinned } = useGetSourceMetadata(source);
 
     const sourceName = Sources.isLocalSource(source) ? t`Local source` : name;
+    const isNsfwSource = isNsfw(contentWarning);
 
     const updateSetting = createUpdateSourceMetadata(source, (e) =>
         Notifications.error(t`Failed to save changes`, getErrorMessage(e)),
     );
 
     return (
-        <Card>
+        <Card sx={{ display: 'flex', alignItems: 'center', pr: 1, gap: 1 }}>
             <CardActionArea
+                sx={{ flex: 1, minWidth: 0 }}
                 component={Link}
                 to={AppRoutes.sources.children.browse.path(id)}
                 state={AppRoutes.sources.children.browse.state({
@@ -91,46 +92,45 @@ export const SourceCard: React.FC<IProps> = (props: IProps) => {
                         <Typography variant="h6" component="h3">
                             {sourceName}
                         </Typography>
-                        <Typography variant="caption">
-                            {showLanguage && languageCodeToName(lang)}
-                            {isNsfw(contentWarning) && (
-                                <Typography variant="caption" color="error">
-                                    {' 18+'}
-                                </Typography>
-                            )}
-                        </Typography>
+                        {(showLanguage || isNsfwSource) && (
+                            <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
+                                {showLanguage && <Typography variant="caption">{languageCodeToName(lang)}</Typography>}
+                                {isNsfwSource && (
+                                    <Typography variant="caption" color="error">
+                                        18+
+                                    </Typography>
+                                )}
+                            </Stack>
+                        )}
                         {showSourceRepo && extensionStore && (
                             <Typography variant="caption">{extensionStore.name}</Typography>
                         )}
                     </Stack>
-                    {supportsLatest && (
-                        <Button
-                            {...MUIUtil.preventRippleProp()}
-                            variant="outlined"
-                            component={Link}
-                            to={AppRoutes.sources.children.browse.path(id)}
-                            state={AppRoutes.sources.children.browse.state({
-                                contentType: SourceContentType.LATEST,
-                                clearCache: true,
-                            })}
-                        >
-                            {t`Latest`}
-                        </Button>
-                    )}
-                    <CustomTooltip title={isPinned ? t`Unpin source` : t`Pin source`}>
-                        <IconButton
-                            {...MUIUtil.preventRippleProp()}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                updateSetting('isPinned', !isPinned);
-                            }}
-                            color={isPinned ? 'primary' : 'inherit'}
-                        >
-                            {isPinned ? <PushPinIcon /> : <PushPinOutlinedIcon />}
-                        </IconButton>
-                    </CustomTooltip>
                 </ListCardContent>
             </CardActionArea>
+            {supportsLatest && (
+                <Button
+                    variant="outlined"
+                    component={Link}
+                    to={AppRoutes.sources.children.browse.path(id)}
+                    state={AppRoutes.sources.children.browse.state({
+                        contentType: SourceContentType.LATEST,
+                        clearCache: true,
+                    })}
+                >
+                    {t`Latest`}
+                </Button>
+            )}
+            <CustomTooltip title={isPinned ? t`Unpin source` : t`Pin source`}>
+                <IconButton
+                    aria-label={isPinned ? t`Unpin source` : t`Pin source`}
+                    aria-pressed={isPinned}
+                    onClick={() => updateSetting('isPinned', !isPinned)}
+                    color={isPinned ? 'primary' : 'inherit'}
+                >
+                    {isPinned ? <PushPinIcon /> : <PushPinOutlinedIcon />}
+                </IconButton>
+            </CustomTooltip>
         </Card>
     );
 };

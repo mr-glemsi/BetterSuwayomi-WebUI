@@ -15,7 +15,9 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { Link } from 'react-router-dom';
-import { useWindowEvent } from '@mantine/hooks';
+import { useElementSize, useWindowEvent } from '@mantine/hooks';
+import Chip from '@mui/material/Chip';
+import { type ExtensionFilter, matchesExtensionFilter } from '@/features/browse/extensions/ExtensionFilter.ts';
 import { useLingui } from '@lingui/react/macro';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
@@ -120,13 +122,42 @@ export function Extensions({ tabsMenuHeight }: { tabsMenuHeight: number }) {
     const extensionStoresRequest = requestManager.useGetExtensionStores();
 
     const {
-        settings: { browseLanguages: shownLangs, showNsfw },
+        settings: { browseLanguages: shownLangs, showNsfw, favoriteExtensions },
+        loading: settingsLoading,
+        request: settingsRequest,
     } = useMetadataServerSettings();
-    const updateMetadataServerSettings = createUpdateMetadataServerSettings<
-        keyof Pick<MetadataBrowseSettings, 'browseLanguages'>
-    >((e) => Notifications.error(t`Failed to save changes`, getErrorMessage(e)));
+    const updateMetadataServerSettings = useMemo(
+        () =>
+            createUpdateMetadataServerSettings<
+                keyof Pick<MetadataBrowseSettings, 'browseLanguages' | 'favoriteExtensions'>
+            >((e) => Notifications.error(t`Failed to save changes`, getErrorMessage(e))),
+        [t],
+    );
 
-    const [query] = useQueryParam(SearchParam.QUERY, StringParam);
+    const [query, setQuery] = useQueryParam(SearchParam.QUERY, StringParam);
+    const [filter, setFilter] = useState<ExtensionFilter>('all');
+    const { ref: filtersRef, height: filtersHeight } = useElementSize();
+    const favorites = useMemo(() => new Set(favoriteExtensions), [favoriteExtensions]);
+    const [savingFavoriteIds, setSavingFavoriteIds] = useState<Set<string>>(() => new Set());
+    const toggleFavorite = useCallback(
+        async (pkgName: string) => {
+            const next = new Set(favorites);
+            if (!next.delete(pkgName)) {
+                next.add(pkgName);
+            }
+            setSavingFavoriteIds((prev) => new Set(prev).add(pkgName));
+            try {
+                await updateMetadataServerSettings('favoriteExtensions', [...next]);
+            } finally {
+                setSavingFavoriteIds((prev) => {
+                    const updated = new Set(prev);
+                    updated.delete(pkgName);
+                    return updated;
+                });
+            }
+        },
+        [favorites, updateMetadataServerSettings],
+    );
 
     const [updatingExtensionIds, setUpdatingExtensionIds] = useState<string[]>([]);
     const [refetchExtensions, setRefetchExtensions] = useState({});
@@ -137,9 +168,43 @@ export function Extensions({ tabsMenuHeight }: { tabsMenuHeight: number }) {
     const allExtensions = data?.fetchExtensions?.extensions ?? STABLE_EMPTY_ARRAY;
     const allLangs = useMemo(() => getLanguagesFromExtensions(allExtensions), [allExtensions]);
 
-    const unsearchedFilteredExtensions = useMemo(
+    const baseFilteredExtensions = useMemo(
         () => filterExtensions(allExtensions, { selectedLanguages: shownLangs, showNsfw }),
         [allExtensions, shownLangs, showNsfw],
+    );
+
+    const filterCounts = useMemo(() => {
+        const counts: Record<ExtensionFilter, number> = {
+            all: baseFilteredExtensions.length,
+            favorites: 0,
+            installed: 0,
+            available: 0,
+            updates: 0,
+            obsolete: 0,
+        };
+        for (const ext of baseFilteredExtensions) {
+            if (matchesExtensionFilter(ext, 'favorites', favorites)) {
+                counts.favorites += 1;
+            }
+            if (matchesExtensionFilter(ext, 'installed', favorites)) {
+                counts.installed += 1;
+            }
+            if (matchesExtensionFilter(ext, 'available', favorites)) {
+                counts.available += 1;
+            }
+            if (matchesExtensionFilter(ext, 'updates', favorites)) {
+                counts.updates += 1;
+            }
+            if (matchesExtensionFilter(ext, 'obsolete', favorites)) {
+                counts.obsolete += 1;
+            }
+        }
+        return counts;
+    }, [baseFilteredExtensions, favorites]);
+
+    const unsearchedFilteredExtensions = useMemo(
+        () => baseFilteredExtensions.filter((extension) => matchesExtensionFilter(extension, filter, favorites)),
+        [baseFilteredExtensions, filter, favorites],
     );
 
     const filteredExtensions = useMemo(
@@ -240,7 +305,11 @@ export function Extensions({ tabsMenuHeight }: { tabsMenuHeight: number }) {
     useWindowEvent('drop', async (e) => {
         e.preventDefault();
         const files = await fromEvent(e);
-        submitExternalExtension(files[0] as File);
+        const file = files[0] as File | undefined;
+        if (!file) {
+            return;
+        }
+        submitExternalExtension(file);
     });
     useWindowEvent('dragover', (e) => {
         e.preventDefault();
@@ -293,45 +362,108 @@ export function Extensions({ tabsMenuHeight }: { tabsMenuHeight: number }) {
         );
     }
 
+    const filters: [ExtensionFilter, string][] = [
+        ['all', t`All (${filterCounts.all})`],
+        ['favorites', t`Favorites (${filterCounts.favorites})`],
+        ['installed', t`Installed (${filterCounts.installed})`],
+        ['available', t`Not installed (${filterCounts.available})`],
+        ['updates', t`Updates (${filterCounts.updates})`],
+        ['obsolete', t`Obsolete (${filterCounts.obsolete})`],
+    ];
+
     return (
-        <StyledGroupedVirtuoso
-            persistKey="extensions"
-            heightToSubtract={tabsMenuHeight}
-            overscan={window.innerHeight * 0.5}
-            groupCounts={groupCounts}
-            groupContent={(index) => {
-                const [groupName, groupExtensions] = groupedExtensions[index];
-                const isUpdateGroup = groupName === ExtensionGroupState.UPDATE_PENDING;
-
-                return (
-                    <GroupHeader
-                        groupName={groupName}
-                        isFirstItem={index === 0}
-                        groupExtensionIds={groupExtensions.map((extension) => extension.pkgName)}
-                        isUpdateGroup={isUpdateGroup}
-                        updatingExtensionIds={updatingExtensionIds}
-                        setUpdatingExtensionIds={setUpdatingExtensionIds}
-                        handleExtensionUpdate={handleExtensionUpdate}
-                    />
-                );
-            }}
-            computeItemKey={computeItemKey}
-            itemContent={(index) => {
-                const item = visibleExtensions[index];
-
-                return (
-                    <StyledGroupItemWrapper>
-                        <ExtensionCard
-                            extension={item}
-                            handleUpdate={handleExtensionUpdate}
-                            showSourceStore={areMultipleReposInUse}
-                            forcedState={
-                                updatingExtensionIds.includes(item.pkgName) ? ExtensionState.UPDATING : undefined
-                            }
+        <>
+            <div ref={filtersRef}>
+                <Stack
+                    sx={{
+                        flexDirection: 'row',
+                        gap: 1,
+                        p: 1,
+                        flexWrap: { xs: 'nowrap', sm: 'wrap' },
+                        overflowX: { xs: 'auto', sm: 'visible' },
+                    }}
+                >
+                    {filters.map(([value, label]) => (
+                        <Chip
+                            key={value}
+                            label={label}
+                            sx={{ flexShrink: 0 }}
+                            aria-pressed={filter === value}
+                            color={filter === value ? 'primary' : 'default'}
+                            variant={filter === value ? 'filled' : 'outlined'}
+                            onClick={() => setFilter(value)}
                         />
-                    </StyledGroupItemWrapper>
-                );
-            }}
-        />
+                    ))}
+                </Stack>
+            </div>
+            {!visibleExtensions.length ? (
+                <Stack sx={{ alignItems: 'center', gap: 1.5, mt: 4 }} role="status">
+                    <Typography color="text.secondary">{t`No matching extensions`}</Typography>
+                    {(filter !== 'all' || !!query) && (
+                        <Button
+                            size="small"
+                            variant="outlined"
+                            onClick={() => {
+                                setFilter('all');
+                                if (query) {
+                                    setQuery(undefined);
+                                }
+                            }}
+                        >
+                            {t`Reset filters`}
+                        </Button>
+                    )}
+                </Stack>
+            ) : (
+                <StyledGroupedVirtuoso
+                    persistKey="extensions"
+                    heightToSubtract={tabsMenuHeight + filtersHeight}
+                    overscan={window.innerHeight * 0.5}
+                    groupCounts={groupCounts}
+                    groupContent={(index) => {
+                        const [groupName, groupExtensions] = groupedExtensions[index];
+                        const isUpdateGroup = groupName === ExtensionGroupState.UPDATE_PENDING;
+
+                        return (
+                            <GroupHeader
+                                groupName={groupName}
+                                isFirstItem={index === 0}
+                                groupExtensionIds={groupExtensions.map((extension) => extension.pkgName)}
+                                isUpdateGroup={isUpdateGroup}
+                                updatingExtensionIds={updatingExtensionIds}
+                                setUpdatingExtensionIds={setUpdatingExtensionIds}
+                                handleExtensionUpdate={handleExtensionUpdate}
+                            />
+                        );
+                    }}
+                    computeItemKey={computeItemKey}
+                    itemContent={(index) => {
+                        const item = visibleExtensions[index];
+
+                        return (
+                            <StyledGroupItemWrapper>
+                                <ExtensionCard
+                                    extension={item}
+                                    isFavorite={favorites.has(item.pkgName)}
+                                    favoriteDisabled={
+                                        settingsLoading ||
+                                        !!settingsRequest.error ||
+                                        savingFavoriteIds.has(item.pkgName)
+                                    }
+                                    onToggleFavorite={toggleFavorite}
+                                    handleUpdate={handleExtensionUpdate}
+                                    showSourceStore={areMultipleReposInUse}
+                                    forcedState={
+                                        updatingExtensionIds.includes(item.pkgName)
+                                            ? ExtensionState.UPDATING
+                                            : undefined
+                                    }
+                                />
+                            </StyledGroupItemWrapper>
+                        );
+                    }}
+                />
+            )}
+        </>
     );
 }

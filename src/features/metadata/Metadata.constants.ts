@@ -376,6 +376,9 @@ export const APP_METADATA: Record<
     browseLanguages: {
         convert: convertToObject<string[]>,
     },
+    favoriteExtensions: {
+        convert: convertToObject<string[]>,
+    },
     showNsfw: {
         convert: convertToBoolean,
     },
@@ -488,6 +491,7 @@ export const GLOBAL_METADATA_KEYS: AppMetadataKeys[] = [
     // browse
     'hideLibraryEntries',
     'browseLanguages',
+    'favoriteExtensions',
     'showNsfw',
     'lastUsedSourceId',
     'shouldShowOnlySourcesWithResults',

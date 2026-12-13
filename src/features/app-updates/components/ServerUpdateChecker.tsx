@@ -17,6 +17,7 @@ import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { useUpdateChecker } from '@/features/app-updates/hooks/useUpdateChecker.tsx';
 import { VersionUpdateInfoDialog } from '@/features/app-updates/components/VersionUpdateInfoDialog.tsx';
+import { isNewerServerVersion } from '@/features/app-updates/VersionCompare.ts';
 import { useMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { useLocalStorage } from '@/base/hooks/useStorage.tsx';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
@@ -52,7 +53,7 @@ export const ServerUpdateChecker = () => {
         (channel) => channel.channel === aboutServer?.buildType,
     );
     const version = aboutServer ? aboutServer.version : undefined;
-    const isServerUpdateAvailable = !!selectedServerChannelInfo?.tag && selectedServerChannelInfo.tag !== version;
+    const isServerUpdateAvailable = isNewerServerVersion(selectedServerChannelInfo?.tag, version);
 
     const updateChecker = useUpdateChecker(
         'server',
@@ -60,10 +61,10 @@ export const ServerUpdateChecker = () => {
         selectedServerChannelInfo?.tag,
     );
 
-    const changelogUrl =
-        aboutServer?.buildType.toLowerCase() === 'stable'
-            ? `https://github.com/Suwayomi/Suwayomi-Server/releases/tag/${aboutServer.version}`
-            : 'https://github.com/Suwayomi/Suwayomi-Server/blob/master/CHANGELOG.md';
+    const repoUrl = (aboutServer?.github || 'https://github.com/mr-glemsi/Suwayomi-Server').replace(/\/+$/, '');
+    const changelogUrl = aboutServer?.version
+        ? `${repoUrl}/releases/tag/${aboutServer.version}`
+        : `${repoUrl}/releases/latest`;
 
     const isSameAsCurrent = !version || !serverVersion || serverVersion === version;
 
@@ -88,7 +89,7 @@ export const ServerUpdateChecker = () => {
         return null;
     }
 
-    if (isServerUpdateAvailable) {
+    if (isServerUpdateAvailable && selectedServerChannelInfo) {
         if (!serverInformAvailableUpdate) {
             return null;
         }

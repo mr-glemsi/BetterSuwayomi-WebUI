@@ -260,7 +260,7 @@ export const AppbarSearch: React.FunctionComponent<IProps> = (props) => {
                     handleChange(typeof value === 'string' ? value : value.label);
                 }}
                 renderGroup={(value) => (
-                    <OffsetContainer initial>
+                    <OffsetContainer key={value.key} initial>
                         <List
                             subheader={
                                 value.group && (

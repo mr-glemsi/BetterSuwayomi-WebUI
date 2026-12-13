@@ -206,15 +206,108 @@ export const createTheme = (
     // styled non-native scrollbar for element scrollbars on those devices
     const doesDeviceSupportHover = window.matchMedia('hover: hover').matches;
 
+    const dividerBorder = `1px solid ${themeForColors.vars?.palette?.divider ?? themeForColors.palette.divider}`;
+
     const suwayomiTheme = createMuiTheme(
         deepmerge(appColorTheme, {
             defaultColorScheme: mode,
             direction,
+            shape: {
+                borderRadius: 10,
+                ...appTheme.muiTheme.shape,
+            },
             typography: {
                 fontSize: 13,
                 ...appTheme.muiTheme.typography,
             },
             components: {
+                MuiButton: {
+                    styleOverrides: {
+                        root: {
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            borderRadius: 8,
+                        },
+                    },
+                },
+                MuiTab: {
+                    styleOverrides: {
+                        root: {
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            minHeight: 44,
+                        },
+                    },
+                },
+                MuiChip: {
+                    styleOverrides: {
+                        root: {
+                            borderRadius: 8,
+                            fontWeight: 500,
+                        },
+                    },
+                },
+                MuiToggleButton: {
+                    styleOverrides: {
+                        root: {
+                            textTransform: 'none',
+                            fontWeight: 600,
+                            borderRadius: 8,
+                        },
+                    },
+                },
+                MuiCard: {
+                    styleOverrides: {
+                        root: {
+                            backgroundImage: 'none',
+                            border: dividerBorder,
+                            borderRadius: 12,
+                            boxShadow: 'none',
+                        },
+                    },
+                },
+                MuiPaper: {
+                    styleOverrides: {
+                        outlined: {
+                            borderRadius: 12,
+                        },
+                    },
+                },
+                MuiTooltip: {
+                    styleOverrides: {
+                        tooltip: {
+                            borderRadius: 8,
+                            fontSize: '0.75rem',
+                            fontWeight: 500,
+                        },
+                    },
+                },
+                MuiAppBar: {
+                    styleOverrides: {
+                        root: {
+                            backgroundImage: 'none',
+                            borderBottom: dividerBorder,
+                        },
+                    },
+                },
+                MuiDrawer: {
+                    styleOverrides: {
+                        paper: {
+                            backgroundImage: 'none',
+                            borderRight: dividerBorder,
+                        },
+                    },
+                },
+                MuiAccordion: {
+                    styleOverrides: {
+                        root: {
+                            backgroundImage: 'none',
+                            '&::before': {
+                                display: 'none',
+                            },
+                        },
+                    },
+                },
                 ...appTheme.muiTheme.components,
                 MuiUseMediaQuery: {
                     defaultProps: {
@@ -224,6 +317,9 @@ export const createTheme = (
                 MuiDialog: {
                     styleOverrides: {
                         paper: {
+                            borderRadius: 14,
+                            border: dividerBorder,
+                            backgroundImage: 'none',
                             [themeForColors.breakpoints.up(MediaQuery.TABLET_WIDTH)]: {
                                 maxHeight: '70dvh',
                             },

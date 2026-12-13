@@ -16,6 +16,46 @@ export type TBaseTheme = {
 };
 
 export const themes = {
+    betterSuwayomi: {
+        isCustom: false,
+        getName: () => t`BetterSuwayomi`,
+        muiTheme: {
+            colorSchemes: {
+                light: {
+                    palette: {
+                        primary: {
+                            main: '#E8650C',
+                            light: '#FF8533',
+                            dark: '#B84B00',
+                        },
+                        secondary: {
+                            main: '#3E566E',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#F6F7FA',
+                        },
+                    },
+                },
+                dark: {
+                    palette: {
+                        primary: {
+                            main: '#FF7A1A',
+                            light: '#FF9A4D',
+                            dark: '#D95E00',
+                        },
+                        secondary: {
+                            main: '#FFB347',
+                        },
+                        background: {
+                            paper: '#171A21',
+                            default: '#101216',
+                        },
+                    },
+                },
+            },
+        },
+    },
     default: {
         isCustom: false,
         getName: () => t`Default`,

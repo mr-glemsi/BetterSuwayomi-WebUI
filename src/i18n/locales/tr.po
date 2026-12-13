@@ -2893,6 +2893,11 @@ msgstr "Okunmuş olarak işaretle"
 msgid "Mark as unread"
 msgstr "Okunmamış olarak işaretle"
 
+#: src/features/tracker/screens/TrackingSettings.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Mark chapters as read from tracker"
+msgstr "Takip servisi ilerlemesine göre bölümleri okundu işaretle"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Mark chapters as read on download"
 msgstr "İndirilen bölümleri okundu olarak işaretle"
@@ -5071,6 +5076,10 @@ msgstr "Haftalık"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "When enabled, download and streaming links are provided directly in the chapter list. KoSync strategies are applied, but PROMPT conflicts are ignored (treating local progress as priority)"
 msgstr "Etkinleştirildiğinde, indirme ve akış bağlantıları doğrudan bölüm listesinde sunulur. KoSync stratejileri uygulanır ancak SOR çakışmaları yoksayılır (yerel ilerleme öncelikli kabul edilir)"
+
+#: src/features/tracker/screens/TrackingSettings.tsx
+msgid "When syncing or binding a tracker, mark unread chapters up to the tracker progress as read without changing reading history"
+msgstr "Takip servisi eşitlendiğinde veya bağlandığında, okuma geçmişini değiştirmeden takip servisindeki bölüme kadar olan okunmamış bölümleri okundu olarak işaretler"
 
 #: src/features/settings/Settings.constants.ts
 msgid "When you enable this, you may need to refresh this tab for the login page to appear."

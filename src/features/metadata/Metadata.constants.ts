@@ -147,6 +147,9 @@ export const APP_METADATA: Record<
     updateProgressManualMarkRead: {
         convert: convertToBoolean,
     },
+    syncChaptersFromTracker: {
+        convert: convertToBoolean,
+    },
     webUIInformAvailableUpdate: {
         convert: convertToBoolean,
     },
@@ -502,6 +505,7 @@ export const GLOBAL_METADATA_KEYS: AppMetadataKeys[] = [
     // tracking
     'updateProgressAfterReading',
     'updateProgressManualMarkRead',
+    'syncChaptersFromTracker',
 
     // updates
     'webUIInformAvailableUpdate',

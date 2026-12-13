@@ -87,6 +87,7 @@ export const SERVER_SETTINGS_METADATA_DEFAULT: MetadataServerSettings = {
     // tracking
     updateProgressAfterReading: true,
     updateProgressManualMarkRead: false,
+    syncChaptersFromTracker: false,
 
     // updates
     webUIInformAvailableUpdate: true,

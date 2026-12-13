@@ -35,7 +35,7 @@ export const TrackingSettings = () => {
     useAppTitle(t`Tracking`);
 
     const {
-        settings: { updateProgressAfterReading, updateProgressManualMarkRead },
+        settings: { updateProgressAfterReading, updateProgressManualMarkRead, syncChaptersFromTracker },
         loading: areMetadataServerSettingsLoading,
         request: { error: metadataServerSettingsError, refetch: refetchServerMetadataSettings },
     } = useMetadataServerSettings();
@@ -100,6 +100,17 @@ export const TrackingSettings = () => {
                         edge="end"
                         checked={updateProgressManualMarkRead}
                         onChange={(e) => updateTrackingSettings('updateProgressManualMarkRead', e.target.checked)}
+                    />
+                </ListItem>
+                <ListItem>
+                    <ListItemText
+                        primary={t`Mark chapters as read from tracker`}
+                        secondary={t`When syncing or binding a tracker, mark unread chapters up to the tracker progress as read without changing reading history`}
+                    />
+                    <Switch
+                        edge="end"
+                        checked={syncChaptersFromTracker}
+                        onChange={(e) => updateTrackingSettings('syncChaptersFromTracker', e.target.checked)}
                     />
                 </ListItem>
             </List>

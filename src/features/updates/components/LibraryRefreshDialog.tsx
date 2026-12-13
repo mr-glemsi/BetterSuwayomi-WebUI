@@ -12,6 +12,7 @@ import { useLingui } from '@lingui/react/macro';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
@@ -22,6 +23,10 @@ import DialogActions from '@mui/material/DialogActions';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
+import {
+    createUpdateMetadataServerSettings,
+    useMetadataServerSettings,
+} from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { TrackerRefreshState } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { GetTrackersSettingsQuery } from '@/lib/graphql/generated/graphql.ts';
 import { GET_TRACKERS_SETTINGS } from '@/lib/graphql/tracker/TrackerQuery.ts';
@@ -38,6 +43,13 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
     const jobs = library?.libraryUpdateStatus.jobsInfo;
     const { data: userSettingsData } = requestManager.useGetUserSettings({ skip: !open });
     const [mutateUserSettings] = requestManager.useUpdateUserSettings();
+    const {
+        settings: { syncChaptersFromTracker },
+        loading: metadataLoading,
+    } = useMetadataServerSettings();
+    const updateTrackingSettings = createUpdateMetadataServerSettings<'syncChaptersFromTracker'>((e) =>
+        Notifications.error(t`Failed to save changes`, getErrorMessage(e)),
+    );
     const { data: trackersData } = requestManager.useGetTrackerList<GetTrackersSettingsQuery>(GET_TRACKERS_SETTINGS, {
         skip: !open,
     });
@@ -154,10 +166,19 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                     flexDirection: 'row',
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
+                                    flexWrap: 'wrap',
                                     gap: 1,
                                 }}
                             >
-                                <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                                <Stack
+                                    sx={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        flexWrap: 'wrap',
+                                        minWidth: 0,
+                                        gap: 1,
+                                    }}
+                                >
                                     <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                                         {t`Library`}
                                     </Typography>
@@ -166,6 +187,7 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                         color={jobs?.isRunning ? 'primary' : 'default'}
                                         variant={jobs?.isRunning ? 'filled' : 'outlined'}
                                         label={jobs?.isRunning ? t`Updating` : t`Ready`}
+                                        sx={{ maxWidth: '100%' }}
                                     />
                                 </Stack>
                                 <Button
@@ -174,6 +196,7 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                     color={jobs?.isRunning ? 'error' : 'primary'}
                                     disabled={busy || !jobs}
                                     onClick={() => run('library')}
+                                    sx={{ flexShrink: 0 }}
                                 >
                                     {jobs?.isRunning ? t`Stop` : t`Update library`}
                                 </Button>
@@ -185,7 +208,11 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                         value={(100 * finishedJobs) / jobs.totalJobs}
                                         aria-label={t`Library`}
                                     />
-                                    <Typography variant="caption" color="text.secondary">
+                                    <Typography
+                                        variant="caption"
+                                        color="text.secondary"
+                                        sx={{ fontVariantNumeric: 'tabular-nums' }}
+                                    >
                                         {t`${finishedJobs} / ${totalJobs} entries`}
                                         {skippedMangasCount > 0
                                             ? ` · ${t`${skippedMangasCount} completed skipped`}`
@@ -197,25 +224,20 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                     {t`Checks library entries for new chapters and metadata changes.`}
                                 </Typography>
                             )}
-                            <Stack
-                                sx={{
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    gap: 1,
-                                    pt: 0.25,
-                                }}
-                            >
-                                <Typography variant="body2" color="text.secondary">
-                                    {t`Refresh covers & metadata`}
-                                </Typography>
-                                <Switch
-                                    size="small"
-                                    checked={updateMangas}
-                                    disabled={!userSettingsData || !!jobs?.isRunning}
-                                    onChange={(e) => void handleToggleMetadata(e.target.checked)}
-                                />
-                            </Stack>
+                            <FormControlLabel
+                                labelPlacement="start"
+                                sx={{ m: 0, pt: 0.25, width: '100%', justifyContent: 'space-between', gap: 1 }}
+                                slotProps={{ typography: { variant: 'body2', color: 'text.secondary' } }}
+                                label={t`Refresh covers & metadata`}
+                                control={
+                                    <Switch
+                                        size="small"
+                                        checked={updateMangas}
+                                        disabled={!userSettingsData || !!jobs?.isRunning}
+                                        onChange={(e) => void handleToggleMetadata(e.target.checked)}
+                                    />
+                                }
+                            />
                         </Stack>
                     </Paper>
 
@@ -226,10 +248,19 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                     flexDirection: 'row',
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
+                                    flexWrap: 'wrap',
                                     gap: 1,
                                 }}
                             >
-                                <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                                <Stack
+                                    sx={{
+                                        flexDirection: 'row',
+                                        alignItems: 'center',
+                                        flexWrap: 'wrap',
+                                        minWidth: 0,
+                                        gap: 1,
+                                    }}
+                                >
                                     <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
                                         {t`Trackers`}
                                     </Typography>
@@ -239,6 +270,7 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                             color={running ? 'primary' : 'default'}
                                             variant={running ? 'filled' : 'outlined'}
                                             label={states[status.state]}
+                                            sx={{ maxWidth: '100%' }}
                                         />
                                     )}
                                 </Stack>
@@ -248,6 +280,7 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                     color={running ? 'error' : 'primary'}
                                     disabled={busy || !status || !!error || noLoggedInTrackers}
                                     onClick={() => run('trackers')}
+                                    sx={{ flexShrink: 0 }}
                                 >
                                     {running ? t`Stop` : t`Refresh`}
                                 </Button>
@@ -255,6 +288,22 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                             <Typography variant="body2" color="text.secondary">
                                 {t`Fetch tracker records without sending reading progress or changing chapter history.`}
                             </Typography>
+                            <FormControlLabel
+                                labelPlacement="start"
+                                sx={{ m: 0, pt: 0.25, width: '100%', justifyContent: 'space-between', gap: 1 }}
+                                slotProps={{ typography: { variant: 'body2', color: 'text.secondary' } }}
+                                label={t`Mark chapters as read from tracker`}
+                                control={
+                                    <Switch
+                                        size="small"
+                                        checked={syncChaptersFromTracker}
+                                        disabled={metadataLoading || running}
+                                        onChange={(e) =>
+                                            void updateTrackingSettings('syncChaptersFromTracker', e.target.checked)
+                                        }
+                                    />
+                                }
+                            />
                             {loggedInTrackers.length > 0 && (
                                 <Typography variant="caption" color="text.secondary">
                                     {t`Signed in: ${activeTrackersText}`}
@@ -302,7 +351,9 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                 status && (
                                     <Stack sx={{ gap: 0.75 }} role="status">
                                         {total > 0 && (
-                                            <Typography variant="body2">{t`${done} / ${total} records`}</Typography>
+                                            <Typography variant="body2" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+                                                {t`${done} / ${total} records`}
+                                            </Typography>
                                         )}
                                         {(running || total > 0) && (
                                             <LinearProgress
@@ -312,7 +363,11 @@ export function LibraryRefreshDialog({ open, onClose }: { open: boolean; onClose
                                             />
                                         )}
                                         {total > 0 && (
-                                            <Typography variant="caption" color="text.secondary">
+                                            <Typography
+                                                variant="caption"
+                                                color="text.secondary"
+                                                sx={{ fontVariantNumeric: 'tabular-nums' }}
+                                            >
                                                 {t`Updated ${updatedCount} · Skipped ${skippedCount} · Failed ${failedCount}`}
                                             </Typography>
                                         )}

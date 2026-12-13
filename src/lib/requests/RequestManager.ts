@@ -3815,7 +3815,9 @@ export class RequestManager {
     }
 
     public refreshTrackedMangas() {
-        return this.graphQLClient.client.refetchQueries({ include: [GET_MANGAS_LIBRARY, GET_MANGA_TRACK_RECORDS] });
+        return this.graphQLClient.client.refetchQueries({
+            include: [GET_MANGAS_LIBRARY, GET_MANGA_TRACK_RECORDS, GET_CHAPTERS_MANGA],
+        });
     }
 
     public useGetGlobalUpdateSummary(
@@ -4123,7 +4125,15 @@ export class RequestManager {
     public useBindTracker(
         options?: MutationHookOptions<TrackerBindMutation, TrackerBindMutationVariables>,
     ): AbortableApolloUseMutationResponse<TrackerBindMutation, TrackerBindMutationVariables> {
-        return this.doRequest(GQLMethod.USE_MUTATION, TRACKER_BIND, undefined, options);
+        return this.doRequest<TrackerBindMutation, TrackerBindMutationVariables>(
+            GQLMethod.USE_MUTATION,
+            TRACKER_BIND,
+            undefined,
+            {
+                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGAS_LIBRARY],
+                ...options,
+            } as MutationHookOptions<TrackerBindMutation, TrackerBindMutationVariables>,
+        );
     }
 
     public bindTracker(
@@ -4133,11 +4143,14 @@ export class RequestManager {
         asPrivate: boolean,
         options?: MutationOptions<TrackerBindMutation, TrackerBindMutationVariables>,
     ): AbortableApolloMutationResponse<TrackerBindMutation> {
-        return this.doRequest(
+        return this.doRequest<TrackerBindMutation, TrackerBindMutationVariables>(
             GQLMethod.MUTATION,
             TRACKER_BIND,
             { input: { mangaId, remoteId, trackerId, private: asPrivate } },
-            options,
+            { refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGAS_LIBRARY], ...options } as MutationOptions<
+                TrackerBindMutation,
+                TrackerBindMutationVariables
+            >,
         );
     }
 
@@ -4186,7 +4199,7 @@ export class RequestManager {
             GQLMethod.MUTATION,
             TRACKER_FETCH_BIND,
             { recordId },
-            options,
+            { refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGAS_LIBRARY], ...options },
         );
     }
 

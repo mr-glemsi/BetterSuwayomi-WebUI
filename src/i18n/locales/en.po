@@ -2890,6 +2890,11 @@ msgstr "Mark as read"
 msgid "Mark as unread"
 msgstr "Mark as unread"
 
+#: src/features/tracker/screens/TrackingSettings.tsx
+#: src/features/updates/components/LibraryRefreshDialog.tsx
+msgid "Mark chapters as read from tracker"
+msgstr "Mark chapters as read from tracker"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Mark chapters as read on download"
 msgstr "Mark chapters as read on download"
@@ -5064,6 +5069,10 @@ msgstr "Weekly"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "When enabled, download and streaming links are provided directly in the chapter list. KoSync strategies are applied, but PROMPT conflicts are ignored (treating local progress as priority)"
 msgstr "When enabled, download and streaming links are provided directly in the chapter list. KoSync strategies are applied, but PROMPT conflicts are ignored (treating local progress as priority)"
+
+#: src/features/tracker/screens/TrackingSettings.tsx
+msgid "When syncing or binding a tracker, mark unread chapters up to the tracker progress as read without changing reading history"
+msgstr "When syncing or binding a tracker, mark unread chapters up to the tracker progress as read without changing reading history"
 
 #: src/features/settings/Settings.constants.ts
 msgid "When you enable this, you may need to refresh this tab for the login page to appear."

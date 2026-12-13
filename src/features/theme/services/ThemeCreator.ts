@@ -19,7 +19,6 @@ import { applyStyles } from '@/base/utils/ApplyStyles.ts';
 import type { TAppThemeContext } from '@/features/theme/AppTheme.types.ts';
 import { ThemeMode } from '@/features/theme/AppTheme.types.ts';
 import { ThemeFontLoader } from '@/features/theme/services/ThemeFontLoader.ts';
-import { coerceIn } from '@/lib/HelperFunctions.ts';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 
 const SCROLLBAR_SIZE = 14;
@@ -35,8 +34,7 @@ const isNeutralColor = (color: HslColor | HslaColor): boolean => {
 const createBackgroundColors = (color: string, lightnessPaper: number, lightnessDefault: number): TypeBackground => {
     const colorHsl = parseToHsl(color);
 
-    const saturationBoost = isNeutralColor(colorHsl) ? 0 : 0.15;
-    const saturation = coerceIn(colorHsl.saturation + saturationBoost, 0, 1);
+    const saturation = isNeutralColor(colorHsl) ? 0 : Math.min(colorHsl.saturation, 0.18);
 
     return {
         paper: hsl(colorHsl.hue, saturation, lightnessPaper),
@@ -62,7 +60,7 @@ const getBackgroundColor = (
             return appTheme.colorSchemes.light.palette.background;
         }
 
-        return createBackgroundColors(theme.colorSchemes.light.palette.primary.dark, 0.87, 0.93);
+        return createBackgroundColors(theme.colorSchemes.light.palette.primary.dark, 0.99, 0.95);
     }
 
     if (type === 'dark' && !!theme.colorSchemes.dark) {
@@ -70,7 +68,7 @@ const getBackgroundColor = (
             return appTheme.colorSchemes.dark.palette.background;
         }
 
-        return createBackgroundColors(theme.colorSchemes.dark.palette.primary.dark, 0.06, 0.03);
+        return createBackgroundColors(theme.colorSchemes.dark.palette.primary.dark, 0.11, 0.07);
     }
 
     return undefined;
@@ -147,6 +145,7 @@ export const createAppColorTheme = (
             light: themePrimaryColorForBackground.colorSchemes?.light
                 ? {
                       palette: {
+                          contrastThreshold: 4.5,
                           background: getBackgroundColor(
                               'light',
                               appThemeWithDominantPrimaryColor,
@@ -158,6 +157,7 @@ export const createAppColorTheme = (
             dark: themePrimaryColorForBackground.colorSchemes?.dark
                 ? {
                       palette: {
+                          contrastThreshold: 4.5,
                           background: getBackgroundColor(
                               'dark',
                               appThemeWithDominantPrimaryColor,
@@ -295,6 +295,13 @@ export const createTheme = (
                         paper: {
                             backgroundImage: 'none',
                             borderRight: dividerBorder,
+                        },
+                    },
+                },
+                MuiListItemButton: {
+                    styleOverrides: {
+                        root: {
+                            borderRadius: 8,
                         },
                     },
                 },

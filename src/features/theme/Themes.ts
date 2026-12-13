@@ -24,32 +24,36 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#E8650C',
-                            light: '#FF8533',
-                            dark: '#B84B00',
+                            main: '#BA4906',
+                            light: '#DC651D',
+                            dark: '#8F3602',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#3E566E',
+                            main: '#2E5B88',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
                             paper: '#FFFFFF',
-                            default: '#F6F7FA',
+                            default: '#F4F5F8',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#FF7A1A',
-                            light: '#FF9A4D',
-                            dark: '#D95E00',
+                            main: '#F08A3C',
+                            light: '#F7A866',
+                            dark: '#C25512',
+                            contrastText: '#16110D',
                         },
                         secondary: {
-                            main: '#FFB347',
+                            main: '#6EA8E5',
+                            contrastText: '#0D1520',
                         },
                         background: {
                             paper: '#171A21',
-                            default: '#101216',
+                            default: '#0F1115',
                         },
                     },
                 },
@@ -64,20 +68,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#5b74ef',
+                            main: '#4159D0',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#efd65b',
+                            main: '#8C6A00',
+                            contrastText: '#FFFFFF',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#F4F5FA',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#5b74ef',
+                            main: '#7C93FF',
+                            contrastText: '#0D1226',
                         },
                         secondary: {
-                            main: '#efd65b',
+                            main: '#E5C75B',
+                            contrastText: '#1C1705',
+                        },
+                        background: {
+                            paper: '#171A24',
+                            default: '#0F1118',
                         },
                     },
                 },
@@ -92,28 +108,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#6D41C8',
+                            main: '#653CC0',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#9bc841',
+                            main: '#4E7A16',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
-                            paper: '#E4D5F8',
-                            default: '#EDE2FF',
+                            paper: '#FFFFFF',
+                            default: '#F5F2FA',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#a076fd',
+                            main: '#B18CFE',
+                            contrastText: '#150E26',
                         },
                         secondary: {
-                            main: '#d2fd76',
+                            main: '#AEDD67',
+                            contrastText: '#141E08',
                         },
                         background: {
-                            paper: '#1d193b',
-                            default: '#111129',
+                            paper: '#1A1829',
+                            default: '#11101B',
                         },
                     },
                 },
@@ -128,20 +148,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#897869',
+                            main: '#6F5B4B',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#697a89',
+                            main: '#4B5E6F',
+                            contrastText: '#FFFFFF',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#F6F4F1',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#897869',
+                            main: '#C4AF9C',
+                            contrastText: '#191511',
                         },
                         secondary: {
-                            main: '#697a89',
+                            main: '#9CB4C9',
+                            contrastText: '#10161C',
+                        },
+                        background: {
+                            paper: '#1C1916',
+                            default: '#13110F',
                         },
                     },
                 },
@@ -156,24 +188,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#C07F7A',
+                            main: '#9E4D49',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#7ABBC0',
+                            main: '#2F6F75',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
-                            paper: '#EAE1E0',
-                            default: '#F3EFEE',
+                            paper: '#FFFFFF',
+                            default: '#F8F4F4',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#E9A7A1',
+                            main: '#E5A29C',
+                            contrastText: '#1E1110',
                         },
                         secondary: {
-                            main: '#A1E3E9',
+                            main: '#8ED0D6',
+                            contrastText: '#0E1B1C',
+                        },
+                        background: {
+                            paper: '#1E1818',
+                            default: '#141010',
                         },
                     },
                 },
@@ -188,20 +228,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#53a584',
+                            main: '#26785A',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#a55374',
+                            main: '#943B5E',
+                            contrastText: '#FFFFFF',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#F2F7F5',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#53a584',
+                            main: '#66C29E',
+                            contrastText: '#0B1D16',
                         },
                         secondary: {
-                            main: '#a55374',
+                            main: '#DF8AAC',
+                            contrastText: '#1F0E15',
+                        },
+                        background: {
+                            paper: '#151E1B',
+                            default: '#0E1412',
                         },
                     },
                 },
@@ -216,24 +268,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#974258',
+                            main: '#943B54',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#429780',
+                            main: '#267560',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
-                            paper: '#e5d6da',
-                            default: '#f7f3f4',
+                            paper: '#FFFFFF',
+                            default: '#F8F3F5',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#c55a77',
+                            main: '#E2829D',
+                            contrastText: '#1F0E13',
                         },
                         secondary: {
-                            main: '#5ac5a8',
+                            main: '#6CCBB1',
+                            contrastText: '#0B1D18',
+                        },
+                        background: {
+                            paper: '#1E171B',
+                            default: '#151013',
                         },
                     },
                 },
@@ -248,20 +308,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#DC143C',
+                            main: '#B81D3A',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#14DCB4',
+                            main: '#0F766E',
+                            contrastText: '#FFFFFF',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#F9F4F5',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#DC143C',
+                            main: '#F06A82',
+                            contrastText: '#210A0E',
                         },
                         secondary: {
-                            main: '#14DCB4',
+                            main: '#5AD1BE',
+                            contrastText: '#0A1D1A',
+                        },
+                        background: {
+                            paper: '#1E1619',
+                            default: '#140F11',
                         },
                     },
                 },
@@ -276,24 +348,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#00c56a',
+                            main: '#167B4C',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#c5005c',
+                            main: '#A6215E',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
-                            paper: '#d6eae0',
-                            default: '#e9f3ee',
+                            paper: '#FFFFFF',
+                            default: '#F1F7F4',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#5CE6A1',
+                            main: '#5AD99B',
+                            contrastText: '#091E14',
                         },
                         secondary: {
-                            main: '#E65CA1',
+                            main: '#ED7DB0',
+                            contrastText: '#210C16',
+                        },
+                        background: {
+                            paper: '#141E1A',
+                            default: '#0D1411',
                         },
                     },
                 },
@@ -308,24 +388,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#e74c00',
+                            main: '#BD4600',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#009ae7',
+                            main: '#1969A8',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
-                            paper: '#ede3d3',
-                            default: '#f5f0e8',
+                            paper: '#FFFFFF',
+                            default: '#F8F5F0',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#ffb546',
+                            main: '#F2A949',
+                            contrastText: '#1D1305',
                         },
                         secondary: {
-                            main: '#4690ff',
+                            main: '#6EADF5',
+                            contrastText: '#0C1724',
+                        },
+                        background: {
+                            paper: '#1E1A14',
+                            default: '#14110D',
                         },
                     },
                 },
@@ -340,20 +428,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#FF007F',
+                            main: '#B81C66',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#00FF80',
+                            main: '#137A4B',
+                            contrastText: '#FFFFFF',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#F9F3F6',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#FF007F',
+                            main: '#F272AE',
+                            contrastText: '#220A16',
                         },
                         secondary: {
-                            main: '#00FF80',
+                            main: '#5BD69B',
+                            contrastText: '#091E14',
+                        },
+                        background: {
+                            paper: '#1F161C',
+                            default: '#150F13',
                         },
                     },
                 },
@@ -368,20 +468,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#A020F0',
+                            main: '#7D28C4',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#70F020',
+                            main: '#487A14',
+                            contrastText: '#FFFFFF',
+                        },
+                        background: {
+                            paper: '#FFFFFF',
+                            default: '#F6F3FA',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#A020F0',
+                            main: '#C584FA',
+                            contrastText: '#180B24',
                         },
                         secondary: {
-                            main: '#70F020',
+                            main: '#9FD959',
+                            contrastText: '#121E07',
+                        },
+                        background: {
+                            paper: '#1C1624',
+                            default: '#130F18',
                         },
                     },
                 },
@@ -396,24 +508,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#4f9513',
+                            main: '#3E7312',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#581395',
+                            main: '#6D2FA8',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
-                            paper: '#dde6d0',
-                            default: '#edf1e6',
+                            paper: '#FFFFFF',
+                            default: '#F4F7F1',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#8ace31',
+                            main: '#92CC4B',
+                            contrastText: '#131D08',
                         },
                         secondary: {
-                            main: '#7531CE',
+                            main: '#B785E8',
+                            contrastText: '#170D21',
+                        },
+                        background: {
+                            paper: '#181E15',
+                            default: '#10140E',
                         },
                     },
                 },
@@ -428,24 +548,32 @@ export const themes = {
                 light: {
                     palette: {
                         primary: {
-                            main: '#000',
+                            main: '#181A1F',
+                            contrastText: '#FFFFFF',
                         },
                         secondary: {
-                            main: '#fff',
+                            main: '#525A66',
+                            contrastText: '#FFFFFF',
                         },
                         background: {
-                            paper: '#efefef',
-                            default: '#fff',
+                            paper: '#FFFFFF',
+                            default: '#F4F5F7',
                         },
                     },
                 },
                 dark: {
                     palette: {
                         primary: {
-                            main: '#fff',
+                            main: '#E8ECF2',
+                            contrastText: '#111318',
                         },
                         secondary: {
-                            main: '#000',
+                            main: '#9AA4B2',
+                            contrastText: '#111318',
+                        },
+                        background: {
+                            paper: '#161920',
+                            default: '#0E1014',
                         },
                     },
                 },

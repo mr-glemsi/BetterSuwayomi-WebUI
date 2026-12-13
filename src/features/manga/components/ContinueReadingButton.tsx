@@ -55,7 +55,23 @@ export const ContinueReadingButton = ({
                 {...MUIUtil.preventRippleProp()}
                 variant="contained"
                 size="small"
-                sx={{ minWidth: 'unset', py: 0.5, px: 0.75 }}
+                sx={{
+                    minWidth: 32,
+                    width: 32,
+                    height: 32,
+                    p: 0,
+                    borderRadius: '8px',
+                    bgcolor: 'rgba(15, 18, 24, 0.86)',
+                    color: '#F8FAFC',
+                    border: '1px solid rgba(255, 255, 255, 0.18)',
+                    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.45)',
+                    '&:hover': {
+                        bgcolor: 'primary.main',
+                        color: 'primary.contrastText',
+                        borderColor: 'primary.main',
+                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.5)',
+                    },
+                }}
                 component={Link}
                 to={`${mangaLinkTo}/chapter/${sourceOrder}`}
                 state={Chapters.getReaderOpenChapterLocationState(chapter)}
@@ -65,7 +81,7 @@ export const ContinueReadingButton = ({
                     void ReaderService.openReader(chapter);
                 }}
             >
-                <PlayArrowIcon />
+                <PlayArrowIcon fontSize="small" />
             </Button>
         </ContinueReadingTooltip>
     );

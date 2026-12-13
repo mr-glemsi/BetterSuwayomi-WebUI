@@ -100,6 +100,10 @@ export const MangaGridCard = memo(
                                 opacity: 1,
                                 pointerEvents: 'all',
                             },
+                            '&:focus-within .source-picker-button': {
+                                opacity: 1,
+                                pointerEvents: 'all',
+                            },
                         },
                     }}
                 >
@@ -166,6 +170,9 @@ export const MangaGridCard = memo(
                                                 height: 22,
                                                 fontWeight: 700,
                                                 cursor: 'pointer',
+                                                fontVariantNumeric: 'tabular-nums',
+                                                maxWidth: '100%',
+                                                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.45)',
                                             }}
                                         />
                                     )}
@@ -189,6 +196,10 @@ export const MangaGridCard = memo(
                                                     p: 0.5,
                                                     '&:hover': {
                                                         bgcolor: 'rgba(18, 21, 26, 0.92)',
+                                                    },
+                                                    '&:focus-visible': {
+                                                        opacity: 1,
+                                                        pointerEvents: 'all',
                                                     },
                                                 }}
                                             >

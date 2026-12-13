@@ -15,17 +15,29 @@ import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { useMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
 
-const BadgeContainer = styled('div')(({ theme }) => ({
-    display: 'flex',
+const BadgeContainer = styled('div')({
+    display: 'inline-flex',
+    alignItems: 'center',
     height: 'fit-content',
-    borderRadius: theme.vars.shape.borderRadius,
+    borderRadius: '7px',
     overflow: 'hidden',
-}));
+    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.45)',
+    border: '1px solid rgba(255, 255, 255, 0.18)',
+    '&:empty': {
+        display: 'none',
+    },
+});
 
-const Badge = styled(Typography)(({ theme }) => ({
-    color: theme.vars.palette.primary.contrastText,
-    paddingInline: theme.spacing(0.3),
-}));
+const Badge = styled(Typography)({
+    fontSize: '0.75rem',
+    fontWeight: 700,
+    lineHeight: 1.25,
+    letterSpacing: '0.01em',
+    fontVariantNumeric: 'tabular-nums',
+    padding: '3px 7px',
+    minWidth: '24px',
+    textAlign: 'center',
+});
 
 export const MangaBadges = ({
     inLibraryIndicator,
@@ -73,25 +85,18 @@ export const MangaBadges = ({
                 </Button>
             )}
             {inLibraryIndicator && isInLibrary && (
-                <Typography
+                <Badge
                     className="source-manga-library-state-indicator"
-                    sx={{ backgroundColor: 'primary.dark', color: 'primary.contrastText', p: 0.3 }}
+                    sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText', px: 1 }}
                 >
                     {t`In Library`}
-                </Typography>
+                </Badge>
             )}
             {((showUnreadBadge && mode === 'default') || mode === 'duplicate') && (unread ?? 0) > 0 && (
-                <Badge sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }}>{unread}</Badge>
+                <Badge sx={{ backgroundColor: 'rgba(15, 18, 24, 0.88)', color: '#F8FAFC' }}>{unread}</Badge>
             )}
             {((showDownloadBadge && mode === 'default') || mode === 'duplicate') && (downloadCount ?? 0) > 0 && (
-                <Badge
-                    sx={{
-                        backgroundColor: 'secondary.main',
-                        color: 'secondary.contrastText',
-                    }}
-                >
-                    {downloadCount}
-                </Badge>
+                <Badge sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }}>{downloadCount}</Badge>
             )}
         </BadgeContainer>
     );

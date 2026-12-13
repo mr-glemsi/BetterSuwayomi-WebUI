@@ -57,8 +57,11 @@ export const MangaCard = memo((props: MangaCardProps) => {
         handleSelection,
         mode = 'default',
         onMigrateSelect,
+        getSourceCount,
+        onOpenSourcePicker,
     } = props;
     const { id, firstUnreadChapter, downloadCount, unreadCount } = manga;
+    const sourceCount = getSourceCount?.(id) ?? 1;
 
     const { mangaId: mangaIdAsString } = useParams<{ mangaId: string }>();
     const migrationSourceMangaId = Number(mangaIdAsString);
@@ -80,14 +83,24 @@ export const MangaCard = memo((props: MangaCardProps) => {
             const isMigrateSelectMode = isMigrationSelectSingleMode || isMigrationSelectBulkMode;
             const isSelectionMode = selected !== null;
             const isLongPress = !!openMenu;
+            const isMultiSourceClick =
+                isSourceMode && !isLongPress && !isSelectionMode && sourceCount > 1 && !!onOpenSourcePicker;
 
             const shouldHandleClick =
-                isMigrateSelectMode || isSelectionMode || ((isDefaultMode || isSourceMode) && isLongPress);
+                isMigrateSelectMode ||
+                isSelectionMode ||
+                isMultiSourceClick ||
+                ((isDefaultMode || isSourceMode) && isLongPress);
             if (!shouldHandleClick) {
                 return;
             }
 
             event.preventDefault();
+
+            if (isMultiSourceClick) {
+                onOpenSourcePicker(id);
+                return;
+            }
 
             if (isSourceMode) {
                 updateLibraryState();
@@ -162,7 +175,17 @@ export const MangaCard = memo((props: MangaCardProps) => {
                 migrate();
             }
         },
-        [mode, selected, updateLibraryState, handleSelection, migrationSourceMangaId],
+        [
+            mode,
+            selected,
+            sourceCount,
+            onOpenSourcePicker,
+            updateLibraryState,
+            handleSelection,
+            migrationSourceMangaId,
+            id,
+            manga,
+        ],
     );
 
     const longPressBind = usePress({
@@ -193,6 +216,8 @@ export const MangaCard = memo((props: MangaCardProps) => {
                         mangaLinkTo={mangaLinkTo}
                         isInLibrary={isInLibrary}
                         inLibraryIndicator={inLibraryIndicator}
+                        getSourceCount={getSourceCount}
+                        onOpenSourcePicker={onOpenSourcePicker}
                         continueReadingButton={
                             <ContinueReadingButton
                                 showContinueReadingButton={showContinueReadingButton && mode === 'default'}

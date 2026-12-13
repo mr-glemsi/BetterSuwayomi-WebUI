@@ -10,10 +10,13 @@ import Link from '@mui/material/Link';
 import { Link as RouterLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
-import CardActionArea from '@mui/material/CardActionArea';
+import Chip from '@mui/material/Chip';
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
+import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import { styled } from '@mui/material/styles';
 import { memo, useRef } from 'react';
+import { useLingui } from '@lingui/react/macro';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
 import { SpinnerImage } from '@/base/components/SpinnerImage.tsx';
 import { MangaOptionButton } from '@/features/manga/components/MangaOptionButton.tsx';
@@ -55,10 +58,15 @@ export const MangaGridCard = memo(
         continueReadingButton,
         mangaBadges,
         mode,
+        getSourceCount,
+        onOpenSourcePicker,
     }: SpecificMangaCardProps) => {
+        const { t } = useLingui();
+        const isTouchDevice = MediaQuery.useIsTouchDevice();
         const optionButtonRef = useRef<HTMLButtonElement>(null);
 
         const { id, title } = manga;
+        const sourceCount = getSourceCount?.(id) ?? 1;
 
         return (
             <Link
@@ -88,6 +96,10 @@ export const MangaGridCard = memo(
                             '&:hover .source-manga-library-state-indicator': {
                                 display: mode === 'source' ? 'none' : 'flex',
                             },
+                            '&:hover .source-picker-button': {
+                                opacity: 1,
+                                pointerEvents: 'all',
+                            },
                         },
                     }}
                 >
@@ -98,10 +110,11 @@ export const MangaGridCard = memo(
                             display: 'flex',
                         }}
                     >
-                        <CardActionArea
+                        <Box
                             sx={{
                                 position: 'relative',
                                 height: '100%',
+                                width: '100%',
                             }}
                         >
                             <SpinnerImage
@@ -138,13 +151,59 @@ export const MangaGridCard = memo(
                                 }}
                             >
                                 {mangaBadges}
-                                <MangaOptionButton
-                                    ref={optionButtonRef}
-                                    popupState={popupState}
-                                    id={id}
-                                    selected={selected}
-                                    handleSelection={handleSelection}
-                                />
+                                <Stack direction="row" sx={{ alignItems: 'center', gap: 0.5 }}>
+                                    {onOpenSourcePicker && sourceCount > 1 && (
+                                        <Chip
+                                            size="small"
+                                            color="primary"
+                                            label={t`${sourceCount} sources`}
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                e.stopPropagation();
+                                                onOpenSourcePicker(id);
+                                            }}
+                                            sx={{
+                                                height: 22,
+                                                fontWeight: 700,
+                                                cursor: 'pointer',
+                                            }}
+                                        />
+                                    )}
+                                    {onOpenSourcePicker && sourceCount <= 1 && mode === 'source' && (
+                                        <CustomTooltip title={t`Find in other sources`}>
+                                            <IconButton
+                                                className="source-picker-button"
+                                                size="small"
+                                                aria-label={t`Find in other sources`}
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    onOpenSourcePicker(id);
+                                                }}
+                                                sx={{
+                                                    opacity: isTouchDevice ? 1 : 0,
+                                                    pointerEvents: isTouchDevice ? 'all' : 'none',
+                                                    transition: 'opacity 150ms',
+                                                    bgcolor: 'rgba(18, 21, 26, 0.78)',
+                                                    color: 'common.white',
+                                                    p: 0.5,
+                                                    '&:hover': {
+                                                        bgcolor: 'rgba(18, 21, 26, 0.92)',
+                                                    },
+                                                }}
+                                            >
+                                                <TravelExploreIcon sx={{ fontSize: 16 }} />
+                                            </IconButton>
+                                        </CustomTooltip>
+                                    )}
+                                    <MangaOptionButton
+                                        ref={optionButtonRef}
+                                        popupState={popupState}
+                                        id={id}
+                                        selected={selected}
+                                        handleSelection={handleSelection}
+                                    />
+                                </Stack>
                             </Stack>
                             <>
                                 {gridLayout !== GridLayout.Comfortable && (
@@ -181,7 +240,7 @@ export const MangaGridCard = memo(
                                     {continueReadingButton}
                                 </Stack>
                             </>
-                        </CardActionArea>
+                        </Box>
                     </Card>
                     {gridLayout === GridLayout.Comfortable && (
                         <Stack sx={{ pb: 1 }}>

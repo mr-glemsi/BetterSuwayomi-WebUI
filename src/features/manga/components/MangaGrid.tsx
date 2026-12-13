@@ -68,6 +68,8 @@ const createMangaCard = (
     handleSelection?: DefaultGridProps['handleSelection'],
     mode?: MangaCardProps['mode'],
     onMigrateSelect?: DefaultGridProps['onMigrateSelect'],
+    getSourceCount?: DefaultGridProps['getSourceCount'],
+    onOpenSourcePicker?: DefaultGridProps['onOpenSourcePicker'],
 ) => (
     <MangaCard
         manga={manga}
@@ -77,6 +79,8 @@ const createMangaCard = (
         handleSelection={handleSelection}
         mode={mode}
         onMigrateSelect={onMigrateSelect}
+        getSourceCount={getSourceCount}
+        onOpenSourcePicker={onOpenSourcePicker}
     />
 );
 
@@ -103,6 +107,8 @@ const HorizontalGrid = ({
     mode,
     ref,
     onMigrateSelect,
+    getSourceCount,
+    onOpenSourcePicker,
 }: DefaultGridProps) => (
     <Grid
         ref={ref}
@@ -129,6 +135,8 @@ const HorizontalGrid = ({
                         handleSelection,
                         mode,
                         onMigrateSelect,
+                        getSourceCount,
+                        onOpenSourcePicker,
                     )}
                 </GridItemContainer>
             ))
@@ -152,6 +160,8 @@ const VerticalGrid = ({
     mode,
     ref,
     onMigrateSelect,
+    getSourceCount,
+    onOpenSourcePicker,
 }: DefaultGridProps & {
     hasNextPage: boolean;
     loadMore: () => void;
@@ -179,6 +189,8 @@ const VerticalGrid = ({
                         handleSelection,
                         mode,
                         onMigrateSelect,
+                        getSourceCount,
+                        onOpenSourcePicker,
                     )
                 }
             />
@@ -225,6 +237,8 @@ export const MangaGrid: React.FC<IMangaGridProps> = ({
     retry,
     gridWrapperProps,
     onMigrateSelect,
+    getSourceCount,
+    onOpenSourcePicker,
 }) => {
     const { t } = useLingui();
 
@@ -356,6 +370,8 @@ export const MangaGrid: React.FC<IMangaGridProps> = ({
                     handleSelection={handleSelection}
                     mode={mode}
                     onMigrateSelect={onMigrateSelect}
+                    getSourceCount={getSourceCount}
+                    onOpenSourcePicker={onOpenSourcePicker}
                 />
             ) : (
                 <VerticalGrid
@@ -372,6 +388,8 @@ export const MangaGrid: React.FC<IMangaGridProps> = ({
                     handleSelection={handleSelection}
                     mode={mode}
                     onMigrateSelect={onMigrateSelect}
+                    getSourceCount={getSourceCount}
+                    onOpenSourcePicker={onOpenSourcePicker}
                 />
             )}
         </Box>

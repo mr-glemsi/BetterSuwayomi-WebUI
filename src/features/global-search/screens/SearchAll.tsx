@@ -7,18 +7,30 @@
  */
 
 import Card from '@mui/material/Card';
+import Chip from '@mui/material/Chip';
+import { rankTitles, suggestTitles } from '@/features/global-search/SmartSearch.ts';
+import { GET_MANGAS_BASE } from '@/lib/graphql/manga/MangaQuery.ts';
+import type { GetMangasBaseQuery, GetMangasBaseQueryVariables } from '@/lib/graphql/generated/graphql.ts';
 import CardActionArea from '@mui/material/CardActionArea';
 import Typography from '@mui/material/Typography';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { StringParam, useQueryParam } from 'use-query-params';
 import Box from '@mui/material/Box';
+import LinearProgress from '@mui/material/LinearProgress';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import PushPinIcon from '@mui/icons-material/PushPin';
 import DoneAllIcon from '@mui/icons-material/DoneAll';
 import FilterListIcon from '@mui/icons-material/FilterList';
-import { useElementSize } from '@mantine/hooks';
+import ViewAgendaIcon from '@mui/icons-material/ViewAgenda';
+import ViewModuleIcon from '@mui/icons-material/ViewModule';
+import { SeriesSourcePickerDialog } from '@/features/browse/components/SeriesSourcePickerDialog.tsx';
+import { groupSeriesList, type SeriesGroup } from '@/features/browse/discover/SeriesGrouping.ts';
+import { useOffsetComponent } from '@/base/components/OffsetComponent.tsx';
 import IconButton from '@mui/material/IconButton';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { d } from 'koration';
@@ -65,7 +77,14 @@ import type { TMigratableSource } from '@/features/migration/Migration.types.ts'
 import { plural } from '@lingui/core/macro';
 import { Notifications } from '@/base/notification/Notifications.ts';
 
-type SourceLoadingState = { isLoading: boolean; hasResults: boolean; emptySearch: boolean; error: any };
+type SearchedManga = MangaCardProps['manga'];
+type SourceLoadingState = {
+    isLoading: boolean;
+    hasResults: boolean;
+    emptySearch: boolean;
+    error: any;
+    mangas: SearchedManga[];
+};
 type SourceToLoadingStateMap = Map<string, SourceLoadingState>;
 
 const compareSourceByName = (sourceA: SourceDisplayNameInfo, sourceB: SourceDisplayNameInfo): number =>
@@ -133,6 +152,9 @@ const SourceSearchPreview = React.memo(
         onMigrateSelect,
         mangaId,
         libraryMangaCount,
+        smartSearch,
+        headless = false,
+        onOpenSourcePicker,
     }: {
         source: SourceIdInfo & SourceDisplayNameInfo & SourceNameInfo & SourceLanguageInfo;
         onSearchRequestFinished: (source: SourceIdInfo, state: SourceLoadingState) => void;
@@ -140,6 +162,9 @@ const SourceSearchPreview = React.memo(
         emptyQuery: boolean;
         mangaId?: MangaIdInfo['id'];
         libraryMangaCount?: number;
+        smartSearch: boolean;
+        headless?: boolean;
+        onOpenSourcePicker?: (mangaId: number) => void;
     } & Pick<MangaCardProps, 'mode' | 'onMigrateSelect'> &
         Pick<MetadataBrowseSettings, 'shouldShowOnlySourcesWithResults'>) => {
         const { t } = useLingui();
@@ -164,7 +189,10 @@ const SourceSearchPreview = React.memo(
         currentAbortRequest.current = abortRequest;
 
         const tmpMangas = searchResult?.fetchSourceManga?.mangas ?? STABLE_EMPTY_ARRAY;
-        const mangas = tmpMangas.filter((manga) => manga.id !== mangaId);
+        const mangas = useMemo(() => {
+            const entries = tmpMangas.filter((manga) => manga.id !== mangaId);
+            return smartSearch && searchString ? rankTitles(entries, searchString) : entries;
+        }, [tmpMangas, mangaId, smartSearch, searchString]);
         const noMangasFound = !error && !isLoading && !mangas.length;
 
         useEffect(() => {
@@ -173,8 +201,9 @@ const SourceSearchPreview = React.memo(
                 hasResults: !noMangasFound,
                 emptySearch: !searchString,
                 error,
+                mangas: mangas as SearchedManga[],
             });
-        }, [isLoading, noMangasFound, searchString, error]);
+        }, [isLoading, noMangasFound, searchString, error, mangas]);
 
         useEffect(
             () => () => currentAbortRequest.current?.(new Error(`SourceSearchPreview(${id}, ${name}): search closed`)),
@@ -188,7 +217,7 @@ const SourceSearchPreview = React.memo(
             errorMessage = t`No manga found`;
         }
 
-        if ((!isLoading && !searchString) || emptyQuery) {
+        if (headless || (!isLoading && !searchString) || emptyQuery) {
             return null;
         }
 
@@ -243,8 +272,8 @@ const SourceSearchPreview = React.memo(
                     />
                 ) : (
                     <BaseMangaGrid
-                        // the key needs to include filters and query to force a re-render of the virtuoso grid to prevent https://github.com/petyosi/react-virtuoso/issues/1242
-                        key={searchString}
+                        // the key only needs searchString to reset horizontal preview when query changes
+                        key={searchString ?? ''}
                         gridWrapperProps={{ sx: { px: 0 } }}
                         mangas={mangas}
                         isLoading={isLoading}
@@ -256,6 +285,7 @@ const SourceSearchPreview = React.memo(
                         inLibraryIndicator
                         mode={mode}
                         onMigrateSelect={onMigrateSelect}
+                        onOpenSourcePicker={onOpenSourcePicker}
                     />
                 )}
             </Box>
@@ -271,7 +301,7 @@ export const SearchAll = ({
     const { t } = useLingui();
     const navigate = useNavigate();
     const { state } = useLocation<RouteStateSourcesSearchAll>();
-    const { ref: filterHeaderRef, height: filterHeaderHeight } = useElementSize();
+    const { topOffset } = useOffsetComponent();
 
     const { mangaId } = useParams<{ mangaId?: string }>() ?? STABLE_EMPTY_OBJECT;
     const [query] = useQueryParam(SearchParam.QUERY, StringParam);
@@ -279,7 +309,7 @@ export const SearchAll = ({
 
     const { languages: shownLangs, setLanguages: setShownLangs } = Sources.useLanguages();
     const {
-        settings: { showNsfw, shouldShowOnlySourcesWithResults },
+        settings: { showNsfw, shouldShowOnlySourcesWithResults, fuzzySearch },
     } = useMetadataServerSettings();
 
     const migratableSourcesRequest = Sources.useGetMigratableSources();
@@ -295,6 +325,14 @@ export const SearchAll = ({
 
     const [sourceToLoadingStateMap, setSourceToLoadingStateMap] = useState<SourceToLoadingStateMap>(new Map());
     const debouncedSourceToLoadingStateMap = useDebounce(sourceToLoadingStateMap, 500);
+    const [viewMode, setViewMode] = useState<'grouped' | 'by-source'>('grouped');
+    const [pickerGroup, setPickerGroup] = useState<SeriesGroup | null>(null);
+
+    useEffect(() => {
+        setSourceToLoadingStateMap(new Map());
+    }, [searchString]);
+
+    const sourceById = useMemo(() => new Map(sources.map((src) => [src.id, src])), [sources]);
 
     const sourceLanguages = useMemo(() => Sources.getLanguages(sources, { excludeLocalSource: true }), [sources]);
 
@@ -310,6 +348,7 @@ export const SearchAll = ({
         mode = 'source',
     } = state ?? STABLE_EMPTY_OBJECT;
     const isMigrateMode = ['migrate.select.single', 'migrate.select.bulk'].includes(mode);
+    const isGroupedMode = viewMode === 'grouped' && !isMigrateMode;
 
     const filteredSources = useMemo(
         () =>
@@ -320,8 +359,25 @@ export const SearchAll = ({
                 pinned: shouldShowOnlyPinnedSources ? true : undefined,
                 enabled: true,
             }),
-        [sources, shownLangs, shouldShowOnlyPinnedSources],
+        [sources, shownLangs, shouldShowOnlyPinnedSources, showNsfw],
     );
+    const [smartEnabled, setSmartEnabled] = useState(true);
+    const smartSearch = fuzzySearch && smartEnabled && !isMigrateMode;
+    const { data: library } = requestManager.useGetMangas<GetMangasBaseQuery, GetMangasBaseQueryVariables>(
+        GET_MANGAS_BASE,
+        { filter: { inLibrary: { equalTo: true } } },
+        { skip: !smartSearch, fetchPolicy: 'cache-first' },
+    );
+    const titles = useMemo(() => {
+        if (!smartSearch || !library) {
+            return STABLE_EMPTY_ARRAY;
+        }
+        const allowed = new Set(filteredSources.map((source) => source.id));
+        return [
+            ...new Set(library.mangas.nodes.filter((item) => allowed.has(item.sourceId)).map((item) => item.title)),
+        ];
+    }, [smartSearch, library, filteredSources]);
+    const suggestions = useMemo(() => suggestTitles(titles, searchString ?? ''), [titles, searchString]);
     const sourcesSortedByName = useMemo(() => [...filteredSources].toSorted(compareSourceByName), [filteredSources]);
     const sourcesSortedByResult = useMemo(
         () =>
@@ -346,10 +402,79 @@ export const SearchAll = ({
         Notifications.error(t`Failed to save changes`, getErrorMessage(e)),
     );
 
+    const hasAnyLoaded = useMemo(
+        () => [...debouncedSourceToLoadingStateMap.values()].some((entry) => !entry.isLoading),
+        [debouncedSourceToLoadingStateMap],
+    );
+    const hasAnyResult = useMemo(
+        () => [...debouncedSourceToLoadingStateMap.values()].some((entry) => entry.hasResults),
+        [debouncedSourceToLoadingStateMap],
+    );
+
+    const groupedSeries = useMemo(() => {
+        if (!isGroupedMode) {
+            return STABLE_EMPTY_ARRAY as SeriesGroup<SearchedManga>[];
+        }
+        const combined: SearchedManga[] = [];
+        for (const src of sourcesSortedByName) {
+            const entry = sourceToLoadingStateMap.get(src.id);
+            if (entry?.mangas.length && !entry.error && !entry.emptySearch) {
+                combined.push(...entry.mangas);
+            }
+        }
+        const ordered = smartSearch && searchString ? rankTitles(combined, searchString) : combined;
+        return groupSeriesList(ordered);
+    }, [isGroupedMode, sourcesSortedByName, sourceToLoadingStateMap, smartSearch, searchString]);
+
+    const groupedPrimaryItems = useMemo(() => groupedSeries.map((group) => group.primary), [groupedSeries]);
+    const groupedByPrimaryId = useMemo(
+        () => new Map(groupedSeries.map((group) => [group.primary.id, group])),
+        [groupedSeries],
+    );
+    const singleItemMap = useMemo(() => {
+        const map = new Map<number, SearchedManga>();
+        for (const entry of sourceToLoadingStateMap.values()) {
+            for (const item of entry.mangas) {
+                map.set(item.id, item);
+            }
+        }
+        return map;
+    }, [sourceToLoadingStateMap]);
+
+    const openPickerForId = useCallback(
+        (id: number) => {
+            const groupedHit = groupedByPrimaryId.get(id);
+            if (groupedHit) {
+                setPickerGroup(groupedHit);
+                return;
+            }
+            const singleHit = singleItemMap.get(id);
+            if (singleHit) {
+                setPickerGroup({
+                    key: String(singleHit.id),
+                    primary: singleHit,
+                    entries: [singleHit],
+                });
+            }
+        },
+        [groupedByPrimaryId, singleItemMap],
+    );
+
+    const totalSearchSources = sourcesSortedByName.length;
+    const doneSearchSources = useMemo(
+        () =>
+            sourcesSortedByName.filter((src) => {
+                const entry = sourceToLoadingStateMap.get(src.id);
+                return !!entry && !entry.isLoading;
+            }).length,
+        [sourcesSortedByName, sourceToLoadingStateMap],
+    );
+    const isGroupedSearching = isGroupedMode && !!query && doneSearchSources < totalSearchSources;
+
     useAppTitleAndAction(
         title,
         <>
-            <AppbarSearch searchHistoryKey="globalSearch" isClosable={false} />
+            <AppbarSearch searchHistoryKey="globalSearch" isClosable={false} suggestions={titles} />
             <SourceLanguageSelect
                 selectedLanguages={shownLangs}
                 setSelectedLanguages={setShownLangs}
@@ -357,7 +482,7 @@ export const SearchAll = ({
                 sources={sources}
             />
         </>,
-        [shownLangs, setShownLangs, sourceLanguages, sources],
+        [title, shownLangs, setShownLangs, sourceLanguages, sources, titles],
     );
 
     if (loading) {
@@ -374,91 +499,149 @@ export const SearchAll = ({
         );
     }
 
+    const showSuggestions = !!query && query === searchString && hasAnyLoaded && !hasAnyResult && !!suggestions.length;
+
     return (
-        <Box sx={{ position: 'relative', px: 1, pb: 1 }}>
-            <Stack
-                ref={filterHeaderRef}
+        <Box sx={{ position: 'relative', px: 1.5, pb: 2 }}>
+            <Paper
+                variant="outlined"
                 sx={{
-                    width: '100%',
-                    position: 'fixed',
+                    top: topOffset,
+                    position: 'sticky',
                     zIndex: 1,
-                    flexDirection: 'row',
-                    gap: 2,
-                    pt: 1,
-                    pb: 2,
-                    background: (theme) => theme.vars.palette.background.default,
+                    p: 1,
+                    mt: 1,
+                    mb: 2,
                 }}
             >
-                {hasPinnedSources && (
-                    <>
-                        <Button
-                            startIcon={<PushPinIcon />}
-                            variant={shouldShowOnlyPinnedSources ? 'contained' : 'outlined'}
-                            onClick={() =>
-                                navigate(
-                                    {
-                                        pathname: '',
-                                        search: query ? `query=${query}` : '',
-                                    },
-                                    {
-                                        replace: true,
-                                        state: {
-                                            ...state,
-                                            ...AppRoutes.sources.children.searchAll.state({
-                                                shouldShowOnlyPinnedSources: true,
-                                            }),
-                                        },
-                                    },
-                                )
-                            }
-                        >
-                            {t`Pinned`}
-                        </Button>
-                        <Button
-                            startIcon={<DoneAllIcon />}
-                            variant={!shouldShowOnlyPinnedSources ? 'contained' : 'outlined'}
-                            onClick={() =>
-                                navigate(
-                                    {
-                                        pathname: '',
-                                        search: query ? `query=${query}` : '',
-                                    },
-                                    {
-                                        replace: true,
-                                        state: {
-                                            ...state,
-                                            ...AppRoutes.sources.children.searchAll.state({
-                                                shouldShowOnlyPinnedSources: false,
-                                            }),
-                                        },
-                                    },
-                                )
-                            }
-                        >
-                            {t`All`}
-                        </Button>
-                    </>
-                )}
-                <Button
-                    startIcon={<FilterListIcon />}
-                    variant={shouldShowOnlySourcesWithResults ? 'contained' : 'outlined'}
-                    onClick={() =>
-                        updateMetadataSettings('shouldShowOnlySourcesWithResults', !shouldShowOnlySourcesWithResults)
-                    }
+                <Stack
+                    sx={{
+                        flexDirection: 'row',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        gap: 1,
+                    }}
                 >
-                    {t`Has results`}
-                </Button>
-            </Stack>
-            <Box style={{ paddingTop: `${filterHeaderHeight}px` }}>
+                    {!isMigrateMode && (
+                        <ToggleButtonGroup
+                            size="small"
+                            exclusive
+                            value={viewMode}
+                            onChange={(_, val: 'grouped' | 'by-source' | null) => {
+                                if (val) {
+                                    setViewMode(val);
+                                }
+                            }}
+                        >
+                            <ToggleButton value="grouped">
+                                <ViewModuleIcon fontSize="small" sx={{ mr: 0.75 }} />
+                                {t`Grouped`}
+                            </ToggleButton>
+                            <ToggleButton value="by-source">
+                                <ViewAgendaIcon fontSize="small" sx={{ mr: 0.75 }} />
+                                {t`By source`}
+                            </ToggleButton>
+                        </ToggleButtonGroup>
+                    )}
+                    {hasPinnedSources && (
+                        <ToggleButtonGroup
+                            size="small"
+                            exclusive
+                            value={shouldShowOnlyPinnedSources ? 'pinned' : 'all'}
+                            onChange={(_, val: 'pinned' | 'all' | null) => {
+                                if (!val) {
+                                    return;
+                                }
+                                navigate(
+                                    {
+                                        pathname: '',
+                                        search: query ? new URLSearchParams({ query }).toString() : '',
+                                    },
+                                    {
+                                        replace: true,
+                                        state: {
+                                            ...state,
+                                            ...AppRoutes.sources.children.searchAll.state({
+                                                shouldShowOnlyPinnedSources: val === 'pinned',
+                                            }),
+                                        },
+                                    },
+                                );
+                            }}
+                        >
+                            <ToggleButton value="pinned">
+                                <PushPinIcon fontSize="small" sx={{ mr: 0.75 }} />
+                                {t`Pinned`}
+                            </ToggleButton>
+                            <ToggleButton value="all">
+                                <DoneAllIcon fontSize="small" sx={{ mr: 0.75 }} />
+                                {t`All`}
+                            </ToggleButton>
+                        </ToggleButtonGroup>
+                    )}
+                    <Chip
+                        clickable
+                        icon={<FilterListIcon />}
+                        label={t`Has results`}
+                        aria-pressed={shouldShowOnlySourcesWithResults}
+                        color={shouldShowOnlySourcesWithResults ? 'primary' : 'default'}
+                        variant={shouldShowOnlySourcesWithResults ? 'filled' : 'outlined'}
+                        onClick={() =>
+                            updateMetadataSettings(
+                                'shouldShowOnlySourcesWithResults',
+                                !shouldShowOnlySourcesWithResults,
+                            )
+                        }
+                    />
+                    {fuzzySearch && !isMigrateMode && (
+                        <CustomTooltip title={t`Re-rank source results by title similarity`}>
+                            <Chip
+                                clickable
+                                icon={<AutoAwesomeIcon />}
+                                label={t`Smart search`}
+                                aria-pressed={smartSearch}
+                                color={smartSearch ? 'primary' : 'default'}
+                                variant={smartSearch ? 'filled' : 'outlined'}
+                                onClick={() => setSmartEnabled((value) => !value)}
+                            />
+                        </CustomTooltip>
+                    )}
+                </Stack>
+            </Paper>
+            <Box>
+                {!query && <EmptyViewAbsoluteCentered message={t`Search for titles across your enabled sources.`} />}
+                {showSuggestions && (
+                    <Paper variant="outlined" sx={{ p: 1.5, mb: 2 }}>
+                        <Stack sx={{ flexDirection: 'row', gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
+                            <Typography variant="body2" color="text.secondary">
+                                {t`Did you mean:`}
+                            </Typography>
+                            {suggestions.map((titleSuggestion) => (
+                                <Chip
+                                    key={titleSuggestion}
+                                    size="small"
+                                    clickable
+                                    label={titleSuggestion}
+                                    onClick={() =>
+                                        navigate(AppRoutes.sources.children.searchAll.path(titleSuggestion), { state })
+                                    }
+                                />
+                            ))}
+                        </Stack>
+                    </Paper>
+                )}
                 {sourcesSortedByResult.map((source) => (
                     <SourceSearchPreview
                         key={source.id}
                         source={source}
+                        smartSearch={smartSearch}
+                        headless={isGroupedMode}
                         onSearchRequestFinished={updateSourceLoadingState}
                         searchString={searchString}
                         emptyQuery={!query}
                         mode={mode}
                         shouldShowOnlySourcesWithResults={shouldShowOnlySourcesWithResults}
+                        onOpenSourcePicker={!isMigrateMode ? openPickerForId : undefined}
                         onMigrateSelect={
                             isMigrateMode
                                 ? (match) => {
@@ -476,7 +659,40 @@ export const SearchAll = ({
                         mangaId={mangaId ? Number(mangaId) : undefined}
                     />
                 ))}
+                {isGroupedMode && !!query && (
+                    <Stack sx={{ gap: 1.5 }}>
+                        {isGroupedSearching && (
+                            <Stack sx={{ gap: 0.5 }}>
+                                <Typography variant="caption" color="text.secondary">
+                                    {t`Searching ${doneSearchSources} / ${totalSearchSources} sources...`}
+                                </Typography>
+                                <LinearProgress
+                                    variant={totalSearchSources ? 'determinate' : 'indeterminate'}
+                                    value={totalSearchSources ? (100 * doneSearchSources) / totalSearchSources : 0}
+                                />
+                            </Stack>
+                        )}
+                        <BaseMangaGrid
+                            mangas={groupedPrimaryItems}
+                            mode={mode}
+                            inLibraryIndicator
+                            hasNextPage={false}
+                            loadMore={() => undefined}
+                            isLoading={isGroupedSearching && !groupedPrimaryItems.length}
+                            noFaces
+                            getSourceCount={(id) => groupedByPrimaryId.get(id)?.entries.length ?? 1}
+                            onOpenSourcePicker={openPickerForId}
+                        />
+                    </Stack>
+                )}
             </Box>
+            <SeriesSourcePickerDialog
+                open={!!pickerGroup}
+                onClose={() => setPickerGroup(null)}
+                group={pickerGroup}
+                allSources={filteredSources}
+                sourceById={sourceById}
+            />
         </Box>
     );
 };

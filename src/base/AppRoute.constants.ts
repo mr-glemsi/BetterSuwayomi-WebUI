@@ -171,6 +171,10 @@ export const AppRoutes = {
         match: 'downloads',
         path: '/downloads',
     },
+    cloudflare: {
+        match: 'cloudflare',
+        path: '/cloudflare',
+    },
     manga: {
         match: 'manga/:id',
         path: (mangaId: MangaIdInfo['id']) => `/manga/${mangaId}`,
@@ -208,6 +212,10 @@ export const AppRoutes = {
             UrlUtil.addParams('/browse', {
                 [SearchParam.TAB]: tab,
             }),
+    },
+    discover: {
+        match: 'discover',
+        path: '/discover',
     },
     migrate: {
         match: 'migrate/*',

@@ -7,6 +7,7 @@
  */
 
 import Tab from '@mui/material/Tab';
+import { Navigate } from 'react-router-dom';
 import { StringParam, useQueryParam } from 'use-query-params';
 import { useLingui } from '@lingui/react/macro';
 import { Sources } from '@/features/browse/sources/Sources.tsx';
@@ -20,6 +21,7 @@ import { GROUPED_VIRTUOSO_Z_INDEX } from '@/lib/virtuoso/Virtuoso.constants.ts';
 import { SearchParam } from '@/base/Base.types.ts';
 import { Migration } from '@/features/migration/screens/Migration.tsx';
 import { OffsetComponentWithContainer } from '@/base/components/OffsetComponent.tsx';
+import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { useElementSize } from '@mantine/hooks';
 
 export function Browse() {
@@ -30,6 +32,10 @@ export function Browse() {
 
     const [tabSearchParam, setTabSearchParam] = useQueryParam(SearchParam.TAB, StringParam, {});
     const tabName = (tabSearchParam as BrowseTab) ?? BrowseTab.SOURCES;
+
+    if (tabName === BrowseTab.DISCOVER) {
+        return <Navigate to={AppRoutes.discover.path} replace />;
+    }
 
     if (!tabSearchParam) {
         setTabSearchParam(tabName, 'replaceIn');
@@ -42,8 +48,8 @@ export function Browse() {
                 component={
                     <TabsMenu
                         ref={tabsMenuRef}
-                        sx={{ zIndex: GROUPED_VIRTUOSO_Z_INDEX }}
-                        variant="fullWidth"
+                        variant="scrollable"
+                        sx={{ zIndex: GROUPED_VIRTUOSO_Z_INDEX, '& .MuiTab-root': { flex: '1 0 auto' } }}
                         value={tabName}
                         onChange={(_, newTab) => setTabSearchParam(newTab, 'replaceIn')}
                     >

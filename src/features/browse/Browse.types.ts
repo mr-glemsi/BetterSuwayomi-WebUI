@@ -11,6 +11,7 @@ import type { SourceIdInfo } from '@/features/source/Source.types.ts';
 export type MetadataBrowseSettings = {
     hideLibraryEntries: boolean;
     browseLanguages: string[];
+    favoriteExtensions: string[];
     showNsfw: boolean;
     lastUsedSourceId: SourceIdInfo['id'] | null;
     shouldShowOnlySourcesWithResults: boolean;
@@ -19,6 +20,7 @@ export type MetadataBrowseSettings = {
 export enum BrowseTab {
     SOURCE_DEPRECATED = 'source',
     SOURCES = 'sources',
+    DISCOVER = 'discover',
     EXTENSIONS = 'extensions',
     MIGRATE = 'migrate',
 }

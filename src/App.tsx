@@ -40,6 +40,11 @@ import Stack from '@mui/material/Stack';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 
 const { Browse } = loadable(() => import('@/features/browse/screens/Browse.tsx'), lazyLoadFallback);
+const { Discover } = loadable(() => import('@/features/browse/discover/Discover.tsx'), lazyLoadFallback);
+const { CloudflareManager } = loadable(
+    () => import('@/features/cloudflare/screens/CloudflareManager.tsx'),
+    lazyLoadFallback,
+);
 const { DownloadQueue } = loadable(() => import('@/features/downloads/screens/DownloadQueue.tsx'), lazyLoadFallback);
 const { Library } = loadable(() => import('@/features/library/screens/Library.tsx'), lazyLoadFallback);
 const { Manga } = loadable(() => import('@/features/manga/screens/Manga.tsx'), lazyLoadFallback);
@@ -309,6 +314,7 @@ const MainApp = () => {
                             <Route path={AppRoutes.extension.children.info.match} element={<ExtensionInfo />} />
                         </Route>
                         <Route path={AppRoutes.downloads.match} element={<DownloadQueue />} />
+                        <Route path={AppRoutes.cloudflare.match} element={<CloudflareManager />} />
                         <Route path={AppRoutes.manga.match}>
                             <Route path={AppRoutes.manga.children.reader.match} element={null} />
                             <Route index element={<Manga />} />
@@ -317,7 +323,7 @@ const MainApp = () => {
                         <Route path={AppRoutes.updates.match} element={<Updates />} />
                         {!hideHistory && <Route path={AppRoutes.history.match} element={<History />} />}
                         <Route path={AppRoutes.browse.match} element={<Browse />} />
-                        <Route path={AppRoutes.browse.match} element={<Browse />} />
+                        <Route path={AppRoutes.discover.match} element={<Discover />} />
                         <Route path={AppRoutes.migrate.match}>
                             <Route index element={<Migration />} />
                             <Route

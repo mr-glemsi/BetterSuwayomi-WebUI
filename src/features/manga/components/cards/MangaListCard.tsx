@@ -9,9 +9,13 @@
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import Box from '@mui/material/Box';
+import Chip from '@mui/material/Chip';
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
+import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import { Link as RouterLink } from 'react-router-dom';
 import { memo, useRef } from 'react';
+import { useLingui } from '@lingui/react/macro';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
 import { TypographyMaxLines } from '@/base/components/texts/TypographyMaxLines.tsx';
 import type { SpecificMangaCardProps } from '@/features/manga/Manga.types.ts';
@@ -35,10 +39,14 @@ export const MangaListCard = memo(
         continueReadingButton,
         mangaBadges,
         mode,
+        getSourceCount,
+        onOpenSourcePicker,
     }: SpecificMangaCardProps) => {
+        const { t } = useLingui();
         const optionButtonRef = useRef<HTMLButtonElement>(null);
 
         const { id, title } = manga;
+        const sourceCount = getSourceCount?.(id) ?? 1;
 
         return (
             <Card>
@@ -102,6 +110,33 @@ export const MangaListCard = memo(
                             }}
                         >
                             {mangaBadges}
+                            {onOpenSourcePicker && sourceCount > 1 && (
+                                <Chip
+                                    size="small"
+                                    color="primary"
+                                    label={t`${sourceCount} sources`}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        onOpenSourcePicker(id);
+                                    }}
+                                />
+                            )}
+                            {onOpenSourcePicker && sourceCount <= 1 && mode === 'source' && (
+                                <CustomTooltip title={t`Find in other sources`}>
+                                    <IconButton
+                                        size="small"
+                                        aria-label={t`Find in other sources`}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            onOpenSourcePicker(id);
+                                        }}
+                                    >
+                                        <TravelExploreIcon fontSize="small" />
+                                    </IconButton>
+                                </CustomTooltip>
+                            )}
                             {continueReadingButton}
                             <MangaOptionButton
                                 ref={optionButtonRef}

@@ -14,8 +14,12 @@ import HistoryIcon from '@mui/icons-material/History';
 import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
 import ExploreIcon from '@mui/icons-material/Explore';
 import ExploreOutlinedIcon from '@mui/icons-material/ExploreOutlined';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import GetAppIcon from '@mui/icons-material/GetApp';
 import GetAppOutlinedIcon from '@mui/icons-material/GetAppOutlined';
+import ShieldIcon from '@mui/icons-material/Shield';
+import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import SettingsIcon from '@mui/icons-material/Settings';
 import InfoIcon from '@mui/icons-material/Info';
@@ -90,6 +94,14 @@ const NAVIGATION_BAR_BASE_ITEMS = [
 
 const NAVIGATION_BAR_DESKTOP_ITEMS = [
     {
+        path: AppRoutes.discover.path,
+        title: msg`Discover`,
+        SelectedIconComponent: AutoAwesomeIcon,
+        IconComponent: AutoAwesomeOutlinedIcon,
+        show: 'desktop',
+        moreGroup: NavBarItemMoreGroup.GENERAL,
+    },
+    {
         path: AppRoutes.downloads.path,
         title: msg`Downloads`,
         moreTitle: msg`Download queue`,
@@ -117,6 +129,14 @@ const NAVIGATION_BAR_DESKTOP_ITEMS = [
                 title: isPaused ? t`Paused — ${count} remaining` : t`${count} remaining`,
             };
         },
+    },
+    {
+        path: AppRoutes.cloudflare.path,
+        title: msg`Cloudflare`,
+        SelectedIconComponent: ShieldIcon,
+        IconComponent: ShieldOutlinedIcon,
+        show: 'desktop',
+        moreGroup: NavBarItemMoreGroup.GENERAL,
     },
     {
         path: AppRoutes.settings.path,

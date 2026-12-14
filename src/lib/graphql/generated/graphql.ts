@@ -389,8 +389,20 @@ export type GetCategoryMangasQuery = {
                 trackRecords: {
                     __typename: 'TrackRecordNodeList';
                     totalCount: number;
-                    nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number }>;
+                    nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number; score: number }>;
                 };
+                cachedRating: {
+                    __typename: 'MangaRatingType';
+                    provider: string;
+                    iconUrl: string;
+                    score: number;
+                    maxScore: number;
+                    normalizedScore: number;
+                    displayScore: string;
+                    voteCount: number | null;
+                    url: string | null;
+                    matchedTitle: string | null;
+                } | null;
                 chapters: { __typename: 'ChapterNodeList'; totalCount: number };
                 firstUnreadChapter: {
                     __typename: 'ChapterType';
@@ -2137,8 +2149,20 @@ export type MangaLibraryFieldsFragment = {
     trackRecords: {
         __typename: 'TrackRecordNodeList';
         totalCount: number;
-        nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number }>;
+        nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number; score: number }>;
     };
+    cachedRating: {
+        __typename: 'MangaRatingType';
+        provider: string;
+        iconUrl: string;
+        score: number;
+        maxScore: number;
+        normalizedScore: number;
+        displayScore: string;
+        voteCount: number | null;
+        url: string | null;
+        matchedTitle: string | null;
+    } | null;
     chapters: { __typename: 'ChapterNodeList'; totalCount: number };
     firstUnreadChapter: {
         __typename: 'ChapterType';
@@ -2219,8 +2243,20 @@ export type MangaScreenFieldsFragment = {
     trackRecords: {
         __typename: 'TrackRecordNodeList';
         totalCount: number;
-        nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number }>;
+        nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number; score: number }>;
     };
+    cachedRating: {
+        __typename: 'MangaRatingType';
+        provider: string;
+        iconUrl: string;
+        score: number;
+        maxScore: number;
+        normalizedScore: number;
+        displayScore: string;
+        voteCount: number | null;
+        url: string | null;
+        matchedTitle: string | null;
+    } | null;
     firstUnreadChapter: {
         __typename: 'ChapterType';
         id: number;
@@ -2299,8 +2335,20 @@ export type RefreshMangaMutation = {
             trackRecords: {
                 __typename: 'TrackRecordNodeList';
                 totalCount: number;
-                nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number }>;
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number; score: number }>;
             };
+            cachedRating: {
+                __typename: 'MangaRatingType';
+                provider: string;
+                iconUrl: string;
+                score: number;
+                maxScore: number;
+                normalizedScore: number;
+                displayScore: string;
+                voteCount: number | null;
+                url: string | null;
+                matchedTitle: string | null;
+            } | null;
             firstUnreadChapter: {
                 __typename: 'ChapterType';
                 id: number;
@@ -2583,8 +2631,20 @@ export type GetMangaScreenQuery = {
         trackRecords: {
             __typename: 'TrackRecordNodeList';
             totalCount: number;
-            nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number }>;
+            nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number; score: number }>;
         };
+        cachedRating: {
+            __typename: 'MangaRatingType';
+            provider: string;
+            iconUrl: string;
+            score: number;
+            maxScore: number;
+            normalizedScore: number;
+            displayScore: string;
+            voteCount: number | null;
+            url: string | null;
+            matchedTitle: string | null;
+        } | null;
         firstUnreadChapter: {
             __typename: 'ChapterType';
             id: number;
@@ -2811,8 +2871,20 @@ export type GetMangasLibraryQuery = {
             trackRecords: {
                 __typename: 'TrackRecordNodeList';
                 totalCount: number;
-                nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number }>;
+                nodes: Array<{ __typename: 'TrackRecordType'; id: number; trackerId: number; score: number }>;
             };
+            cachedRating: {
+                __typename: 'MangaRatingType';
+                provider: string;
+                iconUrl: string;
+                score: number;
+                maxScore: number;
+                normalizedScore: number;
+                displayScore: string;
+                voteCount: number | null;
+                url: string | null;
+                matchedTitle: string | null;
+            } | null;
             chapters: { __typename: 'ChapterNodeList'; totalCount: number };
             firstUnreadChapter: {
                 __typename: 'ChapterType';

@@ -228,6 +228,7 @@ import type {
     DeleteSourceMetasInput,
     FetchSourceMangaInput,
     FilterChangeInput,
+    InstallMissingExtensionsFromLibraryInput,
     RestoreBackupInput,
     SetCategoryMetasInput,
     SetChapterMetasInput,
@@ -274,6 +275,9 @@ import {
 import {
     GET_MANGA_TO_MIGRATE_TO_FETCH,
     REFRESH_MANGA,
+    SYNC_LIBRARY_RATINGS,
+    type SyncLibraryRatingsMutation,
+    type SyncLibraryRatingsMutationVariables,
     UPDATE_MANGA,
     UPDATE_MANGA_CATEGORIES,
     UPDATE_MANGA_METADATA,
@@ -281,6 +285,8 @@ import {
     UPDATE_MANGAS_CATEGORIES,
 } from '@/lib/graphql/manga/MangaMutation.ts';
 import {
+    GET_LIBRARY_RATING_SYNC_STATUS,
+    type GetLibraryRatingSyncStatusQuery,
     GET_MANGA_RATING,
     GET_MANGA_TO_MIGRATE,
     GET_MANGA_TRACK_RECORDS,
@@ -2500,6 +2506,30 @@ export class RequestManager {
         return this.doRequest(GQLMethod.USE_QUERY, GET_MANGA_RATING, { mangaId }, options);
     }
 
+    public useGetLibraryRatingSyncStatus(
+        options?: QueryHookOptions<GetLibraryRatingSyncStatusQuery, Record<string, never>>,
+    ): AbortableApolloUseQueryResponse<GetLibraryRatingSyncStatusQuery, Record<string, never>> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_LIBRARY_RATING_SYNC_STATUS, undefined, options);
+    }
+
+    public getLibraryRatingSyncStatus(
+        options?: QueryOptions<Record<string, never>, GetLibraryRatingSyncStatusQuery>,
+    ): AbortabaleApolloQueryResponse<GetLibraryRatingSyncStatusQuery> {
+        return this.doRequest(GQLMethod.QUERY, GET_LIBRARY_RATING_SYNC_STATUS, undefined, options);
+    }
+
+    public syncLibraryRatings(
+        variables: SyncLibraryRatingsMutationVariables = {},
+        options?: MutationOptions<SyncLibraryRatingsMutation, SyncLibraryRatingsMutationVariables>,
+    ): AbortableApolloMutationResponse<SyncLibraryRatingsMutation> {
+        return this.doRequest<SyncLibraryRatingsMutation, SyncLibraryRatingsMutationVariables>(
+            GQLMethod.MUTATION,
+            SYNC_LIBRARY_RATINGS,
+            variables,
+            options,
+        );
+    }
+
     public getManga<Data, Variables extends OperationVariables = OperationVariables>(
         document: DocumentNode | TypedDocumentNode<Data, Variables>,
         mangaId: number | string,
@@ -3515,6 +3545,7 @@ export class RequestManager {
     }
 
     public installMissingExtensionsFromLibrary(
+        input: InstallMissingExtensionsFromLibraryInput = {},
         options?: MutationOptions<
             InstallMissingExtensionsFromLibraryMutation,
             InstallMissingExtensionsFromLibraryMutationVariables
@@ -3526,7 +3557,7 @@ export class RequestManager {
         >(
             GQLMethod.MUTATION,
             INSTALL_MISSING_EXTENSIONS_FROM_LIBRARY,
-            { input: {} },
+            { input },
             {
                 ...options,
             },

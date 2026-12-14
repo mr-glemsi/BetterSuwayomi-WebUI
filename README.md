@@ -6,15 +6,15 @@ This repository is the **WebUI** fork for **[BetterSuwayomi](https://github.com/
 
 - **Discover & Smart Global Search:** Unified **Discover** feed with filters, grouped multi-source series picker, and improved **Smart Search** matching.
 - **Cloudflare Manager:** Integrated Cloudflare status scanner and WebView verification workflow with automatic same-domain multi-language grouping (`TR, EN, +8`) so shared sites are scanned and cleared once, plus built-in WebView ad/popup blocking controls.
-- **Extensions Made Easier:** Pin **favorite extensions**, filter faster, export/restore extension lists as **JSON**, and install missing library extensions in one click.
-- **Library & Trackers:** Combined **Library & Tracker Refresh** dialog and an opt-in **Tracking** setting _(disabled by default)_ to mark local chapters as read up to tracker progress while keeping bookmarks, history timestamps, and further-ahead chapters intact.
-- **Ember Orange & Theme Polish:** **Ember Orange** theme, custom BetterSuwayomi icons, WCAG AA calibrated contrast across all **14 themes** (28 variants), and cleaner cover unread badges / continue-reading buttons.
-- **Reading, Ratings & Localization:** Exact vertical scroll position resume for Webtoon/long-strip chapters, community manga ratings (AniList / MyAnimeList) without needing a linked tracker, **Clear History** without losing read progress, reader layout refinements, estimated next-chapter release indicator, and full **Turkish** localization.
+- **Extensions Made Easier:** Pin **favorite extensions**, filter faster, export/restore extension lists as **JSON**, install missing library extensions in one click, and install missing source extensions directly on `Source: Unknown` manga pages.
+- **Library & Trackers:** Combined **Library & Tracker Refresh** dialog, opt-in **Tracking** sync up to tracker progress, **Library sorting** by community rating / tracker score / reading progress, and **Library filters** by genre (`AND`/`OR`), language, minimum rating, and chapter count.
+- **Ember Orange & Theme Polish:** **Ember Orange** theme, custom BetterSuwayomi icons, WCAG AA calibrated contrast across all **14 themes** (28 variants), optional cover **Rating badges**, and cleaner unread badges / continue-reading buttons.
+- **Reading, Ratings & Localization:** Exact vertical scroll position resume for Webtoon/long-strip chapters, community manga ratings (AniList / MyAnimeList / MangaUpdates) without needing a linked tracker, **Clear History** without losing read progress, reader layout refinements, estimated next-chapter release indicator, and full **Turkish** localization.
 
 ## Download
 
 - **Windows:** Bundled in **[BetterSuwayomi Releases](https://github.com/mr-glemsi/BetterSuwayomi/releases/latest)**.
-- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.2.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
+- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.4.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
 
 ---
 

@@ -42,6 +42,14 @@ export const DEFAULT_CATEGORY_METADATA: ICategoryMetadata = {
     },
     hasStatus: {} as LibraryOptions['hasStatus'],
     hasSource: {},
+    hasGenre: {
+        filters: {},
+        mode: FilterMode.AND,
+    },
+    hasLanguage: {},
+    minCommunityRating: undefined,
+    minChapterCount: undefined,
+    maxChapterCount: undefined,
 };
 
 const convertAppMetadataToGqlMetadata = (
@@ -51,6 +59,8 @@ const convertAppMetadataToGqlMetadata = (
     hasTrackerBinding: metadata.hasTrackerBinding ? JSON.stringify(metadata.hasTrackerBinding) : undefined,
     hasStatus: metadata.hasStatus ? JSON.stringify(metadata.hasStatus) : undefined,
     hasSource: metadata.hasSource ? JSON.stringify(metadata.hasSource) : undefined,
+    hasGenre: metadata.hasGenre ? JSON.stringify(metadata.hasGenre) : undefined,
+    hasLanguage: metadata.hasLanguage ? JSON.stringify(metadata.hasLanguage) : undefined,
 });
 
 const getCategoryMetadataWithDefaultValueFallback = (

@@ -20,6 +20,7 @@ export type MetadataLibrarySettings = {
     showContinueReadingButton: boolean;
     showDownloadBadge: boolean;
     showUnreadBadge: boolean;
+    showRatingBadge: boolean;
     gridLayout: GridLayout;
     /** the notification permission is granted per browser, thus, this only takes effect where it was granted */
     notifyNewChapters: boolean;
@@ -33,6 +34,9 @@ export type LibrarySortMode =
     | 'lastRead'
     | 'latestFetchedChapter'
     | 'latestUploadedChapter'
+    | 'communityRating'
+    | 'trackerScore'
+    | 'readingProgress'
     | 'random';
 
 export interface LibraryOptions {
@@ -52,6 +56,14 @@ export interface LibraryOptions {
     };
     hasStatus: Record<MangaStatus, NullAndUndefined<boolean>>;
     hasSource: Record<string, NullAndUndefined<boolean>>;
+    hasGenre: {
+        filters: Record<string, NullAndUndefined<boolean>>;
+        mode: FilterMode;
+    };
+    hasLanguage: Record<string, NullAndUndefined<boolean>>;
+    minCommunityRating: NullAndUndefined<number>;
+    minChapterCount: NullAndUndefined<number>;
+    maxChapterCount: NullAndUndefined<number>;
 }
 
 export type TMangaDuplicate = MangaIdInfo & MangaTitleInfo & MangaDescriptionInfo;

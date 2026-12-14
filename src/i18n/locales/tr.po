@@ -5194,3 +5194,131 @@ msgstr "{0} eksik kitaplık kaynağı için eşleşen eklenti bulunamadı"
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Could not install missing extensions"
 msgstr "Eksik eklentiler yüklenemedi"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Community rating"
+msgstr "Topluluk puanı"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "My tracker score"
+msgstr "Takipçi puanım"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Reading progress"
+msgstr "Okuma ilerlemesi"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Genre"
+msgstr "Tür"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Minimum rating"
+msgstr "Minimum puan"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Chapter count"
+msgstr "Bölüm sayısı"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Filter genres…"
+msgstr "Türleri filtrele…"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Any"
+msgstr "Tümü"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Rated"
+msgstr "Puanlı"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "6.0+"
+msgstr "6.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "6.5+"
+msgstr "6.5+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "7.0+"
+msgstr "7.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "7.5+"
+msgstr "7.5+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "8.0+"
+msgstr "8.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "8.5+"
+msgstr "8.5+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "< 25"
+msgstr "< 25"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "25+"
+msgstr "25+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "50+"
+msgstr "50+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "100+"
+msgstr "100+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "200+"
+msgstr "200+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Min"
+msgstr "Min"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Max"
+msgstr "Maks"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Syncing {processed}/{total}"
+msgstr "Eşitleniyor {processed}/{total}"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "{ratedCount}/{totalCount} rated"
+msgstr "{ratedCount}/{totalCount} puanlı"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Sync ratings"
+msgstr "Puanları eşitle"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Rating badges"
+msgstr "Puan rozetleri"
+
+#: src/features/library/screens/Library.tsx
+msgid "Failed to sync community ratings"
+msgstr "Topluluk puanları eşitlenemedi"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Install extension"
+msgstr "Eklentiyi yükle"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Installing…"
+msgstr "Yükleniyor…"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Installed {extName}"
+msgstr "{extName} yüklendi"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "No matching extension found in configured stores"
+msgstr "Yapılandırılan depolarda eşleşen eklenti bulunamadı"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Could not install missing extension"
+msgstr "Eksik eklenti yüklenemedi"

@@ -6,13 +6,16 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import { styled } from '@mui/material/styles';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useLingui } from '@lingui/react/macro';
+import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
 import type { MangaCardMode } from '@/features/manga/Manga.types.ts';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { useMetadataServerSettings } from '@/features/settings/services/ServerSettingsMetadata.ts';
+import type { MangaRatingInfo } from '@/lib/graphql/manga/MangaQuery.ts';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
 
 const BadgeContainer = styled('div')({
@@ -45,6 +48,7 @@ export const MangaBadges = ({
     isInLibrary,
     unread,
     downloadCount,
+    rating,
     mode,
 }: {
     inLibraryIndicator?: boolean;
@@ -52,6 +56,7 @@ export const MangaBadges = ({
     isInLibrary: boolean;
     unread?: number;
     downloadCount?: number;
+    rating?: MangaRatingInfo | null;
     mode: MangaCardMode;
 }) => {
     const { t } = useLingui();
@@ -59,8 +64,13 @@ export const MangaBadges = ({
     const isTouchDevice = MediaQuery.useIsTouchDevice();
 
     const {
-        settings: { showUnreadBadge, showDownloadBadge },
+        settings: { showUnreadBadge, showDownloadBadge, showRatingBadge },
     } = useMetadataServerSettings();
+
+    let compactRatingLabel: string | null = null;
+    if (rating != null) {
+        compactRatingLabel = rating.maxScore === 100 ? `${Math.round(rating.score)}%` : rating.score.toFixed(1);
+    }
 
     return (
         <BadgeContainer>
@@ -97,6 +107,22 @@ export const MangaBadges = ({
             )}
             {((showDownloadBadge && mode === 'default') || mode === 'duplicate') && (downloadCount ?? 0) > 0 && (
                 <Badge sx={{ backgroundColor: 'primary.main', color: 'primary.contrastText' }}>{downloadCount}</Badge>
+            )}
+            {showRatingBadge && mode === 'default' && rating != null && compactRatingLabel != null && (
+                <CustomTooltip title={`${rating.provider}: ${rating.displayScore}`}>
+                    <Badge
+                        sx={{
+                            backgroundColor: 'rgba(15, 18, 24, 0.88)',
+                            color: '#FBBF24',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '3px',
+                        }}
+                    >
+                        <StarRoundedIcon sx={{ fontSize: '0.85rem', color: '#FBBF24' }} />
+                        {compactRatingLabel}
+                    </Badge>
+                </CustomTooltip>
             )}
         </BadgeContainer>
     );

@@ -56,8 +56,14 @@ const convertToNumber = (value: string, defaultValue: number): number => {
     return +value;
 };
 const convertToBoolean = (value: string): boolean => value === 'true';
+const convertToNumberOrUndefined = (value: string): number | undefined => {
+    const num = Number(value);
+    return value.trim() !== '' && Number.isFinite(num) ? num : undefined;
+};
 const convertToStringNullAndUndefined = (value: string) => convertToTypeNullAndUndefined(value, convertToString);
 const convertToBooleanNullAndUndefined = (value: string) => convertToTypeNullAndUndefined(value, convertToBoolean);
+const convertToNumberNullAndUndefined = (value: string) =>
+    convertToTypeNullAndUndefined(value, convertToNumberOrUndefined);
 const convertToObject = <T>(value: string, defaultValue: T): T => {
     const convertedValue = jsonSaveParse<T>(value) ?? defaultValue;
 
@@ -177,6 +183,9 @@ export const APP_METADATA: Record<
     showUnreadBadge: {
         convert: convertToBoolean,
     },
+    showRatingBadge: {
+        convert: convertToBoolean,
+    },
     gridLayout: {
         convert: convertToNumber, // GridLayout (enum)
     },
@@ -215,6 +224,21 @@ export const APP_METADATA: Record<
     },
     hasSource: {
         convert: convertToObject<LibraryOptions['hasSource']>,
+    },
+    hasGenre: {
+        convert: convertToObject<LibraryOptions['hasGenre']>,
+    },
+    hasLanguage: {
+        convert: convertToObject<LibraryOptions['hasLanguage']>,
+    },
+    minCommunityRating: {
+        convert: convertToNumberNullAndUndefined,
+    },
+    minChapterCount: {
+        convert: convertToNumberNullAndUndefined,
+    },
+    maxChapterCount: {
+        convert: convertToNumberNullAndUndefined,
     },
     customThemes: {
         convert: convertToObject<MetadataThemeSettings['customThemes']>,
@@ -471,12 +495,18 @@ export const GLOBAL_METADATA_KEYS: AppMetadataKeys[] = [
     'hasTrackerBinding',
     'hasStatus',
     'hasSource',
+    'hasGenre',
+    'hasLanguage',
+    'minCommunityRating',
+    'minChapterCount',
+    'maxChapterCount',
     // sort
     'sortBy',
     'sortDesc',
     // display
     'showDownloadBadge',
     'showUnreadBadge',
+    'showRatingBadge',
     'showTabSize',
     'showContinueReadingButton',
 

@@ -61,7 +61,7 @@ export const MangaCard = memo((props: MangaCardProps) => {
         getSourceCount,
         onOpenSourcePicker,
     } = props;
-    const { id, firstUnreadChapter, downloadCount, unreadCount } = manga;
+    const { id, firstUnreadChapter, downloadCount, unreadCount, cachedRating } = manga;
     const sourceCount = sourceCountProp ?? getSourceCount?.(id) ?? 1;
 
     const { mangaId: mangaIdAsString } = useParams<{ mangaId: string }>();
@@ -232,6 +232,7 @@ export const MangaCard = memo((props: MangaCardProps) => {
                                 isInLibrary={isInLibrary}
                                 unread={unreadCount}
                                 downloadCount={downloadCount}
+                                rating={cachedRating}
                                 updateLibraryState={updateLibraryState}
                                 mode={mode}
                             />

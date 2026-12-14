@@ -1165,6 +1165,7 @@ export type InstallExternalExtensionPayload = {
 
 export type InstallMissingExtensionsFromLibraryInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    sourceIds?: InputMaybe<Array<Scalars['LongString']['input']>>;
 };
 
 export type InstallMissingExtensionsFromLibraryPayload = {
@@ -1474,6 +1475,19 @@ export type MangaStatusFilterInput = {
     notIn?: InputMaybe<Array<MangaStatus>>;
 };
 
+export type MangaRatingType = {
+    __typename?: 'MangaRatingType';
+    displayScore: Scalars['String']['output'];
+    iconUrl: Scalars['String']['output'];
+    matchedTitle?: Maybe<Scalars['String']['output']>;
+    maxScore: Scalars['Int']['output'];
+    normalizedScore: Scalars['Float']['output'];
+    provider: Scalars['String']['output'];
+    score: Scalars['Float']['output'];
+    url?: Maybe<Scalars['String']['output']>;
+    voteCount?: Maybe<Scalars['Int']['output']>;
+};
+
 export type MangaType = {
     __typename?: 'MangaType';
     age?: Maybe<Scalars['LongString']['output']>;
@@ -1481,6 +1495,7 @@ export type MangaType = {
     author?: Maybe<Scalars['String']['output']>;
     /** @deprecated Use user.bookmarkCount instead */
     bookmarkCount: Scalars['Int']['output'];
+    cachedRating?: Maybe<MangaRatingType>;
     categories: CategoryNodeList;
     chapters: ChapterNodeList;
     chaptersAge?: Maybe<Scalars['LongString']['output']>;

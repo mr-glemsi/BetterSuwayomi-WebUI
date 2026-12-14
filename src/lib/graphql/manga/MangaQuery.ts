@@ -310,6 +310,7 @@ export type MangaRatingInfo = {
     iconUrl: string;
     score: number;
     maxScore: number;
+    normalizedScore: number;
     displayScore: string;
     voteCount?: number | null;
     url?: string | null;
@@ -331,10 +332,33 @@ export const GET_MANGA_RATING = gql`
             iconUrl
             score
             maxScore
+            normalizedScore
             displayScore
             voteCount
             url
             matchedTitle
+        }
+    }
+`;
+
+export type LibraryRatingSyncStatusInfo = {
+    running: boolean;
+    total: number;
+    processed: number;
+    updated: number;
+};
+
+export type GetLibraryRatingSyncStatusQuery = {
+    libraryRatingSyncStatus: LibraryRatingSyncStatusInfo;
+};
+
+export const GET_LIBRARY_RATING_SYNC_STATUS = gql`
+    query GET_LIBRARY_RATING_SYNC_STATUS {
+        libraryRatingSyncStatus {
+            running
+            total
+            processed
+            updated
         }
     }
 `;

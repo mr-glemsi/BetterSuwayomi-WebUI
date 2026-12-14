@@ -142,7 +142,20 @@ export const MANGA_LIBRARY_FIELDS = gql`
             nodes {
                 id
                 trackerId
+                score
             }
+        }
+
+        cachedRating {
+            provider
+            iconUrl
+            score
+            maxScore
+            normalizedScore
+            displayScore
+            voteCount
+            url
+            matchedTitle
         }
     }
 `;
@@ -199,6 +212,7 @@ export const MANGA_SCREEN_FIELDS = gql`
             nodes {
                 id
                 trackerId
+                score
             }
         }
     }

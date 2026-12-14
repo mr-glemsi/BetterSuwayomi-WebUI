@@ -9,6 +9,7 @@
 import gql from 'graphql-tag';
 import { MANGA_META_FIELDS, MANGA_SCREEN_FIELDS } from '@/lib/graphql/manga/MangaFragments.ts';
 import { CHAPTER_LIST_FIELDS } from '@/lib/graphql/chapter/ChapterFragments.ts';
+import type { LibraryRatingSyncStatusInfo } from '@/lib/graphql/manga/MangaQuery.ts';
 
 // makes the server fetch and return the manga
 export const REFRESH_MANGA = gql`
@@ -205,6 +206,30 @@ export const UPDATE_MANGA_METADATA = gql`
         migrationMeta: setMangaMetas(input: $migrateInput) @include(if: $isMigration) {
             metas {
                 ...MANGA_META_FIELDS
+            }
+        }
+    }
+`;
+
+export type SyncLibraryRatingsMutationVariables = {
+    categoryId?: number | null;
+    forceRefresh?: boolean | null;
+};
+
+export type SyncLibraryRatingsMutation = {
+    syncLibraryRatings: {
+        status: LibraryRatingSyncStatusInfo;
+    };
+};
+
+export const SYNC_LIBRARY_RATINGS = gql`
+    mutation SYNC_LIBRARY_RATINGS($categoryId: Int, $forceRefresh: Boolean) {
+        syncLibraryRatings(input: { categoryId: $categoryId, forceRefresh: $forceRefresh }) {
+            status {
+                running
+                total
+                processed
+                updated
             }
         }
     }

@@ -32,12 +32,14 @@ import type {
     UpdateMangaCategoriesPatchInput,
 } from '@/lib/graphql/generated/graphql-base.types.ts';
 import type { UsePressResult } from '@/base/hooks/usePress.ts';
+import type { MangaRatingInfo } from '@/lib/graphql/manga/MangaQuery.ts';
 
 export type MangaCardMode = 'default' | 'source' | 'migrate.select.bulk' | 'migrate.select.single' | 'duplicate';
 
 type MangaCardBaseProps = Pick<MangaTypeGql, 'id' | 'title' | 'sourceId' | 'inLibrary'> &
     Omit<SingleModeProps['manga'], 'downloadCount' | 'unreadCount' | 'chapters'> &
     Partial<Pick<MangaTypeGql, 'downloadCount' | 'unreadCount'>> & {
+        cachedRating?: MangaRatingInfo | null;
         firstUnreadChapter?:
             | (ChapterIdInfo &
                   ChapterSourceOrderInfo &

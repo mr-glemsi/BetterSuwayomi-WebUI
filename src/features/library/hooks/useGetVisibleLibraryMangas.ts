@@ -26,11 +26,13 @@ import type {
     MangaIdInfo,
     MangaInLibraryInfo,
     MangaSourceIdInfo,
+    MangaSourceLngInfo,
     MangaSourceNameInfo,
     MangaStatusInfo,
     MangaTitleInfo,
     MangaUnreadInfo,
 } from '@/features/manga/Manga.types.ts';
+import type { MangaRatingInfo } from '@/lib/graphql/manga/MangaQuery.ts';
 import { SearchParam } from '@/base/Base.types.ts';
 import { Sources } from '@/features/source/services/Sources';
 import pickBy from 'lodash/fp/pickBy';
@@ -133,7 +135,48 @@ const listTriStateBooleanFilter = (
     return hasIncludedFilter && !hasExcludedFilter;
 };
 
-type TMangaTrackerFilter = { trackRecords: { nodes: Pick<TrackRecordType, 'id' | 'trackerId'>[] } };
+type TMangaTrackerFilter = { trackRecords: { nodes: Pick<TrackRecordType, 'id' | 'trackerId' | 'score'>[] } };
+type TMangaRatingField = { cachedRating?: MangaRatingInfo | null };
+
+const getNormalizedCommunityRating = (manga: TMangaRatingField): number | null => {
+    const rating = manga.cachedRating;
+    if (!rating) {
+        return null;
+    }
+    if (Number.isFinite(rating.normalizedScore) && rating.normalizedScore > 0) {
+        return rating.normalizedScore;
+    }
+    if (rating.maxScore > 0 && Number.isFinite(rating.score) && rating.score > 0) {
+        return (rating.score / rating.maxScore) * 100;
+    }
+    return null;
+};
+
+const getNormalizedTrackerScore = (manga: TMangaTrackerFilter): number | null => {
+    let best: number | null = null;
+    for (const record of manga.trackRecords.nodes) {
+        const raw = record.score;
+        if (!Number.isFinite(raw) || raw <= 0) {
+            continue;
+        }
+        const normalized = record.trackerId === 2 || record.trackerId === 11 || raw > 10 ? raw : raw * 10;
+        const clamped = Math.min(100, Math.max(0, normalized));
+        if (best == null || clamped > best) {
+            best = clamped;
+        }
+    }
+    return best;
+};
+
+const getReadingProgress = (manga: MangaUnreadInfo): number => {
+    const total = manga.chapters.totalCount;
+    if (!total || total <= 0) {
+        return 0;
+    }
+    const readCount = Math.max(0, total - manga.unreadCount);
+    return Math.min(1, readCount / total);
+};
+
 const trackerFilter = (trackFilter: LibraryOptions['hasTrackerBinding'], manga: TMangaTrackerFilter): boolean =>
     listTriStateBooleanFilter(trackFilter.mode, trackFilter.filters, (trackFilterId) =>
         manga.trackRecords.nodes.some((trackRecord) => trackRecord.trackerId === Number(trackFilterId)),
@@ -145,6 +188,45 @@ const statusFilter = (statusFilters: LibraryOptions['hasStatus'], manga: MangaSt
 const sourceFilter = (sourceFilters: LibraryOptions['hasSource'], manga: MangaSourceIdInfo): boolean =>
     listTriStateBooleanFilter(FilterMode.OR, sourceFilters, (sourceId) => sourceId === manga.sourceId);
 
+const genreFilter = (genreFilters: LibraryOptions['hasGenre'], manga: MangaGenreInfo): boolean => {
+    const mangaGenres = new Set(manga.genre.map((g) => g.trim().toLowerCase()).filter(Boolean));
+    return listTriStateBooleanFilter(genreFilters.mode, genreFilters.filters, (genre) =>
+        mangaGenres.has(genre.trim().toLowerCase()),
+    );
+};
+
+const languageFilter = (languageFilters: LibraryOptions['hasLanguage'], manga: MangaSourceLngInfo): boolean => {
+    const sourceLang = manga.source?.lang?.trim().toLowerCase() ?? '';
+    return listTriStateBooleanFilter(
+        FilterMode.OR,
+        languageFilters,
+        (lang) => !!sourceLang && lang.trim().toLowerCase() === sourceLang,
+    );
+};
+
+const ratingFilter = (minCommunityRating: NullAndUndefined<number>, manga: TMangaRatingField): boolean => {
+    if (minCommunityRating == null) {
+        return true;
+    }
+    const score = getNormalizedCommunityRating(manga);
+    return score != null && score >= minCommunityRating;
+};
+
+const chapterCountFilter = (
+    minChapterCount: NullAndUndefined<number>,
+    maxChapterCount: NullAndUndefined<number>,
+    manga: MangaChapterCountInfo,
+): boolean => {
+    const count = manga.chapters.totalCount;
+    if (minChapterCount != null && count < minChapterCount) {
+        return false;
+    }
+    if (maxChapterCount != null && count > maxChapterCount) {
+        return false;
+    }
+    return true;
+};
+
 type TMangaFilterOptions = Pick<
     LibraryOptions,
     | 'hasUnreadChapters'
@@ -155,11 +237,19 @@ type TMangaFilterOptions = Pick<
     | 'hasTrackerBinding'
     | 'hasStatus'
     | 'hasSource'
+    | 'hasGenre'
+    | 'hasLanguage'
+    | 'minCommunityRating'
+    | 'minChapterCount'
+    | 'maxChapterCount'
 >;
 type TMangaFilter = Pick<MangaType, 'bookmarkCount' | 'hasDuplicateChapters'> &
     TMangaTrackerFilter &
+    TMangaRatingField &
+    MangaGenreInfo &
     MangaStatusInfo &
     MangaSourceIdInfo &
+    MangaSourceLngInfo &
     MangaChapterCountInfo &
     MangaDownloadInfo &
     MangaUnreadInfo;
@@ -174,6 +264,11 @@ const filterManga = (
         hasTrackerBinding,
         hasStatus,
         hasSource,
+        hasGenre,
+        hasLanguage,
+        minCommunityRating,
+        minChapterCount,
+        maxChapterCount,
     }: TMangaFilterOptions,
 ): boolean =>
     triStateFilterNumber(hasDownloadedChapters, manga.downloadCount) &&
@@ -183,7 +278,11 @@ const filterManga = (
     triStateFilterBoolean(hasDuplicateChapters, manga.hasDuplicateChapters) &&
     trackerFilter(hasTrackerBinding, manga) &&
     statusFilter(hasStatus, manga) &&
-    sourceFilter(hasSource, manga);
+    sourceFilter(hasSource, manga) &&
+    genreFilter(hasGenre, manga) &&
+    languageFilter(hasLanguage, manga) &&
+    ratingFilter(minCommunityRating, manga) &&
+    chapterCountFilter(minChapterCount, maxChapterCount, manga);
 
 const FUZZY_SEARCH_WEIGHTS = [
     { name: 'title', weight: 10 },
@@ -216,11 +315,35 @@ const sortByRandom = () => Math.floor(Math.random() * 3 - 1);
 type TMangaSort = MangaTitleInfo &
     MangaInLibraryInfo &
     MangaUnreadInfo &
+    TMangaTrackerFilter &
+    TMangaRatingField &
     MangaChapterCountInfo & {
         lastReadChapter?: Pick<ChapterType, 'lastReadAt'> | null;
         latestUploadedChapter?: Pick<ChapterType, 'uploadDate'> | null;
         latestFetchedChapter?: Pick<ChapterType, 'fetchedAt'> | null;
     };
+
+const sortNullableNumber = <Manga>(
+    getValue: (manga: Manga) => number | null,
+    a: Manga,
+    b: Manga,
+    desc: NullAndUndefined<boolean>,
+): number => {
+    const valA = getValue(a);
+    const valB = getValue(b);
+    if (valA == null && valB == null) {
+        return 0;
+    }
+    if (valA == null) {
+        return 1;
+    }
+    if (valB == null) {
+        return -1;
+    }
+    const cmp = valA - valB;
+    return desc ? -cmp : cmp;
+};
+
 const sortManga = <Manga extends TMangaSort>(
     manga: Manga[],
     sort: NullAndUndefined<LibrarySortMode>,
@@ -244,6 +367,8 @@ const sortManga = <Manga extends TMangaSort>(
                 return (a, b) => sortByNumber(a.latestFetchedChapter?.fetchedAt, b.latestFetchedChapter?.fetchedAt);
             case 'totalChapters':
                 return (a, b) => sortByNumber(a.chapters.totalCount, b.chapters.totalCount);
+            case 'readingProgress':
+                return (a, b) => getReadingProgress(a) - getReadingProgress(b);
             case 'random':
                 return () => sortByRandom();
             default:
@@ -252,6 +377,21 @@ const sortManga = <Manga extends TMangaSort>(
     })();
 
     result.sort((a, b) => {
+        if (sort === 'communityRating') {
+            const cmp = sortNullableNumber(getNormalizedCommunityRating, a, b, desc);
+            if (cmp !== 0) {
+                return cmp;
+            }
+            return sortByString(a.title, b.title);
+        }
+        if (sort === 'trackerScore') {
+            const cmp = sortNullableNumber(getNormalizedTrackerScore, a, b, desc);
+            if (cmp !== 0) {
+                return cmp;
+            }
+            return sortByString(a.title, b.title);
+        }
+
         const cmp = primaryComparator(a, b);
         if (cmp !== 0) {
             if (desc) {
@@ -341,6 +481,11 @@ export const useGetVisibleLibraryMangas = <Manga extends MangaIdInfo & TMangasFi
         hasTrackerBinding,
         hasDuplicateChapters,
         hasStatus,
+        hasGenre,
+        hasLanguage,
+        minCommunityRating,
+        minChapterCount,
+        maxChapterCount,
     } = options;
     const { settings } = useMetadataServerSettings();
     const { sources } = Sources.useGetMigratableSources();
@@ -373,6 +518,11 @@ export const useGetVisibleLibraryMangas = <Manga extends MangaIdInfo & TMangasFi
             hasDuplicateChapters,
             hasStatus,
             hasSource,
+            hasGenre,
+            hasLanguage,
+            minCommunityRating,
+            minChapterCount,
+            maxChapterCount,
             settings.ignoreFilters,
         ],
     );
@@ -396,16 +546,28 @@ export const useGetVisibleLibraryMangas = <Manga extends MangaIdInfo & TMangasFi
         [settings.ignoreFilters, filteredMangas, mangas],
     );
 
-    const isATrackFilterActive = Object.values(hasTrackerBinding).some((trackFilterState) => trackFilterState != null);
+    const isATrackFilterActive = Object.values(hasTrackerBinding.filters).some(
+        (trackFilterState) => trackFilterState != null,
+    );
     const isASourceFilterActive = Object.values(hasSource).some((sourceFilterState) => sourceFilterState != null);
+    const isAStatusFilterActive = Object.values(hasStatus).some((statusState) => statusState != null);
+    const isAGenreFilterActive = Object.values(hasGenre.filters).some((genreState) => genreState != null);
+    const isALanguageFilterActive = Object.values(hasLanguage).some((langState) => langState != null);
     const showFilteredOutMessage =
         (hasUnreadChapters != null ||
             hasReadChapters != null ||
             hasDownloadedChapters != null ||
             hasBookmarkedChapters != null ||
+            hasDuplicateChapters != null ||
+            minCommunityRating != null ||
+            minChapterCount != null ||
+            maxChapterCount != null ||
             !!query ||
+            isAStatusFilterActive ||
             isATrackFilterActive ||
-            isASourceFilterActive) &&
+            isASourceFilterActive ||
+            isAGenreFilterActive ||
+            isALanguageFilterActive) &&
         visibleMangas.length === 0 &&
         mangas.length > 0;
 

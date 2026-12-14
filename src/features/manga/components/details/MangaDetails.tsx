@@ -10,7 +10,10 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { styled } from '@mui/material/styles';
 import type { ComponentProps, ReactNode } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import DownloadIcon from '@mui/icons-material/Download';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
@@ -54,10 +57,11 @@ import { Thumbnail } from '@/features/manga/components/details/Thumbnail.tsx';
 import { DescriptionGenre } from '@/features/manga/components/details/DescriptionGenre.tsx';
 import { SearchLink } from '@/features/manga/components/details/SearchLink.tsx';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
+import { GET_MANGA_SCREEN } from '@/lib/graphql/manga/MangaQuery.ts';
 import { IconBrowser } from '@/assets/icons/IconBrowser.tsx';
 import { IconWebView } from '@/assets/icons/IconWebView.tsx';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
-import { copyToClipboard } from '@/lib/HelperFunctions.ts';
+import { copyToClipboard, getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { ClipBoardGuard } from '@/base/components/guard/ClipBoardGuard.tsx';
 import { Notifications } from '@/base/notification/Notifications.ts';
 
@@ -245,6 +249,47 @@ export const MangaDetails = ({
     }, [manga.source, t]);
 
     const { updateLibraryState } = useManageMangaLibraryState(manga);
+    const [installingExtension, setInstallingExtension] = useState(false);
+
+    const handleInstallMissingExtension = async () => {
+        if (installingExtension) {
+            return;
+        }
+        setInstallingExtension(true);
+        try {
+            const { data, error } = await requestManager.installMissingExtensionsFromLibrary({
+                sourceIds: [manga.sourceId],
+            }).response;
+            if (error || !data?.installMissingExtensionsFromLibrary) {
+                throw error ?? new Error(t`Unable to load data`);
+            }
+            const payload = data.installMissingExtensionsFromLibrary;
+            if (payload.installedExtensions.length > 0) {
+                const extName = payload.installedExtensions.map((ext) => ext.name).join(', ');
+                Notifications.success(t`Installed ${extName}`);
+                await requestManager.getExtensionListFetch().response.catch(() => undefined);
+                await requestManager
+                    .getManga(GET_MANGA_SCREEN, manga.id, { fetchPolicy: 'network-only' })
+                    .response.catch(() => undefined);
+                return;
+            }
+            if (payload.requestedSources.length === 0) {
+                await requestManager
+                    .getManga(GET_MANGA_SCREEN, manga.id, { fetchPolicy: 'network-only' })
+                    .response.catch(() => undefined);
+                return;
+            }
+            Notifications.warn(t`No matching extension found in configured stores`);
+        } catch (e) {
+            Notifications.error(t`Could not install missing extension`, getErrorMessage(e));
+        } finally {
+            setInstallingExtension(false);
+        }
+    };
+
+    const isMissingSource = !manga.source && manga.sourceId !== '0';
+    const installButtonIcon = installingExtension ? <CircularProgress size={14} /> : <DownloadIcon fontSize="small" />;
+    const installButtonLabel = installingExtension ? t`Installing…` : t`Install extension`;
 
     return (
         <DetailsWrapper>
@@ -279,7 +324,30 @@ export const MangaDetails = ({
                             />
                         )}
                         <Metadata title={t`Status`} value={t(MANGA_STATUS_TO_TRANSLATION[manga.status])} />
-                        <Metadata title={t`Source`} value={getSourceName(manga.source)} />
+                        <Metadata
+                            title={t`Source`}
+                            stackProps={isMissingSource ? { sx: { alignItems: 'center' } } : undefined}
+                            valueProps={isMissingSource ? { component: 'div' } : undefined}
+                            value={
+                                isMissingSource ? (
+                                    <Stack direction="row" sx={{ alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+                                        <span>{getSourceName(manga.source)}</span>
+                                        <Button
+                                            size="small"
+                                            variant="outlined"
+                                            startIcon={installButtonIcon}
+                                            disabled={installingExtension}
+                                            onClick={() => void handleInstallMissingExtension()}
+                                            sx={{ py: 0.25, px: 1, minHeight: 26, textTransform: 'none' }}
+                                        >
+                                            {installButtonLabel}
+                                        </Button>
+                                    </Stack>
+                                ) : (
+                                    getSourceName(manga.source)
+                                )
+                            }
+                        />
                         <MangaRatingRow mangaId={manga.id} />
                     </MetadataContainer>
                 </ThumbnailMetadataWrapper>

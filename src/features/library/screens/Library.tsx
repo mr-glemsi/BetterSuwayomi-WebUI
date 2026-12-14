@@ -10,7 +10,7 @@ import type { ChipProps } from '@mui/material/Chip';
 import Chip from '@mui/material/Chip';
 import Tab from '@mui/material/Tab';
 import { styled, useTheme } from '@mui/material/styles';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQueryParam, NumberParam, StringParam } from 'use-query-params';
 import Button from '@mui/material/Button';
 import { Link } from 'react-router-dom';
@@ -54,6 +54,9 @@ import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
 import type { MangaIdInfo } from '@/features/manga/Manga.types.ts';
 import { OffsetComponent } from '@/base/components/OffsetComponent.tsx';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
+import { getCategoryMetadata } from '@/features/category/services/CategoryMetadata.ts';
+import { Notifications } from '@/base/notification/Notifications.ts';
+import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 
 const TitleWithSizeTag = styled('span')({
     display: 'flex',
@@ -69,7 +72,7 @@ export function Library() {
     const theme = useTheme();
 
     const {
-        settings: { showTabSize },
+        settings: { showTabSize, showRatingBadge },
     } = useMetadataServerSettings();
 
     const {
@@ -123,6 +126,91 @@ export function Library() {
         () => refetchCategoryMangas().catch(defaultPromiseErrorHandler('Library::refetchCategoryMangas')),
         [refetchCategoryMangas, activeTab],
     );
+
+    const activeCategoryOptions = useMemo(() => (activeTab ? getCategoryMetadata(activeTab) : null), [activeTab]);
+    const needsRatingData =
+        showRatingBadge ||
+        activeCategoryOptions?.sortBy === 'communityRating' ||
+        activeCategoryOptions?.minCommunityRating != null;
+    const hasMissingCachedRatings = useMemo(
+        () => categoryMangas.some((manga) => manga.cachedRating == null),
+        [categoryMangas],
+    );
+
+    const { data: ratingSyncData, refetch: refetchRatingSyncStatus } = requestManager.useGetLibraryRatingSyncStatus({
+        fetchPolicy: 'network-only',
+    });
+    const ratingSyncStatus = ratingSyncData?.libraryRatingSyncStatus;
+    const isRatingSyncRunning = !!ratingSyncStatus?.running;
+
+    useEffect(() => {
+        if (!isRatingSyncRunning) {
+            return undefined;
+        }
+        const timer = window.setInterval(() => {
+            refetchRatingSyncStatus().catch(defaultPromiseErrorHandler('Library::refetchRatingSyncStatus'));
+        }, 2500);
+        return () => window.clearInterval(timer);
+    }, [isRatingSyncRunning, refetchRatingSyncStatus]);
+
+    const prevSyncStateRef = useRef<{ running: boolean; updated: number }>({
+        running: false,
+        updated: 0,
+    });
+    useEffect(() => {
+        if (!ratingSyncStatus) {
+            return;
+        }
+        const prev = prevSyncStateRef.current;
+        const finishedRun = prev.running && !ratingSyncStatus.running;
+        const updatedDelta = ratingSyncStatus.updated - prev.updated;
+
+        if (finishedRun || (ratingSyncStatus.running && updatedDelta >= 5)) {
+            prevSyncStateRef.current = {
+                running: ratingSyncStatus.running,
+                updated: ratingSyncStatus.updated,
+            };
+            refetchCategoryMangas().catch(defaultPromiseErrorHandler('Library::refetchAfterRatingSync'));
+            return;
+        }
+
+        prevSyncStateRef.current.running = ratingSyncStatus.running;
+        if (ratingSyncStatus.updated < prev.updated) {
+            prevSyncStateRef.current.updated = ratingSyncStatus.updated;
+        }
+    }, [ratingSyncStatus, refetchCategoryMangas]);
+
+    const startRatingSync = useCallback(
+        (forceRefresh = false) => {
+            if (!activeTab) {
+                return;
+            }
+            requestManager
+                .syncLibraryRatings({ categoryId: activeTab.id, forceRefresh })
+                .response.then((res) => {
+                    const status = res.data?.syncLibraryRatings.status;
+                    if (status?.running) {
+                        refetchRatingSyncStatus().catch(defaultPromiseErrorHandler('Library::refetchRatingSyncStatus'));
+                    } else if (status && !status.running) {
+                        refetchCategoryMangas().catch(defaultPromiseErrorHandler('Library::refetchCategoryMangas'));
+                    }
+                })
+                .catch((e) => Notifications.error(t`Failed to sync community ratings`, getErrorMessage(e)));
+        },
+        [activeTab, refetchCategoryMangas, refetchRatingSyncStatus, t],
+    );
+
+    const autoSyncedCategoriesRef = useRef<Set<number>>(new Set());
+    useEffect(() => {
+        if (!activeTab || mangaLoading || !needsRatingData || !hasMissingCachedRatings || isRatingSyncRunning) {
+            return;
+        }
+        if (autoSyncedCategoriesRef.current.has(activeTab.id)) {
+            return;
+        }
+        autoSyncedCategoriesRef.current.add(activeTab.id);
+        startRatingSync(false);
+    }, [activeTab, mangaLoading, needsRatingData, hasMissingCachedRatings, isRatingSyncRunning, startRatingSync]);
 
     const mangaIds = useMemo(() => mangas.map((manga) => manga.id), [mangas]);
     const mangaTitles = useMemo(() => searchSuggestions.map((manga) => manga.title), [searchSuggestions]);
@@ -220,7 +308,13 @@ export function Library() {
             {!isSelectModeActive && activeTab && (
                 <>
                     <AppbarSearch searchHistoryKey="library" suggestions={mangaTitles} />
-                    <LibraryToolbarMenu category={activeTab} mangas={mangas} />
+                    <LibraryToolbarMenu
+                        category={activeTab}
+                        mangas={mangas}
+                        allMangas={categoryMangas}
+                        ratingSyncStatus={ratingSyncStatus}
+                        onSyncRatings={startRatingSync}
+                    />
                     <SyncButton />
                     <UpdateChecker categoryId={activeTab?.id} />
                 </>
@@ -245,7 +339,17 @@ export function Library() {
                 />
             )}
         </>,
-        [isSelectModeActive, areNoItemsSelected, areAllItemsSelected, activeTab, mangas, mangaTitles],
+        [
+            isSelectModeActive,
+            areNoItemsSelected,
+            areAllItemsSelected,
+            activeTab,
+            mangas,
+            mangaTitles,
+            categoryMangas,
+            ratingSyncStatus,
+            startRatingSync,
+        ],
     );
 
     const handleTabChange = (newTab: number) => {

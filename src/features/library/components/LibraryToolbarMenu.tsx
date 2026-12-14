@@ -20,14 +20,21 @@ import { ReactRouter } from '@/lib/react-router/ReactRouter.ts';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { assertIsDefined } from '@/base/Asserts.ts';
 import type { MangaIdInfo } from '@/features/manga/Manga.types.ts';
+import type { LibraryRatingSyncStatusInfo } from '@/lib/graphql/manga/MangaQuery.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
 
 export const LibraryToolbarMenu = ({
     category,
     mangas,
+    allMangas,
+    ratingSyncStatus,
+    onSyncRatings,
 }: {
     category: ComponentProps<typeof LibraryOptionsPanel>['category'];
     mangas: MangaIdInfo[];
+    allMangas: ComponentProps<typeof LibraryOptionsPanel>['allMangas'];
+    ratingSyncStatus?: LibraryRatingSyncStatusInfo;
+    onSyncRatings: (forceRefresh?: boolean) => void;
 }) => {
     const { t } = useLingui();
 
@@ -41,6 +48,14 @@ export const LibraryToolbarMenu = ({
     const isSourceFilterActive = Object.values(options.hasSource).some(
         (sourceFilterStatus) => sourceFilterStatus != null,
     );
+    const isGenreFilterActive = Object.values(options.hasGenre.filters).some(
+        (genreFilterStatus) => genreFilterStatus != null,
+    );
+    const isLanguageFilterActive = Object.values(options.hasLanguage).some(
+        (languageFilterStatus) => languageFilterStatus != null,
+    );
+    const isRatingFilterActive = options.minCommunityRating != null;
+    const isChapterCountFilterActive = options.minChapterCount != null || options.maxChapterCount != null;
     const active =
         options.hasDownloadedChapters != null ||
         options.hasUnreadChapters != null ||
@@ -49,7 +64,11 @@ export const LibraryToolbarMenu = ({
         options.hasDuplicateChapters != null ||
         isSourceFilterActive ||
         isTrackerFilterActive ||
-        isStatusFilterActive;
+        isStatusFilterActive ||
+        isGenreFilterActive ||
+        isLanguageFilterActive ||
+        isRatingFilterActive ||
+        isChapterCountFilterActive;
 
     return (
         <>
@@ -85,6 +104,13 @@ export const LibraryToolbarMenu = ({
                 isStatusFilterActive={isStatusFilterActive}
                 isTrackerFilterActive={isTrackerFilterActive}
                 isSourceFilterActive={isSourceFilterActive}
+                isGenreFilterActive={isGenreFilterActive}
+                isLanguageFilterActive={isLanguageFilterActive}
+                isRatingFilterActive={isRatingFilterActive}
+                isChapterCountFilterActive={isChapterCountFilterActive}
+                allMangas={allMangas}
+                ratingSyncStatus={ratingSyncStatus}
+                onSyncRatings={onSyncRatings}
             />
         </>
     );

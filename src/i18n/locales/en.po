@@ -394,6 +394,10 @@ msgstr "{otherResultsCount, plural, one {# more match} other {# more matches}}"
 msgid "{progress}% | Updating…"
 msgstr "{progress}% | Updating…"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "{ratedCount}/{totalCount} rated"
+msgstr "{ratedCount}/{totalCount} rated"
+
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "{skippedMangasCount} completed skipped"
 msgstr "{skippedMangasCount} completed skipped"
@@ -418,6 +422,50 @@ msgstr "{unmatchedCount} source(s) could not be matched in configured stores"
 #: src/features/reader/settings/components/DefaultSettingFootnote.tsx
 msgid "*: Active setting"
 msgstr "*: Active setting"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "< 25"
+msgstr "< 25"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "100+"
+msgstr "100+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "200+"
+msgstr "200+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "25+"
+msgstr "25+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "50+"
+msgstr "50+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "6.0+"
+msgstr "6.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "6.5+"
+msgstr "6.5+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "7.0+"
+msgstr "7.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "7.5+"
+msgstr "7.5+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "8.0+"
+msgstr "8.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "8.5+"
+msgstr "8.5+"
 
 #: src/features/manga/services/Mangas.ts
 msgid "A migration is already in progress"
@@ -574,6 +622,10 @@ msgstr "An entry can not be in the Default category and other categories at the 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "and"
 msgstr "and"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Any"
+msgstr "Any"
 
 #: src/features/settings/screens/Appearance.tsx
 #: src/features/settings/screens/Settings.tsx
@@ -984,6 +1036,10 @@ msgstr "Channel"
 msgid "Chapter"
 msgstr "Chapter"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Chapter count"
+msgstr "Chapter count"
+
 #: src/features/reader/screens/Reader.tsx
 msgid "Chapter does not exist"
 msgstr "Chapter does not exist"
@@ -1154,6 +1210,10 @@ msgstr "Comfortable grid"
 msgid "entry-type-detection-comic"
 msgstr "Comic"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Community rating"
+msgstr "Community rating"
+
 #: src/base/components/GridLayouts.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Compact grid"
@@ -1305,6 +1365,10 @@ msgstr "Could not delete theme \"{0}\""
 #: src/features/manga/components/details/MangaDetails.tsx
 msgid "Could not find source. Check your installed extensions."
 msgstr "Could not find source. Check your installed extensions."
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Could not install missing extension"
+msgstr "Could not install missing extension"
 
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Could not install missing extensions"
@@ -2093,6 +2157,10 @@ msgstr "Failed to remove history entries"
 msgid "Failed to save changes"
 msgstr "Failed to save changes"
 
+#: src/features/library/screens/Library.tsx
+msgid "Failed to sync community ratings"
+msgstr "Failed to sync community ratings"
+
 #: src/features/browse/discover/Discover.tsx
 msgid "Failed:"
 msgstr "Failed:"
@@ -2146,6 +2214,10 @@ msgstr "Filter"
 #: src/features/chapter/components/ChaptersToolbarMenu.tsx
 msgid "Filter and sort"
 msgstr "Filter and sort"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Filter genres…"
+msgstr "Filter genres…"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Filter manga feed to display only chapters you have downloaded."
@@ -2262,6 +2334,10 @@ msgstr "Fuzzy search"
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "General"
 msgstr "General"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Genre"
+msgstr "Genre"
 
 #: src/features/settings/screens/About.tsx
 msgid "GitHub Server"
@@ -2510,6 +2586,10 @@ msgstr "Information"
 msgid "Install"
 msgstr "Install"
 
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Install extension"
+msgstr "Install extension"
+
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Install external extension"
 msgstr "Install external extension"
@@ -2527,6 +2607,10 @@ msgstr "Installed"
 msgid "Installed ({0})"
 msgstr "Installed ({0})"
 
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Installed {extName}"
+msgstr "Installed {extName}"
+
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Installed {installedCount} missing extension(s)"
 msgstr "Installed {installedCount} missing extension(s)"
@@ -2538,6 +2622,10 @@ msgstr "Installing"
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Installing extension file…"
 msgstr "Installing extension file…"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Installing…"
+msgstr "Installing…"
 
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Interface"
@@ -2627,6 +2715,7 @@ msgid "L-Shape"
 msgstr "L-Shape"
 
 #: src/features/extension/info/components/Meta.tsx
+#: src/features/library/components/LibraryOptionsPanel.tsx
 #: src/features/settings/screens/Appearance.tsx
 msgid "Language"
 msgstr "Language"
@@ -2955,6 +3044,10 @@ msgstr "Matches"
 msgid "Matching sources: {compatibleCount}/{totalSourcesCount}"
 msgstr "Matching sources: {compatibleCount}/{totalSourcesCount}"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Max"
+msgstr "Max"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Maximum log file size"
 msgstr "Maximum log file size"
@@ -3033,6 +3126,14 @@ msgstr "MIME-Type"
 msgid "MIME-Type target"
 msgstr "MIME-Type target"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Min"
+msgstr "Min"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Minimum rating"
+msgstr "Minimum rating"
+
 #: src/features/theme/Themes.ts
 msgid "Minty Miracles"
 msgstr "Minty Miracles"
@@ -3091,6 +3192,10 @@ msgstr "Multi"
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Multiply"
 msgstr "Multiply"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "My tracker score"
+msgstr "My tracker score"
 
 #: src/features/settings/components/images/KeyValueItem.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
@@ -3169,6 +3274,10 @@ msgstr "No manga matches this filter"
 #: src/features/migration/Migration.constants.ts
 msgid "No match found"
 msgstr "No match found"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "No matching extension found in configured stores"
+msgstr "No matching extension found in configured stores"
 
 #: src/features/browse/extensions/Extensions.tsx
 msgid "No matching extensions"
@@ -3597,9 +3706,17 @@ msgstr "Quick setup presets"
 msgid "Random"
 msgstr "Random"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Rated"
+msgstr "Rated"
+
 #: src/features/manga/components/details/MangaRatingRow.tsx
 msgid "Rating"
 msgstr "Rating"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Rating badges"
+msgstr "Rating badges"
 
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Re-rank source results by title similarity"
@@ -3627,6 +3744,10 @@ msgstr "Reading direction"
 #: src/features/reader/settings/layout/components/ReaderSettingReadingMode.tsx
 msgid "Reading mode"
 msgstr "Reading mode"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Reading progress"
+msgstr "Reading progress"
 
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Ready"
@@ -4481,6 +4602,10 @@ msgstr "Sync interval"
 msgid "Sync now"
 msgstr "Sync now"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Sync ratings"
+msgstr "Sync ratings"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Sync started"
 msgstr "Sync started"
@@ -4501,6 +4626,10 @@ msgstr "Sync to an older state"
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Sync will not be triggered if the progress difference is within this tolerance."
 msgstr "Sync will not be triggered if the progress difference is within this tolerance."
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Syncing {processed}/{total}"
+msgstr "Syncing {processed}/{total}"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "SyncYomi"
@@ -4794,6 +4923,7 @@ msgstr "Unable to load client settings"
 #: src/features/library/screens/Library.tsx
 #: src/features/library/screens/LibraryDuplicates.tsx
 #: src/features/library/screens/LibrarySettings.tsx
+#: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/migration/screens/MigrationSelectMangas.tsx
 #: src/features/migration/screens/MigrationSelectSource.tsx

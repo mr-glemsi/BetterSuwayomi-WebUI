@@ -3573,6 +3573,10 @@ msgstr "Hızlı kurulum ön ayarları"
 msgid "Random"
 msgstr "Rastgele"
 
+#: src/features/manga/components/details/MangaRatingRow.tsx
+msgid "Rating"
+msgstr "Puan"
+
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Re-rank source results by title similarity"
 msgstr "Kaynak sonuçlarını başlık benzerliğine göre yeniden sırala"

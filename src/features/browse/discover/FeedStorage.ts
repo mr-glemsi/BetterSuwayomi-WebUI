@@ -86,9 +86,29 @@ function openDatabase() {
     return database;
 }
 
+const PRUNE_EVERY_N_WRITES = 16;
+let writesSincePrune = 0;
+
+function setMemoryEntry(key: string, feed: Feed) {
+    memory.delete(key);
+    memory.set(key, feed);
+    if (memory.size > MAX_STORED_FEEDS) {
+        const oldestKey = memory.keys().next().value;
+        if (oldestKey !== undefined) {
+            memory.delete(oldestKey);
+        }
+    }
+}
+
 export async function loadFeed(key: string): Promise<Feed | undefined> {
-    if (memory.has(key)) {
-        return memory.get(key);
+    const cached = memory.get(key);
+    if (cached) {
+        if (cached.updatedAt && Date.now() - cached.updatedAt > FEED_TTL_MS) {
+            memory.delete(key);
+            return undefined;
+        }
+        setMemoryEntry(key, cached);
+        return cached;
     }
     try {
         const db = await openDatabase();
@@ -100,7 +120,11 @@ export async function loadFeed(key: string): Promise<Feed | undefined> {
         if (feed?.updatedAt && Date.now() - feed.updatedAt > FEED_TTL_MS) {
             return undefined;
         }
-        return memory.get(key) ?? feed;
+        const resolved = memory.get(key) ?? feed;
+        if (resolved) {
+            setMemoryEntry(key, resolved);
+        }
+        return resolved;
     } catch {
         return memory.get(key);
     }
@@ -108,21 +132,20 @@ export async function loadFeed(key: string): Promise<Feed | undefined> {
 
 export async function saveFeed(key: string, feed: Feed) {
     const storedFeed: Feed = { ...feed, updatedAt: Date.now() };
-    memory.set(key, storedFeed);
-    if (memory.size > MAX_STORED_FEEDS) {
-        const oldestKey = memory.keys().next().value;
-        if (oldestKey !== undefined) {
-            memory.delete(oldestKey);
-        }
-    }
+    setMemoryEntry(key, storedFeed);
     try {
         const db = await openDatabase();
+        writesSincePrune += 1;
+        const shouldPrune = writesSincePrune === 1 || writesSincePrune % PRUNE_EVERY_N_WRITES === 0;
         await new Promise<void>((resolve, reject) => {
             const tx = db.transaction('feeds', 'readwrite');
             tx.oncomplete = () => resolve();
             tx.onabort = () => reject(tx.error);
             const store = tx.objectStore('feeds');
             store.put(storedFeed, key);
+            if (!shouldPrune) {
+                return;
+            }
             const pruneCutoff = Date.now() - FEED_TTL_MS;
             const records: { key: IDBValidKey; updatedAt: number }[] = [];
             const cursorReq = store.openCursor();
@@ -149,9 +172,6 @@ export async function saveFeed(key: string, feed: Feed) {
                 }
             };
         });
-        if (memory.get(key) === storedFeed) {
-            memory.delete(key);
-        }
     } catch {
         // Keep the in-memory fallback when storage is blocked or full.
     }
@@ -159,6 +179,7 @@ export async function saveFeed(key: string, feed: Feed) {
 
 export async function clearAllFeeds() {
     memory.clear();
+    writesSincePrune = 0;
     try {
         const db = await openDatabase();
         await new Promise<void>((resolve, reject) => {

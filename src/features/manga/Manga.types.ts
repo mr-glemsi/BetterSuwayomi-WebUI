@@ -80,6 +80,7 @@ export interface MangaCardProps {
     handleSelection?: SelectableCollectionReturnType<MangaTypeGql['id']>['handleSelection'];
     onMigrateSelect?: (manga: Omit<MigrationMatch, 'sourceTitle' | 'isManualMatch' | 'latestChapterNumber'>) => void;
     mode?: MangaCardMode;
+    sourceCount?: number;
     getSourceCount?: (mangaId: number) => number;
     onOpenSourcePicker?: (mangaId: number) => void;
 }

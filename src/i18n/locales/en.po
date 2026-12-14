@@ -3569,6 +3569,10 @@ msgstr "Quick setup presets"
 msgid "Random"
 msgstr "Random"
 
+#: src/features/manga/components/details/MangaRatingRow.tsx
+msgid "Rating"
+msgstr "Rating"
+
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Re-rank source results by title similarity"
 msgstr "Re-rank source results by title similarity"

@@ -278,7 +278,14 @@ import {
     UPDATE_MANGAS,
     UPDATE_MANGAS_CATEGORIES,
 } from '@/lib/graphql/manga/MangaMutation.ts';
-import { GET_MANGA_TO_MIGRATE, GET_MANGA_TRACK_RECORDS, GET_MANGAS_LIBRARY } from '@/lib/graphql/manga/MangaQuery.ts';
+import {
+    GET_MANGA_RATING,
+    GET_MANGA_TO_MIGRATE,
+    GET_MANGA_TRACK_RECORDS,
+    GET_MANGAS_LIBRARY,
+    type GetMangaRatingQuery,
+    type GetMangaRatingQueryVariables,
+} from '@/lib/graphql/manga/MangaQuery.ts';
 import {
     GET_CATEGORIES_BASE,
     GET_CATEGORIES_LIBRARY,
@@ -2478,6 +2485,13 @@ export class RequestManager {
         options?: QueryHookOptions<Data, Variables>,
     ): AbortableApolloUseQueryResponse<Data, Variables> {
         return this.doRequest(GQLMethod.USE_QUERY, document, { id: Number(mangaId) } as unknown as Variables, options);
+    }
+
+    public useGetMangaRating(
+        mangaId: number,
+        options?: QueryHookOptions<GetMangaRatingQuery, GetMangaRatingQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetMangaRatingQuery, GetMangaRatingQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_MANGA_RATING, { mangaId }, options);
     }
 
     public getManga<Data, Variables extends OperationVariables = OperationVariables>(

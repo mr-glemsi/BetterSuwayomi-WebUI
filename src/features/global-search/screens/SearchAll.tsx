@@ -38,6 +38,7 @@ import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { AppbarSearch } from '@/base/components/AppbarSearch.tsx';
 import { useDebounce } from '@/base/hooks/useDebounce.ts';
+import { useSessionStorage } from '@/base/hooks/useStorage.tsx';
 import type { MangaCardProps, MangaIdInfo } from '@/features/manga/Manga.types.ts';
 import { EmptyView } from '@/base/components/feedback/EmptyView.tsx';
 import { STABLE_EMPTY_ARRAY, STABLE_EMPTY_OBJECT } from '@/base/Base.constants.ts';
@@ -140,6 +141,44 @@ const compareSourcesBySearchResult = (
     return 0;
 };
 const TRIGGER_SEARCH_THRESHOLD = d(1).seconds.inWholeMilliseconds;
+const NOOP_LOAD_MORE = () => undefined;
+const EMPTY_LOADING_STATE_MAP: SourceToLoadingStateMap = new Map();
+const MAX_CACHED_SEARCH_SNAPSHOTS = 5;
+const cachedSearchSnapshots = new Map<string, SourceToLoadingStateMap>();
+
+function saveSearchSnapshot(query: string, map: SourceToLoadingStateMap): void {
+    cachedSearchSnapshots.delete(query);
+    cachedSearchSnapshots.set(query, map);
+    if (cachedSearchSnapshots.size > MAX_CACHED_SEARCH_SNAPSHOTS) {
+        const oldestKey = cachedSearchSnapshots.keys().next().value;
+        if (oldestKey !== undefined) {
+            cachedSearchSnapshots.delete(oldestKey);
+        }
+    }
+}
+
+function areSourceLoadingStatesEqual(prev: SourceLoadingState | undefined, next: SourceLoadingState): boolean {
+    if (!prev) {
+        return false;
+    }
+    if (
+        prev.isLoading !== next.isLoading ||
+        prev.hasResults !== next.hasResults ||
+        prev.emptySearch !== next.emptySearch ||
+        prev.error !== next.error
+    ) {
+        return false;
+    }
+    if (prev.mangas === next.mangas) {
+        return true;
+    }
+    return prev.mangas.length === next.mangas.length && prev.mangas.every((item, idx) => item === next.mangas[idx]);
+}
+
+type PendingSourceStateUpdate = {
+    forSearchString: string | null | undefined;
+    loadState: SourceLoadingState;
+};
 
 const SourceSearchPreview = React.memo(
     ({
@@ -157,7 +196,11 @@ const SourceSearchPreview = React.memo(
         onOpenSourcePicker,
     }: {
         source: SourceIdInfo & SourceDisplayNameInfo & SourceNameInfo & SourceLanguageInfo;
-        onSearchRequestFinished: (source: SourceIdInfo, state: SourceLoadingState) => void;
+        onSearchRequestFinished: (
+            source: SourceIdInfo,
+            forSearchString: string | null | undefined,
+            state: SourceLoadingState,
+        ) => void;
         searchString: string | null | undefined;
         emptyQuery: boolean;
         mangaId?: MangaIdInfo['id'];
@@ -191,12 +234,12 @@ const SourceSearchPreview = React.memo(
         const tmpMangas = searchResult?.fetchSourceManga?.mangas ?? STABLE_EMPTY_ARRAY;
         const mangas = useMemo(() => {
             const entries = tmpMangas.filter((manga) => manga.id !== mangaId);
-            return smartSearch && searchString ? rankTitles(entries, searchString) : entries;
-        }, [tmpMangas, mangaId, smartSearch, searchString]);
+            return smartSearch && searchString && !headless ? rankTitles(entries, searchString) : entries;
+        }, [tmpMangas, mangaId, smartSearch, searchString, headless]);
         const noMangasFound = !error && !isLoading && !mangas.length;
 
         useEffect(() => {
-            onSearchRequestFinished(source, {
+            onSearchRequestFinished(source, searchString, {
                 isLoading,
                 hasResults: !noMangasFound,
                 emptySearch: !searchString,
@@ -280,7 +323,7 @@ const SourceSearchPreview = React.memo(
                         mangas={mangas}
                         isLoading={isLoading}
                         hasNextPage={false}
-                        loadMore={() => undefined}
+                        loadMore={NOOP_LOAD_MORE}
                         horizontal
                         noFaces
                         message={errorMessage}
@@ -325,14 +368,36 @@ export const SearchAll = ({
         [tmpSources, migrationDestinationSourceIds],
     );
 
-    const [sourceToLoadingStateMap, setSourceToLoadingStateMap] = useState<SourceToLoadingStateMap>(new Map());
+    const [searchState, setSearchState] = useState<{
+        query: string | null | undefined;
+        map: SourceToLoadingStateMap;
+    }>(() => ({
+        query: searchString,
+        map: (searchString ? cachedSearchSnapshots.get(searchString) : undefined) ?? EMPTY_LOADING_STATE_MAP,
+    }));
+    const sourceToLoadingStateMap = useMemo(() => {
+        if (searchState.query === searchString) {
+            return searchState.map;
+        }
+        return (searchString ? cachedSearchSnapshots.get(searchString) : undefined) ?? EMPTY_LOADING_STATE_MAP;
+    }, [searchState, searchString]);
     const debouncedSourceToLoadingStateMap = useDebounce(sourceToLoadingStateMap, 500);
-    const [viewMode, setViewMode] = useState<'grouped' | 'by-source'>('grouped');
+    const activeSearchStringRef = useRef(searchString);
+    activeSearchStringRef.current = searchString;
+    const isMountedRef = useRef(false);
+    const pendingStateUpdatesRef = useRef<Map<string, PendingSourceStateUpdate>>(new Map());
+    const microtaskScheduledRef = useRef(false);
+    const [viewMode, setViewMode] = useSessionStorage<'grouped' | 'by-source'>('search-all-view-mode', 'grouped');
     const [pickerGroup, setPickerGroup] = useState<SeriesGroup | null>(null);
 
     useEffect(() => {
-        setSourceToLoadingStateMap(new Map());
-    }, [searchString]);
+        isMountedRef.current = true;
+        return () => {
+            isMountedRef.current = false;
+            microtaskScheduledRef.current = false;
+            pendingStateUpdatesRef.current.clear();
+        };
+    }, []);
 
     const sourceById = useMemo(() => new Map(sources.map((src) => [src.id, src])), [sources]);
 
@@ -363,7 +428,7 @@ export const SearchAll = ({
             }),
         [sources, shownLangs, shouldShowOnlyPinnedSources, showNsfw],
     );
-    const [smartEnabled, setSmartEnabled] = useState(true);
+    const [smartEnabled, setSmartEnabled] = useSessionStorage('search-all-smart-enabled', true);
     const smartSearch = fuzzySearch && smartEnabled && !isMigrateMode;
     const { data: library } = requestManager.useGetMangas<GetMangasBaseQuery, GetMangasBaseQueryVariables>(
         GET_MANGAS_BASE,
@@ -390,14 +455,66 @@ export const SearchAll = ({
     );
 
     const updateSourceLoadingState = useCallback(
-        ({ id }: SourceIdInfo, loadState: SourceLoadingState) => {
-            setSourceToLoadingStateMap((currentMap) => {
-                const mapCopy = new Map(currentMap);
-                mapCopy.set(id, loadState);
-                return mapCopy;
+        ({ id }: SourceIdInfo, forSearchString: string | null | undefined, loadState: SourceLoadingState) => {
+            pendingStateUpdatesRef.current.set(id, { forSearchString, loadState });
+            if (microtaskScheduledRef.current) {
+                return;
+            }
+            microtaskScheduledRef.current = true;
+            queueMicrotask(() => {
+                microtaskScheduledRef.current = false;
+                if (!isMountedRef.current) {
+                    pendingStateUpdatesRef.current.clear();
+                    return;
+                }
+                const pending = pendingStateUpdatesRef.current;
+                if (!pending.size) {
+                    return;
+                }
+                const activeQuery = activeSearchStringRef.current;
+                const batch = new Map(pending);
+                pending.clear();
+
+                const matchingUpdates: [string, SourceLoadingState][] = [];
+                for (const [sourceId, update] of batch) {
+                    if (update.forSearchString === activeQuery) {
+                        matchingUpdates.push([sourceId, update.loadState]);
+                    }
+                }
+                if (!matchingUpdates.length) {
+                    return;
+                }
+
+                setSearchState((currentState) => {
+                    const baseMap =
+                        currentState.query === activeQuery
+                            ? currentState.map
+                            : ((activeQuery ? cachedSearchSnapshots.get(activeQuery) : undefined) ??
+                              EMPTY_LOADING_STATE_MAP);
+                    let nextMap: SourceToLoadingStateMap | null = null;
+                    for (const [sourceId, nextState] of matchingUpdates) {
+                        if (areSourceLoadingStatesEqual(baseMap.get(sourceId), nextState)) {
+                            continue;
+                        }
+                        if (!nextMap) {
+                            nextMap = new Map(baseMap);
+                        }
+                        nextMap.set(sourceId, nextState);
+                    }
+                    if (!nextMap) {
+                        if (currentState.query === activeQuery) {
+                            return currentState;
+                        }
+                        return { query: activeQuery, map: baseMap };
+                    }
+                    if (activeQuery) {
+                        saveSearchSnapshot(activeQuery, nextMap);
+                    }
+                    return { query: activeQuery, map: nextMap };
+                });
             });
         },
-        [setSourceToLoadingStateMap],
+        [],
     );
 
     const updateMetadataSettings = createUpdateMetadataServerSettings<'shouldShowOnlySourcesWithResults'>((e) =>
@@ -443,24 +560,31 @@ export const SearchAll = ({
         return map;
     }, [sourceToLoadingStateMap]);
 
-    const openPickerForId = useCallback(
-        (id: number) => {
-            const groupedHit = groupedByPrimaryId.get(id);
-            if (groupedHit) {
-                setPickerGroup(groupedHit);
-                return;
-            }
-            const singleHit = singleItemMap.get(id);
-            if (singleHit) {
-                setPickerGroup({
-                    key: String(singleHit.id),
-                    primary: singleHit,
-                    entries: [singleHit],
-                });
-            }
-        },
-        [groupedByPrimaryId, singleItemMap],
+    const groupedByPrimaryIdRef = useRef(groupedByPrimaryId);
+    groupedByPrimaryIdRef.current = groupedByPrimaryId;
+    const singleItemMapRef = useRef(singleItemMap);
+    singleItemMapRef.current = singleItemMap;
+
+    const getGroupedSourceCount = useCallback(
+        (id: number) => groupedByPrimaryIdRef.current.get(id)?.entries.length ?? 1,
+        [],
     );
+
+    const openPickerForId = useCallback((id: number) => {
+        const groupedHit = groupedByPrimaryIdRef.current.get(id);
+        if (groupedHit) {
+            setPickerGroup(groupedHit);
+            return;
+        }
+        const singleHit = singleItemMapRef.current.get(id);
+        if (singleHit) {
+            setPickerGroup({
+                key: String(singleHit.id),
+                primary: singleHit,
+                entries: [singleHit],
+            });
+        }
+    }, []);
 
     const totalSearchSources = sourcesSortedByName.length;
     const doneSearchSources = useMemo(
@@ -487,7 +611,7 @@ export const SearchAll = ({
         [title, shownLangs, setShownLangs, sourceLanguages, sources, titles],
     );
 
-    if (loading) {
+    if (loading && !data) {
         return <LoadingPlaceholder />;
     }
 
@@ -684,10 +808,10 @@ export const SearchAll = ({
                             mode={mode}
                             inLibraryIndicator
                             hasNextPage={false}
-                            loadMore={() => undefined}
+                            loadMore={NOOP_LOAD_MORE}
                             isLoading={isGroupedSearching && !groupedPrimaryItems.length}
                             noFaces
-                            getSourceCount={(id) => groupedByPrimaryId.get(id)?.entries.length ?? 1}
+                            getSourceCount={getGroupedSourceCount}
                             onOpenSourcePicker={openPickerForId}
                         />
                     </Stack>

@@ -130,17 +130,17 @@ export const WebUISettings = () => {
                 settingDescription={webUISettings.electronPath.length ? webUISettings.electronPath : t`Default`}
                 handleChange={(path) => updateSetting('electronPath', path)}
             />
-            <SelectSetting<WebUiChannel>
-                settingName={t`Channel`}
-                value={webUISettings.webUIChannel}
-                values={WEB_UI_CHANNEL_SELECT_VALUES}
-                handleChange={(channel) => updateSetting('webUIChannel', channel)}
-                disabled={isCustomWebUI}
-            />
-            <WebUIUpdateIntervalSetting
-                disabled={isCustomWebUI}
-                updateCheckInterval={webUISettings.webUIUpdateCheckInterval}
-            />
+            {!isCustomWebUI && (
+                <>
+                    <SelectSetting<WebUiChannel>
+                        settingName={t`Channel`}
+                        value={webUISettings.webUIChannel}
+                        values={WEB_UI_CHANNEL_SELECT_VALUES}
+                        handleChange={(channel) => updateSetting('webUIChannel', channel)}
+                    />
+                    <WebUIUpdateIntervalSetting updateCheckInterval={webUISettings.webUIUpdateCheckInterval} />
+                </>
+            )}
             <ListItem>
                 <ListItemText
                     primary={t`Inform about updated version`}

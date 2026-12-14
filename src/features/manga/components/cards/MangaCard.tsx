@@ -57,11 +57,12 @@ export const MangaCard = memo((props: MangaCardProps) => {
         handleSelection,
         mode = 'default',
         onMigrateSelect,
+        sourceCount: sourceCountProp,
         getSourceCount,
         onOpenSourcePicker,
     } = props;
     const { id, firstUnreadChapter, downloadCount, unreadCount } = manga;
-    const sourceCount = getSourceCount?.(id) ?? 1;
+    const sourceCount = sourceCountProp ?? getSourceCount?.(id) ?? 1;
 
     const { mangaId: mangaIdAsString } = useParams<{ mangaId: string }>();
     const migrationSourceMangaId = Number(mangaIdAsString);
@@ -216,7 +217,7 @@ export const MangaCard = memo((props: MangaCardProps) => {
                         mangaLinkTo={mangaLinkTo}
                         isInLibrary={isInLibrary}
                         inLibraryIndicator={inLibraryIndicator}
-                        getSourceCount={getSourceCount}
+                        sourceCount={sourceCount}
                         onOpenSourcePicker={onOpenSourcePicker}
                         continueReadingButton={
                             <ContinueReadingButton

@@ -38,18 +38,30 @@ function normalizeRawTitle(title: string): string {
     return title.toLowerCase().normalize('NFKD').replaceAll(/\p{M}/gu, '').replaceAll('ı', 'i').trim();
 }
 
+const MAX_CANONICAL_KEY_CACHE = 4096;
+const canonicalKeyCache = new Map<string, string>();
+
 export function canonicalSeriesKey(title: string): string {
+    const cached = canonicalKeyCache.get(title);
+    if (cached !== undefined) {
+        return cached;
+    }
     const normalized = normalizeRawTitle(title);
     const fullClean = enhancedCleanup(normalized);
-    if (!fullClean) {
-        return '';
+    let result = '';
+    if (fullClean) {
+        const stripped = normalized.replace(EDITION_TAG_SUFFIX_REGEX, '').trim();
+        const strippedClean = enhancedCleanup(stripped);
+        result = strippedClean.length >= 4 ? strippedClean : fullClean;
     }
-    const stripped = normalized.replace(EDITION_TAG_SUFFIX_REGEX, '').trim();
-    const strippedClean = enhancedCleanup(stripped);
-    if (strippedClean.length >= 4) {
-        return strippedClean;
+    if (canonicalKeyCache.size >= MAX_CANONICAL_KEY_CACHE) {
+        const oldest = canonicalKeyCache.keys().next().value;
+        if (oldest !== undefined) {
+            canonicalKeyCache.delete(oldest);
+        }
     }
-    return fullClean;
+    canonicalKeyCache.set(title, result);
+    return result;
 }
 
 function tokenizeTitle(title: string): string[] {
@@ -68,6 +80,14 @@ function finalizeGroups<T extends GroupableManga>(
     const groups: SeriesGroup<T>[] = [];
     for (const bucket of buckets) {
         if (hideLibrary && bucket.hasLibrary) {
+            continue;
+        }
+        if (bucket.entries.length === 1) {
+            groups.push({
+                key: bucket.key,
+                primary: bucket.entries[0],
+                entries: bucket.entries,
+            });
             continue;
         }
         const entries = [

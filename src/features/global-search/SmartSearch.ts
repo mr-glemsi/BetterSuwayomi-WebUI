@@ -9,8 +9,24 @@
 import { createFuzzySearch, fuzzySearch } from '@/base/utils/FuzzySearch.ts';
 import { enhancedCleanup } from '@/base/utils/Strings.ts';
 
-const normalize = (text: string) =>
-    enhancedCleanup(text.toLowerCase().replaceAll('ı', 'i').normalize('NFD').replaceAll(/\p{M}/gu, ''));
+const MAX_NORMALIZE_CACHE = 4096;
+const normalizeCache = new Map<string, string>();
+
+const normalize = (text: string) => {
+    const cached = normalizeCache.get(text);
+    if (cached !== undefined) {
+        return cached;
+    }
+    const result = enhancedCleanup(text.toLowerCase().replaceAll('ı', 'i').normalize('NFD').replaceAll(/\p{M}/gu, ''));
+    if (normalizeCache.size >= MAX_NORMALIZE_CACHE) {
+        const oldest = normalizeCache.keys().next().value;
+        if (oldest !== undefined) {
+            normalizeCache.delete(oldest);
+        }
+    }
+    normalizeCache.set(text, result);
+    return result;
+};
 
 // Keep source order for ties and for results that matched an alternative title on the server.
 export function rankTitles<T extends { title: string }>(items: T[], query: string): T[] {
@@ -20,7 +36,7 @@ export function rankTitles<T extends { title: string }>(items: T[], query: strin
     }
     const exact: T[] = [];
     const partial: T[] = [];
-    const rest: T[] = [];
+    const rest: { item: T; key: string }[] = [];
     for (const item of items) {
         const title = normalize(item.title);
         if (title === term) {
@@ -28,14 +44,15 @@ export function rankTitles<T extends { title: string }>(items: T[], query: strin
         } else if (title.includes(term)) {
             partial.push(item);
         } else {
-            rest.push(item);
+            rest.push({ item, key: title });
         }
     }
-    const candidates = rest.map((item) => ({ item, key: normalize(item.title) }));
     const near =
-        term.length >= 3 ? fuzzySearch(createFuzzySearch(candidates, ['key']), term).map(({ item }) => item) : [];
+        term.length >= 3 && rest.length > 0
+            ? fuzzySearch(createFuzzySearch(rest, ['key']), term).map(({ item }) => item)
+            : [];
     const matches = new Set(near);
-    return [...exact, ...partial, ...near, ...rest.filter((item) => !matches.has(item))];
+    return [...exact, ...partial, ...near, ...rest.filter(({ item }) => !matches.has(item)).map(({ item }) => item)];
 }
 
 export function suggestTitles(titles: string[], query: string): string[] {

@@ -25,6 +25,7 @@ import { SpinnerImage } from '@/base/components/SpinnerImage.tsx';
 import { FlexWrapButton } from '@/base/components/buttons/FlexWrapButton.tsx';
 import { TrackMangaButton } from '@/features/manga/components/TrackMangaButton.tsx';
 import { NextReleaseButton } from '@/features/manga/components/buttons/NextReleaseButton.tsx';
+import { MangaRatingRow } from '@/features/manga/components/details/MangaRatingRow.tsx';
 import { useManageMangaLibraryState } from '@/features/manga/hooks/useManageMangaLibraryState.tsx';
 import { Metadata as BaseMetadata } from '@/base/components/texts/Metadata.tsx';
 import type { MangaType, SourceType } from '@/lib/graphql/generated/graphql-base.types.ts';
@@ -279,6 +280,7 @@ export const MangaDetails = ({
                         )}
                         <Metadata title={t`Status`} value={t(MANGA_STATUS_TO_TRANSLATION[manga.status])} />
                         <Metadata title={t`Source`} value={getSourceName(manga.source)} />
+                        <MangaRatingRow mangaId={manga.id} />
                     </MetadataContainer>
                 </ThumbnailMetadataWrapper>
                 <MangaButtonsContainer>

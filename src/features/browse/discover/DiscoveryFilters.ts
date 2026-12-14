@@ -69,15 +69,41 @@ const aliases = [
     ['adult', '18+', '+18', 'yetişkin'],
     ['smut', 'erotica'],
 ];
-const clean = (s: string) =>
-    enhancedCleanup(s.toLowerCase().normalize('NFKD').replaceAll(/\p{M}/gu, '').replaceAll('ı', 'i'));
+const MAX_CLEAN_CACHE = 4096;
+const cleanCache = new Map<string, string>();
+
+const clean = (s: string) => {
+    const cached = cleanCache.get(s);
+    if (cached !== undefined) {
+        return cached;
+    }
+    const result = enhancedCleanup(s.toLowerCase().normalize('NFKD').replaceAll(/\p{M}/gu, '').replaceAll('ı', 'i'));
+    if (cleanCache.size >= MAX_CLEAN_CACHE) {
+        const oldest = cleanCache.keys().next().value;
+        if (oldest !== undefined) {
+            cleanCache.delete(oldest);
+        }
+    }
+    cleanCache.set(s, result);
+    return result;
+};
 const names = new Map(aliases.flatMap((group) => group.map((label) => [clean(label), group[0]] as const)));
 const canonical = (s: string) => names.get(clean(s)) ?? clean(s);
 
+export function cleanFilterText(s: string): string {
+    return clean(s);
+}
+
+export function normalizeFilterQuery(query: string): { term: string; normalized: string } {
+    return {
+        term: clean(query),
+        normalized: canonical(query),
+    };
+}
+
 // Match typed aliases even when the first extension supplied a different display language.
 export function searchChoices<T extends Selection>(options: T[], query: string, limit?: number): T[] {
-    const term = clean(query);
-    const normalized = canonical(query);
+    const { term, normalized } = normalizeFilterQuery(query);
     const matched = options.filter(
         (option) => !term || clean(option.label).includes(term) || option.key.includes(normalized),
     );

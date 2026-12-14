@@ -39,6 +39,7 @@ export const MangaListCard = memo(
         continueReadingButton,
         mangaBadges,
         mode,
+        sourceCount: sourceCountProp,
         getSourceCount,
         onOpenSourcePicker,
     }: SpecificMangaCardProps) => {
@@ -46,7 +47,7 @@ export const MangaListCard = memo(
         const optionButtonRef = useRef<HTMLButtonElement>(null);
 
         const { id, title } = manga;
-        const sourceCount = getSourceCount?.(id) ?? 1;
+        const sourceCount = sourceCountProp ?? getSourceCount?.(id) ?? 1;
 
         return (
             <Card>

@@ -79,7 +79,7 @@ const createMangaCard = (
         handleSelection={handleSelection}
         mode={mode}
         onMigrateSelect={onMigrateSelect}
-        getSourceCount={getSourceCount}
+        sourceCount={getSourceCount ? getSourceCount(manga.id) : undefined}
         onOpenSourcePicker={onOpenSourcePicker}
     />
 );

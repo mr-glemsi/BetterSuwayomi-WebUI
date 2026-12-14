@@ -17,7 +17,7 @@ import {
     type Feed,
     type Feeds,
 } from '@/features/browse/discover/FeedStorage.ts';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Autocomplete from '@mui/material/Autocomplete';
 import Badge from '@mui/material/Badge';
 import Box from '@mui/material/Box';
@@ -55,7 +55,8 @@ import { GET_SOURCE_BROWSE } from '@/lib/graphql/source/SourceQuery.ts';
 import {
     mergeFilters,
     changesFor,
-    searchChoices,
+    cleanFilterText,
+    normalizeFilterQuery,
     type Choice,
     type Selection,
 } from '@/features/browse/discover/DiscoveryFilters.ts';
@@ -83,6 +84,13 @@ type FeedProps = { sources: Source[]; type: FetchSourceMangaType; hideLibrary: b
 
 const MAX_EMPTY_CONTINUATION_BATCHES = 4;
 const INITIAL_GROUP_TAG_LIMIT = 48;
+const TOOLTIP_NO_POINTER_SLOT_PROPS = {
+    popper: {
+        sx: {
+            pointerEvents: 'none',
+        },
+    },
+} as const;
 
 function DiscoveryFeed({
     sources,
@@ -118,6 +126,16 @@ function DiscoveryFeed({
     const groups = useMemo(() => groupSeriesPages(orderedSourcePages(feeds), hideLibrary), [feeds, hideLibrary]);
     const items = useMemo(() => groups.map((group) => group.primary), [groups]);
     const groupByPrimaryId = useMemo(() => new Map(groups.map((group) => [group.primary.id, group])), [groups]);
+    const groupByPrimaryIdRef = useRef(groupByPrimaryId);
+    groupByPrimaryIdRef.current = groupByPrimaryId;
+    const handleGetSourceCount = useCallback(
+        (id: number) => groupByPrimaryIdRef.current.get(id)?.entries.length ?? 1,
+        [],
+    );
+    const handleOpenSourcePicker = useCallback(
+        (id: number) => setPickerGroup(groupByPrimaryIdRef.current.get(id) ?? null),
+        [],
+    );
     const pending = useMemo(() => nextBatch(sources, feeds, batchSize), [sources, feeds, batchSize]);
     const failed = sources.filter((source) => feeds[source.id]?.error);
     const started = !!Object.keys(feeds).length;
@@ -411,8 +429,8 @@ function DiscoveryFeed({
                     isLoading={!!progress}
                     hasNextPage={!!pending.length}
                     loadMore={triggerLoadMore}
-                    getSourceCount={(id) => groupByPrimaryId.get(id)?.entries.length ?? 1}
-                    onOpenSourcePicker={(id) => setPickerGroup(groupByPrimaryId.get(id) ?? null)}
+                    getSourceCount={handleGetSourceCount}
+                    onOpenSourcePicker={handleOpenSourcePicker}
                 />
             )}
 
@@ -480,7 +498,29 @@ function splitGroupAndLabel(fullLabel: string, fallbackGroup: string): { groupNa
     return { groupName: fallbackGroup, shortLabel: fullLabel };
 }
 
-function FilterPanelContent({
+type IndexedSortChoice = {
+    choice: Choice;
+    shortLabel: string;
+    cleanLabel: string;
+};
+
+type IndexedTagPair = TagPair & {
+    cleanLabel: string;
+    searchKeys: string[];
+};
+
+type IndexedTagGroup = {
+    title: string;
+    items: IndexedTagPair[];
+    totalSources: number;
+};
+
+type IndexedTextChoice = {
+    choice: Choice;
+    cleanLabel: string;
+};
+
+const FilterPanelContent = memo(function FilterPanelContent({
     sources,
     eligible,
     catalogs,
@@ -509,25 +549,67 @@ function FilterPanelContent({
 }) {
     const { t } = useLingui();
     const [filterQuery, setFilterQuery] = useState('');
+    const deferredQuery = useDeferredValue(filterQuery);
     const [showSources, setShowSources] = useState(false);
     const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
+    const panelRef = useRef<HTMLDivElement>(null);
+    const scrollBoxRef = useRef<HTMLDivElement>(null);
+    const sourcesScrollRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const panel = panelRef.current;
+        if (!panel) {
+            return undefined;
+        }
+        const handleWheel = (event: WheelEvent) => {
+            let { deltaY } = event;
+            if (event.deltaMode === 1) {
+                deltaY *= 16;
+            } else if (event.deltaMode === 2) {
+                deltaY *= window.innerHeight;
+            }
+            if (!deltaY) {
+                return;
+            }
+            const sourcesBox = sourcesScrollRef.current;
+            const target = event.target as Node | null;
+            const scrollTarget =
+                sourcesBox && target && sourcesBox.contains(target) && sourcesBox.scrollHeight > sourcesBox.clientHeight
+                    ? sourcesBox
+                    : scrollBoxRef.current;
+            if (scrollTarget) {
+                scrollTarget.scrollTop += deltaY;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+        };
+        panel.addEventListener('wheel', handleWheel, { passive: false });
+        return () => panel.removeEventListener('wheel', handleWheel);
+    }, []);
 
     const selectedByKey = useMemo(() => new Map(selected.map((item) => [item.key, item])), [selected]);
-    const matchingChoices = useMemo(() => searchChoices(choices, filterQuery), [choices, filterQuery]);
+    const sortGroupLabel = t`Sort`;
     const generalGroupName = t`General`;
 
-    const { sortChoices, tagGroups, textChoices } = useMemo(() => {
-        const sorts: Choice[] = [];
-        const texts: Choice[] = [];
-        const pairsMap = new Map<string, TagPair>();
+    const { allSortChoices, allTagGroups, allTextChoices } = useMemo(() => {
+        const sorts: IndexedSortChoice[] = [];
+        const texts: IndexedTextChoice[] = [];
+        const pairsMap = new Map<string, IndexedTagPair>();
 
-        for (const choice of matchingChoices) {
+        for (const choice of choices) {
             if (choice.kind === 'asc' || choice.kind === 'desc') {
-                sorts.push(choice);
+                sorts.push({
+                    choice,
+                    shortLabel: splitGroupAndLabel(choice.label, sortGroupLabel).shortLabel,
+                    cleanLabel: cleanFilterText(choice.label),
+                });
                 continue;
             }
             if (choice.kind === 'text') {
-                texts.push(choice);
+                texts.push({
+                    choice,
+                    cleanLabel: cleanFilterText(choice.label),
+                });
                 continue;
             }
 
@@ -540,8 +622,12 @@ function FilterPanelContent({
                     groupName,
                     shortLabel,
                     sourceCount: choice.targets.size,
+                    cleanLabel: cleanFilterText(choice.label),
+                    searchKeys: [choice.key],
                 };
                 pairsMap.set(pKey, pair);
+            } else {
+                pair.searchKeys.push(choice.key);
             }
             if (choice.kind === 'include') {
                 pair.include = choice;
@@ -551,23 +637,63 @@ function FilterPanelContent({
             pair.sourceCount = Math.max(pair.sourceCount, choice.targets.size);
         }
 
-        const grouped = new Map<string, TagPair[]>();
+        const grouped = new Map<string, IndexedTagPair[]>();
         for (const pair of pairsMap.values()) {
-            const list = grouped.get(pair.groupName) ?? [];
-            list.push(pair);
-            grouped.set(pair.groupName, list);
+            const list = grouped.get(pair.groupName);
+            if (list) {
+                list.push(pair);
+            } else {
+                grouped.set(pair.groupName, [pair]);
+            }
         }
 
-        const orderedGroups = [...grouped.entries()]
-            .map(([title, items]) => ({
-                title,
-                items: items.sort((a, b) => b.sourceCount - a.sourceCount || a.shortLabel.localeCompare(b.shortLabel)),
-                totalSources: Math.max(...items.map((item) => item.sourceCount)),
-            }))
+        const orderedGroups: IndexedTagGroup[] = [...grouped.entries()]
+            .map(([title, items]) => {
+                items.sort((a, b) => b.sourceCount - a.sourceCount || a.shortLabel.localeCompare(b.shortLabel));
+                let maxSources = 0;
+                for (const item of items) {
+                    if (item.sourceCount > maxSources) {
+                        maxSources = item.sourceCount;
+                    }
+                }
+                return {
+                    title,
+                    items,
+                    totalSources: maxSources,
+                };
+            })
             .sort((a, b) => b.totalSources - a.totalSources || b.items.length - a.items.length);
 
-        return { sortChoices: sorts, tagGroups: orderedGroups, textChoices: texts };
-    }, [matchingChoices, generalGroupName]);
+        return { allSortChoices: sorts, allTagGroups: orderedGroups, allTextChoices: texts };
+    }, [choices, generalGroupName, sortGroupLabel]);
+
+    const { sortChoices, tagGroups, textChoices } = useMemo(() => {
+        const { term, normalized } = normalizeFilterQuery(deferredQuery);
+        if (!term) {
+            return { sortChoices: allSortChoices, tagGroups: allTagGroups, textChoices: allTextChoices };
+        }
+        const matchesKey = (key: string) => key.includes(normalized);
+        const filteredSorts = allSortChoices.filter(
+            ({ choice, cleanLabel }) => cleanLabel.includes(term) || choice.key.includes(normalized),
+        );
+        const filteredGroups: IndexedTagGroup[] = [];
+        for (const group of allTagGroups) {
+            const matchedItems = group.items.filter(
+                (pair) => pair.cleanLabel.includes(term) || pair.searchKeys.some(matchesKey),
+            );
+            if (matchedItems.length) {
+                filteredGroups.push({
+                    title: group.title,
+                    items: matchedItems,
+                    totalSources: group.totalSources,
+                });
+            }
+        }
+        const filteredTexts = allTextChoices.filter(
+            ({ choice, cleanLabel }) => cleanLabel.includes(term) || choice.key.includes(normalized),
+        );
+        return { sortChoices: filteredSorts, tagGroups: filteredGroups, textChoices: filteredTexts };
+    }, [allSortChoices, allTagGroups, allTextChoices, deferredQuery]);
 
     const toggleSortChoice = (choice: Choice) => {
         setSelected((prev) =>
@@ -600,12 +726,11 @@ function FilterPanelContent({
     const totalSourcesCount = sources.length;
     const failedCount = failed.length;
     const activeCount = selected.length;
-    const isSearching = !!filterQuery.trim();
     const filterDone = catalogProgress?.done ?? 0;
     const filterTotal = catalogProgress?.total ?? 0;
 
     return (
-        <Stack sx={{ height: '100%', minHeight: 0 }}>
+        <Stack ref={panelRef} sx={{ flex: 1, minHeight: 0 }}>
             <Stack sx={{ p: 2, pb: 1.5, gap: 1.25, flexShrink: 0 }}>
                 <Stack sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
                     <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
@@ -676,10 +801,12 @@ function FilterPanelContent({
             <Divider />
 
             <Box
+                ref={scrollBoxRef}
                 sx={{
                     flex: 1,
                     minHeight: 0,
                     overflowY: 'auto',
+                    overscrollBehavior: 'contain',
                     p: 2,
                     display: 'flex',
                     flexDirection: 'column',
@@ -700,15 +827,17 @@ function FilterPanelContent({
                                     {t`Sort`}
                                 </Typography>
                                 <Stack sx={{ flexDirection: 'row', flexWrap: 'wrap', gap: 0.75 }}>
-                                    {sortChoices.map((choice) => {
+                                    {sortChoices.map(({ choice, shortLabel }) => {
                                         const isActive = selectedByKey.has(choice.key);
-                                        const { shortLabel } = splitGroupAndLabel(choice.label, t`Sort`);
                                         const choiceLabel = choice.label;
                                         const count = choice.targets.size;
                                         return (
                                             <CustomTooltip
                                                 key={choice.key}
                                                 title={t`${choiceLabel} · ${count}/${totalSourcesCount}`}
+                                                disableInteractive
+                                                enterDelay={350}
+                                                slotProps={TOOLTIP_NO_POINTER_SLOT_PROPS}
                                             >
                                                 <Chip
                                                     size="small"
@@ -740,7 +869,7 @@ function FilterPanelContent({
                                 {tagGroups.map((group) => {
                                     const groupCount = group.items.length;
                                     const hasMoreItems = groupCount > INITIAL_GROUP_TAG_LIMIT;
-                                    const isExpanded = isSearching || !!expandedGroups[group.title];
+                                    const isExpanded = !!expandedGroups[group.title];
                                     const visibleItems = isExpanded
                                         ? group.items
                                         : group.items.slice(0, INITIAL_GROUP_TAG_LIMIT);
@@ -805,6 +934,9 @@ function FilterPanelContent({
                                                         <CustomTooltip
                                                             key={pair.pairKey}
                                                             title={t`${count}/${totalSourcesCount} sources`}
+                                                            disableInteractive
+                                                            enterDelay={350}
+                                                            slotProps={TOOLTIP_NO_POINTER_SLOT_PROPS}
                                                         >
                                                             <Chip
                                                                 size="small"
@@ -819,7 +951,7 @@ function FilterPanelContent({
                                                     );
                                                 })}
                                             </Stack>
-                                            {!isSearching && hasMoreItems && (
+                                            {hasMoreItems && (
                                                 <Button
                                                     size="small"
                                                     onClick={() =>
@@ -848,7 +980,7 @@ function FilterPanelContent({
                                 >
                                     {t`Text`}
                                 </Typography>
-                                {textChoices.map((choice) => {
+                                {textChoices.map(({ choice }) => {
                                     const currentVal =
                                         draftTexts[choice.key] ?? selectedByKey.get(choice.key)?.text ?? '';
                                     return (
@@ -912,12 +1044,14 @@ function FilterPanelContent({
                         </Stack>
                         <Collapse in={showSources}>
                             <Stack
+                                ref={sourcesScrollRef}
                                 sx={{
                                     flexDirection: 'row',
                                     flexWrap: 'wrap',
                                     gap: 0.5,
                                     maxHeight: 112,
                                     overflowY: 'auto',
+                                    overscrollBehavior: 'contain',
                                     pt: 0.5,
                                 }}
                             >
@@ -931,7 +1065,7 @@ function FilterPanelContent({
             </Stack>
         </Stack>
     );
-}
+});
 
 function FilteredDiscovery({
     sources,
@@ -961,7 +1095,9 @@ function FilteredDiscovery({
     const [catalogProgress, setCatalogProgress] = useState<{ done: number; total: number }>();
     const [failed, setFailed] = useState<string[]>([]);
     const [retry, setRetry] = useState(0);
+    const loadedCatalogsKeyRef = useRef<string | null>(null);
     const sourceIds = JSON.stringify(sources.map((source) => source.id));
+    const needsCatalogs = filterOpen || selected.length > 0;
 
     const choices = useMemo(() => mergeFilters(catalogs ?? {}), [catalogs]);
     const byKey = useMemo(() => new Map(choices.map((option) => [option.key, option])), [choices]);
@@ -1000,12 +1136,20 @@ function FilteredDiscovery({
     }, [draftTexts, byKey, setSelected]);
 
     useEffect(() => {
+        if (!needsCatalogs) {
+            return undefined;
+        }
+        const fetchKey = `${sourceIds}:${retry}`;
+        if (loadedCatalogsKeyRef.current === fetchKey) {
+            return undefined;
+        }
         const controller = new AbortController();
         const loaded: Catalogs = {};
         const errors: string[] = [];
         const ids: string[] = JSON.parse(sourceIds);
 
         if (!ids.length) {
+            loadedCatalogsKeyRef.current = fetchKey;
             setCatalogs({});
             setFailed([]);
             setCatalogProgress(undefined);
@@ -1048,7 +1192,6 @@ function FilteredDiscovery({
                     } finally {
                         done += 1;
                         if (!controller.signal.aborted) {
-                            setCatalogs({ ...loaded });
                             setCatalogProgress({ done, total });
                         }
                     }
@@ -1058,6 +1201,7 @@ function FilteredDiscovery({
                 if (controller.signal.aborted) {
                     return;
                 }
+                loadedCatalogsKeyRef.current = fetchKey;
                 setCatalogs({ ...loaded });
                 setFailed(errors);
                 setCatalogProgress(undefined);
@@ -1068,7 +1212,7 @@ function FilteredDiscovery({
             clearTimeout(timer);
             controller.abort();
         };
-    }, [sourceIds, retry]);
+    }, [sourceIds, retry, needsCatalogs]);
 
     const { eligible, filters } = useMemo(() => {
         const changes: Record<string, FilterChangeInput[]> = {};
@@ -1096,6 +1240,8 @@ function FilteredDiscovery({
         ? JSON.stringify([scope, type, activeSelections.map(({ key, text }) => [key, text?.trim()]).sort()])
         : scope;
 
+    const handleRetryCatalogs = useCallback(() => setRetry((n) => n + 1), []);
+
     const filterPanel = (
         <FilterPanelContent
             sources={sources}
@@ -1108,7 +1254,7 @@ function FilteredDiscovery({
             setSelected={setSelected}
             draftTexts={draftTexts}
             setDraftTexts={setDraftTexts}
-            onRetryCatalogs={() => setRetry((n) => n + 1)}
+            onRetryCatalogs={handleRetryCatalogs}
             onClose={onCloseFilters}
         />
     );
@@ -1251,8 +1397,12 @@ export function Discover() {
             }).filter((source) => type !== FetchSourceMangaType.Latest || source.supportsLatest),
         [data, showNsfw, browseLanguages, type],
     );
-    const selected = useMemo(() => options.filter((source) => ids.includes(source.id)), [options, ids]);
+    const selected = useMemo(() => {
+        const idSet = new Set(ids);
+        return options.filter((source) => idSet.has(source.id));
+    }, [options, ids]);
     const sourceById = useMemo(() => new Map((data?.sources.nodes ?? []).map((source) => [source.id, source])), [data]);
+    const handleCloseFilters = useCallback(() => setFilterOpen(false), []);
 
     if (loading || settingsLoading) {
         return <LoadingPlaceholder />;
@@ -1361,7 +1511,7 @@ export function Discover() {
                     hideLibrary={hideLibraryEntries}
                     appBarHeight={appBarHeight}
                     filterOpen={filterOpen}
-                    onCloseFilters={() => setFilterOpen(false)}
+                    onCloseFilters={handleCloseFilters}
                     onActiveFilterCountChange={setActiveFilterCount}
                 />
             )}

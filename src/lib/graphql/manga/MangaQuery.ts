@@ -304,3 +304,37 @@ export const GET_MANGAS_COUNT = gql`
         }
     }
 `;
+
+export type MangaRatingInfo = {
+    provider: string;
+    iconUrl: string;
+    score: number;
+    maxScore: number;
+    displayScore: string;
+    voteCount?: number | null;
+    url?: string | null;
+    matchedTitle?: string | null;
+};
+
+export type GetMangaRatingQuery = {
+    mangaRating?: MangaRatingInfo | null;
+};
+
+export type GetMangaRatingQueryVariables = {
+    mangaId: number;
+};
+
+export const GET_MANGA_RATING = gql`
+    query GET_MANGA_RATING($mangaId: Int!) {
+        mangaRating(mangaId: $mangaId) {
+            provider
+            iconUrl
+            score
+            maxScore
+            displayScore
+            voteCount
+            url
+            matchedTitle
+        }
+    }
+`;

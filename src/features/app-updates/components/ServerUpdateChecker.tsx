@@ -61,7 +61,7 @@ export const ServerUpdateChecker = () => {
         selectedServerChannelInfo?.tag,
     );
 
-    const repoUrl = (aboutServer?.github || 'https://github.com/mr-glemsi/Suwayomi-Server').replace(/\/+$/, '');
+    const repoUrl = (aboutServer?.github || 'https://github.com/mr-glemsi/BetterSuwayomi').replace(/\/+$/, '');
     const changelogUrl = aboutServer?.version
         ? `${repoUrl}/releases/tag/${aboutServer.version}`
         : `${repoUrl}/releases/latest`;

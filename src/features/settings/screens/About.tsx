@@ -155,8 +155,11 @@ export function About() {
                 <ListItemLink to={aboutServer.github} target="_blank" rel="noreferrer">
                     <ListItemText primary={t`GitHub Server`} secondary={aboutServer.github} />
                 </ListItemLink>
-                <ListItemLink to="https://github.com/mr-glemsi/Suwayomi-WebUI" target="_blank" rel="noreferrer">
-                    <ListItemText primary={t`GitHub WebUI`} secondary="https://github.com/mr-glemsi/Suwayomi-WebUI" />
+                <ListItemLink to="https://github.com/mr-glemsi/BetterSuwayomi-WebUI" target="_blank" rel="noreferrer">
+                    <ListItemText
+                        primary={t`GitHub WebUI`}
+                        secondary="https://github.com/mr-glemsi/BetterSuwayomi-WebUI"
+                    />
                 </ListItemLink>
                 <ListItemLink to={aboutServer.discord} target="_blank" rel="noreferrer">
                     <ListItemText primary={t`Discord`} secondary={aboutServer.discord} />

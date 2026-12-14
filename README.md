@@ -1,20 +1,20 @@
 # BetterSuwayomi WebUI
 
-This repository is the customized **WebUI** fork for **[BetterSuwayomi](https://github.com/mr-glemsi/Suwayomi-Server)**, built on [Suwayomi-WebUI](https://github.com/Suwayomi/Suwayomi-WebUI).
+This repository is the customized **WebUI** fork for **[BetterSuwayomi](https://github.com/mr-glemsi/BetterSuwayomi)**, built on [Suwayomi-WebUI](https://github.com/Suwayomi/Suwayomi-WebUI).
 
 ## What's New in BetterSuwayomi WebUI
 
 - **Discover & Smart Global Search:** Unified **Discover** feed with filters, grouped multi-source series picker, and improved **Smart Search** matching.
-- **Cloudflare Manager:** Integrated Cloudflare status scanner and WebView verification workflow with automatic same-domain multi-language grouping (`TR, EN, +8`) so shared sites are scanned and cleared once.
+- **Cloudflare Manager:** Integrated Cloudflare status scanner and WebView verification workflow with automatic same-domain multi-language grouping (`TR, EN, +8`) so shared sites are scanned and cleared once, plus built-in WebView ad/popup blocking controls.
 - **Extensions Made Easier:** Pin **favorite extensions**, filter faster, and export/restore extension lists as **JSON** backups (package metadata only).
 - **Library & Trackers:** Combined **Library & Tracker Refresh** dialog and an opt-in **Tracking** setting _(disabled by default)_ to mark local chapters as read up to tracker progress while keeping bookmarks, history timestamps, and further-ahead chapters intact.
 - **Ember Orange & Theme Polish:** New **Ember Orange** theme, custom BetterSuwayomi icons, WCAG AA calibrated contrast across all **14 themes** (28 variants), and cleaner cover unread badges / continue-reading buttons.
-- **Reading & Localization:** **Clear History** without losing read progress, reader layout refinements, estimated next-chapter release indicator, full **Turkish** localization, and updated **English** translations.
+- **Reading, Ratings & Localization:** Community manga ratings (AniList / MyAnimeList) without needing a linked tracker, **Clear History** without losing read progress, reader layout refinements, estimated next-chapter release indicator, full **Turkish** localization, and updated **English** translations.
 
 ## Download
 
-- **Windows (Recommended):** Included pre-bundled in **[BetterSuwayomi Releases](https://github.com/mr-glemsi/Suwayomi-Server/releases/latest)** (`.msi` installer & `.zip` portable bundle).
-- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.0.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/Suwayomi-WebUI/releases/latest)**, extract into your server's `webUI` folder, and set `server.webUIFlavor = CUSTOM` in `server.conf`.
+- **Windows (Recommended):** Included pre-bundled in **[BetterSuwayomi Releases](https://github.com/mr-glemsi/BetterSuwayomi/releases/latest)** (`.msi` installer & `.zip` portable bundle).
+- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.1.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)**, extract into your server's `webUI` folder, and set `server.webUIFlavor = CUSTOM` in `server.conf`.
 
 ---
 

@@ -5166,3 +5166,31 @@ msgstr "Kütüphaneniz boş"
 #: src/features/settings/Settings.constants.ts
 msgid "Your library will be accessible. Use this only on private networks or when otherwise securing access."
 msgstr "Kütüphaneniz erişilebilir olacaktır. Bunu yalnızca özel ağlarda veya erişimi güvence altına aldığınızda kullanın."
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Install missing extensions from library"
+msgstr "Kitaplıktaki eksik eklentileri yükle"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Find and install extensions for library manga whose source is missing"
+msgstr "Kaynağı eksik kitaplık mangaları için eklentileri bulup yükle"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "All library extensions are already installed"
+msgstr "Kitaplıktaki tüm eklentiler zaten yüklü"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Installed {0} missing extension(s)"
+msgstr "{0} eksik eklenti yüklendi"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "{0} source(s) could not be matched in configured stores"
+msgstr "{0} kaynak yapılandırılan depolarda bulunamadı"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "No matching extensions found for {0} missing library source(s)"
+msgstr "{0} eksik kitaplık kaynağı için eşleşen eklenti bulunamadı"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Could not install missing extensions"
+msgstr "Eksik eklentiler yüklenemedi"

@@ -119,6 +119,8 @@ import type {
     GetWebuiUpdateStatusQueryVariables,
     InstallExternalExtensionMutation,
     InstallExternalExtensionMutationVariables,
+    InstallMissingExtensionsFromLibraryMutation,
+    InstallMissingExtensionsFromLibraryMutationVariables,
     KoSyncLoginMutation,
     KoSyncLoginMutationVariables,
     KoSyncLogoutMutation,
@@ -344,7 +346,11 @@ import { CustomCache } from '@/lib/storage/CustomCache.ts';
 import { DiscoveryCache } from '@/lib/storage/DiscoveryCache.ts';
 import { clearAllFeeds } from '@/features/browse/discover/FeedStorage.ts';
 import { sourceChecks } from '@/features/cloudflare/SourceChecks.ts';
-import { CREATE_BACKUP, RESTORE_BACKUP } from '@/lib/graphql/backup/BackupMutation.ts';
+import {
+    CREATE_BACKUP,
+    INSTALL_MISSING_EXTENSIONS_FROM_LIBRARY,
+    RESTORE_BACKUP,
+} from '@/lib/graphql/backup/BackupMutation.ts';
 import { GET_RESTORE_STATUS, VALIDATE_BACKUP } from '@/lib/graphql/backup/BackupQuery.ts';
 import { DOWNLOAD_STATUS_SUBSCRIPTION } from '@/lib/graphql/download/DownloaderSubscription.ts';
 import { UPDATER_SUBSCRIPTION } from '@/lib/graphql/updater/UpdaterSubscription.ts';
@@ -2975,7 +2981,7 @@ export class RequestManager {
                 input: { id, patch: updatePatch },
                 getBookmarked: patch.isBookmarked != null,
                 getRead: patch.isRead != null,
-                getLastPageRead: patch.lastPageRead != null,
+                getLastPageRead: patch.lastPageRead != null || patch.lastPageOffset != null,
                 chapterIdToDelete,
                 deleteChapter: chapterIdToDelete >= 0,
                 mangaId: trackProgressMangaId,
@@ -3151,7 +3157,7 @@ export class RequestManager {
                 input: { ids, patch: updatePatch },
                 getBookmarked: patch.isBookmarked != null,
                 getRead: patch.isRead != null,
-                getLastPageRead: patch.lastPageRead != null,
+                getLastPageRead: patch.lastPageRead != null || patch.lastPageOffset != null,
                 chapterIdsToDelete,
                 deleteChapters: !!chapterIdsToDelete.length,
                 mangaId: trackProgressMangaId,
@@ -3502,6 +3508,25 @@ export class RequestManager {
             GQLMethod.MUTATION,
             RESTORE_BACKUP,
             input,
+            {
+                ...options,
+            },
+        );
+    }
+
+    public installMissingExtensionsFromLibrary(
+        options?: MutationOptions<
+            InstallMissingExtensionsFromLibraryMutation,
+            InstallMissingExtensionsFromLibraryMutationVariables
+        >,
+    ): AbortableApolloMutationResponse<InstallMissingExtensionsFromLibraryMutation> {
+        return this.doRequest<
+            InstallMissingExtensionsFromLibraryMutation,
+            InstallMissingExtensionsFromLibraryMutationVariables
+        >(
+            GQLMethod.MUTATION,
+            INSTALL_MISSING_EXTENSIONS_FROM_LIBRARY,
+            { input: {} },
             {
                 ...options,
             },

@@ -28,3 +28,24 @@ export const RESTORE_BACKUP = gql`
         }
     }
 `;
+
+export const INSTALL_MISSING_EXTENSIONS_FROM_LIBRARY = gql`
+    mutation INSTALL_MISSING_EXTENSIONS_FROM_LIBRARY($input: InstallMissingExtensionsFromLibraryInput!) {
+        installMissingExtensionsFromLibrary(input: $input) {
+            requestedSources {
+                id
+                name
+            }
+            unmatchedSources {
+                id
+                name
+            }
+            matchedExtensionPkgNames
+            installedExtensions {
+                pkgName
+                name
+                isInstalled
+            }
+        }
+    }
+`;

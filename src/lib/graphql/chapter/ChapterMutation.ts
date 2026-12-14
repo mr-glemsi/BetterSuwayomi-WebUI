@@ -48,6 +48,7 @@ export const UPDATE_CHAPTER = gql`
                 isRead @include(if: $getRead)
                 lastReadAt @include(if: $getRead)
                 lastPageRead @include(if: $getLastPageRead)
+                lastPageOffset @include(if: $getLastPageRead)
                 manga @include(if: $getRead) {
                     id
                     unreadCount
@@ -105,6 +106,7 @@ export const UPDATE_CHAPTERS = gql`
                 isRead @include(if: $getRead)
                 lastReadAt @include(if: $getRead)
                 lastPageRead @include(if: $getLastPageRead)
+                lastPageOffset @include(if: $getLastPageRead)
                 manga @include(if: $getRead) {
                     id
                     unreadCount

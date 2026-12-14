@@ -32,6 +32,26 @@ export type RestoreBackupMutation = {
     };
 };
 
+export type InstallMissingExtensionsFromLibraryMutationVariables = Exact<{
+    input: Types.InstallMissingExtensionsFromLibraryInput;
+}>;
+
+export type InstallMissingExtensionsFromLibraryMutation = {
+    __typename: 'Mutation';
+    installMissingExtensionsFromLibrary: {
+        __typename: 'InstallMissingExtensionsFromLibraryPayload';
+        matchedExtensionPkgNames: Array<string>;
+        requestedSources: Array<{ __typename: 'MissingLibrarySource'; id: string; name: string }>;
+        unmatchedSources: Array<{ __typename: 'MissingLibrarySource'; id: string; name: string }>;
+        installedExtensions: Array<{
+            __typename: 'ExtensionType';
+            pkgName: string;
+            name: string;
+            isInstalled: boolean;
+        }>;
+    } | null;
+};
+
 export type ValidateBackupQueryVariables = Exact<{
     backup: unknown;
 }>;
@@ -439,6 +459,7 @@ export type ChapterReaderFieldsFragment = {
     __typename: 'ChapterType';
     uploadDate: string;
     lastPageRead: number;
+    lastPageOffset: number;
     pageCount: number;
     id: number;
     name: string;
@@ -580,6 +601,7 @@ export type UpdateChapterMutation = {
             isRead?: boolean;
             lastReadAt?: string;
             lastPageRead?: number;
+            lastPageOffset?: number;
             manga?: {
                 __typename: 'MangaType';
                 id: number;
@@ -643,6 +665,7 @@ export type UpdateChaptersMutation = {
             isRead?: boolean;
             lastReadAt?: string;
             lastPageRead?: number;
+            lastPageOffset?: number;
             manga?: {
                 __typename: 'MangaType';
                 id: number;
@@ -744,6 +767,7 @@ export type GetChaptersReaderQuery = {
             __typename: 'ChapterType';
             uploadDate: string;
             lastPageRead: number;
+            lastPageOffset: number;
             pageCount: number;
             id: number;
             name: string;

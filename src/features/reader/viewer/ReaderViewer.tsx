@@ -206,9 +206,14 @@ const BaseReaderViewer = ({
         totalPages,
         updateCurrentPageIndex,
         isContinuousReadingModeActive,
+        isContinuousVerticalReadingModeActive,
         imageRefs,
+        scrollElementRef,
         themeDirection,
         readingDirection,
+        resumeMode,
+        initialChapter,
+        currentChapter,
     );
     useReaderScrollToStartOnPageChange(
         currentPageIndex,

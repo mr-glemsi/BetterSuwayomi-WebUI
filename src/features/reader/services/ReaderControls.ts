@@ -22,13 +22,17 @@ import {
 import { getOptionForDirection } from '@/features/theme/services/ThemeCreator.ts';
 import { ReaderService } from '@/features/reader/services/ReaderService.ts';
 import type {
-    PageInViewportType,
     ProgressBarPosition,
     ReaderResumeMode,
     ReaderStatePages,
     ReadingDirection,
 } from '@/features/reader/Reader.types.ts';
-import { ReaderScrollAmount, ReaderTransitionPageMode, ReadingMode } from '@/features/reader/Reader.types.ts';
+import {
+    PageInViewportType,
+    ReaderScrollAmount,
+    ReaderTransitionPageMode,
+    ReadingMode,
+} from '@/features/reader/Reader.types.ts';
 import { DirectionOffset, ScrollDirection, ScrollOffset } from '@/base/Base.types';
 import { READING_DIRECTION_TO_THEME_DIRECTION } from '@/features/reader/settings/ReaderSettings.constants.tsx';
 import {
@@ -85,6 +89,10 @@ const getScrollDirectionInvert = (
 
 class ReaderControlsClass {
     private updateCurrentPageTimeout: NodeJS.Timeout | undefined;
+
+    private lastTrackedChapterId: number | undefined;
+
+    private lastSavedPageOffset: number = 0;
 
     private windowFocus: boolean = true;
 
@@ -455,19 +463,62 @@ class ReaderControlsClass {
         setPageToScrollToIndex(isPreviousMode ? previousPageIndex : nextPageIndex);
     }
 
-    useUpdateCurrentPageIndex(): (pageIndex: number, debounceChapterUpdate?: boolean, endReached?: boolean) => void {
+    useUpdateCurrentPageIndex(): (
+        pageIndex: number,
+        debounceChapterUpdate?: boolean,
+        endReached?: boolean,
+        pageOffset?: number,
+    ) => void {
         const updateChapter = ReaderService.useUpdateChapter();
         const {
             settings: { downloadAheadLimit },
         } = useMetadataServerSettings();
 
         return useCallback(
-            (pageIndex, debounceChapterUpdate = true, endReached = false) => {
+            (pageIndex, debounceChapterUpdate = true, endReached = false, pageOffset = undefined) => {
                 const { currentPageIndex, setCurrentPageIndex } = getReaderPagesStore();
                 const { currentChapter, chapters, previousChapter, nextChapter, visibleChapters } =
                     getReaderChaptersStore();
 
+                const normalizedOffset =
+                    pageOffset !== undefined && Number.isFinite(pageOffset)
+                        ? Math.round(Math.min(1, Math.max(0, pageOffset)) * 10000) / 10000
+                        : undefined;
+
+                if (currentChapter?.id !== this.lastTrackedChapterId) {
+                    this.lastTrackedChapterId = currentChapter?.id;
+                    this.lastSavedPageOffset = currentChapter?.lastPageOffset ?? 0;
+                }
+
                 if (pageIndex === currentPageIndex && !endReached) {
+                    if (
+                        normalizedOffset === undefined ||
+                        Math.abs(normalizedOffset - this.lastSavedPageOffset) < 0.015
+                    ) {
+                        return;
+                    }
+
+                    const handleCurrentOffsetChange = () => {
+                        if (!currentChapter) {
+                            return;
+                        }
+                        const currentChapterUpToDate = getReaderChapterFromCache(currentChapter.id);
+                        if (!currentChapterUpToDate) {
+                            return;
+                        }
+
+                        this.lastSavedPageOffset = normalizedOffset;
+                        updateChapter({
+                            lastPageRead: pageIndex,
+                            lastPageOffset: normalizedOffset,
+                        });
+                    };
+
+                    clearTimeout(this.updateCurrentPageTimeout);
+                    this.updateCurrentPageTimeout = setTimeout(
+                        handleCurrentOffsetChange,
+                        d(1).seconds.inWholeMilliseconds,
+                    );
                     return;
                 }
 
@@ -501,9 +552,12 @@ class ReaderControlsClass {
 
                     const actualPageIndex = endReached ? currentChapterUpToDate.pageCount - 1 : pageIndex;
                     const isLastPage = actualPageIndex === currentChapterUpToDate.pageCount - 1;
+                    const effectiveOffset = isLastPage ? 0 : (normalizedOffset ?? 0);
+                    this.lastSavedPageOffset = effectiveOffset;
 
                     updateChapter({
                         lastPageRead: actualPageIndex,
+                        lastPageOffset: effectiveOffset,
                         isRead: isLastPage ? true : undefined,
                     });
                 };
@@ -573,11 +627,22 @@ class ReaderControlsClass {
 
         // handle cases where the last page is too small to ever be the "firstVisibleImageIndex"
         if (isEndReached) {
-            updateCurrentPageIndex(firstVisibleImageIndex, false, true);
+            updateCurrentPageIndex(firstVisibleImageIndex, false, true, 0);
             return;
         }
 
-        updateCurrentPageIndex(firstVisibleImageIndex, firstVisibleImageIndex !== lastPageIndex);
+        let pageOffset: number | undefined;
+        if (type === PageInViewportType.Y) {
+            const visibleElement = imageRefs.current[firstVisibleImageIndex];
+            if (visibleElement) {
+                const rect = visibleElement.getBoundingClientRect();
+                if (rect.height > 0) {
+                    pageOffset = Math.min(0.9999, Math.max(0, -rect.top / rect.height));
+                }
+            }
+        }
+
+        updateCurrentPageIndex(firstVisibleImageIndex, firstVisibleImageIndex !== lastPageIndex, false, pageOffset);
     }
 
     handleClick(scrollElement: HTMLElement | null, e: React.MouseEvent<HTMLDivElement, MouseEvent>): void {

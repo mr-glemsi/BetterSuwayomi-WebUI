@@ -411,6 +411,10 @@ msgstr "{ttl, plural, one {Delete backups that are older than # day} other {Dele
 msgid "{ttl, plural, one {Delete log files that are older than # day} other {Delete log files that are older than # days}}"
 msgstr "{ttl, plural, one {Delete log files that are older than # day} other {Delete log files that are older than # days}}"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "{unmatchedCount} source(s) could not be matched in configured stores"
+msgstr "{unmatchedCount} source(s) could not be matched in configured stores"
+
 #: src/features/reader/settings/components/DefaultSettingFootnote.tsx
 msgid "*: Active setting"
 msgstr "*: Active setting"
@@ -537,6 +541,10 @@ msgstr "All"
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "All ({0})"
 msgstr "All ({0})"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "All library extensions are already installed"
+msgstr "All library extensions are already installed"
 
 #: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
 msgid "All profiles"
@@ -1297,6 +1305,10 @@ msgstr "Could not delete theme \"{0}\""
 #: src/features/manga/components/details/MangaDetails.tsx
 msgid "Could not find source. Check your installed extensions."
 msgstr "Could not find source. Check your installed extensions."
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Could not install missing extensions"
+msgstr "Could not install missing extensions"
 
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Could not install the extension"
@@ -2155,6 +2167,10 @@ msgstr "Filtered search"
 msgid "Filters"
 msgstr "Filters"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Find and install extensions for library manga whose source is missing"
+msgstr "Find and install extensions for library manga whose source is missing"
+
 #: src/features/manga/components/cards/MangaGridCard.tsx
 #: src/features/manga/components/cards/MangaListCard.tsx
 msgid "Find in other sources"
@@ -2498,6 +2514,10 @@ msgstr "Install"
 msgid "Install external extension"
 msgstr "Install external extension"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Install missing extensions from library"
+msgstr "Install missing extensions from library"
+
 #: src/features/extension/Extensions.constants.ts
 msgid "Installed"
 msgstr "Installed"
@@ -2506,6 +2526,10 @@ msgstr "Installed"
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Installed ({0})"
 msgstr "Installed ({0})"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Installed {installedCount} missing extension(s)"
+msgstr "Installed {installedCount} missing extension(s)"
 
 #: src/features/extension/Extensions.constants.ts
 msgid "Installing"
@@ -3149,6 +3173,10 @@ msgstr "No match found"
 #: src/features/browse/extensions/Extensions.tsx
 msgid "No matching extensions"
 msgstr "No matching extensions"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "No matching extensions found for {unmatchedCount} missing library source(s)"
+msgstr "No matching extensions found for {unmatchedCount} missing library source(s)"
 
 #: src/features/browse/discover/Discover.tsx
 msgid "No matching filters"

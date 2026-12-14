@@ -129,6 +129,40 @@ export function useExtensionBackup() {
             setBusy(false);
         }
     };
+    const installMissingFromLibrary = async () => {
+        if (busy || plan) {
+            return;
+        }
+        setBusy(true);
+        try {
+            const { data, error } = await requestManager.installMissingExtensionsFromLibrary().response;
+            if (error || !data?.installMissingExtensionsFromLibrary) {
+                throw error ?? new Error(t`Unable to load data`);
+            }
+            const payload = data.installMissingExtensionsFromLibrary;
+            if (!payload.requestedSources.length) {
+                Notifications.info(t`All library extensions are already installed`);
+                return;
+            }
+            const installedCount = payload.installedExtensions.length;
+            const unmatchedCount = payload.unmatchedSources.length;
+            if (installedCount > 0) {
+                Notifications.success(
+                    t`Installed ${installedCount} missing extension(s)`,
+                    unmatchedCount > 0
+                        ? t`${unmatchedCount} source(s) could not be matched in configured stores`
+                        : undefined,
+                );
+                await requestManager.getExtensionListFetch().response.catch(() => undefined);
+            } else {
+                Notifications.warn(t`No matching extensions found for ${unmatchedCount} missing library source(s)`);
+            }
+        } catch (e) {
+            Notifications.error(t`Could not install missing extensions`, getErrorMessage(e));
+        } finally {
+            setBusy(false);
+        }
+    };
     const close = () => {
         if (!busy) {
             setPlan(undefined);
@@ -147,6 +181,12 @@ export function useExtensionBackup() {
                 <ListItemText
                     primary={t`Restore extensions and favorites`}
                     secondary={t`Review missing extensions before installing`}
+                />
+            </ListItemButton>
+            <ListItemButton disabled={busy} onClick={() => void installMissingFromLibrary()}>
+                <ListItemText
+                    primary={t`Install missing extensions from library`}
+                    secondary={t`Find and install extensions for library manga whose source is missing`}
                 />
             </ListItemButton>
             <input

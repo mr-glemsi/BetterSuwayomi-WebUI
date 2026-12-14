@@ -306,6 +306,8 @@ export type ChapterType = {
     isRead: Scalars['Boolean']['output'];
     /** @deprecated Use user.lastPageRead instead */
     lastPageRead: Scalars['Int']['output'];
+    /** @deprecated Use user.lastPageOffset instead */
+    lastPageOffset: Scalars['Float']['output'];
     /** @deprecated Use user.lastReadAt instead */
     lastReadAt: Scalars['LongString']['output'];
     manga: MangaType;
@@ -328,6 +330,7 @@ export type ChapterUserType = {
     isDownloaded: Scalars['Boolean']['output'];
     isRead: Scalars['Boolean']['output'];
     lastPageRead: Scalars['Int']['output'];
+    lastPageOffset: Scalars['Float']['output'];
     lastReadAt: Scalars['LongString']['output'];
 };
 
@@ -1160,6 +1163,25 @@ export type InstallExternalExtensionPayload = {
     extension: ExtensionType;
 };
 
+export type InstallMissingExtensionsFromLibraryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type InstallMissingExtensionsFromLibraryPayload = {
+    __typename?: 'InstallMissingExtensionsFromLibraryPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    installedExtensions: Array<ExtensionType>;
+    matchedExtensionPkgNames: Array<Scalars['String']['output']>;
+    requestedSources: Array<MissingLibrarySource>;
+    unmatchedSources: Array<MissingLibrarySource>;
+};
+
+export type MissingLibrarySource = {
+    __typename?: 'MissingLibrarySource';
+    id: Scalars['LongString']['output'];
+    name: Scalars['String']['output'];
+};
+
 export type IntFilterInput = {
     distinctFrom?: InputMaybe<Scalars['Int']['input']>;
     distinctFromAll?: InputMaybe<Array<Scalars['Int']['input']>>;
@@ -1616,6 +1638,7 @@ export type Mutation = {
     fetchSourceManga?: Maybe<FetchSourceMangaPayload>;
     fetchTrack: FetchTrackPayload;
     installExternalExtension?: Maybe<InstallExternalExtensionPayload>;
+    installMissingExtensionsFromLibrary?: Maybe<InstallMissingExtensionsFromLibraryPayload>;
     login: LoginPayload;
     loginTrackerCredentials: LoginTrackerCredentialsPayload;
     loginTrackerOAuth: LoginTrackerOAuthPayload;
@@ -1825,6 +1848,10 @@ export type MutationFetchTrackArgs = {
 
 export type MutationInstallExternalExtensionArgs = {
     input: InstallExternalExtensionInput;
+};
+
+export type MutationInstallMissingExtensionsFromLibraryArgs = {
+    input?: InputMaybe<InstallMissingExtensionsFromLibraryInput>;
 };
 
 export type MutationLoginArgs = {
@@ -3993,6 +4020,7 @@ export type UpdateChapterInput = {
 export type UpdateChapterPatchInput = {
     isBookmarked?: InputMaybe<Scalars['Boolean']['input']>;
     isRead?: InputMaybe<Scalars['Boolean']['input']>;
+    lastPageOffset?: InputMaybe<Scalars['Float']['input']>;
     lastPageRead?: InputMaybe<Scalars['Int']['input']>;
 };
 

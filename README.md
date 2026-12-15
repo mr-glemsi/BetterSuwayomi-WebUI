@@ -14,7 +14,7 @@ This repository is the **WebUI** fork for **[BetterSuwayomi](https://github.com/
 ## Download
 
 - **Windows:** Bundled in **[BetterSuwayomi Releases](https://github.com/mr-glemsi/BetterSuwayomi/releases/latest)**.
-- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.4.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
+- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.5.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
 
 ---
 

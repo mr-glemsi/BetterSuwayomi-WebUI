@@ -138,6 +138,21 @@ export const ChapterList = ({
         manga.id,
     );
     const chapters = chaptersData?.chapters.nodes ?? STABLE_EMPTY_ARRAY;
+    const firstUnreadChapter = useMemo(() => {
+        if (chapters.length === 0) {
+            return manga.firstUnreadChapter;
+        }
+        let best: ChapterListFieldsFragment | null = null;
+        for (const chapter of chapters) {
+            if (chapter.isRead) {
+                continue;
+            }
+            if (best == null || chapter.sourceOrder < best.sourceOrder) {
+                best = chapter;
+            }
+        }
+        return best;
+    }, [chapters, manga.firstUnreadChapter]);
 
     const visibleChapters = useMemo(() => filterAndSortChapters(chapters, options), [chapters, options]);
     const visibleChapterIds = useMemo(() => Chapters.getIds(visibleChapters), [visibleChapters]);
@@ -262,7 +277,7 @@ export const ChapterList = ({
                 selectedChapters={selectedItemIds
                     .map((id) => chapters.find((chapter) => chapter.id === id))
                     .filter((chapter) => chapter != null)}
-                firstUnreadChapter={manga.firstUnreadChapter}
+                firstUnreadChapter={firstUnreadChapter}
                 onFABMenuClose={clearSelection}
             />
         </>

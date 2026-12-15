@@ -288,6 +288,7 @@ import {
     GET_LIBRARY_RATING_SYNC_STATUS,
     type GetLibraryRatingSyncStatusQuery,
     GET_MANGA_RATING,
+    GET_MANGA_SCREEN,
     GET_MANGA_TO_MIGRATE,
     GET_MANGA_TRACK_RECORDS,
     GET_MANGAS_LIBRARY,
@@ -3886,7 +3887,7 @@ export class RequestManager {
 
     public refreshTrackedMangas() {
         return this.graphQLClient.client.refetchQueries({
-            include: [GET_MANGAS_LIBRARY, GET_MANGA_TRACK_RECORDS, GET_CHAPTERS_MANGA],
+            include: [GET_MANGAS_LIBRARY, GET_MANGA_SCREEN, GET_MANGA_TRACK_RECORDS, GET_CHAPTERS_MANGA],
         });
     }
 
@@ -4200,7 +4201,7 @@ export class RequestManager {
             TRACKER_BIND,
             undefined,
             {
-                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGAS_LIBRARY],
+                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY],
                 ...options,
             } as MutationHookOptions<TrackerBindMutation, TrackerBindMutationVariables>,
         );
@@ -4217,10 +4218,10 @@ export class RequestManager {
             GQLMethod.MUTATION,
             TRACKER_BIND,
             { input: { mangaId, remoteId, trackerId, private: asPrivate } },
-            { refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGAS_LIBRARY], ...options } as MutationOptions<
-                TrackerBindMutation,
-                TrackerBindMutationVariables
-            >,
+            {
+                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY],
+                ...options,
+            } as MutationOptions<TrackerBindMutation, TrackerBindMutationVariables>,
         );
     }
 
@@ -4269,7 +4270,7 @@ export class RequestManager {
             GQLMethod.MUTATION,
             TRACKER_FETCH_BIND,
             { recordId },
-            { refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGAS_LIBRARY], ...options },
+            { refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY], ...options },
         );
     }
 

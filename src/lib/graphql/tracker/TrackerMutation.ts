@@ -9,6 +9,7 @@
 import gql from 'graphql-tag';
 import { TRACK_RECORD_BIND_FIELDS } from '@/lib/graphql/tracker/TrackRecordFragments.ts';
 import { TRACKER_SETTING_FIELDS } from '@/lib/graphql/tracker/TrackFragments.ts';
+import { TRACKER_USER_LIST_ENTRY_FIELDS } from '@/lib/graphql/tracker/TrackerQuery.ts';
 
 export const TRACKER_LOGIN_OAUTH = gql`
     ${TRACKER_SETTING_FIELDS}
@@ -141,6 +142,28 @@ export const TRACKER_FETCH_BIND = gql`
             trackRecord {
                 ...TRACK_RECORD_BIND_FIELDS
             }
+        }
+    }
+`;
+
+export const UPDATE_TRACKER_USER_LIST_ENTRY = gql`
+    ${TRACKER_USER_LIST_ENTRY_FIELDS}
+
+    mutation UPDATE_TRACKER_USER_LIST_ENTRY($input: UpdateTrackerUserListEntryInput!) {
+        updateTrackerUserListEntry(input: $input) {
+            entry {
+                ...TRACKER_USER_LIST_ENTRY_FIELDS
+            }
+        }
+    }
+`;
+
+export const DELETE_TRACKER_USER_LIST_ENTRY = gql`
+    mutation DELETE_TRACKER_USER_LIST_ENTRY($input: DeleteTrackerUserListEntryInput!) {
+        deleteTrackerUserListEntry(input: $input) {
+            deleted
+            trackerId
+            remoteId
         }
     }
 `;

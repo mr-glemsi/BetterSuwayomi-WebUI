@@ -11,6 +11,34 @@ import { PAGE_INFO } from '@/lib/graphql/common/Fragments.ts';
 import { TRACKER_BIND_FIELDS, TRACKER_SETTING_FIELDS } from '@/lib/graphql/tracker/TrackFragments.ts';
 import { TRACK_RECORD_SEARCH_FIELDS } from '@/lib/graphql/tracker/TrackRecordFragments.ts';
 
+export const TRACKER_USER_LIST_ENTRY_FIELDS = gql`
+    fragment TRACKER_USER_LIST_ENTRY_FIELDS on TrackerUserListEntryType {
+        trackerId
+        remoteId
+        libraryId
+        title
+        coverUrl
+        trackingUrl
+        status
+        score
+        displayScore
+        normalizedUserScore
+        communityScore
+        lastChapterRead
+        totalChapters
+        publishingStatus
+        format
+        genres
+        updatedAt
+        startDate
+        finishDate
+        private
+        localMangaId
+        localTrackRecordId
+        inLibrary
+    }
+`;
+
 export const GET_TRACKERS_SETTINGS = gql`
     ${PAGE_INFO}
     ${TRACKER_SETTING_FIELDS}
@@ -52,6 +80,41 @@ export const TRACKER_SEARCH = gql`
         searchTracker(input: { query: $query, trackerId: $trackerId }) {
             trackSearches {
                 ...TRACK_RECORD_SEARCH_FIELDS
+            }
+        }
+    }
+`;
+
+export const GET_TRACKERS_USER_LIST_META = gql`
+    query GET_TRACKERS_USER_LIST_META {
+        trackers {
+            nodes {
+                id
+                name
+                icon
+                isLoggedIn
+                isTokenExpired
+                supportsUserList
+                supportsTrackDeletion
+                supportsReadingDates
+                supportsPrivateTracking
+                scores
+                statuses {
+                    name
+                    value
+                }
+            }
+        }
+    }
+`;
+
+export const GET_TRACKER_USER_LIST = gql`
+    ${TRACKER_USER_LIST_ENTRY_FIELDS}
+
+    query GET_TRACKER_USER_LIST($trackerId: Int!, $forceRefresh: Boolean) {
+        trackerUserList(input: { trackerId: $trackerId, forceRefresh: $forceRefresh }) {
+            entries {
+                ...TRACKER_USER_LIST_ENTRY_FIELDS
             }
         }
     }

@@ -41,6 +41,7 @@ import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 
 const { Browse } = loadable(() => import('@/features/browse/screens/Browse.tsx'), lazyLoadFallback);
 const { Discover } = loadable(() => import('@/features/browse/discover/Discover.tsx'), lazyLoadFallback);
+const { TrackerLists } = loadable(() => import('@/features/tracker/screens/TrackerLists.tsx'), lazyLoadFallback);
 const { CloudflareManager } = loadable(
     () => import('@/features/cloudflare/screens/CloudflareManager.tsx'),
     lazyLoadFallback,
@@ -324,6 +325,7 @@ const MainApp = () => {
                         {!hideHistory && <Route path={AppRoutes.history.match} element={<History />} />}
                         <Route path={AppRoutes.browse.match} element={<Browse />} />
                         <Route path={AppRoutes.discover.match} element={<Discover />} />
+                        <Route path={AppRoutes.trackerLists.match} element={<TrackerLists />} />
                         <Route path={AppRoutes.migrate.match}>
                             <Route index element={<Migration />} />
                             <Route

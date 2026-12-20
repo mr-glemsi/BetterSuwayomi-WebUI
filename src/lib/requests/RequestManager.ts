@@ -111,6 +111,14 @@ import type {
     GetUpdateStatusQueryVariables,
     GetTrackerRefreshStatusQuery,
     GetTrackerRefreshStatusQueryVariables,
+    GetTrackersUserListMetaQuery,
+    GetTrackersUserListMetaQueryVariables,
+    GetTrackerUserListQuery,
+    GetTrackerUserListQueryVariables,
+    UpdateTrackerUserListEntryMutation,
+    UpdateTrackerUserListEntryMutationVariables,
+    DeleteTrackerUserListEntryMutation,
+    DeleteTrackerUserListEntryMutationVariables,
     StartTrackerRefreshMutation,
     StopTrackerRefreshMutation,
     GetUserSettingsQuery,
@@ -221,6 +229,7 @@ import type {
 import type {
     CreateBackupInput,
     CreateCategoryInput,
+    DeleteTrackerUserListEntryInput,
     DeleteCategoryMetasInput,
     DeleteChapterMetasInput,
     DeleteGlobalMetasInput,
@@ -242,6 +251,7 @@ import type {
     UpdateMangaCategoriesPatchInput,
     UpdateMangaPatchInput,
     UpdateTrackInput,
+    UpdateTrackerUserListEntryInput,
 } from '@/lib/graphql/generated/graphql-base.types.ts';
 import {
     CategoryOrderBy,
@@ -370,8 +380,13 @@ import { GET_DOWNLOAD_STATUS } from '@/lib/graphql/download/DownloaderQuery.ts';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
 import type { QueuePriority } from '@/lib/Queue.ts';
 import { SourceAwareQueue } from '@/lib/SourceAwareQueue.ts';
-import { TRACKER_SEARCH } from '@/lib/graphql/tracker/TrackerQuery.ts';
 import {
+    GET_TRACKER_USER_LIST,
+    GET_TRACKERS_USER_LIST_META,
+    TRACKER_SEARCH,
+} from '@/lib/graphql/tracker/TrackerQuery.ts';
+import {
+    DELETE_TRACKER_USER_LIST_ENTRY,
     TRACK_BIND_TRACK_RECORD,
     TRACKER_BIND,
     TRACKER_FETCH_BIND,
@@ -380,6 +395,7 @@ import {
     TRACKER_LOGOUT,
     TRACKER_UNBIND,
     TRACKER_UPDATE_BIND,
+    UPDATE_TRACKER_USER_LIST_ENTRY,
 } from '@/lib/graphql/tracker/TrackerMutation.ts';
 import { ControlledPromise } from '@/lib/ControlledPromise.ts';
 import { DOWNLOAD_STATUS_FIELDS } from '@/lib/graphql/download/DownloadFragments.ts';
@@ -4271,6 +4287,57 @@ export class RequestManager {
             TRACKER_FETCH_BIND,
             { recordId },
             { refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY], ...options },
+        );
+    }
+
+    public useGetTrackersUserListMeta(
+        options?: QueryHookOptions<GetTrackersUserListMetaQuery, GetTrackersUserListMetaQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetTrackersUserListMetaQuery, GetTrackersUserListMetaQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_TRACKERS_USER_LIST_META, undefined, options);
+    }
+
+    public useGetTrackerUserList(
+        trackerId: number,
+        forceRefresh?: boolean,
+        options?: QueryHookOptions<GetTrackerUserListQuery, GetTrackerUserListQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetTrackerUserListQuery, GetTrackerUserListQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_TRACKER_USER_LIST, { trackerId, forceRefresh }, options);
+    }
+
+    public getTrackerUserList(
+        trackerId: number,
+        forceRefresh?: boolean,
+        options?: QueryOptions<GetTrackerUserListQueryVariables, GetTrackerUserListQuery>,
+    ): AbortabaleApolloQueryResponse<GetTrackerUserListQuery> {
+        return this.doRequest<GetTrackerUserListQuery, GetTrackerUserListQueryVariables>(
+            GQLMethod.QUERY,
+            GET_TRACKER_USER_LIST,
+            { trackerId, forceRefresh },
+            { fetchPolicy: 'network-only', ...options },
+        );
+    }
+
+    public updateTrackerUserListEntry(
+        input: Omit<UpdateTrackerUserListEntryInput, 'clientMutationId'>,
+        options?: MutationOptions<UpdateTrackerUserListEntryMutation, UpdateTrackerUserListEntryMutationVariables>,
+    ): AbortableApolloMutationResponse<UpdateTrackerUserListEntryMutation> {
+        return this.doRequest<UpdateTrackerUserListEntryMutation, UpdateTrackerUserListEntryMutationVariables>(
+            GQLMethod.MUTATION,
+            UPDATE_TRACKER_USER_LIST_ENTRY,
+            { input },
+            { refetchQueries: [GET_MANGA_SCREEN, GET_MANGAS_LIBRARY, GET_CHAPTERS_MANGA], ...options },
+        );
+    }
+
+    public deleteTrackerUserListEntry(
+        input: Omit<DeleteTrackerUserListEntryInput, 'clientMutationId'>,
+        options?: MutationOptions<DeleteTrackerUserListEntryMutation, DeleteTrackerUserListEntryMutationVariables>,
+    ): AbortableApolloMutationResponse<DeleteTrackerUserListEntryMutation> {
+        return this.doRequest<DeleteTrackerUserListEntryMutation, DeleteTrackerUserListEntryMutationVariables>(
+            GQLMethod.MUTATION,
+            DELETE_TRACKER_USER_LIST_ENTRY,
+            { input },
+            { refetchQueries: [GET_MANGA_SCREEN, GET_MANGAS_LIBRARY, GET_CHAPTERS_MANGA], ...options },
         );
     }
 

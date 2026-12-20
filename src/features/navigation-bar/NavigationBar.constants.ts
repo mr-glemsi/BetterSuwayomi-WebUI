@@ -16,6 +16,8 @@ import ExploreIcon from '@mui/icons-material/Explore';
 import ExploreOutlinedIcon from '@mui/icons-material/ExploreOutlined';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import BookmarksIcon from '@mui/icons-material/Bookmarks';
+import BookmarksOutlinedIcon from '@mui/icons-material/BookmarksOutlined';
 import GetAppIcon from '@mui/icons-material/GetApp';
 import GetAppOutlinedIcon from '@mui/icons-material/GetAppOutlined';
 import ShieldIcon from '@mui/icons-material/Shield';
@@ -98,6 +100,14 @@ const NAVIGATION_BAR_DESKTOP_ITEMS = [
         title: msg`Discover`,
         SelectedIconComponent: AutoAwesomeIcon,
         IconComponent: AutoAwesomeOutlinedIcon,
+        show: 'desktop',
+        moreGroup: NavBarItemMoreGroup.GENERAL,
+    },
+    {
+        path: AppRoutes.trackerLists.path,
+        title: msg`Tracker Lists`,
+        SelectedIconComponent: BookmarksIcon,
+        IconComponent: BookmarksOutlinedIcon,
         show: 'desktop',
         moreGroup: NavBarItemMoreGroup.GENERAL,
     },

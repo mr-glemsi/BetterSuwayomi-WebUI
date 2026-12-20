@@ -16,6 +16,7 @@ export const TRACKER_BASE_FIELDS = gql`
         icon
         isLoggedIn
         isTokenExpired
+        supportsUserList
     }
 `;
 
@@ -39,6 +40,7 @@ export const TRACKER_BIND_FIELDS = gql`
         icon
 
         supportsPrivateTracking
+        supportsReadingDates
         supportsTrackDeletion
         scores
         statuses {

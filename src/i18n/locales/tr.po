@@ -5322,3 +5322,227 @@ msgstr "Yapılandırılan depolarda eşleşen eklenti bulunamadı"
 #: src/features/manga/components/details/MangaDetails.tsx
 msgid "Could not install missing extension"
 msgstr "Eksik eklenti yüklenemedi"
+
+#: src/features/navigation-bar/NavigationBar.constants.ts
+msgid "Tracker Lists"
+msgstr "Tracker Listeleri"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Missing"
+msgstr "Kütüphanede Yok"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "My Score"
+msgstr "Puanım"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "My score"
+msgstr "Puanım"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Unrated"
+msgstr "Puansız"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Publishing Status"
+msgstr "Yayın Durumu"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Format"
+msgstr "Format"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "One-shot"
+msgstr "Tek Bölüm"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Genres"
+msgstr "Türler"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Search genres…"
+msgstr "Tür ara…"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Clear all"
+msgstr "Tümünü temizle"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Close filters"
+msgstr "Filtreleri kapat"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Open in Library"
+msgstr "Kütüphanede Aç"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Search in Sources"
+msgstr "Kaynaklarda Ara"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Remove from account"
+msgstr "Hesaptan kaldır"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Ch. {0} / {1}"
+msgstr "Bölüm {0} / {1}"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Ch. {0}"
+msgstr "Bölüm {0}"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Open on {0}"
+msgstr "{0} üzerinde aç"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Chapters read"
+msgstr "Okunan bölüm"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Chapters read (/ {0})"
+msgstr "Okunan bölüm (/ {0})"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Private entry"
+msgstr "Gizli kayıt"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Confirm remove"
+msgstr "Silmeyi onayla"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Removing…"
+msgstr "Kaldırılıyor…"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Remove from {0}"
+msgstr "{0} hesabından kaldır"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Remove \"{0}\" from your {1} account?"
+msgstr "\"{0}\" serisi {1} hesabından kaldırılsın mı?"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Search your list…"
+msgstr "Listende ara…"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Last updated"
+msgstr "Son güncelleme"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Title"
+msgstr "Başlık"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Refresh from {0}"
+msgstr "{0} listesini yenile"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "{0} / {1} titles"
+msgstr "{0} / {1} seri"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "No supported tracker connected"
+msgstr "Bağlı desteklenen tracker yok"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Sign in to AniList, MyAnimeList, Kitsu, or MangaUpdates in Tracking settings to browse your lists."
+msgstr "Listelerini görmek için İzleme ayarlarından AniList, MyAnimeList, Kitsu veya MangaUpdates hesabına giriş yap."
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Open Tracking Settings"
+msgstr "İzleme Ayarlarını Aç"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Your list is empty"
+msgstr "Listen boş"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "No matching entries"
+msgstr "Eşleşen seri yok"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Try clearing your search or filters."
+msgstr "Aramayı veya filtreleri temizlemeyi dene."
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not load tracker accounts"
+msgstr "Tracker hesapları yüklenemedi"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not load {0} list"
+msgstr "{0} listesi yüklenemedi"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not update tracker entry"
+msgstr "Tracker kaydı güncellenemedi"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not remove tracker entry"
+msgstr "Tracker kaydı kaldırılamadı"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Updated \"{0}\""
+msgstr "\"{0}\" güncellendi"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Removed \"{0}\" from {1}"
+msgstr "\"{0}\" {1} hesabından kaldırıldı"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Export"
+msgstr "Dışa aktar"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Export {0} list"
+msgstr "{0} listesini dışa aktar"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Scope"
+msgstr "Kapsam"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Current view ({0})"
+msgstr "Mevcut görünüm ({0})"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "AI / Recommendations (.txt)"
+msgstr "AI / Öneri (.txt)"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Compact (.txt)"
+msgstr "Sade (.txt)"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "CSV (.csv)"
+msgstr "CSV (.csv)"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Include genres"
+msgstr "Türleri dahil et"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Include community rating"
+msgstr "Topluluk puanını dahil et"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "{0} titles · {1} chars"
+msgstr "{0} seri · {1} karakter"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Failed to copy to clipboard"
+msgstr "Panoya kopyalanamadı"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Downloaded {0}"
+msgstr "{0} indirildi"

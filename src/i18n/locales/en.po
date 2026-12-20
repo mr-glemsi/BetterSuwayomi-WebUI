@@ -127,6 +127,12 @@ msgstr "{0, plural, one {Second} other {Seconds}}"
 msgid "{0} / {1}"
 msgstr "{0} / {1}"
 
+#. placeholder {0}: sortedEntries.length
+#. placeholder {1}: entries.length
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "{0} / {1} titles"
+msgstr "{0} / {1} titles"
+
 #. placeholder {0}: progress.completed
 #. placeholder {1}: progress.total
 #. placeholder {2}: progress.failed > 0 ? ` (${progress.failed} failed)` : ''
@@ -143,6 +149,12 @@ msgstr "{0} custom"
 #: src/features/history/screens/History.tsx
 msgid "{0} selected"
 msgstr "{0} selected"
+
+#. placeholder {0}: targetEntries.length
+#. placeholder {1}: outputText.length
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "{0} titles · {1} chars"
+msgstr "{0} titles · {1} chars"
 
 #. placeholder {0}: updateStatus.progress
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
@@ -576,17 +588,25 @@ msgstr "After changing this setting go to the \"About\" page and check for a web
 msgid "Age rating"
 msgstr "Age rating"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "AI / Recommendations (.txt)"
+msgstr "AI / Recommendations (.txt)"
+
 #: src/features/backup/Backup.utils.ts
 #: src/features/category/components/CategoriesInclusionSetting.tsx
 #: src/features/chapter/components/actions/ChaptersDownloadActionMenuItems.tsx
 #: src/features/global-search/screens/SearchAll.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "All"
 msgstr "All"
 
+#. placeholder {0}: allEntries.length
 #. placeholder {0}: counts.ALL
 #. placeholder {0}: filterCounts.all
 #: src/features/browse/extensions/Extensions.tsx
 #: src/features/cloudflare/screens/CloudflareManager.tsx
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "All ({0})"
 msgstr "All ({0})"
 
@@ -655,6 +675,7 @@ msgstr "Artist"
 
 #: src/features/migration/Migration.constants.ts
 #: src/features/settings/screens/ServerSettings.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Ascending"
 msgstr "Ascending"
 
@@ -951,6 +972,7 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/source/configuration/components/MultiSelectListPreference.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -996,6 +1018,17 @@ msgstr "Category selection dialog"
 msgid "CBZ MIME-Type"
 msgstr "CBZ MIME-Type"
 
+#. placeholder {0}: formatChapterNumber(entry.lastChapterRead)
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Ch. {0}"
+msgstr "Ch. {0}"
+
+#. placeholder {0}: formatChapterNumber(entry.lastChapterRead)
+#. placeholder {1}: entry.totalChapters
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Ch. {0} / {1}"
+msgstr "Ch. {0} / {1}"
+
 #: src/base/notification/BasicAuthDeprecationReminder.ts
 msgid "Change"
 msgstr "Change"
@@ -1037,6 +1070,8 @@ msgid "Chapter"
 msgstr "Chapter"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Chapter count"
 msgstr "Chapter count"
 
@@ -1067,6 +1102,15 @@ msgstr "Chapter transition warning"
 #: src/features/backup/Backup.constants.ts
 msgid "Chapters"
 msgstr "Chapters"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Chapters read"
+msgstr "Chapters read"
+
+#. placeholder {0}: entry.totalChapters
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Chapters read (/ {0})"
+msgstr "Chapters read (/ {0})"
 
 #: src/features/library/screens/LibraryDuplicates.tsx
 msgid "Check description"
@@ -1119,6 +1163,10 @@ msgstr "Cleanup database"
 msgid "Clear"
 msgstr "Clear"
 
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Clear all"
+msgstr "Clear all"
+
 #: src/features/history/screens/History.tsx
 msgid "Clear all history"
 msgstr "Clear all history"
@@ -1136,6 +1184,7 @@ msgid "Clear cookies and cache"
 msgstr "Clear cookies and cache"
 
 #: src/features/browse/discover/Discover.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Clear filters"
 msgstr "Clear filters"
 
@@ -1160,6 +1209,7 @@ msgid "Click key to remove binding"
 msgstr "Click key to remove binding"
 
 #: src/features/browse/discover/Discover.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "Click to include · click again to exclude"
 msgstr "Click to include · click again to exclude"
 
@@ -1178,9 +1228,14 @@ msgstr "Client data"
 #: src/features/browse/components/SeriesSourcePickerDialog.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Close"
 msgstr "Close"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Close filters"
+msgstr "Close filters"
 
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
@@ -1211,8 +1266,17 @@ msgid "entry-type-detection-comic"
 msgstr "Comic"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Community rating"
 msgstr "Community rating"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Community Rating"
+msgstr "Community Rating"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Compact (.txt)"
+msgstr "Compact (.txt)"
 
 #: src/base/components/GridLayouts.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -1235,6 +1299,10 @@ msgstr "Completed"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Compression level"
 msgstr "Compression level"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Confirm remove"
+msgstr "Confirm remove"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
@@ -1290,6 +1358,7 @@ msgstr "Controls the MimeType that Suwayomi sends in OPDS entries for CBZ archiv
 msgid "Convert images to different formats"
 msgstr "Convert images to different formats"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 #: src/lib/HelperFunctions.ts
 msgid "Copied to clipboard"
 msgstr "Copied to clipboard"
@@ -1303,6 +1372,10 @@ msgstr "Copy"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Copy index url"
 msgstr "Copy index url"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Copy to clipboard"
+msgstr "Copy to clipboard"
 
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Could not add extension store"
@@ -1378,6 +1451,11 @@ msgstr "Could not install missing extensions"
 msgid "Could not install the extension"
 msgstr "Could not install the extension"
 
+#. placeholder {0}: activeTracker.name
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not load {0} list"
+msgstr "Could not load {0} list"
+
 #: src/features/category/screens/CategorySettings.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Could not load categories"
@@ -1407,6 +1485,10 @@ msgstr "Could not load theme fonts"
 #: src/features/manga/components/TrackMangaButton.tsx
 msgid "Could not load track info"
 msgstr "Could not load track info"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not load tracker accounts"
+msgstr "Could not load tracker accounts"
 
 #. placeholder {0}: tracker.name
 #: src/features/tracker/components/cards/SettingsTrackerCard.tsx
@@ -1449,6 +1531,10 @@ msgstr "Could not remove extension store \"{name}\""
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Could not remove non library manga from categories"
 msgstr "Could not remove non library manga from categories"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not remove tracker entry"
+msgstr "Could not remove tracker entry"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Could not reset filters"
@@ -1515,6 +1601,10 @@ msgstr "Could not track manga"
 msgid "Could not untrack manga"
 msgstr "Could not untrack manga"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not update tracker entry"
+msgstr "Could not update tracker entry"
+
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Could not update WebUI"
 msgstr "Could not update WebUI"
@@ -1562,9 +1652,18 @@ msgstr "Crimson"
 msgid "Crop borders"
 msgstr "Crop borders"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "CSV (.csv)"
+msgstr "CSV (.csv)"
+
 #: src/features/migration/components/MigrationDestinationSourceList.tsx
 msgid "Current source"
 msgstr "Current source"
+
+#. placeholder {0}: filteredEntries.length
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Current view ({0})"
+msgstr "Current view ({0})"
 
 #: src/features/reader/viewer/components/ReaderTransitionPage.tsx
 msgid "Current:"
@@ -1731,6 +1830,7 @@ msgstr "Deleting theme \"{0}\"…"
 
 #: src/features/migration/Migration.constants.ts
 #: src/features/settings/screens/ServerSettings.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Descending"
 msgstr "Descending"
 
@@ -1843,6 +1943,7 @@ msgstr "Doujinshi"
 #: src/features/chapter/Chapter.constants.ts
 #: src/features/chapter/components/buttons/ChapterDownloadButton.tsx
 #: src/features/chapter/components/ChaptersToolbarMenu.tsx
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "Download"
 msgstr "Download"
 
@@ -1880,6 +1981,10 @@ msgstr "Download selected"
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Downloaded"
 msgstr "Downloaded"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Downloaded {filename}"
+msgstr "Downloaded {filename}"
 
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 #: src/features/settings/Settings.constants.ts
@@ -1921,6 +2026,7 @@ msgstr "Edge"
 #: src/features/category/components/CategorySettingsCard.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/theme/components/ThemePreview.tsx
+#: src/features/tracker/lists/TrackerListCard.tsx
 msgid "Edit"
 msgstr "Edit"
 
@@ -2073,6 +2179,15 @@ msgstr "Exit to manga page"
 msgid "Exit to previous page"
 msgstr "Exit to previous page"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Export"
+msgstr "Export"
+
+#. placeholder {0}: tracker.name
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Export {0} list"
+msgstr "Export {0} list"
+
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Export extensions and favorites"
 msgstr "Export extensions and favorites"
@@ -2113,6 +2228,10 @@ msgstr "Failed to clear history"
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to connect to KOReader Sync server."
 msgstr "Failed to connect to KOReader Sync server."
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Failed to copy to clipboard"
+msgstr "Failed to copy to clipboard"
 
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to disconnect from KOReader Sync server."
@@ -2236,6 +2355,8 @@ msgid "Filtered search"
 msgstr "Filtered search"
 
 #: src/features/browse/discover/Discover.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Filters"
 msgstr "Filters"
 
@@ -2317,6 +2438,11 @@ msgstr "Forest Dew"
 msgid "Forget manga categories"
 msgstr "Forget manga categories"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Format"
+msgstr "Format"
+
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Fourth to last read chapter"
 msgstr "Fourth to last read chapter"
@@ -2338,6 +2464,10 @@ msgstr "General"
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Genre"
 msgstr "Genre"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Genres"
+msgstr "Genres"
 
 #: src/features/settings/screens/About.tsx
 msgid "GitHub Server"
@@ -2536,12 +2666,22 @@ msgstr "In case no MIME-Type is defined, the \"default\" one will be used for th
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/migration/components/migration-entry/MigrationEntryThumbnail.tsx
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "In Library"
 msgstr "In Library"
 
 #: src/features/migration/components/migration-entry/MigrationEntrySearchExcludeActions.tsx
 msgid "Include"
 msgstr "Include"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Include community rating"
+msgstr "Include community rating"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Include genres"
+msgstr "Include genres"
 
 #: src/features/backup/screens/Backup.tsx
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -2740,6 +2880,10 @@ msgstr "Last sync: {syncDate}"
 msgid "Last update: {date}"
 msgstr "Last update: {date}"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Last updated"
+msgstr "Last updated"
+
 #: src/base/utils/Languages.ts
 #: src/features/extension/Extensions.constants.ts
 msgid "Last used"
@@ -2798,6 +2942,7 @@ msgstr "legacy backups are not supported!"
 #: src/features/library/screens/LibrarySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Library"
 msgstr "Library"
@@ -3045,6 +3190,7 @@ msgid "Matching sources: {compatibleCount}/{totalSourcesCount}"
 msgstr "Matching sources: {compatibleCount}/{totalSourcesCount}"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "Max"
 msgstr "Max"
 
@@ -3127,6 +3273,7 @@ msgid "MIME-Type target"
 msgstr "MIME-Type target"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "Min"
 msgstr "Min"
 
@@ -3145,6 +3292,10 @@ msgstr "Minute"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Misc"
 msgstr "Misc"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Missing"
+msgstr "Missing"
 
 #. placeholder {0}: entry.missingChapters
 #: src/features/migration/components/migration-entry/MigrationEntryMetadataText.tsx
@@ -3192,6 +3343,15 @@ msgstr "Multi"
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "Multiply"
 msgstr "Multiply"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "My score"
+msgstr "My score"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "My Score"
+msgstr "My Score"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "My tracker score"
@@ -3275,6 +3435,10 @@ msgstr "No manga matches this filter"
 msgid "No match found"
 msgstr "No match found"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "No matching entries"
+msgstr "No matching entries"
+
 #: src/features/manga/components/details/MangaDetails.tsx
 msgid "No matching extension found in configured stores"
 msgstr "No matching extension found in configured stores"
@@ -3326,6 +3490,10 @@ msgstr "No sources match the selected filter"
 #: src/features/browse/discover/Discover.tsx
 msgid "No sources support the selected filters"
 msgstr "No sources support the selected filters"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "No supported tracker connected"
+msgstr "No supported tracker connected"
 
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "No tracker account is signed in. Sign in to AniList or MyAnimeList in Tracking settings to sync records."
@@ -3495,6 +3663,11 @@ msgstr "Open discord"
 msgid "Open in browser"
 msgstr "Open in browser"
 
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Open in Library"
+msgstr "Open in Library"
+
 #: src/base/components/modals/WebViewDialog.tsx
 msgid "Open in new tab"
 msgstr "Open in new tab"
@@ -3510,6 +3683,11 @@ msgstr "Open in new tab"
 msgid "Open in WebView"
 msgstr "Open in WebView"
 
+#. placeholder {0}: tracker.name
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Open on {0}"
+msgstr "Open on {0}"
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingExitMode.tsx
 msgid "Open page on exit"
 msgstr "Open page on exit"
@@ -3521,6 +3699,10 @@ msgstr "Open random entry"
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Open the WebUI when starting the server"
 msgstr "Open the WebUI when starting the server"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Open Tracking Settings"
+msgstr "Open Tracking Settings"
 
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Open website"
@@ -3635,6 +3817,7 @@ msgid "Prevents content from overlapping device cutouts and screen edges"
 msgstr "Prevents content from overlapping device cutouts and screen edges"
 
 #: src/features/settings/Settings.constants.ts
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "Preview"
 msgstr "Preview"
 
@@ -3657,6 +3840,10 @@ msgstr "Previous page"
 msgid "Previous:"
 msgstr "Previous:"
 
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Private entry"
+msgstr "Private entry"
+
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 msgid "Progress bar position"
 msgstr "Progress bar position"
@@ -3676,6 +3863,10 @@ msgstr "Prompt"
 #: src/features/manga/Manga.constants.ts
 msgid "Publishing finished"
 msgstr "Publishing finished"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Publishing Status"
+msgstr "Publishing Status"
 
 #: src/features/settings/screens/Appearance.tsx
 msgid "Pure black dark mode"
@@ -3707,6 +3898,7 @@ msgid "Random"
 msgstr "Random"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "Rated"
 msgstr "Rated"
 
@@ -3746,6 +3938,7 @@ msgid "Reading mode"
 msgstr "Reading mode"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Reading progress"
 msgstr "Reading progress"
 
@@ -3797,6 +3990,11 @@ msgstr "Refresh"
 msgid "Refresh covers & metadata"
 msgstr "Refresh covers & metadata"
 
+#. placeholder {0}: activeTracker.name
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Refresh from {0}"
+msgstr "Refresh from {0}"
+
 #: src/features/tracker/Tracker.constants.ts
 msgid "Releasing"
 msgstr "Releasing"
@@ -3815,6 +4013,12 @@ msgstr "Remind later"
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Remove"
 msgstr "Remove"
+
+#. placeholder {0}: entry.title
+#. placeholder {1}: tracker.name
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Remove \"{0}\" from your {1} account?"
+msgstr "Remove \"{0}\" from your {1} account?"
 
 #. placeholder {0}: selectedIds.size
 #: src/features/history/screens/History.tsx
@@ -3837,6 +4041,15 @@ msgstr "Remove bookmark"
 #: src/features/chapter/Chapter.constants.ts
 msgid "Remove bookmarks from selected"
 msgstr "Remove bookmarks from selected"
+
+#. placeholder {0}: tracker.name
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Remove from {0}"
+msgstr "Remove from {0}"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Remove from account"
+msgstr "Remove from account"
 
 #: src/features/browse/extensions/components/ExtensionCard.tsx
 msgid "Remove from favorites"
@@ -3868,14 +4081,25 @@ msgstr "Remove selected"
 msgid "Remove selected from the library"
 msgstr "Remove selected from the library"
 
+#. placeholder {0}: dialogEntry.title
+#. placeholder {1}: activeTracker.name
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Removed \"{0}\" from {1}"
+msgstr "Removed \"{0}\" from {1}"
+
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Removed non library manga from categories"
 msgstr "Removed non library manga from categories"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Removing…"
+msgstr "Removing…"
 
 #: src/base/components/buttons/ResetButton.tsx
 #: src/base/components/settings/CheckboxListSetting.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "Reset"
 msgstr "Reset"
 
@@ -3974,6 +4198,7 @@ msgstr "Rosegold"
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/settings/screens/ImageProcessingSetting.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
 msgid "Save"
 msgstr "Save"
 
@@ -4005,6 +4230,10 @@ msgstr "Saved theme changes"
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Saving theme changes…"
 msgstr "Saving theme changes…"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Saving…"
+msgstr "Saving…"
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageScale.tsx
 #: src/features/reader/settings/layout/components/ReaderSettingPageScaleMode.tsx
@@ -4046,6 +4275,10 @@ msgstr "Scanning..."
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Schema"
 msgstr "Schema"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Scope"
+msgstr "Scope"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
@@ -4100,6 +4333,15 @@ msgstr "Search for a ID via \"id:<ID>\" (e.g. \"id:13\")\n"
 msgid "Search for titles across your enabled sources."
 msgstr "Search for titles across your enabled sources."
 
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Search genres…"
+msgstr "Search genres…"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Search in Sources"
+msgstr "Search in Sources"
+
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "Search options"
 msgstr "Search options"
@@ -4128,6 +4370,10 @@ msgstr "Search results will include manga that do not match the current filters"
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Search sources..."
 msgstr "Search sources..."
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Search your list…"
+msgstr "Search your list…"
 
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Searching {doneSearchSources} / {totalSearchSources} sources..."
@@ -4369,6 +4615,10 @@ msgstr "Shows a dialog in case the version of the server has changed"
 msgid "Sign in"
 msgstr "Sign in"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Sign in to AniList, MyAnimeList, Kitsu, or MangaUpdates in Tracking settings to browse your lists."
+msgstr "Sign in to AniList, MyAnimeList, Kitsu, or MangaUpdates in Tracking settings to browse your lists."
+
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Signed in: {activeTrackersText}"
 msgstr "Signed in: {activeTrackersText}"
@@ -4537,6 +4787,7 @@ msgstr "Static navigation"
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
 msgid "Status"
 msgstr "Status"
 
@@ -4809,6 +5060,10 @@ msgstr "This will remove the tracking locally."
 msgid "Tiny"
 msgstr "Tiny"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Title"
+msgstr "Title"
+
 #: src/base/utils/DateHelper.ts
 msgid "Today"
 msgstr "Today"
@@ -4872,6 +5127,11 @@ msgstr "Tracked"
 msgid "Tracked manga"
 msgstr "Tracked manga"
 
+#: src/features/navigation-bar/NavigationBar.constants.ts
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Tracker Lists"
+msgstr "Tracker Lists"
+
 #: src/features/tracker/screens/TrackingSettings.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Trackers"
@@ -4888,6 +5148,10 @@ msgstr "Tracking"
 #: src/features/theme/Themes.ts
 msgid "Tree Frog Green"
 msgstr "Tree Frog Green"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Try clearing your search or filters."
+msgstr "Try clearing your search or filters."
 
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
@@ -4997,6 +5261,10 @@ msgstr "Unknown source"
 msgid "Unpin source"
 msgstr "Unpin source"
 
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Unrated"
+msgstr "Unrated"
+
 #: src/features/chapter/components/actions/ChaptersDownloadActionMenuItems.tsx
 #: src/features/chapter/components/ChapterOptions.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -5065,6 +5333,11 @@ msgstr "Update progress after manually marking as read"
 #: src/features/tracker/screens/TrackingSettings.tsx
 msgid "Update progress after reading"
 msgstr "Update progress after reading"
+
+#. placeholder {0}: dialogEntry.title
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Updated \"{0}\""
+msgstr "Updated \"{0}\""
 
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Updated {updatedCount} · Skipped {skippedCount} · Failed {failedCount}"
@@ -5317,3 +5590,7 @@ msgstr "Your library is empty"
 #: src/features/settings/Settings.constants.ts
 msgid "Your library will be accessible. Use this only on private networks or when otherwise securing access."
 msgstr "Your library will be accessible. Use this only on private networks or when otherwise securing access."
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Your list is empty"
+msgstr "Your list is empty"

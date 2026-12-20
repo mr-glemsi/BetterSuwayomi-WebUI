@@ -3944,7 +3944,80 @@ export type TrackerType = {
     supportsPrivateTracking: Scalars['Boolean']['output'];
     supportsReadingDates: Scalars['Boolean']['output'];
     supportsTrackDeletion: Scalars['Boolean']['output'];
+    supportsUserList: Scalars['Boolean']['output'];
     trackRecords: TrackRecordNodeList;
+};
+
+export type TrackerUserListEntryType = {
+    __typename?: 'TrackerUserListEntryType';
+    communityScore?: Maybe<Scalars['Float']['output']>;
+    coverUrl: Scalars['String']['output'];
+    displayScore: Scalars['String']['output'];
+    finishDate: Scalars['LongString']['output'];
+    format: Scalars['String']['output'];
+    genres: Array<Scalars['String']['output']>;
+    inLibrary: Scalars['Boolean']['output'];
+    lastChapterRead: Scalars['Float']['output'];
+    libraryId?: Maybe<Scalars['LongString']['output']>;
+    localMangaId?: Maybe<Scalars['Int']['output']>;
+    localTrackRecordId?: Maybe<Scalars['Int']['output']>;
+    normalizedUserScore?: Maybe<Scalars['Float']['output']>;
+    private: Scalars['Boolean']['output'];
+    publishingStatus: Scalars['String']['output'];
+    remoteId: Scalars['LongString']['output'];
+    score: Scalars['Float']['output'];
+    startDate: Scalars['LongString']['output'];
+    status: Scalars['Int']['output'];
+    title: Scalars['String']['output'];
+    totalChapters: Scalars['Int']['output'];
+    trackerId: Scalars['Int']['output'];
+    trackingUrl: Scalars['String']['output'];
+    updatedAt: Scalars['LongString']['output'];
+};
+
+export type TrackerUserListInput = {
+    forceRefresh?: InputMaybe<Scalars['Boolean']['input']>;
+    trackerId: Scalars['Int']['input'];
+};
+
+export type TrackerUserListPayload = {
+    __typename?: 'TrackerUserListPayload';
+    entries: Array<TrackerUserListEntryType>;
+};
+
+export type UpdateTrackerUserListEntryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    finishDate?: InputMaybe<Scalars['LongString']['input']>;
+    lastChapterRead?: InputMaybe<Scalars['Float']['input']>;
+    libraryId?: InputMaybe<Scalars['LongString']['input']>;
+    private?: InputMaybe<Scalars['Boolean']['input']>;
+    remoteId: Scalars['LongString']['input'];
+    scoreString?: InputMaybe<Scalars['String']['input']>;
+    startDate?: InputMaybe<Scalars['LongString']['input']>;
+    status?: InputMaybe<Scalars['Int']['input']>;
+    trackerId: Scalars['Int']['input'];
+};
+
+export type UpdateTrackerUserListEntryPayload = {
+    __typename?: 'UpdateTrackerUserListEntryPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    entry: TrackerUserListEntryType;
+};
+
+export type DeleteTrackerUserListEntryInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    libraryId?: InputMaybe<Scalars['LongString']['input']>;
+    remoteId: Scalars['LongString']['input'];
+    trackerId: Scalars['Int']['input'];
+    unbindLocal?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type DeleteTrackerUserListEntryPayload = {
+    __typename?: 'DeleteTrackerUserListEntryPayload';
+    clientMutationId?: Maybe<Scalars['String']['output']>;
+    deleted: Scalars['Boolean']['output'];
+    remoteId: Scalars['LongString']['output'];
+    trackerId: Scalars['Int']['output'];
 };
 
 export enum TriState {

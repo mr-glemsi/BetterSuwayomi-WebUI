@@ -217,6 +217,10 @@ export const AppRoutes = {
         match: 'discover',
         path: '/discover',
     },
+    trackerLists: {
+        match: 'tracker-lists',
+        path: '/tracker-lists',
+    },
     migrate: {
         match: 'migrate/*',
         path: '/migrate',

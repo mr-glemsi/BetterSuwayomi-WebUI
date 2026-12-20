@@ -5381,3 +5381,92 @@ export type WebviewClearCacheCookiesMutation = {
     __typename: 'Mutation';
     clearCookiesAndCache: { __typename: 'ClearCookiesAndCachePayload'; clientMutationId: string | null };
 };
+
+export type TrackerUserListEntryFieldsFragment = {
+    __typename: 'TrackerUserListEntryType';
+    trackerId: number;
+    remoteId: string;
+    libraryId: string | null;
+    title: string;
+    coverUrl: string;
+    trackingUrl: string;
+    status: number;
+    score: number;
+    displayScore: string;
+    normalizedUserScore: number | null;
+    communityScore: number | null;
+    lastChapterRead: number;
+    totalChapters: number;
+    publishingStatus: string;
+    format: string;
+    genres: Array<string>;
+    updatedAt: string;
+    startDate: string;
+    finishDate: string;
+    private: boolean;
+    localMangaId: number | null;
+    localTrackRecordId: number | null;
+    inLibrary: boolean;
+};
+
+export type GetTrackersUserListMetaQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetTrackersUserListMetaQuery = {
+    __typename: 'Query';
+    trackers: {
+        __typename: 'TrackerNodeList';
+        nodes: Array<{
+            __typename: 'TrackerType';
+            id: number;
+            name: string;
+            icon: string;
+            isLoggedIn: boolean;
+            isTokenExpired: boolean;
+            supportsUserList: boolean;
+            supportsTrackDeletion: boolean;
+            supportsReadingDates: boolean;
+            supportsPrivateTracking: boolean;
+            scores: Array<string>;
+            statuses: Array<{ __typename: 'TrackStatusType'; name: string; value: number }>;
+        }>;
+    };
+};
+
+export type GetTrackerUserListQueryVariables = Exact<{
+    trackerId: Types.Scalars['Int']['input'];
+    forceRefresh?: Types.InputMaybe<Types.Scalars['Boolean']['input']>;
+}>;
+
+export type GetTrackerUserListQuery = {
+    __typename: 'Query';
+    trackerUserList: {
+        __typename: 'TrackerUserListPayload';
+        entries: Array<TrackerUserListEntryFieldsFragment>;
+    };
+};
+
+export type UpdateTrackerUserListEntryMutationVariables = Exact<{
+    input: Types.UpdateTrackerUserListEntryInput;
+}>;
+
+export type UpdateTrackerUserListEntryMutation = {
+    __typename: 'Mutation';
+    updateTrackerUserListEntry: {
+        __typename: 'UpdateTrackerUserListEntryPayload';
+        entry: TrackerUserListEntryFieldsFragment;
+    };
+};
+
+export type DeleteTrackerUserListEntryMutationVariables = Exact<{
+    input: Types.DeleteTrackerUserListEntryInput;
+}>;
+
+export type DeleteTrackerUserListEntryMutation = {
+    __typename: 'Mutation';
+    deleteTrackerUserListEntry: {
+        __typename: 'DeleteTrackerUserListEntryPayload';
+        deleted: boolean;
+        trackerId: number;
+        remoteId: string;
+    };
+};

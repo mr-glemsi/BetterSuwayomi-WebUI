@@ -181,6 +181,8 @@ export interface IReaderSettingsGlobal {
     shouldShowTransitionPage: boolean;
     safeAreaInset: SafeAreaInset;
     shouldEnterFullscreen: boolean;
+    shouldVirtualizeVerticalPages: boolean;
+    shouldPrefetchNextChapter: boolean;
 }
 
 export interface IReaderSettingsManga {

@@ -67,6 +67,10 @@ export const AppRoutes = {
                         match: 'duplicates',
                         path: '/settings/library/duplicates',
                     },
+                    health: {
+                        match: 'health',
+                        path: '/settings/library/health',
+                    },
                 },
             },
             download: {

@@ -2244,6 +2244,9 @@ export type PartialSettingsType = Settings & {
     maxLogFiles?: Maybe<Scalars['Int']['output']>;
     maxLogFolderSize?: Maybe<Scalars['String']['output']>;
     maxSourcesInParallel?: Maybe<Scalars['Int']['output']>;
+    pageCacheMaxAgeDays?: Maybe<Scalars['Int']['output']>;
+    pageCacheMaxSizeMb?: Maybe<Scalars['Int']['output']>;
+    streamOnlinePagesInMemory?: Maybe<Scalars['Boolean']['output']>;
     /** @deprecated Now per-user */
     opdsCbzMimetype?: Maybe<CbzMediaType>;
     /** @deprecated Now per-user */
@@ -2388,6 +2391,9 @@ export type PartialSettingsTypeInput = {
     maxLogFiles?: InputMaybe<Scalars['Int']['input']>;
     maxLogFolderSize?: InputMaybe<Scalars['String']['input']>;
     maxSourcesInParallel?: InputMaybe<Scalars['Int']['input']>;
+    pageCacheMaxAgeDays?: InputMaybe<Scalars['Int']['input']>;
+    pageCacheMaxSizeMb?: InputMaybe<Scalars['Int']['input']>;
+    streamOnlinePagesInMemory?: InputMaybe<Scalars['Boolean']['input']>;
     /** @deprecated Now per-user */
     opdsCbzMimetype?: InputMaybe<CbzMediaType>;
     /** @deprecated Now per-user */
@@ -3196,6 +3202,9 @@ export type Settings = {
     maxLogFiles?: Maybe<Scalars['Int']['output']>;
     maxLogFolderSize?: Maybe<Scalars['String']['output']>;
     maxSourcesInParallel?: Maybe<Scalars['Int']['output']>;
+    pageCacheMaxAgeDays?: Maybe<Scalars['Int']['output']>;
+    pageCacheMaxSizeMb?: Maybe<Scalars['Int']['output']>;
+    streamOnlinePagesInMemory?: Maybe<Scalars['Boolean']['output']>;
     /** @deprecated Now per-user */
     opdsCbzMimetype?: Maybe<CbzMediaType>;
     /** @deprecated Now per-user */
@@ -3385,6 +3394,9 @@ export type SettingsType = Settings & {
     maxLogFiles: Scalars['Int']['output'];
     maxLogFolderSize: Scalars['String']['output'];
     maxSourcesInParallel: Scalars['Int']['output'];
+    pageCacheMaxAgeDays: Scalars['Int']['output'];
+    pageCacheMaxSizeMb: Scalars['Int']['output'];
+    streamOnlinePagesInMemory: Scalars['Boolean']['output'];
     /** @deprecated Now per-user */
     opdsCbzMimetype: CbzMediaType;
     /** @deprecated Now per-user */
@@ -4572,4 +4584,35 @@ export type WebUiUpdateStatus = {
     info: WebUiUpdateInfo;
     progress: Scalars['Int']['output'];
     state: UpdateState;
+};
+
+export type ClearStorageCacheInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CompactDatabaseInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type LibraryHealthMangaType = {
+    __typename?: 'LibraryHealthMangaType';
+    id: Scalars['Int']['output'];
+    title: Scalars['String']['output'];
+    sourceId: Scalars['String']['output'];
+    sourceName?: Maybe<Scalars['String']['output']>;
+    thumbnailUrl: Scalars['String']['output'];
+    status: Scalars['String']['output'];
+    chapterCount: Scalars['Int']['output'];
+    unreadCount: Scalars['Int']['output'];
+    latestUploadDate: Scalars['LongString']['output'];
+    chaptersLastFetchedAt: Scalars['LongString']['output'];
+    trackCount: Scalars['Int']['output'];
+    reason: Scalars['String']['output'];
+};
+
+export type LibraryDuplicateGroupType = {
+    __typename?: 'LibraryDuplicateGroupType';
+    normalizedTitle: Scalars['String']['output'];
+    displayTitle: Scalars['String']['output'];
+    mangas: Array<LibraryHealthMangaType>;
 };

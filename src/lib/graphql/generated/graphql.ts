@@ -3243,6 +3243,9 @@ export type ServerSettingsFragment = {
     maxLogFileSize: string;
     maxLogFiles: number;
     maxLogFolderSize: string;
+    pageCacheMaxSizeMb: number;
+    pageCacheMaxAgeDays: number;
+    streamOnlinePagesInMemory: boolean;
     backupPath: string;
     backupTime: string;
     backupInterval: number;
@@ -3320,6 +3323,9 @@ export type ResetServerSettingsMutation = {
             maxLogFileSize: string;
             maxLogFiles: number;
             maxLogFolderSize: string;
+            pageCacheMaxSizeMb: number;
+            pageCacheMaxAgeDays: number;
+            streamOnlinePagesInMemory: boolean;
             backupPath: string;
             backupTime: string;
             backupInterval: number;
@@ -3403,6 +3409,9 @@ export type UpdateServerSettingsMutation = {
             maxLogFileSize: string;
             maxLogFiles: number;
             maxLogFolderSize: string;
+            pageCacheMaxSizeMb: number;
+            pageCacheMaxAgeDays: number;
+            streamOnlinePagesInMemory: boolean;
             backupPath: string;
             backupTime: string;
             backupInterval: number;
@@ -3482,6 +3491,9 @@ export type GetServerSettingsQuery = {
         maxLogFileSize: string;
         maxLogFiles: number;
         maxLogFolderSize: string;
+        pageCacheMaxSizeMb: number;
+        pageCacheMaxAgeDays: number;
+        streamOnlinePagesInMemory: boolean;
         backupPath: string;
         backupTime: string;
         backupInterval: number;
@@ -5468,5 +5480,85 @@ export type DeleteTrackerUserListEntryMutation = {
         deleted: boolean;
         trackerId: number;
         remoteId: string;
+    };
+};
+
+export type GetStorageStatsQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetStorageStatsQuery = {
+    __typename: 'Query';
+    storageStats: {
+        __typename: 'StorageStatsPayload';
+        databaseType: Types.DatabaseType;
+        databaseSizeBytes: string;
+        pageCacheSizeBytes: string;
+        pageCacheFileCount: number;
+        thumbnailCacheSizeBytes: string;
+        thumbnailCacheFileCount: number;
+        downloadsSizeBytes: string;
+        memoryPageCacheSizeBytes: string;
+        memoryPageCacheEntryCount: number;
+    };
+};
+
+export type ClearPageCacheMutationVariables = Exact<{
+    input?: Types.InputMaybe<Types.ClearStorageCacheInput>;
+}>;
+
+export type ClearPageCacheMutation = {
+    __typename: 'Mutation';
+    clearPageCache: {
+        __typename: 'ClearStorageCachePayload';
+        clientMutationId?: string | null;
+        freedBytes: string;
+        deletedFiles: number;
+        deletedDirectories: number;
+    };
+};
+
+export type ClearThumbnailCacheMutationVariables = Exact<{
+    input?: Types.InputMaybe<Types.ClearStorageCacheInput>;
+}>;
+
+export type ClearThumbnailCacheMutation = {
+    __typename: 'Mutation';
+    clearThumbnailCache: {
+        __typename: 'ClearStorageCachePayload';
+        clientMutationId?: string | null;
+        freedBytes: string;
+        deletedFiles: number;
+        deletedDirectories: number;
+    };
+};
+
+export type CompactDatabaseMutationVariables = Exact<{
+    input?: Types.InputMaybe<Types.CompactDatabaseInput>;
+}>;
+
+export type CompactDatabaseMutation = {
+    __typename: 'Mutation';
+    compactDatabase: {
+        __typename: 'CompactDatabasePayload';
+        clientMutationId?: string | null;
+        compacted: boolean;
+        sizeBeforeBytes: string;
+        sizeAfterBytes: string;
+        message: string;
+    };
+};
+
+export type GetLibraryHealthQueryVariables = Exact<{
+    staleDays?: Types.InputMaybe<Types.Scalars['Int']['input']>;
+}>;
+
+export type GetLibraryHealthQuery = {
+    __typename: 'Query';
+    libraryHealth: {
+        __typename: 'LibraryHealthPayload';
+        totalLibraryCount: number;
+        completedStillUpdatingCount: number;
+        brokenSourceMangas: Array<Types.LibraryHealthMangaType>;
+        staleMangas: Array<Types.LibraryHealthMangaType>;
+        duplicateGroups: Array<Types.LibraryDuplicateGroupType>;
     };
 };

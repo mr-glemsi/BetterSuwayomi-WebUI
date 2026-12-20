@@ -65,6 +65,9 @@ export const SERVER_SETTINGS = gql`
         maxLogFileSize
         maxLogFiles
         maxLogFolderSize
+        pageCacheMaxSizeMb
+        pageCacheMaxAgeDays
+        streamOnlinePagesInMemory
 
         # backup
         backupPath

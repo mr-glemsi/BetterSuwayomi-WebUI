@@ -140,10 +140,25 @@ msgstr "{0} / {1} titles"
 msgid "{0} / {1}{2}"
 msgstr "{0} / {1}{2}"
 
+#. placeholder {0}: item.chapterCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} ch"
+msgstr "{0} ch"
+
+#. placeholder {0}: report.completedStillUpdatingCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} completed entries are still included in global updates. You can skip completed entries under Library Settings → Global update to save bandwidth and time."
+msgstr "{0} completed entries are still included in global updates. You can skip completed entries under Library Settings → Global update to save bandwidth and time."
+
 #. placeholder {0}: overriddenLayoutKeys.length
 #: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
 msgid "{0} custom"
 msgstr "{0} custom"
+
+#. placeholder {0}: serverSettings.pageCacheMaxAgeDays
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "{0} days"
+msgstr "{0} days"
 
 #. placeholder {0}: selectedIds.size
 #: src/features/history/screens/History.tsx
@@ -155,6 +170,11 @@ msgstr "{0} selected"
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "{0} titles · {1} chars"
 msgstr "{0} titles · {1} chars"
+
+#. placeholder {0}: item.unreadCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} unread"
+msgstr "{0} unread"
 
 #. placeholder {0}: updateStatus.progress
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
@@ -533,6 +553,10 @@ msgstr "Active setting ({title})"
 msgid "Add"
 msgstr "Add"
 
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Add & bind"
+msgstr "Add & bind"
+
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Add a private note about this manga"
 msgstr "Add a private note about this manga"
@@ -563,6 +587,12 @@ msgstr "Add To Library"
 #: src/features/tracker/components/cards/TrackerUntrackedCard.tsx
 msgid "Add tracking"
 msgstr "Add tracking"
+
+#. placeholder {0}: candidate.title
+#. placeholder {1}: tracker.name
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Added \"{0}\" to library and bound {1}"
+msgstr "Added \"{0}\" to library and bound {1}"
 
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Added manga to library!"
@@ -734,6 +764,10 @@ msgstr "Automatic update interval"
 msgid "Automatic updates"
 msgstr "Automatic updates"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Automatically delete cached online pages older than this many days (0 = never)."
+msgstr "Automatically delete cached online pages older than this many days (0 = never)."
+
 #: src/features/settings/components/webUI/WebUIUpdateIntervalSetting.tsx
 msgid "Automatically download the latest version"
 msgstr "Automatically download the latest version"
@@ -839,6 +873,10 @@ msgstr "Binary"
 msgid "Binary file size"
 msgstr "Binary file size"
 
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Bind tracker"
+msgstr "Bind tracker"
+
 #: src/features/reader/settings/general/components/ReaderSettingBackgroundColor.tsx
 msgid "Black"
 msgstr "Black"
@@ -929,6 +967,10 @@ msgstr "By source name"
 #: src/features/chapter/Chapter.constants.ts
 msgid "By upload date"
 msgstr "By upload date"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Calculating…"
+msgstr "Calculating…"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Call timeout"
@@ -1160,6 +1202,7 @@ msgstr "Cleanup database"
 #: src/base/collection/components/SelectableCollectionSelectAll.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Clear"
 msgstr "Clear"
 
@@ -1196,6 +1239,18 @@ msgstr "Clear history"
 msgid "Clear notes"
 msgstr "Clear notes"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear online page cache"
+msgstr "Clear online page cache"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear thumbnail cache"
+msgstr "Clear thumbnail cache"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear thumbnail cache?"
+msgstr "Clear thumbnail cache?"
+
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Cleared the cache"
 msgstr "Cleared the cache"
@@ -1229,6 +1284,7 @@ msgstr "Client data"
 #: src/features/browse/discover/Discover.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Close"
 msgstr "Close"
@@ -1613,6 +1669,10 @@ msgstr "Could not update WebUI"
 msgid "Could not validate backup"
 msgstr "Could not validate backup"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Covers will be re-downloaded from sources when viewed. Cloudflare cookies, library data, and downloads are not affected."
+msgstr "Covers will be re-downloaded from sources when viewed. Cloudflare cookies, library data, and downloads are not affected."
+
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/device/screens/DeviceSetting.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
@@ -1655,6 +1715,18 @@ msgstr "Crop borders"
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "CSV (.csv)"
 msgstr "CSV (.csv)"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {dbSummary}. Reclaims unused space in the embedded H2 database online without interrupting access."
+msgstr "Current size: {dbSummary}. Reclaims unused space in the embedded H2 database online without interrupting access."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {pageCacheSummary}. Active downloads, covers, and Cloudflare cookies are preserved."
+msgstr "Current size: {pageCacheSummary}. Active downloads, covers, and Cloudflare cookies are preserved."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {thumbCacheSummary}. Covers will be fetched again when viewed."
+msgstr "Current size: {thumbCacheSummary}. Covers will be fetched again when viewed."
 
 #: src/features/migration/components/MigrationDestinationSourceList.tsx
 msgid "Current source"
@@ -1733,11 +1805,20 @@ msgstr "Darken"
 msgid "Database"
 msgstr "Database"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Database optimization skipped"
+msgstr "Database optimization skipped"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Database optimized ({before} → {after})"
+msgstr "Database optimized ({before} → {after})"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Database url"
 msgstr "Database url"
 
 #: src/features/backup/screens/Backup.tsx
+#: src/features/settings/components/StorageMaintenanceSection.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Day"
 msgstr "Day"
@@ -1852,6 +1933,10 @@ msgstr "Desktop"
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 msgid "Destination — {0}"
 msgstr "Destination — {0}"
+
+#: src/features/library/screens/LibrarySettings.tsx
+msgid "Detect missing sources, stale entries, and duplicate titles with quick migration"
+msgstr "Detect missing sources, stale entries, and duplicate titles with quick migration"
 
 #: src/features/device/screens/DeviceSetting.tsx
 #: src/features/settings/screens/Settings.tsx
@@ -1986,6 +2071,10 @@ msgstr "Downloaded"
 msgid "Downloaded {filename}"
 msgstr "Downloaded {filename}"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Downloaded chapters storage"
+msgstr "Downloaded chapters storage"
+
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 #: src/features/settings/Settings.constants.ts
 msgid "Downloading"
@@ -2013,6 +2102,14 @@ msgstr "Duplicate chapters"
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Duplicated entries"
 msgstr "Duplicated entries"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Duplicates ({duplicateCount})"
+msgstr "Duplicates ({duplicateCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Duplicates: {duplicateCount}"
+msgstr "Duplicates: {duplicateCount}"
 
 #: src/features/settings/screens/Appearance.tsx
 msgid "Dynamic theme colors on manga page"
@@ -2221,9 +2318,21 @@ msgstr "Extension stores"
 msgid "Extensions"
 msgstr "Extensions"
 
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Failed to add and bind entry"
+msgstr "Failed to add and bind entry"
+
 #: src/features/history/screens/History.tsx
 msgid "Failed to clear history"
 msgstr "Failed to clear history"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to clear online page cache"
+msgstr "Failed to clear online page cache"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to clear thumbnail cache"
+msgstr "Failed to clear thumbnail cache"
 
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to connect to KOReader Sync server."
@@ -2236,6 +2345,14 @@ msgstr "Failed to copy to clipboard"
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to disconnect from KOReader Sync server."
 msgstr "Failed to disconnect from KOReader Sync server."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to optimize database"
+msgstr "Failed to optimize database"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Failed to remove entry from library"
+msgstr "Failed to remove entry from library"
 
 #: src/features/history/screens/History.tsx
 msgid "Failed to remove history entries"
@@ -2322,6 +2439,10 @@ msgstr "File size must be under 2 MiB"
 #: src/features/settings/Settings.constants.ts
 msgid "Filename"
 msgstr "Filename"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "files"
+msgstr "files"
 
 #: src/features/chapter/components/ChapterOptions.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -2446,6 +2567,10 @@ msgstr "Format"
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Fourth to last read chapter"
 msgstr "Fourth to last read chapter"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Frees decoded images far from the current page in Webtoon and continuous vertical modes while locking their heights to prevent scroll jumps."
+msgstr "Frees decoded images far from the current page in Webtoon and continuous vertical modes while locking their heights to prevent scroll jumps."
 
 #: src/features/reader/settings/general/ReaderGeneralSettings.tsx
 msgid "Fullscreen"
@@ -2668,6 +2793,7 @@ msgstr "In case no MIME-Type is defined, the \"default\" one will be used for th
 #: src/features/migration/components/migration-entry/MigrationEntryThumbnail.tsx
 #: src/features/tracker/lists/TrackerListCard.tsx
 #: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 msgid "In Library"
 msgstr "In Library"
 
@@ -2826,6 +2952,10 @@ msgstr "JWT refresh token expiry"
 msgid "Keep local"
 msgstr "Keep local"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Keep online-read pages in a bounded RAM cache (64 MB) instead of writing them to disk. Reduces SSD writes; downloaded chapters are unaffected."
+msgstr "Keep online-read pages in a bounded RAM cache (64 MB) instead of writing them to disk. Reduces SSD writes; downloaded chapters are unaffected."
+
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Keep previous and upcoming chapters visible while reading in continuous reading modes, allowing seamless scrolling between chapters."
 msgstr "Keep previous and upcoming chapters visible while reading in continuous reading modes, allowing seamless scrolling between chapters."
@@ -2883,6 +3013,11 @@ msgstr "Last update: {date}"
 #: src/features/tracker/screens/TrackerLists.tsx
 msgid "Last updated"
 msgstr "Last updated"
+
+#. placeholder {0}: formatUploadDate(item.latestUploadDate)
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Last upload: {0}"
+msgstr "Last upload: {0}"
 
 #: src/base/utils/Languages.ts
 #: src/features/extension/Extensions.constants.ts
@@ -2955,6 +3090,16 @@ msgstr "Library and trackers"
 #: src/features/backup/Backup.constants.ts
 msgid "Library entries"
 msgstr "Library entries"
+
+#: src/features/library/screens/LibraryHealth.tsx
+#: src/features/library/screens/LibrarySettings.tsx
+msgid "Library health & audit"
+msgstr "Library health & audit"
+
+#. placeholder {0}: report.totalLibraryCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Library: {0}"
+msgstr "Library: {0}"
 
 #: src/features/manga/Manga.constants.ts
 msgid "Licensed"
@@ -3194,6 +3339,10 @@ msgstr "Matching sources: {compatibleCount}/{totalSourcesCount}"
 msgid "Max"
 msgstr "Max"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Maximum disk space used by temporary online-read pages (0 = unlimited). Does not affect downloads, covers, or cookies."
+msgstr "Maximum disk space used by temporary online-read pages (0 = unlimited). Does not affect downloads, covers, or cookies."
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Maximum log file size"
 msgstr "Maximum log file size"
@@ -3297,6 +3446,14 @@ msgstr "Misc"
 msgid "Missing"
 msgstr "Missing"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Missing sources ({brokenCount})"
+msgstr "Missing sources ({brokenCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Missing sources: {brokenCount}"
+msgstr "Missing sources: {brokenCount}"
+
 #. placeholder {0}: entry.missingChapters
 #: src/features/migration/components/migration-entry/MigrationEntryMetadataText.tsx
 msgid "Missing: {0}"
@@ -3368,6 +3525,7 @@ msgid "Needs Verification ({0})"
 msgstr "Needs Verification ({0})"
 
 #: src/features/backup/Backup.utils.ts
+#: src/features/settings/components/StorageMaintenanceSection.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Never"
 msgstr "Never"
@@ -3398,6 +3556,10 @@ msgstr "Next:"
 msgid "No additional sources found"
 msgstr "No additional sources found"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No chapters"
+msgstr "No chapters"
+
 #: src/features/chapter/components/ChapterList.tsx
 msgid "No chapters found"
 msgstr "No chapters found"
@@ -3410,9 +3572,17 @@ msgstr "No chapters matching filter"
 msgid "No downloads"
 msgstr "No downloads"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No duplicate titles detected in your library."
+msgstr "No duplicate titles detected in your library."
+
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "No extensions installed"
 msgstr "No extensions installed"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "No installed sources available."
+msgstr "No installed sources available."
 
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "No linked trackers in your library"
@@ -3434,6 +3604,10 @@ msgstr "No manga matches this filter"
 #: src/features/migration/Migration.constants.ts
 msgid "No match found"
 msgstr "No match found"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "No matches found. Try editing the search title or selecting more sources."
+msgstr "No matches found. Try editing the search title or selecting more sources."
 
 #: src/features/tracker/screens/TrackerLists.tsx
 msgid "No matching entries"
@@ -3463,6 +3637,10 @@ msgstr "No matching sources"
 msgid "No missing extensions"
 msgstr "No missing extensions"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No missing or uninstalled sources found in your library."
+msgstr "No missing or uninstalled sources found in your library."
+
 #: src/features/reader/viewer/ReaderChapterViewer.tsx
 msgid "No pages found"
 msgstr "No pages found"
@@ -3490,6 +3668,10 @@ msgstr "No sources match the selected filter"
 #: src/features/browse/discover/Discover.tsx
 msgid "No sources support the selected filters"
 msgstr "No sources support the selected filters"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No stale or empty entries detected."
+msgstr "No stale or empty entries detected."
 
 #: src/features/tracker/screens/TrackerLists.tsx
 msgid "No supported tracker connected"
@@ -3627,6 +3809,18 @@ msgstr "Oneshot"
 msgid "Ongoing"
 msgstr "Ongoing"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache cleared ({freed} freed)"
+msgstr "Online page cache cleared ({freed} freed)"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache retention"
+msgstr "Online page cache retention"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache size limit"
+msgstr "Online page cache size limit"
+
 #: src/features/migration/Migration.constants.ts
 msgid "Only outdated matches found"
 msgstr "Only outdated matches found"
@@ -3663,6 +3857,7 @@ msgstr "Open discord"
 msgid "Open in browser"
 msgstr "Open in browser"
 
+#: src/features/library/screens/LibraryHealth.tsx
 #: src/features/tracker/lists/TrackerListCard.tsx
 #: src/features/tracker/lists/TrackerListEntryDialog.tsx
 msgid "Open in Library"
@@ -3707,6 +3902,10 @@ msgstr "Open Tracking Settings"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Open website"
 msgstr "Open website"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Optimize database"
+msgstr "Optimize database"
 
 #: src/features/chapter/components/cards/ChapterCard.tsx
 #: src/features/manga/components/MangaOptionButton.tsx
@@ -3805,6 +4004,10 @@ msgid "PostgreSQL"
 msgstr "PostgreSQL"
 
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Prefetch next chapter near the end"
+msgstr "Prefetch next chapter near the end"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Preload images"
 msgstr "Preload images"
 
@@ -3880,6 +4083,11 @@ msgstr "px"
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 msgid "Queued"
 msgstr "Queued"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Quick add to library"
+msgstr "Quick add to library"
 
 #: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
 msgid "Quick presets"
@@ -3982,6 +4190,7 @@ msgstr "Red"
 
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 #: src/features/browse/discover/Discover.tsx
+#: src/features/library/screens/LibraryHealth.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Refresh"
 msgstr "Refresh"
@@ -4009,10 +4218,17 @@ msgstr "Remind later"
 
 #: src/base/components/settings/DateSetting.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/library/screens/LibraryHealth.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Remove"
 msgstr "Remove"
+
+#. placeholder {0}: item.title
+#. placeholder {1}: item.sourceName ?? item.sourceId
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove \"{0}\" ({1}) from your library?"
+msgstr "Remove \"{0}\" ({1}) from your library?"
 
 #. placeholder {0}: entry.title
 #. placeholder {1}: tracker.name
@@ -4059,6 +4275,14 @@ msgstr "Remove from favorites"
 msgid "Remove from history"
 msgstr "Remove from history"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove from library"
+msgstr "Remove from library"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove from library?"
+msgstr "Remove from library?"
+
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/manga/Manga.constants.ts
 #: src/features/reader/overlay/navigation/components/ReaderLibraryButton.tsx
@@ -4086,6 +4310,11 @@ msgstr "Remove selected from the library"
 #: src/features/tracker/screens/TrackerLists.tsx
 msgid "Removed \"{0}\" from {1}"
 msgstr "Removed \"{0}\" from {1}"
+
+#. placeholder {0}: item.title
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Removed \"{0}\" from library"
+msgstr "Removed \"{0}\" from library"
 
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Removed non library manga from categories"
@@ -4303,6 +4532,7 @@ msgstr "Scroll forward"
 
 #: src/base/components/AppbarSearch.tsx
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 msgid "Search"
 msgstr "Search"
 
@@ -4342,6 +4572,12 @@ msgstr "Search genres…"
 msgid "Search in Sources"
 msgstr "Search in Sources"
 
+#. placeholder {0}: entry.title
+#. placeholder {1}: tracker.name
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Search installed sources for \"{0}\", add to your library, and automatically bind {1}."
+msgstr "Search installed sources for \"{0}\", add to your library, and automatically bind {1}."
+
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "Search options"
 msgstr "Search options"
@@ -4371,6 +4607,10 @@ msgstr "Search results will include manga that do not match the current filters"
 msgid "Search sources..."
 msgstr "Search sources..."
 
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Search title…"
+msgstr "Search title…"
+
 #: src/features/tracker/screens/TrackerLists.tsx
 msgid "Search your list…"
 msgstr "Search your list…"
@@ -4378,6 +4618,10 @@ msgstr "Search your list…"
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Searching {doneSearchSources} / {totalSearchSources} sources..."
 msgstr "Searching {doneSearchSources} / {totalSearchSources} sources..."
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Searching selected sources…"
+msgstr "Searching selected sources…"
 
 #: src/features/migration/Migration.constants.ts
 msgid "Searching…"
@@ -4623,6 +4867,10 @@ msgstr "Sign in to AniList, MyAnimeList, Kitsu, or MangaUpdates in Tracking sett
 msgid "Signed in: {activeTrackersText}"
 msgstr "Signed in: {activeTrackersText}"
 
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Silently prepares the next chapter page list and first pages once you pass 80% of the current chapter."
+msgstr "Silently prepares the next chapter page list and first pages once you pass 80% of the current chapter."
+
 #: src/features/settings/Settings.constants.ts
 msgid "Simple Login"
 msgstr "Simple Login"
@@ -4654,6 +4902,18 @@ msgstr "Skipped entries use an unlogged tracker or are not on your list."
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Small"
 msgstr "Small"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate"
+msgstr "Smart migrate"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate all ({brokenCount})"
+msgstr "Smart migrate all ({brokenCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate all ({staleCount})"
+msgstr "Smart migrate all ({staleCount})"
 
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Smart search"
@@ -4736,9 +4996,30 @@ msgstr "Source URL is unavailable"
 msgid "Sources"
 msgstr "Sources"
 
+#. placeholder {0}: selectedSourceIds.length
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Sources to search ({0} selected)"
+msgstr "Sources to search ({0} selected)"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Stable"
 msgstr "Stable"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale / empty ({staleCount})"
+msgstr "Stale / empty ({staleCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale / empty: {staleCount}"
+msgstr "Stale / empty: {staleCount}"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale after {days}d"
+msgstr "Stale after {days}d"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale threshold"
+msgstr "Stale threshold"
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarType.tsx
 msgid "Standard"
@@ -4805,6 +5086,14 @@ msgstr "Stop global update"
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Stop scan"
 msgstr "Stop scan"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Storage & Cache"
+msgstr "Storage & Cache"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Stream online pages in memory"
+msgstr "Stream online pages in memory"
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageScale.tsx
 #: src/features/reader/settings/layout/components/ReaderSettingStretchPage.tsx
@@ -5056,6 +5345,10 @@ msgstr "This will delete the saved search \"{savedSearch}\""
 msgid "This will remove the tracking locally."
 msgstr "This will remove the tracking locally."
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Thumbnail cache cleared ({freed} freed)"
+msgstr "Thumbnail cache cleared ({freed} freed)"
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Tiny"
 msgstr "Tiny"
@@ -5119,6 +5412,7 @@ msgid "Track publicly"
 msgstr "Track publicly"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/library/screens/LibraryHealth.tsx
 msgid "Tracked"
 msgstr "Tracked"
 
@@ -5214,6 +5508,10 @@ msgstr "Unable to load data"
 msgid "Unable to load extension stores"
 msgstr "Unable to load extension stores"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Unable to load library health report"
+msgstr "Unable to load library health report"
+
 #: src/base/AppInitializer.ts
 msgid "Unable to load server settings"
 msgstr "Unable to load server settings"
@@ -5256,6 +5554,19 @@ msgstr "Unknown"
 #: src/features/migration/MigrationManager.ts
 msgid "Unknown source"
 msgstr "Unknown source"
+
+#. placeholder {0}: item.sourceId
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Unknown source ({0})"
+msgstr "Unknown source ({0})"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Unlimited"
+msgstr "Unlimited"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Unload distant vertical pages from memory"
+msgstr "Unload distant vertical pages from memory"
 
 #: src/features/browse/sources/components/SourceCard.tsx
 msgid "Unpin source"

@@ -31,6 +31,7 @@ import { useReaderHorizontalModeRevampScrolling } from '@/features/reader/viewer
 import { useReaderHideCursorOnInactivity } from '@/features/reader/viewer/hooks/useReaderHideCursorOnInactivity.ts';
 import { useReaderScrollToStartOnPageChange } from '@/features/reader/viewer/hooks/useReaderScrollToStartOnPageChange.ts';
 import { useReaderHandlePageSelection } from '@/features/reader/viewer/hooks/useReaderHandlePageSelection.ts';
+import { useReaderNextChapterPrefetch } from '@/features/reader/viewer/hooks/useReaderNextChapterPrefetch.ts';
 import { ReaderChapterViewer } from '@/features/reader/viewer/ReaderChapterViewer.tsx';
 import {
     getPreviousNextChapterVisibility,
@@ -81,9 +82,17 @@ const BaseReaderViewer = ({
             'transitionPageMode',
             'retryFailedPagesKeyPrefix',
         );
-    const { initialChapter, currentChapter, chapters, visibleChapters, isCurrentChapterReady } = useReaderChaptersStore(
+    const {
+        initialChapter,
+        currentChapter,
+        nextChapter: upcomingChapter,
+        chapters,
+        visibleChapters,
+        isCurrentChapterReady,
+    } = useReaderChaptersStore(
         'initialChapter',
         'currentChapter',
+        'nextChapter',
         'chapters',
         'visibleChapters',
         'isCurrentChapterReady',
@@ -100,6 +109,7 @@ const BaseReaderViewer = ({
         shouldStretchPage,
         isStaticNav,
         shouldShowTransitionPage,
+        shouldPrefetchNextChapter,
     } = useReaderSettingsStore((state) => ({
         readingMode: state.readingMode.value,
         readingDirection: state.readingDirection.value,
@@ -112,6 +122,7 @@ const BaseReaderViewer = ({
         shouldStretchPage: state.shouldStretchPage.value,
         isStaticNav: state.isStaticNav,
         shouldShowTransitionPage: state.shouldShowTransitionPage,
+        shouldPrefetchNextChapter: state.shouldPrefetchNextChapter,
     }));
     const safeAreaInset = useReaderSettingsStore('safeAreaInset');
     const { resumeMode = ReaderResumeMode.START } = useLocation<RouteStateReader>().state ?? STABLE_EMPTY_OBJECT;
@@ -226,6 +237,13 @@ const BaseReaderViewer = ({
     useReaderHorizontalModeRevampScrolling(readingMode, readingDirection, scrollElementRef);
     useReaderHideOverlayOnUserScroll(isOverlayVisible, scrollElementRef);
     useReaderAutoScroll(isOverlayVisible, isStaticNav);
+    useReaderNextChapterPrefetch(
+        shouldPrefetchNextChapter,
+        currentChapter?.id,
+        upcomingChapter?.id,
+        currentPageIndex,
+        totalPages,
+    );
     useReaderPreserveScrollPosition(
         scrollElementRef,
         currentChapter?.id,

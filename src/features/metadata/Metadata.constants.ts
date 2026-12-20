@@ -464,6 +464,12 @@ export const APP_METADATA: Record<
     shouldEnterFullscreen: {
         convert: convertToBoolean,
     },
+    shouldVirtualizeVerticalPages: {
+        convert: convertToBoolean,
+    },
+    shouldPrefetchNextChapter: {
+        convert: convertToBoolean,
+    },
 } as const;
 
 export const VALID_APP_METADATA_KEYS = Object.keys(APP_METADATA);

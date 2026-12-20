@@ -159,6 +159,8 @@ const GLOBAL_READER_SETTING_OBJECT: Record<keyof IReaderSettingsGlobal, undefine
     shouldShowTransitionPage: undefined,
     safeAreaInset: undefined,
     shouldEnterFullscreen: undefined,
+    shouldVirtualizeVerticalPages: undefined,
+    shouldPrefetchNextChapter: undefined,
 };
 
 export const GLOBAL_READER_SETTING_KEYS = Object.keys(GLOBAL_READER_SETTING_OBJECT);
@@ -256,6 +258,8 @@ export const DEFAULT_READER_SETTINGS: IReaderSettings = {
         left: true,
     },
     shouldEnterFullscreen: false,
+    shouldVirtualizeVerticalPages: true,
+    shouldPrefetchNextChapter: true,
 };
 
 export const READER_PROGRESS_BAR_POSITION_TO_PLACEMENT: Record<ProgressBarPosition, TooltipProps['placement']> = {

@@ -152,7 +152,7 @@ export const WebUISettings = () => {
                     onChange={(e) => updateMetadataServerSettings('webUIInformVersionUpdated', e.target.checked)}
                 />
             </ListItem>
-            {!webUISettings.webUIUpdateCheckInterval && (
+            {(isCustomWebUI || !webUISettings.webUIUpdateCheckInterval) && (
                 <ListItem>
                     <ListItemText
                         primary={t`Inform about available update`}

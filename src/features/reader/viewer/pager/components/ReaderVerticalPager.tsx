@@ -6,11 +6,21 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { memo } from 'react';
+import { memo, useCallback, useEffect, useRef } from 'react';
+import Box from '@mui/material/Box';
 import { BasePager } from '@/features/reader/viewer/pager/components/BasePager.tsx';
 import type { ReaderPagerProps } from '@/features/reader/Reader.types.ts';
 import { createReaderPage } from '@/features/reader/viewer/pager/ReaderPager.utils.tsx';
 import { getPageGap } from '@/features/reader/settings/ReaderSettings.utils.tsx';
+import { useReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
+
+const CURRENT_CHAPTER_KEEP_WINDOW = 15;
+const ADJACENT_CHAPTER_EDGE_KEEP = 6;
+
+interface MeasuredPageBox {
+    width: number;
+    height: number;
+}
 
 const BaseReaderVerticalPager = ({
     onLoad,
@@ -20,32 +30,127 @@ const BaseReaderVerticalPager = ({
     isPreloadMode,
     ...props
 }: ReaderPagerProps) => {
-    const { currentPageIndex, totalPages, readingMode, pageGap } = props;
+    const {
+        currentPageIndex,
+        totalPages,
+        readingMode,
+        pageGap,
+        pages,
+        isCurrentChapter,
+        isPreviousChapter,
+        isNextChapter,
+    } = props;
+    const shouldVirtualizeVerticalPages = useReaderSettingsStore('shouldVirtualizeVerticalPages');
+
+    const measuredSizesRef = useRef<Map<number, MeasuredPageBox>>(new Map());
+    const elementRefsRef = useRef<Map<number, HTMLElement>>(new Map());
+
+    useEffect(() => {
+        measuredSizesRef.current.clear();
+        elementRefsRef.current.clear();
+    }, [pages, readingMode]);
+
+    useEffect(() => {
+        const handleResize = () => {
+            measuredSizesRef.current.clear();
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const captureSize = useCallback((pagesIndex: number, element: HTMLElement | null) => {
+        if (!element) {
+            elementRefsRef.current.delete(pagesIndex);
+            return;
+        }
+        elementRefsRef.current.set(pagesIndex, element);
+        const rect = element.getBoundingClientRect();
+        if (rect.width > 20 && rect.height > 20) {
+            measuredSizesRef.current.set(pagesIndex, {
+                width: Math.round(rect.width),
+                height: Math.round(rect.height),
+            });
+        }
+    }, []);
+
+    const handleWrappedLoad = useCallback(
+        (pagesIndex: number, url: string, isPrimary?: boolean) => {
+            const el = elementRefsRef.current.get(pagesIndex) ?? null;
+            captureSize(pagesIndex, el);
+            onLoad?.(pagesIndex, url, isPrimary);
+        },
+        [captureSize, onLoad],
+    );
+
+    const shouldUnloadPage = (pagesIndex: number, isLoaded: boolean): boolean => {
+        if (!shouldVirtualizeVerticalPages || isPreloadMode || !isLoaded) {
+            return false;
+        }
+        if (!measuredSizesRef.current.has(pagesIndex)) {
+            return false;
+        }
+        if (isCurrentChapter) {
+            return Math.abs(pagesIndex - currentPageIndex) > CURRENT_CHAPTER_KEEP_WINDOW;
+        }
+        if (isPreviousChapter) {
+            return pagesIndex < pages.length - ADJACENT_CHAPTER_EDGE_KEEP;
+        }
+        if (isNextChapter) {
+            return pagesIndex >= ADJACENT_CHAPTER_EDGE_KEEP;
+        }
+        return true;
+    };
 
     return (
         <BasePager
             {...props}
-            createPage={(page, pagesIndex, shouldLoad, _, setRef, ...baseProps) =>
-                createReaderPage(
+            createPage={(page, pagesIndex, shouldLoad, _, setRef, ...baseProps) => {
+                const isLoaded = pageLoadStates[page.primary.index]?.loaded ?? false;
+                const marginTop = page.primary.index !== 0 ? getPageGap(pageGap, readingMode) : 0;
+
+                const wrappedSetRef = (idx: number, element: HTMLElement | null) => {
+                    captureSize(idx, element);
+                    setRef(idx, element);
+                };
+
+                if (shouldUnloadPage(pagesIndex, isLoaded)) {
+                    const locked = measuredSizesRef.current.get(pagesIndex)!;
+                    return (
+                        <Box
+                            key={`${page.primary.url}-virtual`}
+                            ref={(el: HTMLElement | null) => setRef(pagesIndex, el)}
+                            sx={{
+                                width: `${locked.width}px`,
+                                height: `${locked.height}px`,
+                                minHeight: `${locked.height}px`,
+                                marginTop: `${marginTop}px`,
+                                backgroundColor: 'background.paper',
+                                flexShrink: 0,
+                            }}
+                        />
+                    );
+                }
+
+                return createReaderPage(
                     page,
                     pagesIndex,
                     true,
-                    pageLoadStates[page.primary.index].loaded,
+                    isLoaded,
                     isPreloadMode,
-                    onLoad,
+                    handleWrappedLoad,
                     onError,
-                    shouldLoad || pageLoadStates[page.primary.index].loaded,
+                    shouldLoad || isLoaded,
                     !isPreloadMode,
                     currentPageIndex,
                     totalPages,
                     ...baseProps,
-                    pageLoadStates[page.primary.index].error ? retryFailedPagesKeyPrefix : undefined,
+                    pageLoadStates[page.primary.index]?.error ? retryFailedPagesKeyPrefix : undefined,
                     undefined,
                     undefined,
-                    page.primary.index !== 0 ? getPageGap(pageGap, readingMode) : 0,
-                    setRef,
-                )
-            }
+                    marginTop,
+                    wrappedSetRef,
+                );
+            }}
             slots={{ boxProps: { sx: { margin: 'auto' } } }}
         />
     );

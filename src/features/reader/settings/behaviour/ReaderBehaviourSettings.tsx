@@ -141,6 +141,30 @@ export const ReaderBehaviourSettings = ({
                 checked={settings.shouldWakeLockScreen}
                 onChange={(_, checked) => updateSetting('shouldWakeLockScreen', checked)}
             />
+            <CheckboxInput
+                label={
+                    <Box>
+                        <Typography>{t`Unload distant vertical pages from memory`}</Typography>
+                        <Typography variant="body2" color="textDisabled">
+                            {t`Frees decoded images far from the current page in Webtoon and continuous vertical modes while locking their heights to prevent scroll jumps.`}
+                        </Typography>
+                    </Box>
+                }
+                checked={settings.shouldVirtualizeVerticalPages}
+                onChange={(_, checked) => updateSetting('shouldVirtualizeVerticalPages', checked)}
+            />
+            <CheckboxInput
+                label={
+                    <Box>
+                        <Typography>{t`Prefetch next chapter near the end`}</Typography>
+                        <Typography variant="body2" color="textDisabled">
+                            {t`Silently prepares the next chapter page list and first pages once you pass 80% of the current chapter.`}
+                        </Typography>
+                    </Box>
+                }
+                checked={settings.shouldPrefetchNextChapter}
+                onChange={(_, checked) => updateSetting('shouldPrefetchNextChapter', checked)}
+            />
             <ReaderSettingAutoScroll
                 autoScroll={settings.autoScroll}
                 setAutoScroll={(...args) => updateSetting('autoScroll', ...args)}

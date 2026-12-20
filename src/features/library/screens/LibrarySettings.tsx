@@ -275,6 +275,12 @@ export function LibrarySettings() {
                         secondary={t`Remove non library manga from categories`}
                     />
                 </ListItemButton>
+                <ListItemLink to={AppRoutes.settings.children.library.children.health.path}>
+                    <ListItemText
+                        primary={t`Library health & audit`}
+                        secondary={t`Detect missing sources, stale entries, and duplicate titles with quick migration`}
+                    />
+                </ListItemLink>
                 <ListItemLink to={AppRoutes.settings.children.library.children.duplicates.path}>
                     <ListItemText
                         primary={t`Duplicated entries`}

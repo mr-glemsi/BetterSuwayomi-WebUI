@@ -102,6 +102,7 @@ const { LibraryDuplicates } = loadable(
     () => import('@/features/library/screens/LibraryDuplicates.tsx'),
     lazyLoadFallback,
 );
+const { LibraryHealth } = loadable(() => import('@/features/library/screens/LibraryHealth.tsx'), lazyLoadFallback);
 const { Appearance } = loadable(() => import('@/features/settings/screens/Appearance.tsx'), lazyLoadFallback);
 const { GlobalReaderSettings } = loadable(
     () => import('@/features/reader/settings/screens/GlobalReaderSettings.tsx'),
@@ -255,6 +256,10 @@ const MainApp = () => {
                                 <Route
                                     path={AppRoutes.settings.children.library.children.duplicates.match}
                                     element={<LibraryDuplicates />}
+                                />
+                                <Route
+                                    path={AppRoutes.settings.children.library.children.health.match}
+                                    element={<LibraryHealth />}
                                 />
                             </Route>
                             <Route path={AppRoutes.settings.children.download.match}>

@@ -67,6 +67,7 @@ import { getDateString } from '@/base/utils/DateHelper.ts';
 import { ListSubheader } from '@/base/components/lists/ListSubheader.tsx';
 import { Notifications } from '@/base/notification/Notifications.ts';
 import { BasicAuthDeprecationReminder } from '@/base/notification/BasicAuthDeprecationReminder.ts';
+import { StorageMaintenanceSection } from '@/features/settings/components/StorageMaintenanceSection.tsx';
 
 const convertSyncDataToBackupFlags = (settings: UserSettingsType): BackupFlagInclusionState => ({
     includeManga: settings.syncDataManga,
@@ -924,6 +925,7 @@ export const ServerSettings = () => {
                     />
                 </List>
             </List>
+            <StorageMaintenanceSection serverSettings={serverSettings} updateServerSetting={updateServerSetting} />
             <List
                 subheader={
                     <ListSubheader component="div" id="server-settings-misc">

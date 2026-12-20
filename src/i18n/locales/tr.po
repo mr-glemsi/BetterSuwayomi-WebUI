@@ -5546,3 +5546,287 @@ msgstr "Panoya kopyalanamadı"
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "Downloaded {0}"
 msgstr "{0} indirildi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Storage & Cache"
+msgstr "Depolama ve Önbellek"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Stream online pages in memory"
+msgstr "Çevrimiçi sayfaları bellekte tut"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Keep online-read pages in a bounded RAM cache (64 MB) instead of writing them to disk. Reduces SSD writes; downloaded chapters are unaffected."
+msgstr "Çevrimiçi okunan sayfaları diske yazmak yerine sınırlı bir RAM önbelleğinde (64 MB) tutar. SSD yazımını azaltır; indirilen bölümler etkilenmez."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache size limit"
+msgstr "Çevrimiçi sayfa önbelleği boyut sınırı"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Maximum disk space used by temporary online-read pages (0 = unlimited). Does not affect downloads, covers, or cookies."
+msgstr "Geçici çevrimiçi sayfa önbelleğinin kullanabileceği en fazla disk alanı (0 = sınırsız). İndirmeleri, kapakları ve çerezleri etkilemez."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache retention"
+msgstr "Çevrimiçi sayfa önbelleği saklama süresi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Automatically delete cached online pages older than this many days (0 = never)."
+msgstr "Bu gün sayısından eski önbelleğe alınmış çevrimiçi sayfaları otomatik siler (0 = asla)."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Unlimited"
+msgstr "Sınırsız"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "{0} days"
+msgstr "{0} gün"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "files"
+msgstr "dosya"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Calculating…"
+msgstr "Hesaplanıyor…"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear online page cache"
+msgstr "Çevrimiçi sayfa önbelleğini temizle"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {pageCacheSummary}. Active downloads, covers, and Cloudflare cookies are preserved."
+msgstr "Mevcut boyut: {pageCacheSummary}. Aktif indirmeler, kapaklar ve Cloudflare çerezleri korunur."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache cleared ({freed} freed)"
+msgstr "Çevrimiçi sayfa önbelleği temizlendi ({freed} boşaltıldı)"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to clear online page cache"
+msgstr "Çevrimiçi sayfa önbelleği temizlenemedi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear thumbnail cache"
+msgstr "Kapak önbelleğini temizle"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear thumbnail cache?"
+msgstr "Kapak önbelleği temizlensin mi?"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Covers will be re-downloaded from sources when viewed. Cloudflare cookies, library data, and downloads are not affected."
+msgstr "Kapaklar görüntülendiğinde kaynaklardan yeniden indirilir. Cloudflare çerezleri, kütüphane verileri ve indirmeler etkilenmez."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {thumbCacheSummary}. Covers will be fetched again when viewed."
+msgstr "Mevcut boyut: {thumbCacheSummary}. Kapaklar görüntülendiğinde tekrar çekilir."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Thumbnail cache cleared ({freed} freed)"
+msgstr "Kapak önbelleği temizlendi ({freed} boşaltıldı)"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to clear thumbnail cache"
+msgstr "Kapak önbelleği temizlenemedi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Optimize database"
+msgstr "Veritabanını optimize et"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {dbSummary}. Reclaims unused space in the embedded H2 database online without interrupting access."
+msgstr "Mevcut boyut: {dbSummary}. Yerleşik H2 veritabanındaki kullanılmayan alanı erişimi kesmeden geri kazanır."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Database optimized ({before} → {after})"
+msgstr "Veritabanı optimize edildi ({before} → {after})"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Database optimization skipped"
+msgstr "Veritabanı optimizasyonu atlandı"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to optimize database"
+msgstr "Veritabanı optimize edilemedi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Downloaded chapters storage"
+msgstr "İndirilen bölümlerin kapladığı alan"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Unload distant vertical pages from memory"
+msgstr "Uzak dikey sayfaları bellekten boşalt"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Frees decoded images far from the current page in Webtoon and continuous vertical modes while locking their heights to prevent scroll jumps."
+msgstr "Webtoon ve sürekli dikey modlarda mevcut sayfadan uzak görselleri bellekten boşaltır; kaydırma zıplamasını önlemek için yüksekliklerini sabit tutar."
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Prefetch next chapter near the end"
+msgstr "Bölüm sonuna yaklaşırken sonraki bölümü hazırla"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Silently prepares the next chapter page list and first pages once you pass 80% of the current chapter."
+msgstr "Mevcut bölümün %80'ini geçtiğinizde sonraki bölümün sayfa listesini ve ilk sayfalarını sessizce hazırlar."
+
+#: src/features/library/screens/LibrarySettings.tsx
+msgid "Library health & audit"
+msgstr "Kütüphane sağlığı ve denetimi"
+
+#: src/features/library/screens/LibrarySettings.tsx
+msgid "Detect missing sources, stale entries, and duplicate titles with quick migration"
+msgstr "Eksik kaynakları, uzun süredir güncellenmeyenleri ve çift başlıkları tespit edip hızlıca taşıyın"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Unable to load library health report"
+msgstr "Kütüphane sağlık raporu yüklenemedi"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Library: {0}"
+msgstr "Kütüphane: {0}"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Missing sources: {brokenCount}"
+msgstr "Eksik kaynak: {brokenCount}"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale / empty: {staleCount}"
+msgstr "Bayat / boş: {staleCount}"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Duplicates: {duplicateCount}"
+msgstr "Çift kayıt: {duplicateCount}"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale threshold"
+msgstr "Bayatlık süresi"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale after {days}d"
+msgstr "{days} günden eski"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} completed entries are still included in global updates. You can skip completed entries under Library Settings → Global update to save bandwidth and time."
+msgstr "{0} tamamlanmış seri hâlâ genel güncellemelere dahil. Bant genişliği ve zamandan tasarruf etmek için Kütüphane Ayarları → Genel güncelleme altından tamamlananları atlayabilirsiniz."
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Missing sources ({brokenCount})"
+msgstr "Eksik kaynaklar ({brokenCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale / empty ({staleCount})"
+msgstr "Bayat / boş ({staleCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Duplicates ({duplicateCount})"
+msgstr "Çift kayıtlar ({duplicateCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate"
+msgstr "Akıllı taşıma"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate all ({brokenCount})"
+msgstr "Tümünü akıllı taşı ({brokenCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate all ({staleCount})"
+msgstr "Tümünü akıllı taşı ({staleCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Unknown source ({0})"
+msgstr "Bilinmeyen kaynak ({0})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} ch"
+msgstr "{0} bölüm"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} unread"
+msgstr "{0} okunmamış"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No chapters"
+msgstr "Bölüm yok"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Last upload: {0}"
+msgstr "Son yükleme: {0}"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No missing or uninstalled sources found in your library."
+msgstr "Kütüphanenizde eksik veya kaldırılmış kaynak bulunamadı."
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No stale or empty entries detected."
+msgstr "Bayat veya boş kayıt tespit edilmedi."
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No duplicate titles detected in your library."
+msgstr "Kütüphanenizde çift başlık tespit edilmedi."
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove from library"
+msgstr "Kütüphaneden kaldır"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove from library?"
+msgstr "Kütüphaneden kaldırılsın mı?"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove \"{0}\" ({1}) from your library?"
+msgstr "\"{0}\" ({1}) kütüphanenizden kaldırılsın mı?"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Removed \"{0}\" from library"
+msgstr "\"{0}\" kütüphaneden kaldırıldı"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Failed to remove entry from library"
+msgstr "Kayıt kütüphaneden kaldırılamadı"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Quick add to library"
+msgstr "Kütüphaneye hızlı ekle"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Search installed sources for \"{0}\", add to your library, and automatically bind {1}."
+msgstr "Yüklü kaynaklarda \"{0}\" için arama yapın, kütüphaneye ekleyin ve {1} hesabına otomatik bağlayın."
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Search title…"
+msgstr "Başlık ara…"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Sources to search ({0} selected)"
+msgstr "Aranacak kaynaklar ({0} seçili)"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Searching selected sources…"
+msgstr "Seçili kaynaklar taranıyor…"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "No installed sources available."
+msgstr "Yüklü kaynak bulunamadı."
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "No matches found. Try editing the search title or selecting more sources."
+msgstr "Eşleşme bulunamadı. Arama başlığını düzenlemeyi veya daha fazla kaynak seçmeyi deneyin."
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Add & bind"
+msgstr "Ekle ve bağla"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Bind tracker"
+msgstr "İzleyiciyi bağla"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Added \"{0}\" to library and bound {1}"
+msgstr "\"{0}\" kütüphaneye eklendi ve {1} ile bağlandı"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Failed to add and bind entry"
+msgstr "Kayıt eklenip bağlanamadı"

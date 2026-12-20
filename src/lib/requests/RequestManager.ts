@@ -37,8 +37,14 @@ import type {
     ClearDownloaderMutationVariables,
     ClearHistoryMutation,
     ClearHistoryMutationVariables,
+    ClearPageCacheMutation,
+    ClearPageCacheMutationVariables,
     ClearServerCacheMutation,
     ClearServerCacheMutationVariables,
+    ClearThumbnailCacheMutation,
+    ClearThumbnailCacheMutationVariables,
+    CompactDatabaseMutation,
+    CompactDatabaseMutationVariables,
     CreateBackupMutation,
     CreateBackupMutationVariables,
     CreateCategoryMutation,
@@ -111,6 +117,10 @@ import type {
     GetUpdateStatusQueryVariables,
     GetTrackerRefreshStatusQuery,
     GetTrackerRefreshStatusQueryVariables,
+    GetLibraryHealthQuery,
+    GetLibraryHealthQueryVariables,
+    GetStorageStatsQuery,
+    GetStorageStatsQueryVariables,
     GetTrackersUserListMetaQuery,
     GetTrackersUserListMetaQueryVariables,
     GetTrackerUserListQuery,
@@ -305,6 +315,13 @@ import {
     type GetMangaRatingQuery,
     type GetMangaRatingQueryVariables,
 } from '@/lib/graphql/manga/MangaQuery.ts';
+import {
+    CLEAR_PAGE_CACHE,
+    CLEAR_THUMBNAIL_CACHE,
+    COMPACT_DATABASE,
+    GET_LIBRARY_HEALTH,
+    GET_STORAGE_STATS,
+} from '@/lib/graphql/storage/StorageOperations.ts';
 import {
     GET_CATEGORIES_BASE,
     GET_CATEGORIES_LIBRARY,
@@ -2987,6 +3004,20 @@ export class RequestManager {
         );
     }
 
+    public getChapterPagesFetch(
+        chapterId: string | number,
+        options?: MutationOptions<GetChapterPagesFetchMutation, GetChapterPagesFetchMutationVariables>,
+    ): AbortableApolloMutationResponse<GetChapterPagesFetchMutation> {
+        return this.doRequest<GetChapterPagesFetchMutation, GetChapterPagesFetchMutationVariables>(
+            GQLMethod.MUTATION,
+            GET_CHAPTER_PAGES_FETCH,
+            {
+                input: { chapterId: Number(chapterId) },
+            },
+            options,
+        );
+    }
+
     public deleteDownloadedChapter(
         id: number,
         options?: MutationOptions<DeleteDownloadedChapterMutation, DeleteDownloadedChapterMutationVariables>,
@@ -4416,6 +4447,49 @@ export class RequestManager {
         options?: MutationOptions<WebviewClearCacheCookiesMutation, WebviewClearCacheCookiesMutationVariables>,
     ): AbortableApolloUseMutationResponse<WebviewClearCacheCookiesMutation, WebuiUpdateSubscriptionVariables> {
         return this.doRequest(GQLMethod.USE_MUTATION, WEBVIEW_CLEAR_CACHE_COOKIES, {}, options);
+    }
+
+    public useGetStorageStats(
+        options?: QueryHookOptions<GetStorageStatsQuery, GetStorageStatsQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetStorageStatsQuery, GetStorageStatsQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_STORAGE_STATS, {}, { fetchPolicy: 'network-only', ...options });
+    }
+
+    public clearPageCache(
+        options?: MutationOptions<ClearPageCacheMutation, ClearPageCacheMutationVariables>,
+    ): AbortableApolloMutationResponse<ClearPageCacheMutation> {
+        return this.doRequest(GQLMethod.MUTATION, CLEAR_PAGE_CACHE, { input: {} }, options);
+    }
+
+    public clearThumbnailCache(
+        options?: MutationOptions<ClearThumbnailCacheMutation, ClearThumbnailCacheMutationVariables>,
+    ): AbortableApolloMutationResponse<ClearThumbnailCacheMutation> {
+        return this.doRequest(GQLMethod.MUTATION, CLEAR_THUMBNAIL_CACHE, { input: {} }, options);
+    }
+
+    public compactDatabase(
+        options?: MutationOptions<CompactDatabaseMutation, CompactDatabaseMutationVariables>,
+    ): AbortableApolloMutationResponse<CompactDatabaseMutation> {
+        return this.doRequest(GQLMethod.MUTATION, COMPACT_DATABASE, { input: {} }, options);
+    }
+
+    public useGetLibraryHealth(
+        staleDays: number = 180,
+        options?: QueryHookOptions<GetLibraryHealthQuery, GetLibraryHealthQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetLibraryHealthQuery, GetLibraryHealthQueryVariables> {
+        return this.doRequest(GQLMethod.USE_QUERY, GET_LIBRARY_HEALTH, { staleDays }, options);
+    }
+
+    public getLibraryHealth(
+        staleDays: number = 180,
+        options?: QueryOptions<GetLibraryHealthQueryVariables, GetLibraryHealthQuery>,
+    ): AbortabaleApolloQueryResponse<GetLibraryHealthQuery> {
+        return this.doRequest<GetLibraryHealthQuery, GetLibraryHealthQueryVariables>(
+            GQLMethod.QUERY,
+            GET_LIBRARY_HEALTH,
+            { staleDays },
+            { fetchPolicy: 'network-only', ...options },
+        );
     }
 }
 

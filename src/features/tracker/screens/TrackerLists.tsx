@@ -60,6 +60,7 @@ import {
 import { TrackerListCard } from '@/features/tracker/lists/TrackerListCard.tsx';
 import { TrackerListEntryDialog } from '@/features/tracker/lists/TrackerListEntryDialog.tsx';
 import { TrackerListExportDialog } from '@/features/tracker/lists/TrackerListExportDialog.tsx';
+import { TrackerListQuickImportDialog } from '@/features/tracker/lists/TrackerListQuickImportDialog.tsx';
 import { TrackerListFilterPanel } from '@/features/tracker/lists/TrackerListFilterPanel.tsx';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
@@ -88,6 +89,7 @@ export function TrackerLists() {
     const [dialogEntry, setDialogEntry] = useState<TrackerListEntryItem | null>(null);
     const [dialogConfirmDelete, setDialogConfirmDelete] = useState<boolean>(false);
     const [exportOpen, setExportOpen] = useState<boolean>(false);
+    const [quickImportEntry, setQuickImportEntry] = useState<TrackerListEntryItem | null>(null);
 
     const sentinelRef = useRef<HTMLDivElement | null>(null);
     const activeRequestRef = useRef<number>(0);
@@ -239,6 +241,18 @@ export function TrackerLists() {
             throw e;
         }
     }, [dialogEntry, activeTracker, t]);
+
+    const handleOpenQuickImport = useCallback((entry: TrackerListEntryItem) => {
+        setQuickImportEntry(entry);
+    }, []);
+
+    const handleQuickImported = useCallback((importedEntry: TrackerListEntryItem, localMangaId: number) => {
+        setEntries((prev) =>
+            prev.map((item) =>
+                item.remoteId === importedEntry.remoteId ? { ...item, inLibrary: true, localMangaId } : item,
+            ),
+        );
+    }, []);
 
     if (metaQuery.loading && !metaQuery.data) {
         return <LoadingPlaceholder />;
@@ -496,6 +510,7 @@ export function TrackerLists() {
                                         canDelete={activeTracker.supportsTrackDeletion}
                                         onEdit={handleOpenEdit}
                                         onDelete={handleOpenDelete}
+                                        onQuickImport={handleOpenQuickImport}
                                     />
                                 ))}
                             </Box>
@@ -538,6 +553,14 @@ export function TrackerLists() {
                 hasActiveFilterOrTab={
                     statusTab !== STATUS_TAB_ALL || activeFilterCount > 0 || searchQuery.trim().length > 0
                 }
+            />
+
+            <TrackerListQuickImportDialog
+                open={quickImportEntry !== null}
+                entry={quickImportEntry}
+                tracker={activeTracker}
+                onClose={() => setQuickImportEntry(null)}
+                onImported={handleQuickImported}
             />
         </Box>
     );

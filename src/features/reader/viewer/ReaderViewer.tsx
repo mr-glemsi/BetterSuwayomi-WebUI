@@ -8,6 +8,7 @@
 
 import type { ForwardedRef } from 'react';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
 import { useLocation } from 'react-router-dom';
@@ -32,6 +33,18 @@ import { useReaderHideCursorOnInactivity } from '@/features/reader/viewer/hooks/
 import { useReaderScrollToStartOnPageChange } from '@/features/reader/viewer/hooks/useReaderScrollToStartOnPageChange.ts';
 import { useReaderHandlePageSelection } from '@/features/reader/viewer/hooks/useReaderHandlePageSelection.ts';
 import { useReaderNextChapterPrefetch } from '@/features/reader/viewer/hooks/useReaderNextChapterPrefetch.ts';
+import { useReaderPageZoom } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
+import {
+    cancelAllAiUpscaleJobs,
+    evictAiUpscaleChapterCache,
+    setActiveReaderPageIndexForUpscale,
+} from '@/features/reader/services/ReaderAiUpscaleService.ts';
+import {
+    cancelAllAiColorizeJobs,
+    evictAiColorizeChapterCache,
+    setActiveReaderPageIndexForColorize,
+} from '@/features/reader/services/ReaderAiColorizeService.ts';
+import { ReaderAiProgressToasts } from '@/features/reader/viewer/components/ReaderAiProgressToasts.tsx';
 import { ReaderChapterViewer } from '@/features/reader/viewer/ReaderChapterViewer.tsx';
 import {
     getPreviousNextChapterVisibility,
@@ -110,6 +123,8 @@ const BaseReaderViewer = ({
         isStaticNav,
         shouldShowTransitionPage,
         shouldPrefetchNextChapter,
+        aiUpscaleEnabled,
+        aiUpscaleMode,
     } = useReaderSettingsStore((state) => ({
         readingMode: state.readingMode.value,
         readingDirection: state.readingDirection.value,
@@ -123,6 +138,8 @@ const BaseReaderViewer = ({
         isStaticNav: state.isStaticNav,
         shouldShowTransitionPage: state.shouldShowTransitionPage,
         shouldPrefetchNextChapter: state.shouldPrefetchNextChapter,
+        aiUpscaleEnabled: state.aiUpscaleEnabled.value,
+        aiUpscaleMode: state.aiUpscaleMode.value,
     }));
     const safeAreaInset = useReaderSettingsStore('safeAreaInset');
     const { resumeMode = ReaderResumeMode.START } = useLocation<RouteStateReader>().state ?? STABLE_EMPTY_OBJECT;
@@ -243,7 +260,38 @@ const BaseReaderViewer = ({
         upcomingChapter?.id,
         currentPageIndex,
         totalPages,
+        aiUpscaleEnabled,
+        aiUpscaleMode,
     );
+    const previousAiChapterIdRef = useRef<number | undefined>(undefined);
+    useEffect(() => {
+        const nextId = currentChapter?.id;
+        const prevId = previousAiChapterIdRef.current;
+        if (prevId !== undefined && nextId !== undefined && prevId !== nextId) {
+            evictAiUpscaleChapterCache(prevId);
+            evictAiColorizeChapterCache(prevId);
+        }
+        previousAiChapterIdRef.current = nextId;
+    }, [currentChapter?.id]);
+
+    useEffect(() => {
+        setActiveReaderPageIndexForUpscale(currentPageIndex);
+        setActiveReaderPageIndexForColorize(currentPageIndex);
+    }, [currentPageIndex]);
+
+    useEffect(() => {
+        const handleLeave = () => {
+            cancelAllAiUpscaleJobs(true);
+            cancelAllAiColorizeJobs();
+        };
+        window.addEventListener('pagehide', handleLeave);
+        return () => {
+            window.removeEventListener('pagehide', handleLeave);
+            handleLeave();
+        };
+    }, []);
+
+    const { hudZoom } = useReaderPageZoom(scrollElementRef);
     useReaderPreserveScrollPosition(
         scrollElementRef,
         currentChapter?.id,
@@ -308,6 +356,29 @@ const BaseReaderViewer = ({
                 )
             }
         >
+            {hudZoom !== null && (
+                <Box
+                    sx={{
+                        position: 'fixed',
+                        top: 20,
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        zIndex: (theme) => theme.zIndex.tooltip + 10,
+                        px: 2,
+                        py: 0.75,
+                        borderRadius: 99,
+                        bgcolor: 'rgba(18, 20, 26, 0.86)',
+                        color: '#fff',
+                        fontWeight: 700,
+                        fontSize: 14,
+                        pointerEvents: 'none',
+                        boxShadow: 4,
+                        border: '1px solid rgba(255,255,255,0.14)',
+                    }}
+                >
+                    {hudZoom}%
+                </Box>
+            )}
             {chaptersToRender.map((_, index) => {
                 // chapters are sorted by latest to oldest, thus, loop over it in reversed order
                 const chapterIndex = Math.max(0, chaptersToRender.length - index - 1);
@@ -422,6 +493,7 @@ const BaseReaderViewer = ({
                     />
                 );
             })}
+            <ReaderAiProgressToasts />
         </Stack>
     );
 };

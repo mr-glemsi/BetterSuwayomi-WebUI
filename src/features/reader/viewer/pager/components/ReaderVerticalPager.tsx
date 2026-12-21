@@ -14,8 +14,8 @@ import { createReaderPage } from '@/features/reader/viewer/pager/ReaderPager.uti
 import { getPageGap } from '@/features/reader/settings/ReaderSettings.utils.tsx';
 import { useReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
 
-const CURRENT_CHAPTER_KEEP_WINDOW = 15;
-const ADJACENT_CHAPTER_EDGE_KEEP = 6;
+const CURRENT_CHAPTER_KEEP_WINDOW = 30;
+const ADJACENT_CHAPTER_EDGE_KEEP = 8;
 
 interface MeasuredPageBox {
     width: number;
@@ -41,6 +41,7 @@ const BaseReaderVerticalPager = ({
         isNextChapter,
     } = props;
     const shouldVirtualizeVerticalPages = useReaderSettingsStore('shouldVirtualizeVerticalPages');
+    const pageZoom = useReaderSettingsStore((state) => state.pageZoom.value);
 
     const measuredSizesRef = useRef<Map<number, MeasuredPageBox>>(new Map());
     const elementRefsRef = useRef<Map<number, HTMLElement>>(new Map());
@@ -48,7 +49,7 @@ const BaseReaderVerticalPager = ({
     useEffect(() => {
         measuredSizesRef.current.clear();
         elementRefsRef.current.clear();
-    }, [pages, readingMode]);
+    }, [pages, readingMode, pageZoom]);
 
     useEffect(() => {
         const handleResize = () => {

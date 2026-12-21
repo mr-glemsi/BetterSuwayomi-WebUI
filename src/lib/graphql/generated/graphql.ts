@@ -5562,3 +5562,111 @@ export type GetLibraryHealthQuery = {
         duplicateGroups: Array<Types.LibraryDuplicateGroupType>;
     };
 };
+
+export type GetAiUpscaleStatusQueryVariables = Exact<{ [key: string]: never }>;
+
+export type GetAiUpscaleStatusQuery = {
+    __typename: 'Query';
+    aiUpscaleStatus: Types.AiUpscaleStatusPayload;
+};
+
+export type InstallAiUpscaleEngineMutationVariables = Exact<{
+    input?: Types.InputMaybe<Types.AiUpscaleActionInput>;
+}>;
+
+export type InstallAiUpscaleEngineMutation = {
+    __typename: 'Mutation';
+    installAiUpscaleEngine: {
+        __typename: 'AiUpscaleStatusMutationPayload';
+        clientMutationId?: string | null;
+        status: Types.AiUpscaleStatusPayload;
+    };
+};
+
+export type BenchmarkAiUpscaleMutationVariables = Exact<{
+    input?: Types.InputMaybe<Types.AiUpscaleActionInput>;
+}>;
+
+export type BenchmarkAiUpscaleMutation = {
+    __typename: 'Mutation';
+    benchmarkAiUpscale: {
+        __typename: 'AiUpscaleStatusMutationPayload';
+        clientMutationId?: string | null;
+        status: Types.AiUpscaleStatusPayload;
+    };
+};
+
+export type ClearAiUpscaleCacheMutationVariables = Exact<{
+    input?: Types.InputMaybe<Types.AiUpscaleActionInput>;
+}>;
+
+export type ClearAiUpscaleCacheMutation = {
+    __typename: 'Mutation';
+    clearAiUpscaleCache: {
+        __typename: 'ClearAiUpscaleCachePayload';
+        clientMutationId?: string | null;
+        freedBytes: string;
+        deletedFiles: number;
+    };
+};
+
+export type GetAiCatalogQueryVariables = Exact<{
+    refreshHardware?: Types.InputMaybe<Types.Scalars['Boolean']['input']>;
+}>;
+
+export type GetAiCatalogQuery = {
+    __typename: 'Query';
+    aiCatalog: Types.AiCatalogPayload;
+};
+
+export type InstallAiModelMutationVariables = Exact<{
+    input: Types.AiModelActionInput;
+}>;
+
+export type InstallAiModelMutation = {
+    __typename: 'Mutation';
+    installAiModel: {
+        __typename: 'AiCatalogMutationPayload';
+        clientMutationId?: string | null;
+        catalog: Types.AiCatalogPayload;
+    };
+};
+
+export type UninstallAiModelMutationVariables = Exact<{
+    input: Types.AiModelActionInput;
+}>;
+
+export type UninstallAiModelMutation = {
+    __typename: 'Mutation';
+    uninstallAiModel: {
+        __typename: 'AiCatalogMutationPayload';
+        clientMutationId?: string | null;
+        catalog: Types.AiCatalogPayload;
+    };
+};
+
+export type BenchmarkAiModelMutationVariables = Exact<{
+    input: Types.AiModelActionInput;
+}>;
+
+export type BenchmarkAiModelMutation = {
+    __typename: 'Mutation';
+    benchmarkAiModel: {
+        __typename: 'AiCatalogMutationPayload';
+        clientMutationId?: string | null;
+        catalog: Types.AiCatalogPayload;
+    };
+};
+
+export type SetActiveAiModelMutationVariables = Exact<{
+    input: Types.AiModelActionInput;
+}>;
+
+export type SetActiveAiModelMutation = {
+    __typename: 'Mutation';
+    setActiveAiModel: {
+        __typename: 'AiCatalogMutationPayload';
+        clientMutationId?: string | null;
+        catalog: Types.AiCatalogPayload;
+    };
+};

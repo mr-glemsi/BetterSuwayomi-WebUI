@@ -2,21 +2,51 @@
 
 This repository is the **WebUI** fork for **[BetterSuwayomi](https://github.com/mr-glemsi/BetterSuwayomi)**, built on [Suwayomi-WebUI](https://github.com/Suwayomi/Suwayomi-WebUI).
 
-## What's New in BetterSuwayomi WebUI
+---
 
-- **Discover & Smart Global Search:** Unified **Discover** feed with filters, grouped multi-source series picker, and improved **Smart Search** matching.
-- **Cloudflare Manager:** Integrated Cloudflare status scanner and WebView verification workflow with automatic same-domain multi-language grouping (`TR, EN, +8`) so shared sites are scanned and cleared once, plus built-in WebView ad/popup blocking controls.
-- **Extensions Made Easier:** Pin **favorite extensions**, filter faster, export/restore extension lists as **JSON**, install missing library extensions in one click, and install missing source extensions directly on `Source: Unknown` manga pages.
-- **Library, Health & Trackers:** Combined **Library & Tracker Refresh** dialog, opt-in **Tracking** sync up to tracker progress, **Library health & audit** for missing sources, stale entries, and duplicate titles with one-click migration, **Library sorting** by community rating / tracker score / reading progress, **Library filters** by genre (`AND`/`OR`), language, minimum rating, and chapter count, and a dedicated **Tracker Lists** sidebar page with filtering, editing, removal, quick source import & bind, and `.txt`/`.csv` export.
-- **Ember Orange & Theme Polish:** **Ember Orange** theme, custom BetterSuwayomi icons, WCAG AA calibrated contrast across all **14 themes** (28 variants), optional cover **Rating badges**, and cleaner unread badges / continue-reading buttons.
-- **Reading, Performance & Localization:** Exact vertical scroll position resume for Webtoon/long-strip chapters, distant vertical page memory unloading, silent next-chapter prefetching, **Storage & Cache** controls with online database optimization, community manga ratings without needing a linked tracker, **Clear History** without losing read progress, reader layout refinements, estimated next-chapter release indicator, and full **Turkish** localization.
+## Features Added in BetterSuwayomi WebUI
+
+### AI Reader Controls & Status
+
+- **Settings → AI Hub** — GPU/VRAM hardware compatibility checks before downloading, on-demand install/uninstall, per-model GPU benchmarks, lookahead buffers, and cache management.
+- **Reader Sidebar AI Toggles** — One-click **AI Upscale** and **AI Colorize** toggles with weak-to-strong model selectors and quick settings dialog.
+- **Live Visual Feedback** — Separate bottom-left percentage progress bars plus 2px AI ready/processing lines above the reader progress bar.
+
+<br>
+
+### Reader & Viewing
+
+- **Page Zoom & Auto-Crop** — Per-manga and per-source zoom (`50%–300%`, `Ctrl + Wheel`, `Ctrl + 0`) with one-click border auto-cropping.
+- **Smooth Reading** — Exact vertical scroll position resume, distant page memory unloading, silent next-chapter prefetching, and **Clear History** without losing read progress.
+
+<br>
+
+### Discovery, Cloudflare & Extensions
+
+- **Discover & Smart Search** — Unified Discover feed with filters, grouped multi-source picker, and smarter Global Search.
+- **Cloudflare Manager** — Built-in scan and WebView verification workflow with multi-language domain grouping (`TR, EN, +8`) and ad/popup blocking controls.
+- **Extensions** — Favorite pinning, JSON export/restore, one-click missing library extension install, and inline install on `Source: Unknown` manga pages.
+
+<br>
+
+### Library, Trackers & Themes
+
+- **Library Health & Trackers** — Library health audit with one-click migration, dedicated **Tracker Lists** page (import, bind, edit, export), persistent **Community Ratings**, and advanced sorting/filtering.
+- **Storage, Themes & Localization** — Storage & Cache settings with database optimization, **Ember Orange** theme, contrast-calibrated 14 themes, and full **Turkish** localization.
+
+---
 
 ## Download
 
 - **Windows:** Bundled in **[BetterSuwayomi Releases](https://github.com/mr-glemsi/BetterSuwayomi/releases/latest)**.
-- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.7.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
+- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.8.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
 
 ---
+
+<details>
+<summary><strong>Upstream Suwayomi-WebUI Reference & License</strong></summary>
+
+<br>
 
 # Suwayomi-WebUI (Upstream Reference)
 
@@ -104,3 +134,5 @@ Feel free to translate the project on [Weblate](https://hosted.weblate.org/proje
     This Source Code Form is subject to the terms of the Mozilla Public
     License, v. 2.0. If a copy of the MPL was not distributed with this
     file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+</details>

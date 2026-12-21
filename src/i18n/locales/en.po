@@ -160,6 +160,11 @@ msgstr "{0} custom"
 msgid "{0} days"
 msgstr "{0} days"
 
+#. placeholder {0}: activeModel.benchmarkMs
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "{0} ms / page"
+msgstr "{0} ms / page"
+
 #. placeholder {0}: selectedIds.size
 #: src/features/history/screens/History.tsx
 msgid "{0} selected"
@@ -459,9 +464,18 @@ msgstr "*: Active setting"
 msgid "< 25"
 msgstr "< 25"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "10 pages (Fast Scroll)"
+msgstr "10 pages (Fast Scroll)"
+
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "100+"
 msgstr "100+"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "2 pages (Low RAM)"
+msgstr "2 pages (Low RAM)"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "200+"
@@ -471,9 +485,31 @@ msgstr "200+"
 msgid "25+"
 msgstr "25+"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "3 pages (Low RAM)"
+msgstr "3 pages (Low RAM)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "4 pages (Recommended)"
+msgstr "4 pages (Recommended)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "4x Ultra"
+msgstr "4x Ultra"
+
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "50+"
 msgstr "50+"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "6 pages (Recommended)"
+msgstr "6 pages (Recommended)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "6 pages (Smooth)"
+msgstr "6 pages (Smooth)"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "6.0+"
@@ -531,9 +567,17 @@ msgstr "Aborted"
 msgid "About"
 msgstr "About"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Active"
+msgstr "Active"
+
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Active device"
 msgstr "Active device"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Active model updated"
+msgstr "Active model updated"
 
 #: src/base/components/buttons/SelectButton.tsx
 msgid "Active setting"
@@ -618,9 +662,65 @@ msgstr "After changing this setting go to the \"About\" page and check for a web
 msgid "Age rating"
 msgstr "Age rating"
 
+#: src/features/settings/screens/Settings.tsx
+msgid "AI"
+msgstr "AI"
+
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "AI / Recommendations (.txt)"
 msgstr "AI / Recommendations (.txt)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI cache cleared"
+msgstr "AI cache cleared"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Cache:"
+msgstr "AI Cache:"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
+msgid "AI Colorize"
+msgstr "AI Colorize"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "AI Colorize model"
+msgstr "AI Colorize model"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "AI Manga Colorization"
+msgstr "AI Manga Colorization"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Manga Colorization Models (B&W Manga)"
+msgstr "AI Manga Colorization Models (B&W Manga)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Models & GPU"
+msgstr "AI Models & GPU"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI models are never bundled with the installer. Compatibility badges are calculated from your GPU and VRAM before downloading, so you only download models your PC can run smoothly."
+msgstr "AI models are never bundled with the installer. Compatibility badges are calculated from your GPU and VRAM before downloading, so you only download models your PC can run smoothly."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
+msgid "AI Upscale"
+msgstr "AI Upscale"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "AI Upscale GPU test & setup"
+msgstr "AI Upscale GPU test & setup"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "AI Upscale model"
+msgstr "AI Upscale model"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Upscale Models (Native Vulkan GPU)"
+msgstr "AI Upscale Models (Native Vulkan GPU)"
 
 #: src/features/backup/Backup.utils.ts
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -639,6 +739,10 @@ msgstr "All"
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "All ({0})"
 msgstr "All ({0})"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "All AI Models"
+msgstr "All AI Models"
 
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "All library extensions are already installed"
@@ -682,9 +786,21 @@ msgstr "Any"
 msgid "Appearance"
 msgstr "Appearance"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Apply"
+msgstr "Apply"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Apply {zoomValue}% zoom as default for all series from this source"
+msgstr "Apply {zoomValue}% zoom as default for all series from this source"
+
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Apply safe area padding"
 msgstr "Apply safe area padding"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Apply zoom to source"
+msgstr "Apply zoom to source"
 
 #: src/features/migration/MigrationManager.ts
 msgid "Are you sure you want to abort the migration?"
@@ -744,6 +860,14 @@ msgstr "Auto scroll speed"
 msgid "Auto webtoon mode"
 msgstr "Auto webtoon mode"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Auto-crop borders"
+msgstr "Auto-crop borders"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Auto-crop white or black page borders"
+msgstr "Auto-crop white or black page borders"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Auto-download"
 msgstr "Auto-download"
@@ -767,6 +891,10 @@ msgstr "Automatic updates"
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Automatically delete cached online pages older than this many days (0 = never)."
 msgstr "Automatically delete cached online pages older than this many days (0 = never)."
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Automatically detects and skips already-colored manhwa/webtoon pages. Preserves original black ink and speech-bubble text crispness."
+msgstr "Automatically detects and skips already-colored manhwa/webtoon pages. Preserves original black ink and speech-bubble text crispness."
 
 #: src/features/settings/components/webUI/WebUIUpdateIntervalSetting.tsx
 msgid "Automatically download the latest version"
@@ -844,6 +972,10 @@ msgstr "Backup validation"
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Badges"
 msgstr "Badges"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Balanced"
+msgstr "Balanced"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Basic Authentication"
@@ -1006,6 +1138,8 @@ msgstr "Can't migrate an entry to itself"
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 #: src/features/migration/components/MigrationOptionsDialog.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsEntries.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 #: src/features/source/components/SourceLanguageSelect.tsx
@@ -1214,6 +1348,8 @@ msgstr "Clear all"
 msgid "Clear all history"
 msgstr "Clear all history"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Clear cache"
 msgstr "Clear cache"
@@ -1268,6 +1404,10 @@ msgstr "Click key to remove binding"
 msgid "Click to include · click again to exclude"
 msgstr "Click to include · click again to exclude"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Click to reset zoom to 100% (Ctrl + 0)"
+msgstr "Click to reset zoom to 100% (Ctrl + 0)"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Client"
 msgstr "Client"
@@ -1283,6 +1423,7 @@ msgstr "Client data"
 #: src/features/browse/components/SeriesSourcePickerDialog.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 #: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
@@ -1309,6 +1450,14 @@ msgstr "Cloudflare Required"
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Color filter blend mode"
 msgstr "Color filter blend mode"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Colorize B&W manga pages locally with AI"
+msgstr "Colorize B&W manga pages locally with AI"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Colorize lookahead buffer:"
+msgstr "Colorize lookahead buffer:"
 
 #: src/base/components/GridLayouts.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -1669,9 +1818,17 @@ msgstr "Could not update WebUI"
 msgid "Could not validate backup"
 msgstr "Could not validate backup"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Cover Reference"
+msgstr "Cover Reference"
+
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Covers will be re-downloaded from sources when viewed. Cloudflare cookies, library data, and downloads are not affected."
 msgstr "Covers will be re-downloaded from sources when viewed. Cloudflare cookies, library data, and downloads are not affected."
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "CPU threads"
+msgstr "CPU threads"
 
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/device/screens/DeviceSetting.tsx
@@ -2032,6 +2189,11 @@ msgstr "Doujinshi"
 msgid "Download"
 msgstr "Download"
 
+#. placeholder {0}: model.downloadSizeMb
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Download ({0} MB)"
+msgstr "Download ({0} MB)"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Download ahead"
 msgstr "Download ahead"
@@ -2061,6 +2223,10 @@ msgstr "Download queue"
 msgid "Download selected"
 msgstr "Download selected"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Download:"
+msgstr "Download:"
+
 #: src/features/chapter/components/cards/ChapterCard.tsx
 #: src/features/chapter/components/ChapterOptions.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -2079,6 +2245,14 @@ msgstr "Downloaded chapters storage"
 #: src/features/settings/Settings.constants.ts
 msgid "Downloading"
 msgstr "Downloading"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Downloading model..."
+msgstr "Downloading model..."
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Downloading..."
+msgstr "Downloading..."
 
 #: src/features/downloads/screens/DownloadSettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
@@ -2183,6 +2357,10 @@ msgstr "Enabled languages"
 #: src/features/source/components/SourceLanguageSelect.tsx
 msgid "Enabled languages and sources"
 msgstr "Enabled languages and sources"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Enhances blurry or low-resolution manga and webtoon pages locally on your GPU. Original files and downloads are never modified."
+msgstr "Enhances blurry or low-resolution manga and webtoon pages locally on your GPU. Original files and downloads are never modified."
 
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Entries in excluded categories will not be downloaded even if they are also in included categories"
@@ -2318,9 +2496,18 @@ msgstr "Extension stores"
 msgid "Extensions"
 msgstr "Extensions"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Extracting files..."
+msgstr "Extracting files..."
+
 #: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 msgid "Failed to add and bind entry"
 msgstr "Failed to add and bind entry"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to clear AI cache"
+msgstr "Failed to clear AI cache"
 
 #: src/features/history/screens/History.tsx
 msgid "Failed to clear history"
@@ -2346,6 +2533,14 @@ msgstr "Failed to copy to clipboard"
 msgid "Failed to disconnect from KOReader Sync server."
 msgstr "Failed to disconnect from KOReader Sync server."
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to install model"
+msgstr "Failed to install model"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to load AI models"
+msgstr "Failed to load AI models"
+
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Failed to optimize database"
 msgstr "Failed to optimize database"
@@ -2357,6 +2552,10 @@ msgstr "Failed to remove entry from library"
 #: src/features/history/screens/History.tsx
 msgid "Failed to remove history entries"
 msgstr "Failed to remove history entries"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to remove model"
+msgstr "Failed to remove model"
 
 #: src/features/backup/screens/Backup.tsx
 #: src/features/browse/extensions/Extensions.tsx
@@ -2396,6 +2595,10 @@ msgstr "Failed to save changes"
 #: src/features/library/screens/Library.tsx
 msgid "Failed to sync community ratings"
 msgstr "Failed to sync community ratings"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to update active model"
+msgstr "Failed to update active model"
 
 #: src/features/browse/discover/Discover.tsx
 msgid "Failed:"
@@ -2615,6 +2818,27 @@ msgstr "Global update"
 msgid "Global update (last update: {date})"
 msgstr "Global update (last update: {date})"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "GPU benchmark completed"
+msgstr "GPU benchmark completed"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "GPU benchmark failed"
+msgstr "GPU benchmark failed"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "GPU Ready — Smooth"
+msgstr "GPU Ready — Smooth"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "GPU Ready — Very Fast"
+msgstr "GPU Ready — Very Fast"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "GPU:"
+msgstr "GPU:"
+
 #: src/features/reader/settings/general/components/ReaderSettingBackgroundColor.tsx
 msgid "Gray"
 msgstr "Gray"
@@ -2639,6 +2863,10 @@ msgstr "h"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "H2"
 msgstr "H2"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Hardware & Compatibility"
+msgstr "Hardware & Compatibility"
 
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Has results"
@@ -2673,6 +2901,10 @@ msgstr "Hide entries already in library"
 #: src/features/history/screens/HistorySettings.tsx
 msgid "Hide history"
 msgstr "Hide history"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "High Quality"
+msgstr "High Quality"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Hikari connection pool"
@@ -3101,6 +3333,10 @@ msgstr "Library health & audit"
 msgid "Library: {0}"
 msgstr "Library: {0}"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "License:"
+msgstr "License:"
+
 #: src/features/manga/Manga.constants.ts
 msgid "Licensed"
 msgstr "Licensed"
@@ -3141,6 +3377,10 @@ msgstr "Loading client settings…"
 #: src/features/browse/discover/Discover.tsx
 msgid "Loading filters: {filterDone}/{filterTotal}"
 msgstr "Loading filters: {filterDone}/{filterTotal}"
+
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
+msgid "Loading model..."
+msgstr "Loading model..."
 
 #: src/features/browse/discover/Discover.tsx
 msgid "Loading more..."
@@ -3217,6 +3457,10 @@ msgstr "Logging in to {trackerName}…"
 #: src/features/manga/Manga.constants.ts
 msgid "entry-type-detection-long-strip"
 msgstr "Long strip"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Manage AI models & GPU compatibility"
+msgstr "Manage AI models & GPU compatibility"
 
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Manage your existing devices.\n"
@@ -3351,6 +3595,10 @@ msgstr "Maximum log file size"
 msgid "Maximum size of all log files"
 msgstr "Maximum size of all log files"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "May be slow"
+msgstr "May be slow"
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Medium"
 msgstr "Medium"
@@ -3426,6 +3674,14 @@ msgstr "MIME-Type target"
 msgid "Min"
 msgstr "Min"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Min VRAM:"
+msgstr "Min VRAM:"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Mini / Fast"
+msgstr "Mini / Fast"
+
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Minimum rating"
 msgstr "Minimum rating"
@@ -3462,6 +3718,14 @@ msgstr "Missing: {0}"
 #: src/features/reader/overlay/settings/ReaderSettingOverlayMode.tsx
 msgid "Mobile"
 msgstr "Mobile"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Model installed"
+msgstr "Model installed"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Model removed"
+msgstr "Model removed"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Modern"
@@ -3555,6 +3819,14 @@ msgstr "Next:"
 #: src/features/browse/components/SeriesSourcePickerDialog.tsx
 msgid "No additional sources found"
 msgstr "No additional sources found"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "No AI colorization model is installed yet."
+msgstr "No AI colorization model is installed yet."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "No AI upscale model is installed yet. Open Settings → AI to download a model matched to your GPU."
+msgstr "No AI upscale model is installed yet. Open Settings → AI to download a model matched to your GPU."
 
 #: src/features/library/screens/LibraryHealth.tsx
 msgid "No chapters"
@@ -3690,10 +3962,27 @@ msgstr "No tracker account is signed in. Sign in to AniList or MyAnimeList in Tr
 msgid "None"
 msgstr "None"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Not detected"
+msgstr "Not detected"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "Not installed"
+msgstr "Not installed"
+
 #. placeholder {0}: filterCounts.available
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Not installed ({0})"
 msgstr "Not installed ({0})"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Not recommended"
+msgstr "Not recommended"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Not Recommended — GPU Too Slow or Unsupported"
+msgstr "Not Recommended — GPU Too Slow or Unsupported"
 
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Not scanned"
@@ -3703,6 +3992,10 @@ msgstr "Not scanned"
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Not Scanned ({0})"
 msgstr "Not Scanned ({0})"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Not Tested Yet"
+msgstr "Not Tested Yet"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Not yet published"
@@ -3890,6 +4183,14 @@ msgstr "Open page on exit"
 #: src/features/library/components/LibraryToolbarMenu.tsx
 msgid "Open random entry"
 msgstr "Open random entry"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Open Settings → AI"
+msgstr "Open Settings → AI"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Open Settings → AI to see which colorization models your GPU can run smoothly and download the one that fits your PC (Mini 32 MB, Balanced 62 MB, or Cover-Referenced 122 MB)."
+msgstr "Open Settings → AI to see which colorization models your GPU can run smoothly and download the one that fits your PC (Mini 32 MB, Balanced 62 MB, or Cover-Referenced 122 MB)."
 
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Open the WebUI when starting the server"
@@ -4122,6 +4423,14 @@ msgstr "Rating badges"
 msgid "Re-rank source results by title similarity"
 msgstr "Re-rank source results by title similarity"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Re-scan PC"
+msgstr "Re-scan PC"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Re-test GPU"
+msgstr "Re-test GPU"
+
 #: src/features/reader/settings/screens/GlobalReaderSettings.tsx
 #: src/features/settings/screens/Settings.tsx
 msgid "Reader"
@@ -4174,6 +4483,10 @@ msgstr "Recently added"
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Recently read"
 msgstr "Recently read"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Recommended:"
+msgstr "Recommended:"
 
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
 msgid "Record keybind"
@@ -4257,6 +4570,10 @@ msgstr "Remove bookmark"
 #: src/features/chapter/Chapter.constants.ts
 msgid "Remove bookmarks from selected"
 msgstr "Remove bookmarks from selected"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Remove downloaded model"
+msgstr "Remove downloaded model"
 
 #. placeholder {0}: tracker.name
 #: src/features/tracker/lists/TrackerListEntryDialog.tsx
@@ -4424,6 +4741,14 @@ msgstr "Right to left"
 msgid "Rosegold"
 msgstr "Rosegold"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Run GPU test"
+msgstr "Run GPU test"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Runs effortlessly"
+msgstr "Runs effortlessly"
+
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/settings/screens/ImageProcessingSetting.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
@@ -4451,6 +4776,10 @@ msgstr "Save dynamic color theme"
 #: src/features/source/browse/components/SourceOptions.tsx
 msgid "Save search"
 msgstr "Save search"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Saved {zoomValue}% default zoom for {sourceLabel}"
+msgstr "Saved {zoomValue}% default zoom for {sourceLabel}"
 
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Saved theme changes"
@@ -4702,6 +5031,10 @@ msgstr "Server address"
 msgid "Server bindings"
 msgstr "Server bindings"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Server Native AI (DirectML / CUDA / CPU)"
+msgstr "Server Native AI (DirectML / CUDA / CPU)"
+
 #: src/features/backup/Backup.constants.ts
 msgid "Server settings"
 msgstr "Server settings"
@@ -4922,6 +5255,10 @@ msgstr "Smart search"
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Smartphone_Name-1 | length: 16, chars: letters, numbers, -, _"
 msgstr "Smartphone_Name-1 | length: 16, chars: letters, numbers, -, _"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Smooth"
+msgstr "Smooth"
 
 #: src/features/reader/auto-scroll/settings/ReaderSettingAutoScroll.tsx
 msgid "Smooth auto scrolling"
@@ -5202,6 +5539,14 @@ msgstr "Tap zones"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Target mode"
 msgstr "Target mode"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Testing your GPU with a 720×1080 sample page…"
+msgstr "Testing your GPU with a 720×1080 sample page…"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Testing..."
+msgstr "Testing..."
 
 #: src/features/browse/discover/Discover.tsx
 msgid "Text"
@@ -5590,6 +5935,10 @@ msgstr "Unread badges"
 msgid "Unread chapters"
 msgstr "Unread chapters"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Untested"
+msgstr "Untested"
+
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Untracked manga"
 msgstr "Untracked manga"
@@ -5678,9 +6027,18 @@ msgstr "Updating"
 msgid "Uploading"
 msgstr "Uploading"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Upscale lookahead buffer:"
+msgstr "Upscale lookahead buffer:"
+
 #: src/features/settings/Settings.constants.ts
 msgid "URL"
 msgstr "URL"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Usable — Slower GPU"
+msgstr "Usable — Slower GPU"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Use a custom WebUI.\n"
@@ -5711,6 +6069,10 @@ msgstr "Use the latest released version."
 #: src/features/settings/Settings.constants.ts
 msgid "Use the version that was delivered with the server release"
 msgstr "Use the version that was delivered with the server release"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Use this model"
+msgstr "Use this model"
 
 #: src/features/backup/Backup.constants.ts
 msgid "User settings"
@@ -5905,3 +6267,23 @@ msgstr "Your library will be accessible. Use this only on private networks or wh
 #: src/features/tracker/screens/TrackerLists.tsx
 msgid "Your list is empty"
 msgstr "Your list is empty"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom"
+msgstr "Zoom"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom in"
+msgstr "Zoom in"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom in (Ctrl + Scroll)"
+msgstr "Zoom in (Ctrl + Scroll)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom out"
+msgstr "Zoom out"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom out (Ctrl + Scroll)"
+msgstr "Zoom out (Ctrl + Scroll)"

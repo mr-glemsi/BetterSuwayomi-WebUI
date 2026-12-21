@@ -21,6 +21,8 @@ import type { IReaderSettings, IReaderSettingsGlobal } from '@/features/reader/R
 import {
     ProgressBarPosition,
     ProgressBarType,
+    ReaderAiColorizeStrength,
+    ReaderAiUpscaleMode,
     ReaderBackgroundColor,
     ReaderBlendMode,
     ReaderExitMode,
@@ -71,6 +73,14 @@ export const PAGE_GAP = {
     max: 20,
     default: 5,
     step: 1,
+};
+
+export const PAGE_ZOOM = {
+    min: 50,
+    max: 300,
+    default: 100,
+    step: 5,
+    wheelStep: 10,
 };
 
 export const CUSTOM_FILTER = {
@@ -251,6 +261,11 @@ export const DEFAULT_READER_SETTINGS: IReaderSettings = {
     shouldUseInfiniteScroll: true,
     shouldShowTransitionPage: true,
     shouldCropBorders: false,
+    pageZoom: PAGE_ZOOM.default,
+    aiUpscaleEnabled: false,
+    aiUpscaleMode: ReaderAiUpscaleMode.BALANCED,
+    aiColorizeEnabled: false,
+    aiColorizeStrength: ReaderAiColorizeStrength.BALANCED,
     safeAreaInset: {
         top: true,
         right: true,

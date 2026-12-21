@@ -112,3 +112,174 @@ export const GET_LIBRARY_HEALTH = gql`
         }
     }
 `;
+
+export const GET_AI_UPSCALE_STATUS = gql`
+    query GET_AI_UPSCALE_STATUS {
+        aiUpscaleStatus {
+            installed
+            installing
+            installProgress
+            installStage
+            installError
+            platformSupported
+            gpuName
+            benchmarkMs
+            tier
+            recommended
+            testedAt
+            cacheSizeBytes
+            cacheFileCount
+        }
+    }
+`;
+
+export const INSTALL_AI_UPSCALE_ENGINE = gql`
+    mutation INSTALL_AI_UPSCALE_ENGINE($input: AiUpscaleActionInput = {}) {
+        installAiUpscaleEngine(input: $input) {
+            clientMutationId
+            status {
+                installed
+                installing
+                installProgress
+                installStage
+                installError
+                platformSupported
+                gpuName
+                benchmarkMs
+                tier
+                recommended
+                testedAt
+                cacheSizeBytes
+                cacheFileCount
+            }
+        }
+    }
+`;
+
+export const BENCHMARK_AI_UPSCALE = gql`
+    mutation BENCHMARK_AI_UPSCALE($input: AiUpscaleActionInput = {}) {
+        benchmarkAiUpscale(input: $input) {
+            clientMutationId
+            status {
+                installed
+                installing
+                installProgress
+                installStage
+                installError
+                platformSupported
+                gpuName
+                benchmarkMs
+                tier
+                recommended
+                testedAt
+                cacheSizeBytes
+                cacheFileCount
+            }
+        }
+    }
+`;
+
+export const CLEAR_AI_UPSCALE_CACHE = gql`
+    mutation CLEAR_AI_UPSCALE_CACHE($input: AiUpscaleActionInput = {}) {
+        clearAiUpscaleCache(input: $input) {
+            clientMutationId
+            freedBytes
+            deletedFiles
+        }
+    }
+`;
+
+const AI_CATALOG_FIELDS = `
+    hardware {
+        gpuName
+        vramMb
+        isDiscreteGpu
+        isSoftwareRenderer
+        cpuCores
+        totalRamMb
+        platformSupported
+        detectedAt
+    }
+    activeUpscaleModelId
+    activeColorizeModelId
+    cacheSizeBytes
+    cacheFileCount
+    models {
+        id
+        name
+        kind
+        runtime
+        speedTier
+        scaleFactor
+        supportsModes
+        usesCoverReference
+        downloadSizeMb
+        minVramMb
+        recommendedVramMb
+        license
+        description
+        installed
+        installing
+        installProgress
+        installStage
+        installError
+        active
+        compatibilityTier
+        compatibilityRecommended
+        benchmarkMs
+        testedAt
+        files
+    }
+`;
+
+export const GET_AI_CATALOG = gql`
+    query GET_AI_CATALOG($refreshHardware: Boolean = false) {
+        aiCatalog(refreshHardware: $refreshHardware) {
+            ${AI_CATALOG_FIELDS}
+        }
+    }
+`;
+
+export const INSTALL_AI_MODEL = gql`
+    mutation INSTALL_AI_MODEL($input: AiModelActionInput!) {
+        installAiModel(input: $input) {
+            clientMutationId
+            catalog {
+                ${AI_CATALOG_FIELDS}
+            }
+        }
+    }
+`;
+
+export const UNINSTALL_AI_MODEL = gql`
+    mutation UNINSTALL_AI_MODEL($input: AiModelActionInput!) {
+        uninstallAiModel(input: $input) {
+            clientMutationId
+            catalog {
+                ${AI_CATALOG_FIELDS}
+            }
+        }
+    }
+`;
+
+export const BENCHMARK_AI_MODEL = gql`
+    mutation BENCHMARK_AI_MODEL($input: AiModelActionInput!) {
+        benchmarkAiModel(input: $input) {
+            clientMutationId
+            catalog {
+                ${AI_CATALOG_FIELDS}
+            }
+        }
+    }
+`;
+
+export const SET_ACTIVE_AI_MODEL = gql`
+    mutation SET_ACTIVE_AI_MODEL($input: AiModelActionInput!) {
+        setActiveAiModel(input: $input) {
+            clientMutationId
+            catalog {
+                ${AI_CATALOG_FIELDS}
+            }
+        }
+    }
+`;

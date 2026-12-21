@@ -31,6 +31,7 @@ export interface SpinnerImageProps {
     shouldLoad?: boolean;
 
     src: string;
+    overrideSrc?: string | null;
     alt: string;
 
     spinnerSx?: SxProps<Theme> & { small?: boolean };
@@ -63,6 +64,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
         disableCors,
         ignoreQueue,
         src,
+        overrideSrc,
         alt,
         onLoad,
         onError,
@@ -120,7 +122,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
             hasError && previousRetryKeyPrefix !== undefined && previousRetryKeyPrefix !== retryKeyPrefix;
         const isRetry = isLocalRetry || isGlobalRetry;
 
-        const finalShouldLoad = shouldLoad || isRetry;
+        const finalShouldLoad = shouldLoad || isRetry || isVisible;
 
         if (showMissingImageIcon || !finalShouldLoad || isLoadedAndSrcUnchanged) {
             return () => {};
@@ -174,7 +176,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
         return () => {
             abortRequest();
         };
-    }, [src, imgLoadRetryKey, retryKeyPrefix, showMissingImageIcon, shouldLoad]);
+    }, [src, imgLoadRetryKey, retryKeyPrefix, showMissingImageIcon, shouldLoad, isVisible]);
 
     return (
         <>
@@ -213,7 +215,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                     }}
                     ref={ref}
                     crossOrigin={disableCors ? undefined : 'anonymous'}
-                    src={imageSourceUrl}
+                    src={overrideSrc || imageSourceUrl}
                     alt={alt}
                     draggable={false}
                 />

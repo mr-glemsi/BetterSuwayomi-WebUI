@@ -4616,3 +4616,104 @@ export type LibraryDuplicateGroupType = {
     displayTitle: Scalars['String']['output'];
     mangas: Array<LibraryHealthMangaType>;
 };
+
+export enum AiUpscaleTier {
+    Untested = 'UNTESTED',
+    Excellent = 'EXCELLENT',
+    Good = 'GOOD',
+    Slow = 'SLOW',
+    Unsupported = 'UNSUPPORTED',
+}
+
+export type AiUpscaleActionInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AiUpscaleStatusPayload = {
+    __typename?: 'AiUpscaleStatusPayload';
+    installed: Scalars['Boolean']['output'];
+    installing: Scalars['Boolean']['output'];
+    installProgress: Scalars['Int']['output'];
+    installStage: Scalars['String']['output'];
+    installError?: Maybe<Scalars['String']['output']>;
+    platformSupported: Scalars['Boolean']['output'];
+    gpuName?: Maybe<Scalars['String']['output']>;
+    benchmarkMs?: Maybe<Scalars['Int']['output']>;
+    tier: AiUpscaleTier;
+    recommended: Scalars['Boolean']['output'];
+    testedAt: Scalars['LongString']['output'];
+    cacheSizeBytes: Scalars['LongString']['output'];
+    cacheFileCount: Scalars['Int']['output'];
+};
+
+export enum AiModelKind {
+    Upscale = 'UPSCALE',
+    Colorize = 'COLORIZE',
+}
+
+export enum AiModelRuntime {
+    VulkanNative = 'VULKAN_NATIVE',
+    OnnxWebgpu = 'ONNX_WEBGPU',
+}
+
+export enum AiModelSpeedTier {
+    Mini = 'MINI',
+    Balanced = 'BALANCED',
+    Quality = 'QUALITY',
+    Ultra = 'ULTRA',
+}
+
+export type AiModelActionInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    modelId: Scalars['String']['input'];
+};
+
+export type AiHardwareProfilePayload = {
+    __typename?: 'AiHardwareProfilePayload';
+    gpuName?: Maybe<Scalars['String']['output']>;
+    vramMb?: Maybe<Scalars['Int']['output']>;
+    isDiscreteGpu: Scalars['Boolean']['output'];
+    isSoftwareRenderer: Scalars['Boolean']['output'];
+    cpuCores: Scalars['Int']['output'];
+    totalRamMb: Scalars['Int']['output'];
+    platformSupported: Scalars['Boolean']['output'];
+    detectedAt: Scalars['LongString']['output'];
+};
+
+export type AiModelEntryPayload = {
+    __typename?: 'AiModelEntryPayload';
+    id: Scalars['String']['output'];
+    name: Scalars['String']['output'];
+    kind: AiModelKind;
+    runtime: AiModelRuntime;
+    speedTier: AiModelSpeedTier;
+    scaleFactor: Scalars['Int']['output'];
+    supportsModes: Scalars['Boolean']['output'];
+    usesCoverReference: Scalars['Boolean']['output'];
+    downloadSizeMb: Scalars['Int']['output'];
+    minVramMb: Scalars['Int']['output'];
+    recommendedVramMb: Scalars['Int']['output'];
+    license: Scalars['String']['output'];
+    description: Scalars['String']['output'];
+    installed: Scalars['Boolean']['output'];
+    installing: Scalars['Boolean']['output'];
+    installProgress: Scalars['Int']['output'];
+    installStage: Scalars['String']['output'];
+    installError?: Maybe<Scalars['String']['output']>;
+    active: Scalars['Boolean']['output'];
+    compatibilityTier: AiUpscaleTier;
+    compatibilityRecommended: Scalars['Boolean']['output'];
+    benchmarkMs?: Maybe<Scalars['Int']['output']>;
+    testedAt: Scalars['LongString']['output'];
+    files: Array<Scalars['String']['output']>;
+};
+
+export type AiCatalogPayload = {
+    __typename?: 'AiCatalogPayload';
+    hardware: AiHardwareProfilePayload;
+    activeUpscaleModelId: Scalars['String']['output'];
+    activeColorizeModelId: Scalars['String']['output'];
+    cacheSizeBytes: Scalars['LongString']['output'];
+    cacheFileCount: Scalars['Int']['output'];
+    models: Array<AiModelEntryPayload>;
+};

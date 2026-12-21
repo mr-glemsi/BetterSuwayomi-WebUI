@@ -98,6 +98,10 @@ export const AppRoutes = {
                     },
                 },
             },
+            ai: {
+                match: 'ai',
+                path: '/settings/ai',
+            },
             backup: {
                 match: 'backup',
                 path: '/settings/backup',

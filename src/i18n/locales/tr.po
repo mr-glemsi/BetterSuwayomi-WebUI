@@ -5830,3 +5830,393 @@ msgstr "\"{0}\" kütüphaneye eklendi ve {1} ile bağlandı"
 #: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 msgid "Failed to add and bind entry"
 msgstr "Kayıt eklenip bağlanamadı"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom"
+msgstr "Yakınlaştır"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom in"
+msgstr "Yakınlaştır"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom in (Ctrl + Scroll)"
+msgstr "Yakınlaştır (Ctrl + Tekerlek)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom out"
+msgstr "Uzaklaştır"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Zoom out (Ctrl + Scroll)"
+msgstr "Uzaklaştır (Ctrl + Tekerlek)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Click to reset zoom to 100% (Ctrl + 0)"
+msgstr "Yakınlaştırmayı %100'e sıfırlamak için tıklayın (Ctrl + 0)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Apply {zoomValue}% zoom as default for all series from this source"
+msgstr "Bu kaynaktaki tüm seriler için varsayılan olarak %{zoomValue} yakınlaştırma uygula"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Apply zoom to source"
+msgstr "Yakınlaştırmayı kaynağa uygula"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Saved {zoomValue}% default zoom for {sourceLabel}"
+msgstr "{sourceLabel} için varsayılan %{zoomValue} yakınlaştırma kaydedildi"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Auto-crop borders"
+msgstr "Kenarlıkları otomatik kırp"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Auto-crop white or black page borders"
+msgstr "Sayfalardaki beyaz veya siyah kenar boşluklarını otomatik kırp"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "AI Upscale"
+msgstr "AI Upscale"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "AI Upscale mode"
+msgstr "AI Upscale modu"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "AI Upscale GPU test & setup"
+msgstr "AI Upscale GPU testi ve kurulumu"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "Conservative"
+msgstr "Korumacı"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "Balanced"
+msgstr "Dengeli"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "Aggressive"
+msgstr "Agresif"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "AI Upscale (Real-CUGAN 2x)"
+msgstr "AI Upscale (Real-CUGAN 2x)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Enhances blurry or low-resolution manga and webtoon pages using a local Vulkan GPU model. Original files and downloads are never modified."
+msgstr "Bulanık veya düşük çözünürlüklü manga ve webtoon sayfalarını yerel Vulkan GPU modeliyle netleştirir. Orijinal dosyalar ve indirmeler asla değiştirilmez."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "The native Real-CUGAN Vulkan engine (~46 MB) is downloaded once into your BetterSuwayomi data folder and tested on your GPU before enabling."
+msgstr "Yerel Real-CUGAN Vulkan motoru (~46 MB) BetterSuwayomi veri klasörüne bir kez indirilir ve etkinleştirmeden önce GPU'nuzda test edilir."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Downloading Real-CUGAN Vulkan engine ({0}%)…"
+msgstr "Real-CUGAN Vulkan motoru indiriliyor (%{0})…"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Extracting engine and models…"
+msgstr "Motor ve modeller çıkarılıyor…"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Testing your GPU with a 720×1080 sample page…"
+msgstr "GPU'nuz 720×1080 örnek sayfa ile test ediliyor…"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "GPU Ready — Very Fast"
+msgstr "GPU Hazır — Çok Hızlı"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "GPU Ready — Smooth"
+msgstr "GPU Hazır — Akıcı"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Usable — Slower GPU"
+msgstr "Kullanılabilir — Daha Yavaş GPU"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Not Recommended — GPU Too Slow or Unsupported"
+msgstr "Önerilmez — GPU Çok Yavaş veya Desteklenmiyor"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Not Tested Yet"
+msgstr "Henüz Test Edilmedi"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "{0} ms / page"
+msgstr "{0} ms / sayfa"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Engine is installed. Run a quick GPU test to verify performance on your PC before applying."
+msgstr "Motor kurulu. Uygulamadan önce PC'nizdeki performansı doğrulamak için hızlı bir GPU testi çalıştırın."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Upscale Mode"
+msgstr "Upscale Modu"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Conservative (Text & Clean Art)"
+msgstr "Korumacı (Yazı ve Temiz Çizim)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Best for already clean series and crisp speech bubble text without over-smoothing."
+msgstr "Zaten temiz seriler ve konuşma balonu yazılarının fazla yumuşatılmadan keskinleşmesi için en iyisidir."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Balanced (Recommended)"
+msgstr "Dengeli (Önerilen)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Cleans typical webtoon compression noise while keeping lines and text sharp."
+msgstr "Tipik webtoon sıkıştırma gürültüsünü temizlerken çizgileri ve yazıları keskin tutar."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Aggressive (Heavy Compression Cleanup)"
+msgstr "Agresif (Ağır Sıkıştırma Temizliği)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Strongest artifact removal for muddy, heavily compressed scans."
+msgstr "Çamurlu ve ağır sıkıştırılmış taramalar için en güçlü bozulma temizliği."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Upscale cache: {0} cached pages"
+msgstr "Upscale önbelleği: {0} önbelleklenmiş sayfa"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "AI upscale cache cleared"
+msgstr "AI upscale önbelleği temizlendi"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Failed to clear AI upscale cache"
+msgstr "AI upscale önbelleği temizlenemedi"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Download & Test GPU"
+msgstr "İndir ve GPU'yu Test Et"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Test GPU"
+msgstr "GPU'yu Test Et"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Re-test GPU"
+msgstr "GPU'yu Yeniden Test Et"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Apply"
+msgstr "Uygula"
+
+
+msgid "AI"
+msgstr "Yapay Zeka (AI)"
+
+msgid "AI Models & GPU"
+msgstr "AI Modelleri & GPU"
+
+msgid "Hardware & Compatibility"
+msgstr "Donanım & Uyumluluk"
+
+msgid "Re-scan PC"
+msgstr "PC'yi Yeniden Tara"
+
+msgid "GPU:"
+msgstr "Ekran Kartı:"
+
+msgid "Not detected"
+msgstr "Algılanamadı"
+
+msgid "CPU threads"
+msgstr "CPU çekirdeği"
+
+msgid "Server Native AI (DirectML / CUDA / CPU)"
+msgstr "Sunucu Yerel AI (DirectML / CUDA / CPU)"
+
+msgid "WebGPU ready"
+msgstr "WebGPU hazır"
+
+msgid "WebGPU unavailable (WASM fallback)"
+msgstr "WebGPU yok (WASM yedek)"
+
+msgid "Upscale lookahead buffer:"
+msgstr "Upscale ön-yükleme tamponu:"
+
+msgid "3 pages (Low RAM)"
+msgstr "3 sayfa (Düşük RAM)"
+
+msgid "6 pages (Recommended)"
+msgstr "6 sayfa (Önerilen)"
+
+msgid "10 pages (Fast Scroll)"
+msgstr "10 sayfa (Hızlı Kaydırma)"
+
+msgid "AI Cache:"
+msgstr "AI Önbellek:"
+
+msgid "AI models are never bundled with the installer. Compatibility badges are calculated from your GPU and VRAM before downloading, so you only download models your PC can run smoothly."
+msgstr "AI modelleri kurulum paketine dahil edilmez. Uyumluluk etiketleri indirmeden önce GPU ve VRAM bilginize göre hesaplanır; yalnızca bilgisayarınızın rahatça çalıştırabileceği modelleri indirirsiniz."
+
+msgid "AI Upscale Models (Native Vulkan GPU)"
+msgstr "AI Upscale Modelleri (Yerel Vulkan GPU)"
+
+msgid "AI Manga Colorization Models (B&W Manga)"
+msgstr "AI Manga Renklendirme Modelleri (Siyah-Beyaz Manga)"
+
+msgid "Automatically detects and skips already-colored manhwa/webtoon pages. Preserves original black ink and speech-bubble text crispness."
+msgstr "Zaten renkli olan manhwa/webtoon sayfalarını otomatik algılayıp atlar. Orijinal siyah çizgi ve konuşma balonu yazı netliğini korur."
+
+msgid "Runs effortlessly"
+msgstr "Rahat Kaldırır"
+
+msgid "Smooth"
+msgstr "Akıcı"
+
+msgid "May be slow"
+msgstr "Yavaş Olabilir"
+
+msgid "Not recommended"
+msgstr "Önerilmez"
+
+msgid "Untested"
+msgstr "Test Edilmedi"
+
+msgid "Mini / Fast"
+msgstr "Mini / Hızlı"
+
+msgid "High Quality"
+msgstr "Yüksek Kalite"
+
+msgid "4x Ultra"
+msgstr "4x Ultra"
+
+msgid "Cover Reference"
+msgstr "Kapak Referanslı"
+
+msgid "Active"
+msgstr "Aktif"
+
+msgid "Download:"
+msgstr "İndirme:"
+
+msgid "Min VRAM:"
+msgstr "Min VRAM:"
+
+msgid "Recommended:"
+msgstr "Önerilen:"
+
+msgid "License:"
+msgstr "Lisans:"
+
+msgid "Extracting files..."
+msgstr "Dosyalar çıkarılıyor..."
+
+msgid "Downloading model..."
+msgstr "Model indiriliyor..."
+
+msgid "Downloading..."
+msgstr "İndiriliyor..."
+
+msgid "Download ({0} MB)"
+msgstr "İndir ({0} MB)"
+
+msgid "Use this model"
+msgstr "Bu modeli kullan"
+
+msgid "Testing..."
+msgstr "Test ediliyor..."
+
+msgid "Run GPU test"
+msgstr "GPU testi yap"
+
+msgid "Remove downloaded model"
+msgstr "İndirilen modeli sil"
+
+msgid "Model installed"
+msgstr "Model indirildi"
+
+msgid "Model removed"
+msgstr "Model silindi"
+
+msgid "Active model updated"
+msgstr "Aktif model güncellendi"
+
+msgid "GPU benchmark completed"
+msgstr "GPU testi tamamlandı"
+
+msgid "AI cache cleared"
+msgstr "AI önbelleği temizlendi"
+
+msgid "Failed to load AI models"
+msgstr "AI modelleri yüklenemedi"
+
+msgid "Failed to install model"
+msgstr "Model indirilemedi"
+
+msgid "Failed to remove model"
+msgstr "Model silinemedi"
+
+msgid "Failed to update active model"
+msgstr "Aktif model güncellenemedi"
+
+msgid "GPU benchmark failed"
+msgstr "GPU testi başarısız"
+
+msgid "Failed to clear AI cache"
+msgstr "AI önbelleği temizlenemedi"
+
+msgid "AI Colorize"
+msgstr "AI Renklendir"
+
+msgid "Colorize B&W manga pages locally with AI"
+msgstr "Siyah-beyaz manga sayfalarını yerel AI ile renklendir"
+
+msgid "AI Colorize strength"
+msgstr "AI Renklendirme yoğunluğu"
+
+msgid "Pastel"
+msgstr "Pastel"
+
+msgid "Vivid"
+msgstr "Canlı"
+
+msgid "Manage AI models & GPU compatibility"
+msgstr "AI modellerini ve GPU uyumluluğunu yönet"
+
+msgid "AI Manga Colorization"
+msgstr "AI Manga Renklendirme"
+
+msgid "No AI colorization model is installed yet."
+msgstr "Henüz kurulu bir AI renklendirme modeli yok."
+
+msgid "Open Settings → AI to see which colorization models your GPU can run smoothly and download the one that fits your PC (Mini 32 MB, Balanced 62 MB, or Cover-Referenced 122 MB)."
+msgstr "Bilgisayarınızın hangi renklendirme modellerini rahatça çalıştıracağını görmek ve uygun olanı indirmek için Ayarlar → AI sayfasını açın (Mini 32 MB, Dengeli 62 MB veya Kapak Referanslı 122 MB)."
+
+msgid "Open Settings → AI"
+msgstr "Ayarlar → AI Aç"
+
+msgid "All AI Models"
+msgstr "Tüm AI Modelleri"
+
+msgid "AI Upscale model"
+msgstr "AI Upscale modeli"
+
+msgid "AI Colorize model"
+msgstr "AI Renklendirme modeli"
+
+msgid "Not installed"
+msgstr "Kurulu değil"
+
+msgid "Loading model..."
+msgstr "Model yükleniyor..."
+
+msgid "Colorize lookahead buffer:"
+msgstr "Renklendirme ön-yükleme tamponu:"
+
+msgid "2 pages (Low RAM)"
+msgstr "2 sayfa (Düşük RAM)"
+
+msgid "4 pages (Recommended)"
+msgstr "4 sayfa (Önerilen)"
+
+msgid "6 pages (Smooth)"
+msgstr "6 sayfa (Akıcı)"

@@ -185,6 +185,18 @@ export interface IReaderSettingsGlobal {
     shouldPrefetchNextChapter: boolean;
 }
 
+export enum ReaderAiUpscaleMode {
+    CONSERVATIVE = 'conservative',
+    BALANCED = 'balanced',
+    AGGRESSIVE = 'aggressive',
+}
+
+export enum ReaderAiColorizeStrength {
+    PASTEL = 'pastel',
+    BALANCED = 'balanced',
+    VIVID = 'vivid',
+}
+
 export interface IReaderSettingsManga {
     tapZoneLayout: TapZoneLayouts;
     tapZoneInvertMode: TapZoneInvertMode;
@@ -205,6 +217,14 @@ export interface IReaderSettingsManga {
         enabled: boolean;
     };
     shouldCropBorders: boolean;
+    /**
+     * percentage (50 - 300, default 100)
+     */
+    pageZoom: number;
+    aiUpscaleEnabled: boolean;
+    aiUpscaleMode: ReaderAiUpscaleMode;
+    aiColorizeEnabled: boolean;
+    aiColorizeStrength: ReaderAiColorizeStrength;
 }
 
 export type IReaderSettings = IReaderSettingsGlobal & IReaderSettingsManga;

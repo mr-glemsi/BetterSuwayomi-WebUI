@@ -18,6 +18,9 @@ import { ReaderNavBarDesktopReadingDirection } from '@/features/reader/overlay/n
 import type { ReaderNavBarDesktopProps } from '@/features/reader/overlay/ReaderOverlay.types.ts';
 import { ReaderService } from '@/features/reader/services/ReaderService.ts';
 import { ReaderNavBarDesktopAutoScroll } from '@/features/reader/auto-scroll/settings/quick-setting/ReaderNavBarDesktopAutoScroll.tsx';
+import { ReaderNavBarDesktopPageZoom } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx';
+import { ReaderNavBarDesktopAiUpscale } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx';
+import { ReaderNavBarDesktopAiColorize } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx';
 import { useReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
 
 const BaseReaderNavBarDesktopQuickSettings = ({ openSettings }: Pick<ReaderNavBarDesktopProps, 'openSettings'>) => {
@@ -52,6 +55,7 @@ const BaseReaderNavBarDesktopQuickSettings = ({ openSettings }: Pick<ReaderNavBa
                 isDefaultable
                 onDefault={() => ReaderService.deleteSetting('pageScaleMode')}
             />
+            <ReaderNavBarDesktopPageZoom />
             <ReaderNavBarDesktopReadingDirection
                 readingDirection={readingDirection}
                 setReadingDirection={(value) => ReaderService.updateSetting('readingDirection', value)}
@@ -62,6 +66,8 @@ const BaseReaderNavBarDesktopQuickSettings = ({ openSettings }: Pick<ReaderNavBa
                 autoScroll={autoScroll}
                 setAutoScroll={(...args) => ReaderService.updateSetting('autoScroll', ...args)}
             />
+            <ReaderNavBarDesktopAiUpscale />
+            <ReaderNavBarDesktopAiColorize />
             <Button
                 onClick={() => openSettings()}
                 size="large"

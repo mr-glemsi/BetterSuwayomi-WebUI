@@ -81,6 +81,7 @@ const { DownloadSettings } = loadable(
     lazyLoadFallback,
 );
 const { ImagesSettings } = loadable(() => import('@/features/settings/screens/ImagesSettings.tsx'), lazyLoadFallback);
+const { AiSettings } = loadable(() => import('@/features/settings/screens/AiSettings.tsx'), lazyLoadFallback);
 const { ImageProcessingSetting } = loadable(
     () => import('@/features/settings/screens/ImageProcessingSetting.tsx'),
     lazyLoadFallback,
@@ -286,6 +287,7 @@ const MainApp = () => {
                                     element={<ImageProcessingSetting type={ImageProcessingType.SERVE} />}
                                 />
                             </Route>
+                            <Route path={AppRoutes.settings.children.ai.match} element={<AiSettings />} />
                             <Route path={AppRoutes.settings.children.backup.match} element={<Backup />} />
                             <Route path={AppRoutes.settings.children.server.match} element={<ServerSettings />} />
                             <Route path={AppRoutes.settings.children.webui.match} element={<WebUISettings />} />

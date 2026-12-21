@@ -6,10 +6,11 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import type { SpinnerImageProps } from '@/base/components/SpinnerImage.tsx';
 import { SpinnerImage } from '@/base/components/SpinnerImage.tsx';
 import type { IReaderSettings, ReaderCustomFilter, ReaderPagerProps } from '@/features/reader/Reader.types.ts';
+import { ReaderPageScaleMode } from '@/features/reader/Reader.types.ts';
 import {
     getImageMarginStyling,
     getImagePlaceholderStyling,
@@ -18,10 +19,16 @@ import {
 import { applyCSS, applyStyles } from '@/base/utils/ApplyStyles.ts';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import type { NavbarContextType } from '@/features/navigation-bar/NavigationBar.types.ts';
-import { useReaderScrollbarStore, useReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
+import {
+    useReaderChaptersStore,
+    useReaderScrollbarStore,
+    useReaderSettingsStore,
+} from '@/features/reader/stores/ReaderStore.ts';
 import { ScrollDirection } from '@/base/Base.types.ts';
 import { getSafeAreaInsets } from '@/features/reader/settings/ReaderSettings.utils.tsx';
 import { useReaderAutoCrop } from '@/features/reader/services/ReaderAutoCropService.ts';
+import { useReaderAiUpscale } from '@/features/reader/services/ReaderAiUpscaleService.ts';
+import { useReaderAiColorize } from '@/features/reader/services/ReaderAiColorizeService.ts';
 
 const getCustomFilterString = (customFilter: ReaderCustomFilter): string =>
     Object.keys(customFilter)
@@ -96,26 +103,103 @@ const BaseReaderPage = ({
     }) => {
     const { src } = props;
     const shouldCropBorders = useReaderSettingsStore((state) => state.shouldCropBorders.value);
+    const pageZoom = useReaderSettingsStore((state) => state.pageZoom.value);
+    const aiUpscaleEnabled = useReaderSettingsStore((state) => state.aiUpscaleEnabled.value);
+    const aiUpscaleMode = useReaderSettingsStore((state) => state.aiUpscaleMode.value);
+    const aiColorizeEnabled = useReaderSettingsStore((state) => state.aiColorizeEnabled.value);
+    const aiColorizeStrength = useReaderSettingsStore((state) => state.aiColorizeStrength.value);
+    const currentChapterId = useReaderChaptersStore((state) => state.currentChapter?.id);
+
     const autoCroppedSrc = useReaderAutoCrop(src, Boolean(shouldCropBorders && (shouldLoad || isLoaded)));
+    const baseSrc = autoCroppedSrc ?? src;
+    const effectiveUpscaleEnabled = aiUpscaleEnabled && !shouldCropBorders;
+    const upscaledBlobUrl = useReaderAiUpscale(
+        src,
+        effectiveUpscaleEnabled,
+        aiUpscaleMode,
+        pagesIndex,
+        Boolean(isLoaded || shouldLoad),
+        currentChapterId,
+    );
+    const colorizedBlobUrl = useReaderAiColorize(
+        src,
+        aiColorizeEnabled && !shouldCropBorders,
+        aiColorizeStrength,
+        pagesIndex,
+        Boolean(isLoaded || shouldLoad),
+        currentChapterId,
+        effectiveUpscaleEnabled,
+        aiUpscaleMode,
+    );
+    const finalOverrideSrc = colorizedBlobUrl ?? upscaledBlobUrl;
 
     const isTabletWidth = MediaQuery.useIsTabletWidth();
     const scrollbar = useReaderScrollbarStore((state) => state);
+    const imgElementRef = useRef<HTMLElement | null>(null);
+    const [baseNaturalWidth, setBaseNaturalWidth] = useState<number | null>(null);
 
-    const handleLoad = useCallback(
-        () => onLoad?.(pagesIndex, src, isPrimaryPage),
-        [onLoad, pagesIndex, src, isPrimaryPage],
+    useEffect(() => {
+        setBaseNaturalWidth(null);
+    }, [baseSrc]);
+
+    const captureNaturalWidth = useCallback(
+        (element: HTMLElement | null) => {
+            if (!element || !(element instanceof HTMLImageElement)) {
+                return;
+            }
+            if (element.naturalWidth > 0 && baseNaturalWidth === null) {
+                const logicalWidth = upscaledBlobUrl ? Math.round(element.naturalWidth / 2) : element.naturalWidth;
+                setBaseNaturalWidth(logicalWidth);
+            }
+        },
+        [baseNaturalWidth, upscaledBlobUrl],
     );
+
+    const handleLoad = useCallback(() => {
+        captureNaturalWidth(imgElementRef.current);
+        onLoad?.(pagesIndex, src, isPrimaryPage);
+    }, [captureNaturalWidth, onLoad, pagesIndex, src, isPrimaryPage]);
     const handleError = useCallback(() => onError?.(pageIndex, src), [onError, pageIndex, src]);
-    const updateRef = useCallback((element: HTMLElement | null) => setRef?.(pagesIndex, element), [pagesIndex, setRef]);
+    const updateRef = useCallback(
+        (element: HTMLElement | null) => {
+            imgElementRef.current = element;
+            captureNaturalWidth(element);
+            setRef?.(pagesIndex, element);
+        },
+        [captureNaturalWidth, pagesIndex, setRef],
+    );
 
     if (!display && !shouldLoad) {
         return null;
     }
 
+    const baseImgStyle = getReaderImageStyling(
+        readingMode,
+        shouldStretchPage,
+        pageScaleMode,
+        doublePage,
+        readerWidth,
+        [readerNavBarWidth, scrollbar.ySize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.X)],
+        [scrollbar.xSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.Y)],
+        pageZoom,
+    );
+
+    // Keep exact original CSS width in Original size mode so swapping a 2x upscaled bitmap
+    // increases pixel sharpness (HiDPI) without changing page size or shifting scroll position.
+    const lockedOriginalWidthStyle =
+        pageScaleMode === ReaderPageScaleMode.ORIGINAL && baseNaturalWidth !== null
+            ? {
+                  width: `${Math.round(baseNaturalWidth * (pageZoom / 100))}px`,
+                  height: 'auto',
+                  zoom: undefined,
+              }
+            : {};
+
     return (
         <SpinnerImage
             {...props}
-            src={autoCroppedSrc ?? src}
+            src={baseSrc}
+            overrideSrc={finalOverrideSrc}
             onLoad={handleLoad}
             onError={handleError}
             shouldLoad={shouldLoad}
@@ -152,15 +236,8 @@ const BaseReaderPage = ({
                 }),
             }}
             imgStyle={{
-                ...getReaderImageStyling(
-                    readingMode,
-                    shouldStretchPage,
-                    pageScaleMode,
-                    doublePage,
-                    readerWidth,
-                    [readerNavBarWidth, scrollbar.ySize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.X)],
-                    [scrollbar.xSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.Y)],
-                ),
+                ...baseImgStyle,
+                ...lockedOriginalWidthStyle,
                 filter: getCustomFilterString(customFilter),
                 ...applyCSS(marginTop !== undefined, { marginTop: `${marginTop}px` }),
             }}

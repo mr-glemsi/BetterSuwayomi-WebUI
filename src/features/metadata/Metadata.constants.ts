@@ -9,13 +9,20 @@
 import deepmerge from '@mui/utils/deepmerge';
 import type { AppMetadataKeys, IMetadataMigration } from '@/features/metadata/Metadata.types.ts';
 import type { IReaderSettings, ReaderCustomFilter, SafeAreaInset } from '@/features/reader/Reader.types.ts';
-import { ProgressBarPosition, ReaderPageScaleMode, ReadingMode } from '@/features/reader/Reader.types.ts';
+import {
+    ProgressBarPosition,
+    ReaderAiColorizeStrength,
+    ReaderAiUpscaleMode,
+    ReaderPageScaleMode,
+    ReadingMode,
+} from '@/features/reader/Reader.types.ts';
 import {
     AUTO_SCROLL_SPEED,
     CUSTOM_FILTER,
     DEFAULT_READER_SETTINGS,
     IMAGE_PRE_LOAD_AMOUNT,
     PAGE_GAP,
+    PAGE_ZOOM,
     PROGRESS_BAR_SIZE,
     SCROLL_AMOUNT,
 } from '@/features/reader/settings/ReaderSettings.constants.tsx';
@@ -377,6 +384,44 @@ export const APP_METADATA: Record<
     },
     shouldCropBorders: {
         convert: convertToBoolean,
+    },
+    pageZoom: {
+        convert: convertToNumber,
+        toConstrainedValue: (value: number) => coerceIn(value, PAGE_ZOOM.min, PAGE_ZOOM.max),
+    },
+    aiUpscaleEnabled: {
+        convert: convertToBoolean,
+    },
+    aiUpscaleMode: {
+        convert: (value: string) => {
+            const parsed = jsonSaveParse<string>(value);
+            const normalized = typeof parsed === 'string' ? parsed : value.replaceAll(/^"|"$/g, '');
+            if (
+                normalized === ReaderAiUpscaleMode.CONSERVATIVE ||
+                normalized === ReaderAiUpscaleMode.BALANCED ||
+                normalized === ReaderAiUpscaleMode.AGGRESSIVE
+            ) {
+                return normalized;
+            }
+            return ReaderAiUpscaleMode.BALANCED;
+        },
+    },
+    aiColorizeEnabled: {
+        convert: convertToBoolean,
+    },
+    aiColorizeStrength: {
+        convert: (value: string) => {
+            const parsed = jsonSaveParse<string>(value);
+            const normalized = typeof parsed === 'string' ? parsed : value.replaceAll(/^"|"$/g, '');
+            if (
+                normalized === ReaderAiColorizeStrength.PASTEL ||
+                normalized === ReaderAiColorizeStrength.BALANCED ||
+                normalized === ReaderAiColorizeStrength.VIVID
+            ) {
+                return normalized;
+            }
+            return ReaderAiColorizeStrength.BALANCED;
+        },
     },
     hideHistory: {
         convert: convertToBoolean,

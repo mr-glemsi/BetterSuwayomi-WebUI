@@ -157,9 +157,16 @@ const getReaderDimensionStyling = (
     pageScaleMode: IReaderSettings['pageScaleMode'],
     widthOffset: (number | string)[],
     heightOffset: (number | string)[],
+    pageZoom: number = 100,
 ): CSSProperties => {
-    const fullWidth = `calc((100dvw - ${joinOffsetsForCssCalc(widthOffset)}) * ${widthPercentage})`;
-    const fullHeight = `calc(100dvh - ${joinOffsetsForCssCalc(heightOffset)})`;
+    const zoomFactor = pageZoom / 100;
+    const isZoomedIn = pageZoom > 100;
+    const isZoomed = pageZoom !== 100;
+    const effectiveWidthRatio = widthPercentage * zoomFactor;
+    const fullWidth = `calc((100dvw - ${joinOffsetsForCssCalc(widthOffset)}) * ${effectiveWidthRatio})`;
+    const fullHeight = isZoomed
+        ? `calc((100dvh - ${joinOffsetsForCssCalc(heightOffset)}) * ${zoomFactor})`
+        : `calc(100dvh - ${joinOffsetsForCssCalc(heightOffset)})`;
 
     switch (pageScaleMode) {
         case ReaderPageScaleMode.WIDTH:
@@ -168,7 +175,7 @@ const getReaderDimensionStyling = (
                 ...applyCSS(isContinuousReadingMode(readingMode), {
                     minWidth: 'unset',
                 }),
-                ...applyCSS(shouldStretchPage, {
+                ...applyCSS(shouldStretchPage || isZoomedIn, {
                     minWidth: fullWidth,
                 }),
                 maxWidth: fullWidth,
@@ -179,7 +186,7 @@ const getReaderDimensionStyling = (
                 ...applyCSS(isContinuousReadingMode(readingMode), {
                     minHeight: 'unset',
                 }),
-                ...applyCSS(shouldStretchPage, {
+                ...applyCSS(shouldStretchPage || isZoomedIn, {
                     minHeight: fullHeight,
                 }),
                 maxHeight: fullHeight,
@@ -192,7 +199,7 @@ const getReaderDimensionStyling = (
                     minWidth: 'unset',
                     minHeight: 'unset',
                 }),
-                ...applyCSS(shouldStretchPage, {
+                ...applyCSS(shouldStretchPage || isZoomedIn, {
                     minWidth: fullWidth,
                     minHeight: fullHeight,
                     ...applyCSS(readingMode === ReadingMode.CONTINUOUS_HORIZONTAL, {
@@ -208,7 +215,7 @@ const getReaderDimensionStyling = (
                 maxHeight: fullHeight,
             };
         case ReaderPageScaleMode.ORIGINAL:
-            return {};
+            return isZoomed ? { zoom: zoomFactor } : {};
         default:
             throw new Error(`Unexpected "PageScaleMode" (${pageScaleMode})`);
     }
@@ -222,6 +229,7 @@ export const getReaderImageStyling = (
     readerWidth: IReaderSettings['readerWidth'],
     widthOffset: (number | string)[],
     heightOffset: (number | string)[],
+    pageZoom: number = 100,
 ): CSSProperties => {
     const widthPercentage = getPageWidthPercentage(pageScaleMode, isDoublePage, readerWidth, true);
     return getReaderDimensionStyling(
@@ -231,6 +239,7 @@ export const getReaderImageStyling = (
         pageScaleMode,
         widthOffset,
         heightOffset,
+        pageZoom,
     );
 };
 
@@ -594,18 +603,37 @@ export const getPageIndexesToLoad = (
         currentChapterRemainingPages,
     );
 
+    const maxPagesIndex = Math.max(0, pages.length - 1);
+
+    // For the active chapter, ALWAYS keep forward pages loaded even if the user scrolled slightly up
+    // (or a layout shift nudged currentPageIndex backward). Never leave an unloaded black gap ahead.
+    if (isCurrentChapter) {
+        const isScrollingBackward = previousCurrentPageIndex > currentPageIndex;
+        const forwardEnd = Math.min(maxPagesIndex, currentPagesIndex + finalImagePreLoadAmount);
+        const backwardCount =
+            !isContinuousReadingMode(readingMode) || isScrollingBackward
+                ? Math.min(PREVIOUS_IMAGE_LOAD_AMOUNT, Math.max(1, finalImagePreLoadAmount))
+                : 0;
+        const backwardStart = Math.max(0, currentPagesIndex - backwardCount);
+
+        const indexes: number[] = [];
+        for (let idx = currentPagesIndex; idx <= forwardEnd; idx += 1) {
+            indexes.push(idx);
+        }
+        for (let idx = currentPagesIndex - 1; idx >= backwardStart; idx -= 1) {
+            indexes.push(idx);
+        }
+        return indexes;
+    }
+
     const directionInvert = previousCurrentPageIndex <= currentPageIndex && !isPreviousChapter ? 1 : -1;
-    // load at most PREVIOUS_IMAGE_LOAD_AMOUNT of the previous pages to ensure that you do not have to wait too long
-    // when going back to the previous pages
     const startPagesIndexTrailingIncluded = Math.max(
         0,
         currentPagesIndex - Math.min(PREVIOUS_IMAGE_LOAD_AMOUNT, finalImagePreLoadAmount) * directionInvert,
     );
-    // do not load previous pages for continuous pagers to prevent layout shifts due to leading pages getting loaded
     const startPagesIndex = !isContinuousReadingMode(readingMode) ? startPagesIndexTrailingIncluded : currentPageIndex;
     const endPagesIndex = currentPagesIndex + finalImagePreLoadAmount * directionInvert;
-    // add 1 for the current page in case it's the current chapter, otherwise, only the preload amount should get rendered
-    const pagesToRenderLength = Math.max(1, Math.abs(endPagesIndex - startPagesIndex) + Number(isCurrentChapter));
+    const pagesToRenderLength = Math.max(1, Math.abs(endPagesIndex - startPagesIndex));
 
     return Array(pagesToRenderLength)
         .fill(1)

@@ -21,12 +21,15 @@ import { ReaderProgressBarSlotDesktop } from '@/features/reader/overlay/progress
 import { useResizeObserver } from '@/base/hooks/useResizeObserver.tsx';
 import { getProgressBarPosition } from '@/features/reader/settings/ReaderSettings.utils.tsx';
 import {
+    useReaderChaptersStore,
     useReaderPagesStore,
     useReaderProgressBarStore,
     useReaderScrollbarStore,
     useReaderSettingsStore,
     getReaderProgressBarStore,
 } from '@/features/reader/stores/ReaderStore.ts';
+import { useAiUpscalePageStatuses } from '@/features/reader/services/ReaderAiUpscaleService.ts';
+import { useAiColorizePageStatuses } from '@/features/reader/services/ReaderAiColorizeService.ts';
 
 const BaseStandardReaderProgressBar = ({
     readerNavBarWidth,
@@ -38,14 +41,25 @@ const BaseStandardReaderProgressBar = ({
 
     const scrollbar = useReaderScrollbarStore((state) => state);
     const totalPages = useReaderPagesStore('totalPages');
-    const { progressBarType, progressBarSize, progressBarPosition, progressBarPositionAutoVertical } =
-        useReaderSettingsStore(
-            'progressBarType',
-            'progressBarSize',
-            'progressBarPosition',
-            'progressBarPositionAutoVertical',
-        );
+    const currentChapterId = useReaderChaptersStore((state) => state.currentChapter?.id);
+    const {
+        progressBarType,
+        progressBarSize,
+        progressBarPosition,
+        progressBarPositionAutoVertical,
+        aiUpscaleEnabled,
+        aiColorizeEnabled,
+    } = useReaderSettingsStore(
+        'progressBarType',
+        'progressBarSize',
+        'progressBarPosition',
+        'progressBarPositionAutoVertical',
+        'aiUpscaleEnabled',
+        'aiColorizeEnabled',
+    );
     const { isMaximized, isDragging } = useReaderProgressBarStore('isMaximized', 'isDragging');
+    const aiUpscaleStatuses = useAiUpscalePageStatuses(currentChapterId, aiUpscaleEnabled.value);
+    const aiColorizeStatuses = useAiColorizePageStatuses(currentChapterId, aiColorizeEnabled.value);
 
     const [, setRefreshProgressBarPosition] = useState({});
     useResizeObserver(
@@ -77,7 +91,7 @@ const BaseStandardReaderProgressBar = ({
                 createProgressBarSlot={useCallback(
                     (
                         page,
-                        _pagesIndex,
+                        pagesIndex,
                         primaryPageLoadState,
                         secondaryPageLoadState,
                         isCurrentPage,
@@ -94,9 +108,11 @@ const BaseStandardReaderProgressBar = ({
                             isCurrentPage={isCurrentPage}
                             isLeadingPage={isLeadingPage}
                             showDraggingStyle={showDraggingStyle}
+                            aiUpscaleStatus={aiUpscaleStatuses.get(pagesIndex) ?? 'idle'}
+                            aiColorizeStatus={aiColorizeStatuses.get(pagesIndex) ?? 'idle'}
                         />
                     ),
-                    [finalProgressBarPosition],
+                    [finalProgressBarPosition, aiUpscaleStatuses, aiColorizeStatuses],
                 )}
                 slotProps={{
                     container: {
@@ -199,6 +215,7 @@ const BaseStandardReaderProgressBar = ({
                         sx: {
                             gap: 0.25,
                             borderRadius: 2,
+                            overflow: 'visible',
                             transition: 'height 0.1s ease-in-out',
                             ...applyStyles(isHorizontal, {
                                 height: '20px',

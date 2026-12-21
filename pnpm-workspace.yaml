@@ -4,5 +4,6 @@ allowBuilds:
     '@swc/core': true
     core-js: true
     esbuild: true
+    protobufjs: false
 overrides:
     '@swc/core': 1.15.11

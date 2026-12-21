@@ -8,9 +8,15 @@
 
 import { useEffect, useRef } from 'react';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
+import type { ReaderAiUpscaleMode } from '@/features/reader/Reader.types.ts';
+import { appendAiUpscaleParam } from '@/features/reader/services/ReaderSourceZoom.ts';
+import {
+    getActiveUpscaleModelId,
+    triggerServerUpscaleBatch,
+} from '@/features/reader/services/ReaderAiUpscaleService.ts';
 
-const PREFETCH_TRIGGER_RATIO = 0.8;
-const PREFETCH_PAGE_COUNT = 3;
+const PREFETCH_TRIGGER_RATIO = 0.6;
+const PREFETCH_PAGE_COUNT = 6;
 
 export const useReaderNextChapterPrefetch = (
     enabled: boolean,
@@ -18,6 +24,8 @@ export const useReaderNextChapterPrefetch = (
     nextChapterId: number | undefined,
     currentPageIndex: number,
     totalPages: number,
+    aiUpscaleEnabled: boolean = false,
+    aiUpscaleMode?: ReaderAiUpscaleMode,
 ) => {
     const prefetchedChapterIdsRef = useRef<Set<number>>(new Set());
 
@@ -48,12 +56,27 @@ export const useReaderNextChapterPrefetch = (
 
                 const pageUrls = result.data?.fetchChapterPages?.pages ?? [];
                 const slice = pageUrls.slice(0, PREFETCH_PAGE_COUNT);
+                const resolvedBaseUrls = slice.map((u) => requestManager.getValidImgUrlFor(u));
 
-                for (const pageUrl of slice) {
+                const activeModelId = getActiveUpscaleModelId();
+                if (aiUpscaleEnabled && aiUpscaleMode && resolvedBaseUrls.length >= 2) {
+                    // Single server-side Vulkan folder batch for all 6 next-chapter pages (~2.5x faster).
+                    await triggerServerUpscaleBatch(
+                        resolvedBaseUrls,
+                        aiUpscaleMode,
+                        abortController.signal,
+                        activeModelId,
+                    );
+                }
+
+                for (const baseUrl of resolvedBaseUrls) {
                     if (abortController.signal.aborted) {
                         return;
                     }
-                    const fullUrl = requestManager.getValidImgUrlFor(pageUrl);
+                    const fullUrl =
+                        aiUpscaleEnabled && aiUpscaleMode
+                            ? appendAiUpscaleParam(baseUrl, true, aiUpscaleMode, activeModelId)
+                            : baseUrl;
                     try {
                         // oxlint-disable-next-line no-await-in-loop
                         const resp = await fetch(fullUrl, {
@@ -81,5 +104,5 @@ export const useReaderNextChapterPrefetch = (
         return () => {
             abortController.abort();
         };
-    }, [enabled, currentChapterId, nextChapterId, currentPageIndex, totalPages]);
+    }, [enabled, currentChapterId, nextChapterId, currentPageIndex, totalPages, aiUpscaleEnabled, aiUpscaleMode]);
 };

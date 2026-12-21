@@ -23,6 +23,7 @@ import SyncIcon from '@mui/icons-material/Sync';
 import PaletteIcon from '@mui/icons-material/Palette';
 import HistoryIcon from '@mui/icons-material/History';
 import ImageIcon from '@mui/icons-material/Image';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import Box from '@mui/material/Box';
 import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react/macro';
@@ -40,6 +41,7 @@ const SETTING_MENU_ITEMS = [
     { to: AppRoutes.settings.children.library.path, icon: <CollectionsOutlinedBookmarkIcon />, label: msg`Library` },
     { to: AppRoutes.settings.children.download.path, icon: <GetAppOutlinedIcon />, label: msg`Downloads` },
     { to: AppRoutes.settings.children.images.path, icon: <ImageIcon />, label: msg`Images` },
+    { to: AppRoutes.settings.children.ai.path, icon: <AutoAwesomeIcon />, label: msg`AI` },
     { to: AppRoutes.settings.children.tracking.path, icon: <SyncIcon />, label: msg`Tracking` },
     { to: AppRoutes.settings.children.backup.path, icon: <BackupIcon />, label: msg`Backup` },
     { to: AppRoutes.settings.children.browse.path, icon: <ExploreOutlinedIcon />, label: msg`Browse` },

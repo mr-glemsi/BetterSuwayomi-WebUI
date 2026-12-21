@@ -28,11 +28,25 @@ import { BaseClient } from '@/lib/requests/client/BaseClient.ts';
 import type {
     AddExtensionStoreMutation,
     AddExtensionStoreMutationVariables,
+    BenchmarkAiModelMutation,
+    BenchmarkAiModelMutationVariables,
+    BenchmarkAiUpscaleMutation,
+    BenchmarkAiUpscaleMutationVariables,
+    GetAiCatalogQuery,
+    GetAiCatalogQueryVariables,
+    InstallAiModelMutation,
+    InstallAiModelMutationVariables,
+    SetActiveAiModelMutation,
+    SetActiveAiModelMutationVariables,
+    UninstallAiModelMutation,
+    UninstallAiModelMutationVariables,
     CheckForServerUpdatesQuery,
     CheckForServerUpdatesQueryVariables,
     CheckForWebuiUpdateQuery,
     CheckForWebuiUpdateQueryVariables,
     CheckSourceCloudflareStatusQuery,
+    ClearAiUpscaleCacheMutation,
+    ClearAiUpscaleCacheMutationVariables,
     ClearDownloaderMutation,
     ClearDownloaderMutationVariables,
     ClearHistoryMutation,
@@ -117,6 +131,8 @@ import type {
     GetUpdateStatusQueryVariables,
     GetTrackerRefreshStatusQuery,
     GetTrackerRefreshStatusQueryVariables,
+    GetAiUpscaleStatusQuery,
+    GetAiUpscaleStatusQueryVariables,
     GetLibraryHealthQuery,
     GetLibraryHealthQueryVariables,
     GetStorageStatsQuery,
@@ -185,6 +201,8 @@ import type {
     TrackerUnbindMutationVariables,
     TrackerUpdateBindMutation,
     TrackerUpdateBindMutationVariables,
+    InstallAiUpscaleEngineMutation,
+    InstallAiUpscaleEngineMutationVariables,
     UpdateCategoryMetadataMutation,
     UpdateCategoryMetadataMutationVariables,
     UpdateCategoryMutation,
@@ -316,11 +334,20 @@ import {
     type GetMangaRatingQueryVariables,
 } from '@/lib/graphql/manga/MangaQuery.ts';
 import {
+    BENCHMARK_AI_MODEL,
+    BENCHMARK_AI_UPSCALE,
+    CLEAR_AI_UPSCALE_CACHE,
     CLEAR_PAGE_CACHE,
     CLEAR_THUMBNAIL_CACHE,
     COMPACT_DATABASE,
+    GET_AI_CATALOG,
+    GET_AI_UPSCALE_STATUS,
     GET_LIBRARY_HEALTH,
     GET_STORAGE_STATS,
+    INSTALL_AI_MODEL,
+    INSTALL_AI_UPSCALE_ENGINE,
+    SET_ACTIVE_AI_MODEL,
+    UNINSTALL_AI_MODEL,
 } from '@/lib/graphql/storage/StorageOperations.ts';
 import {
     GET_CATEGORIES_BASE,
@@ -4490,6 +4517,98 @@ export class RequestManager {
             { staleDays },
             { fetchPolicy: 'network-only', ...options },
         );
+    }
+
+    public useGetAiUpscaleStatus(
+        options?: QueryHookOptions<GetAiUpscaleStatusQuery, GetAiUpscaleStatusQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetAiUpscaleStatusQuery, GetAiUpscaleStatusQueryVariables> {
+        return this.doRequest(
+            GQLMethod.USE_QUERY,
+            GET_AI_UPSCALE_STATUS,
+            {},
+            { fetchPolicy: 'network-only', ...options },
+        );
+    }
+
+    public getAiUpscaleStatus(
+        options?: QueryOptions<GetAiUpscaleStatusQueryVariables, GetAiUpscaleStatusQuery>,
+    ): AbortabaleApolloQueryResponse<GetAiUpscaleStatusQuery> {
+        return this.doRequest<GetAiUpscaleStatusQuery, GetAiUpscaleStatusQueryVariables>(
+            GQLMethod.QUERY,
+            GET_AI_UPSCALE_STATUS,
+            {},
+            { fetchPolicy: 'network-only', ...options },
+        );
+    }
+
+    public installAiUpscaleEngine(
+        options?: MutationOptions<InstallAiUpscaleEngineMutation, InstallAiUpscaleEngineMutationVariables>,
+    ): AbortableApolloMutationResponse<InstallAiUpscaleEngineMutation> {
+        return this.doRequest(GQLMethod.MUTATION, INSTALL_AI_UPSCALE_ENGINE, { input: {} }, options);
+    }
+
+    public benchmarkAiUpscale(
+        options?: MutationOptions<BenchmarkAiUpscaleMutation, BenchmarkAiUpscaleMutationVariables>,
+    ): AbortableApolloMutationResponse<BenchmarkAiUpscaleMutation> {
+        return this.doRequest(GQLMethod.MUTATION, BENCHMARK_AI_UPSCALE, { input: {} }, options);
+    }
+
+    public clearAiUpscaleCache(
+        options?: MutationOptions<ClearAiUpscaleCacheMutation, ClearAiUpscaleCacheMutationVariables>,
+    ): AbortableApolloMutationResponse<ClearAiUpscaleCacheMutation> {
+        return this.doRequest(GQLMethod.MUTATION, CLEAR_AI_UPSCALE_CACHE, { input: {} }, options);
+    }
+
+    public useGetAiCatalog(
+        refreshHardware: boolean = false,
+        options?: QueryHookOptions<GetAiCatalogQuery, GetAiCatalogQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetAiCatalogQuery, GetAiCatalogQueryVariables> {
+        return this.doRequest<GetAiCatalogQuery, GetAiCatalogQueryVariables>(
+            GQLMethod.USE_QUERY,
+            GET_AI_CATALOG,
+            { refreshHardware },
+            { fetchPolicy: 'network-only', ...options },
+        );
+    }
+
+    public getAiCatalog(
+        refreshHardware: boolean = false,
+        options?: QueryOptions<GetAiCatalogQueryVariables, GetAiCatalogQuery>,
+    ): AbortabaleApolloQueryResponse<GetAiCatalogQuery> {
+        return this.doRequest<GetAiCatalogQuery, GetAiCatalogQueryVariables>(
+            GQLMethod.QUERY,
+            GET_AI_CATALOG,
+            { refreshHardware },
+            { fetchPolicy: 'network-only', ...options },
+        );
+    }
+
+    public installAiModel(
+        modelId: string,
+        options?: MutationOptions<InstallAiModelMutation, InstallAiModelMutationVariables>,
+    ): AbortableApolloMutationResponse<InstallAiModelMutation> {
+        return this.doRequest(GQLMethod.MUTATION, INSTALL_AI_MODEL, { input: { modelId } }, options);
+    }
+
+    public uninstallAiModel(
+        modelId: string,
+        options?: MutationOptions<UninstallAiModelMutation, UninstallAiModelMutationVariables>,
+    ): AbortableApolloMutationResponse<UninstallAiModelMutation> {
+        return this.doRequest(GQLMethod.MUTATION, UNINSTALL_AI_MODEL, { input: { modelId } }, options);
+    }
+
+    public benchmarkAiModel(
+        modelId: string,
+        options?: MutationOptions<BenchmarkAiModelMutation, BenchmarkAiModelMutationVariables>,
+    ): AbortableApolloMutationResponse<BenchmarkAiModelMutation> {
+        return this.doRequest(GQLMethod.MUTATION, BENCHMARK_AI_MODEL, { input: { modelId } }, options);
+    }
+
+    public setActiveAiModel(
+        modelId: string,
+        options?: MutationOptions<SetActiveAiModelMutation, SetActiveAiModelMutationVariables>,
+    ): AbortableApolloMutationResponse<SetActiveAiModelMutation> {
+        return this.doRequest(GQLMethod.MUTATION, SET_ACTIVE_AI_MODEL, { input: { modelId } }, options);
     }
 }
 

@@ -3966,11 +3966,6 @@ msgstr "None"
 msgid "Not detected"
 msgstr "Not detected"
 
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
-msgid "Not installed"
-msgstr "Not installed"
-
 #. placeholder {0}: filterCounts.available
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Not installed ({0})"

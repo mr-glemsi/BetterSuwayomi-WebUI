@@ -6,7 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import MenuItem from '@mui/material/MenuItem';
@@ -22,13 +22,19 @@ import { requestManager } from '@/lib/requests/RequestManager.ts';
 import type { AiCatalogPayload, AiModelEntryPayload } from '@/lib/graphql/generated/graphql-base.types.ts';
 import { AiModelKind } from '@/lib/graphql/generated/graphql-base.types.ts';
 import { ReaderAiUpscaleDialog } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx';
-import { cancelAllAiUpscaleJobs, setActiveUpscaleModelId } from '@/features/reader/services/ReaderAiUpscaleService.ts';
+import {
+    cancelAllAiUpscaleJobs,
+    getActiveUpscaleModelId,
+    setActiveUpscaleModelId,
+} from '@/features/reader/services/ReaderAiUpscaleService.ts';
+import { useHiddenReaderAiModels } from '@/features/reader/services/ReaderAiPreferences.ts';
 
 const UPSCALE_MODEL_ORDER: Array<{ id: string; label: string }> = [
     { id: 'janai-v3-span-2x', label: 'JaNai SPAN 2x (Fastest)' },
     { id: 'waifu2x-cunet-2x', label: 'Waifu2x 2x (Fast)' },
     { id: 'janai-v3-fdat-denoise-2x', label: 'JaNai Denoise 2x (Balanced)' },
     { id: 'janai-v3-fdat-detail-2x', label: 'JaNai Detail 2x (High)' },
+    { id: 'animesharp-v3-2x', label: 'AnimeSharp V3 2x (Crisp)' },
 ];
 
 const enableAiUpscaleFromDialog = () => {
@@ -42,27 +48,66 @@ export const ReaderNavBarDesktopAiUpscale = () => {
     const [dialogOpen, setDialogOpen] = useState(false);
     const [catalog, setCatalog] = useState<AiCatalogPayload | null>(null);
     const [upscaleModels, setUpscaleModels] = useState<AiModelEntryPayload[]>([]);
-    const [selectedModelId, setSelectedModelId] = useState<string>('janai-v3-fdat-denoise-2x');
-
-    const catalogQuery = requestManager.useGetAiCatalog(false);
+    const [selectedModelId, setSelectedModelId] = useState<string>(
+        () => getActiveUpscaleModelId() || 'janai-v3-fdat-denoise-2x',
+    );
+    const hiddenReaderModels = useHiddenReaderAiModels();
+    const userSelectedModelRef = useRef<string | null>(null);
+    const mutationSeqRef = useRef(0);
 
     useEffect(() => {
-        const nextCatalog = catalogQuery.data?.aiCatalog;
-        if (!nextCatalog) {
-            return;
-        }
-        setCatalog(nextCatalog);
-        const models = nextCatalog.models.filter((m) => m.kind === AiModelKind.Upscale);
-        setUpscaleModels(models);
-        const activeId =
-            nextCatalog.activeUpscaleModelId || models.find((m) => m.installed)?.id || 'janai-v3-fdat-denoise-2x';
-        setSelectedModelId(activeId);
-        setActiveUpscaleModelId(activeId, false);
-    }, [catalogQuery.data]);
+        let cancelled = false;
+        const req = requestManager.getAiCatalog(false);
+        void req.response
+            .then((resp) => {
+                if (cancelled) {
+                    return;
+                }
+                const nextCatalog = resp.data?.aiCatalog;
+                if (!nextCatalog) {
+                    return;
+                }
+                setCatalog(nextCatalog);
+                const models = nextCatalog.models.filter((m) => m.kind === AiModelKind.Upscale);
+                setUpscaleModels(models);
+                if (userSelectedModelRef.current === null) {
+                    const activeId =
+                        nextCatalog.activeUpscaleModelId ||
+                        models.find((m) => m.installed)?.id ||
+                        'janai-v3-fdat-denoise-2x';
+                    setSelectedModelId(activeId);
+                    setActiveUpscaleModelId(activeId, false);
+                }
+            })
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+            req.abortRequest();
+        };
+    }, []);
 
     const installedMap = new Map(upscaleModels.map((m) => [m.id, m.installed]));
     const anyInstalled = upscaleModels.some((m) => m.installed);
     const isActive = aiUpscaleEnabled.value;
+
+    const installedItems = UPSCALE_MODEL_ORDER.filter((item) => Boolean(installedMap.get(item.id)));
+    const checkedInstalledItems = installedItems.filter((item) => !hiddenReaderModels.has(item.id));
+    let dropdownItems = checkedInstalledItems;
+    if (dropdownItems.length === 0) {
+        const currentInstalled = installedItems.filter((item) => item.id === selectedModelId);
+        dropdownItems = currentInstalled.length > 0 ? currentInstalled : installedItems.slice(0, 1);
+    }
+    const effectiveSelectValue = dropdownItems.some((item) => item.id === selectedModelId)
+        ? selectedModelId
+        : (dropdownItems[0]?.id ?? '');
+
+    useEffect(() => {
+        if (catalog && effectiveSelectValue && effectiveSelectValue !== selectedModelId) {
+            setSelectedModelId(effectiveSelectValue);
+            setActiveUpscaleModelId(effectiveSelectValue, false);
+            void requestManager.setActiveAiModel(effectiveSelectValue).response.catch(() => {});
+        }
+    }, [catalog, effectiveSelectValue, selectedModelId]);
 
     const handleToggleClick = () => {
         if (isActive) {
@@ -78,11 +123,17 @@ export const ReaderNavBarDesktopAiUpscale = () => {
     };
 
     const handleModelChange = (nextModelId: string) => {
+        const seq = mutationSeqRef.current + 1;
+        mutationSeqRef.current = seq;
+        userSelectedModelRef.current = nextModelId;
         setSelectedModelId(nextModelId);
         setActiveUpscaleModelId(nextModelId);
         void requestManager
             .setActiveAiModel(nextModelId)
             .response.then((resp) => {
+                if (seq !== mutationSeqRef.current) {
+                    return;
+                }
                 if (resp.data?.setActiveAiModel.catalog) {
                     setCatalog(resp.data.setActiveAiModel.catalog);
                     setUpscaleModels(
@@ -109,19 +160,24 @@ export const ReaderNavBarDesktopAiUpscale = () => {
 
                 <Select
                     size="small"
-                    value={selectedModelId}
+                    value={effectiveSelectValue}
+                    disabled={dropdownItems.length === 0}
+                    displayEmpty
                     onChange={(e) => handleModelChange(e.target.value)}
                     aria-label={t`AI Upscale model`}
                     sx={{ width: 122, '& .MuiSelect-select': { fontSize: '0.78rem', py: 0.75 } }}
                 >
-                    {UPSCALE_MODEL_ORDER.map((item) => {
-                        const isModelInstalled = installedMap.size === 0 ? true : Boolean(installedMap.get(item.id));
-                        return (
-                            <MenuItem key={item.id} value={item.id} disabled={!isModelInstalled}>
-                                {isModelInstalled ? item.label : `${item.label} — ${t`Not installed`}`}
+                    {dropdownItems.length === 0 ? (
+                        <MenuItem value="" disabled>
+                            No models
+                        </MenuItem>
+                    ) : (
+                        dropdownItems.map((item) => (
+                            <MenuItem key={item.id} value={item.id}>
+                                {item.label}
                             </MenuItem>
-                        );
-                    })}
+                        ))
+                    )}
                 </Select>
 
                 <CustomTooltip title={t`AI Upscale GPU test & setup`}>

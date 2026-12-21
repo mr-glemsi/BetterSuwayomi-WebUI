@@ -4567,7 +4567,7 @@ export class RequestManager {
             GQLMethod.USE_QUERY,
             GET_AI_CATALOG,
             { refreshHardware },
-            { fetchPolicy: 'network-only', ...options },
+            { fetchPolicy: 'network-only', nextFetchPolicy: 'cache-first', ...options },
         );
     }
 

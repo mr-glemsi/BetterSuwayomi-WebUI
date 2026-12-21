@@ -12,8 +12,10 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
+import FormControlLabel from '@mui/material/FormControlLabel';
 import IconButton from '@mui/material/IconButton';
 import LinearProgress from '@mui/material/LinearProgress';
 import MenuItem from '@mui/material/MenuItem';
@@ -42,9 +44,17 @@ import {
     getAiUpscaleForwardBuffer,
     setAiColorizeForwardBuffer,
     setAiUpscaleForwardBuffer,
+    setModelVisibleInReader,
+    useHiddenReaderAiModels,
 } from '@/features/reader/services/ReaderAiPreferences.ts';
-import { clearAiUpscaleClientCache } from '@/features/reader/services/ReaderAiUpscaleService.ts';
-import { clearAiColorizeClientCache } from '@/features/reader/services/ReaderAiColorizeService.ts';
+import {
+    clearAiUpscaleClientCache,
+    setActiveUpscaleModelId,
+} from '@/features/reader/services/ReaderAiUpscaleService.ts';
+import {
+    clearAiColorizeClientCache,
+    setActiveColorizeModelId,
+} from '@/features/reader/services/ReaderAiColorizeService.ts';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
 
 const formatBytes = (raw: string | number): string => {
@@ -96,6 +106,7 @@ export function AiSettings() {
     const [refreshingHardware, setRefreshingHardware] = useState(false);
     const [forwardBuffer, setForwardBuffer] = useState<AiForwardBufferSize>(() => getAiUpscaleForwardBuffer());
     const [colorizeBuffer, setColorizeBuffer] = useState<AiColorizeBufferSize>(() => getAiColorizeForwardBuffer());
+    const hiddenReaderModels = useHiddenReaderAiModels();
 
     const loadCatalog = useCallback(async (refreshHardware: boolean = false) => {
         try {
@@ -166,6 +177,7 @@ export function AiSettings() {
                 if (updated?.installError) {
                     Notifications.error(t`Failed to install model`, updated.installError);
                 } else {
+                    setModelVisibleInReader(model.id, true);
                     Notifications.success(t`Model installed`);
                 }
             }
@@ -196,6 +208,11 @@ export function AiSettings() {
             const resp = await requestManager.setActiveAiModel(model.id).response;
             if (resp.data?.setActiveAiModel.catalog) {
                 setCatalog(resp.data.setActiveAiModel.catalog);
+                if (model.kind === AiModelKind.Upscale) {
+                    setActiveUpscaleModelId(model.id, false);
+                } else {
+                    setActiveColorizeModelId(model.id, false);
+                }
                 clearAiUpscaleClientCache();
                 clearAiColorizeClientCache();
                 Notifications.success(t`Active model updated`);
@@ -388,6 +405,25 @@ export function AiSettings() {
                                         >
                                             <DeleteIcon fontSize="small" />
                                         </IconButton>
+                                    </CustomTooltip>
+                                    <CustomTooltip title="Show or hide this model in the reader sidebar menu">
+                                        <FormControlLabel
+                                            sx={{ ml: 'auto', mr: 0 }}
+                                            control={
+                                                <Checkbox
+                                                    size="small"
+                                                    checked={!hiddenReaderModels.has(model.id)}
+                                                    onChange={(_, checked) =>
+                                                        setModelVisibleInReader(model.id, checked)
+                                                    }
+                                                />
+                                            }
+                                            label={
+                                                <Typography variant="caption" color="text.secondary">
+                                                    Show in reader
+                                                </Typography>
+                                            }
+                                        />
                                     </CustomTooltip>
                                 </>
                             )}

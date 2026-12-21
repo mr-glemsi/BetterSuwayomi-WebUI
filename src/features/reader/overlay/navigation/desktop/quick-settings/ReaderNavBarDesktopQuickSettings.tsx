@@ -21,6 +21,7 @@ import { ReaderNavBarDesktopAutoScroll } from '@/features/reader/auto-scroll/set
 import { ReaderNavBarDesktopPageZoom } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx';
 import { ReaderNavBarDesktopAiUpscale } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx';
 import { ReaderNavBarDesktopAiColorize } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx';
+import { ReaderNavBarDesktopSharpness } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopSharpness.tsx';
 import { useReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
 
 const BaseReaderNavBarDesktopQuickSettings = ({ openSettings }: Pick<ReaderNavBarDesktopProps, 'openSettings'>) => {
@@ -68,6 +69,7 @@ const BaseReaderNavBarDesktopQuickSettings = ({ openSettings }: Pick<ReaderNavBa
             />
             <ReaderNavBarDesktopAiUpscale />
             <ReaderNavBarDesktopAiColorize />
+            <ReaderNavBarDesktopSharpness />
             <Button
                 onClick={() => openSettings()}
                 size="large"

@@ -29,6 +29,8 @@ import { getSafeAreaInsets } from '@/features/reader/settings/ReaderSettings.uti
 import { useReaderAutoCrop } from '@/features/reader/services/ReaderAutoCropService.ts';
 import { useReaderAiUpscale } from '@/features/reader/services/ReaderAiUpscaleService.ts';
 import { useReaderAiColorize } from '@/features/reader/services/ReaderAiColorizeService.ts';
+import { useAiSharpnessLevel } from '@/features/reader/services/ReaderAiPreferences.ts';
+import { useReaderCasSharpness } from '@/features/reader/services/ReaderCasSharpnessService.ts';
 
 const getCustomFilterString = (customFilter: ReaderCustomFilter): string =>
     Object.keys(customFilter)
@@ -109,6 +111,7 @@ const BaseReaderPage = ({
     const aiColorizeEnabled = useReaderSettingsStore((state) => state.aiColorizeEnabled.value);
     const aiColorizeStrength = useReaderSettingsStore((state) => state.aiColorizeStrength.value);
     const currentChapterId = useReaderChaptersStore((state) => state.currentChapter?.id);
+    const sharpnessLevel = useAiSharpnessLevel();
 
     const autoCroppedSrc = useReaderAutoCrop(src, Boolean(shouldCropBorders && (shouldLoad || isLoaded)));
     const baseSrc = autoCroppedSrc ?? src;
@@ -131,7 +134,9 @@ const BaseReaderPage = ({
         effectiveUpscaleEnabled,
         aiUpscaleMode,
     );
-    const finalOverrideSrc = colorizedBlobUrl ?? upscaledBlobUrl;
+    const preCasSrc = colorizedBlobUrl ?? upscaledBlobUrl ?? baseSrc;
+    const casBlobUrl = useReaderCasSharpness(preCasSrc, sharpnessLevel, Boolean(isLoaded || shouldLoad));
+    const finalOverrideSrc = casBlobUrl ?? colorizedBlobUrl ?? upscaledBlobUrl;
 
     const isTabletWidth = MediaQuery.useIsTabletWidth();
     const scrollbar = useReaderScrollbarStore((state) => state);

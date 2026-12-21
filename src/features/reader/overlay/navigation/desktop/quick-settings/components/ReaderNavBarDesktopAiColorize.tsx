@@ -6,7 +6,7 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
@@ -31,8 +31,10 @@ import type { AiModelEntryPayload } from '@/lib/graphql/generated/graphql-base.t
 import { AiModelKind } from '@/lib/graphql/generated/graphql-base.types.ts';
 import {
     cancelAllAiColorizeJobs,
+    getActiveColorizeModelId,
     setActiveColorizeModelId,
 } from '@/features/reader/services/ReaderAiColorizeService.ts';
+import { useHiddenReaderAiModels } from '@/features/reader/services/ReaderAiPreferences.ts';
 
 const COLORIZE_MODEL_ORDER: Array<{ id: string; label: string }> = [
     { id: 'manga-color-v2-int8', label: 'Colorizer INT8 (Fastest)' },
@@ -48,26 +50,64 @@ export const ReaderNavBarDesktopAiColorize = () => {
 
     const [setupDialogOpen, setSetupDialogOpen] = useState(false);
     const [colorizeModels, setColorizeModels] = useState<AiModelEntryPayload[]>([]);
-    const [selectedModelId, setSelectedModelId] = useState<string>('colorunet-manga-61m');
-
-    const catalogQuery = requestManager.useGetAiCatalog(false);
+    const [selectedModelId, setSelectedModelId] = useState<string>(
+        () => getActiveColorizeModelId() || 'colorunet-manga-61m',
+    );
+    const hiddenReaderModels = useHiddenReaderAiModels();
+    const userSelectedModelRef = useRef<string | null>(null);
+    const mutationSeqRef = useRef(0);
 
     useEffect(() => {
-        const catalog = catalogQuery.data?.aiCatalog;
-        if (!catalog) {
-            return;
-        }
-        const models = catalog.models.filter((m) => m.kind === AiModelKind.Colorize);
-        setColorizeModels(models);
-        const activeId = catalog.activeColorizeModelId || models.find((m) => m.installed)?.id || 'colorunet-manga-61m';
-        setSelectedModelId(activeId);
-        setActiveColorizeModelId(activeId, false);
-    }, [catalogQuery.data]);
+        let cancelled = false;
+        const req = requestManager.getAiCatalog(false);
+        void req.response
+            .then((resp) => {
+                if (cancelled) {
+                    return;
+                }
+                const catalog = resp.data?.aiCatalog;
+                if (!catalog) {
+                    return;
+                }
+                const models = catalog.models.filter((m) => m.kind === AiModelKind.Colorize);
+                setColorizeModels(models);
+                if (userSelectedModelRef.current === null) {
+                    const activeId =
+                        catalog.activeColorizeModelId || models.find((m) => m.installed)?.id || 'colorunet-manga-61m';
+                    setSelectedModelId(activeId);
+                    setActiveColorizeModelId(activeId, false);
+                }
+            })
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+            req.abortRequest();
+        };
+    }, []);
 
     const installedMap = new Map(colorizeModels.map((m) => [m.id, m.installed]));
     const hasInstalledModel = colorizeModels.some((m) => m.installed);
     const activeModel = colorizeModels.find((m) => m.id === selectedModelId && m.installed) ?? null;
     const isActive = aiColorizeEnabled.value;
+
+    const installedItems = COLORIZE_MODEL_ORDER.filter((item) => Boolean(installedMap.get(item.id)));
+    const checkedInstalledItems = installedItems.filter((item) => !hiddenReaderModels.has(item.id));
+    let dropdownItems = checkedInstalledItems;
+    if (dropdownItems.length === 0) {
+        const currentInstalled = installedItems.filter((item) => item.id === selectedModelId);
+        dropdownItems = currentInstalled.length > 0 ? currentInstalled : installedItems.slice(0, 1);
+    }
+    const effectiveSelectValue = dropdownItems.some((item) => item.id === selectedModelId)
+        ? selectedModelId
+        : (dropdownItems[0]?.id ?? '');
+
+    useEffect(() => {
+        if (colorizeModels.length > 0 && effectiveSelectValue && effectiveSelectValue !== selectedModelId) {
+            setSelectedModelId(effectiveSelectValue);
+            setActiveColorizeModelId(effectiveSelectValue, false);
+            void requestManager.setActiveAiModel(effectiveSelectValue).response.catch(() => {});
+        }
+    }, [colorizeModels.length, effectiveSelectValue, selectedModelId]);
 
     const handleToggleClick = () => {
         if (isActive) {
@@ -83,11 +123,17 @@ export const ReaderNavBarDesktopAiColorize = () => {
     };
 
     const handleModelChange = (nextModelId: string) => {
+        const seq = mutationSeqRef.current + 1;
+        mutationSeqRef.current = seq;
+        userSelectedModelRef.current = nextModelId;
         setSelectedModelId(nextModelId);
         setActiveColorizeModelId(nextModelId);
         void requestManager
             .setActiveAiModel(nextModelId)
             .response.then((resp) => {
+                if (seq !== mutationSeqRef.current) {
+                    return;
+                }
                 if (resp.data?.setActiveAiModel.catalog) {
                     setColorizeModels(
                         resp.data.setActiveAiModel.catalog.models.filter((m) => m.kind === AiModelKind.Colorize),
@@ -126,19 +172,24 @@ export const ReaderNavBarDesktopAiColorize = () => {
 
                 <Select
                     size="small"
-                    value={selectedModelId}
+                    value={effectiveSelectValue}
+                    disabled={dropdownItems.length === 0}
+                    displayEmpty
                     onChange={(e) => handleModelChange(e.target.value)}
                     aria-label={t`AI Colorize model`}
                     sx={{ width: 122, '& .MuiSelect-select': { fontSize: '0.78rem', py: 0.75 } }}
                 >
-                    {COLORIZE_MODEL_ORDER.map((item) => {
-                        const isModelInstalled = installedMap.size === 0 ? true : Boolean(installedMap.get(item.id));
-                        return (
-                            <MenuItem key={item.id} value={item.id} disabled={!isModelInstalled}>
-                                {isModelInstalled ? item.label : `${item.label} — ${t`Not installed`}`}
+                    {dropdownItems.length === 0 ? (
+                        <MenuItem value="" disabled>
+                            No models
+                        </MenuItem>
+                    ) : (
+                        dropdownItems.map((item) => (
+                            <MenuItem key={item.id} value={item.id}>
+                                {item.label}
                             </MenuItem>
-                        );
-                    })}
+                        ))
+                    )}
                 </Select>
 
                 <CustomTooltip title={t`Manage AI models & GPU compatibility`}>

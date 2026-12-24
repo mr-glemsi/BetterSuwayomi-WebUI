@@ -7,10 +7,11 @@
  */
 
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import Box from '@mui/material/Box';
 import type { SpinnerImageProps } from '@/base/components/SpinnerImage.tsx';
 import { SpinnerImage } from '@/base/components/SpinnerImage.tsx';
 import type { IReaderSettings, ReaderCustomFilter, ReaderPagerProps } from '@/features/reader/Reader.types.ts';
-import { ReaderPageScaleMode } from '@/features/reader/Reader.types.ts';
+import { ReaderPageScaleMode, ReadingDirection, ReadingMode } from '@/features/reader/Reader.types.ts';
 import {
     getImageMarginStyling,
     getImagePlaceholderStyling,
@@ -21,8 +22,10 @@ import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import type { NavbarContextType } from '@/features/navigation-bar/NavigationBar.types.ts';
 import {
     useReaderChaptersStore,
+    useReaderPagesStore,
     useReaderScrollbarStore,
     useReaderSettingsStore,
+    useReaderStore,
 } from '@/features/reader/stores/ReaderStore.ts';
 import { ScrollDirection } from '@/base/Base.types.ts';
 import { getSafeAreaInsets } from '@/features/reader/settings/ReaderSettings.utils.tsx';
@@ -31,6 +34,12 @@ import { useReaderAiUpscale } from '@/features/reader/services/ReaderAiUpscaleSe
 import { useReaderAiColorize } from '@/features/reader/services/ReaderAiColorizeService.ts';
 import { useAiSharpnessLevel } from '@/features/reader/services/ReaderAiPreferences.ts';
 import { useReaderCasSharpness } from '@/features/reader/services/ReaderCasSharpnessService.ts';
+import {
+    useDefaultTranslationSourceLang,
+    useDefaultTranslationTargetLang,
+    useReaderPageTranslation,
+} from '@/features/reader/services/ReaderTranslationService.ts';
+import { ReaderTranslationOverlay } from '@/features/reader/viewer/components/ReaderTranslationOverlay.tsx';
 
 const getCustomFilterString = (customFilter: ReaderCustomFilter): string =>
     Object.keys(customFilter)
@@ -110,8 +119,36 @@ const BaseReaderPage = ({
     const aiUpscaleMode = useReaderSettingsStore((state) => state.aiUpscaleMode.value);
     const aiColorizeEnabled = useReaderSettingsStore((state) => state.aiColorizeEnabled.value);
     const aiColorizeStrength = useReaderSettingsStore((state) => state.aiColorizeStrength.value);
+    const aiTranslateEnabled = useReaderSettingsStore((state) => state.aiTranslateEnabled.value);
+    const aiTranslateTargetLang = useReaderSettingsStore((state) => state.aiTranslateTargetLang.value);
+    const aiTranslateSourceLang = useReaderSettingsStore((state) => state.aiTranslateSourceLang.value);
+    const defaultTargetLang = useDefaultTranslationTargetLang();
+    const defaultSourceLang = useDefaultTranslationSourceLang();
+    const effectiveTargetLang = aiTranslateTargetLang || defaultTargetLang || 'tr';
+    const effectiveSourceLang = aiTranslateSourceLang || defaultSourceLang || 'auto';
+    const readingDirection = useReaderSettingsStore((state) => state.readingDirection.value);
+    const currentMangaId = useReaderStore((state) => state.manga?.id);
     const currentChapterId = useReaderChaptersStore((state) => state.currentChapter?.id);
+    const totalPages = useReaderPagesStore((state) => state.totalPages);
     const sharpnessLevel = useAiSharpnessLevel();
+
+    let translationReadingMode: 'WEBTOON' | 'RTL' | 'LTR' = 'LTR';
+    if (readingMode === ReadingMode.WEBTOON) {
+        translationReadingMode = 'WEBTOON';
+    } else if (readingDirection === ReadingDirection.RTL) {
+        translationReadingMode = 'RTL';
+    }
+    const pageTranslation = useReaderPageTranslation(
+        currentMangaId,
+        currentChapterId,
+        pageIndex,
+        totalPages,
+        aiTranslateEnabled,
+        effectiveTargetLang,
+        effectiveSourceLang,
+        translationReadingMode,
+        Boolean(isLoaded || shouldLoad),
+    );
 
     const autoCroppedSrc = useReaderAutoCrop(src, Boolean(shouldCropBorders && (shouldLoad || isLoaded)));
     const baseSrc = autoCroppedSrc ?? src;
@@ -200,7 +237,7 @@ const BaseReaderPage = ({
               }
             : {};
 
-    return (
+    const imageNode = (
         <SpinnerImage
             {...props}
             src={baseSrc}
@@ -215,7 +252,7 @@ const BaseReaderPage = ({
                 ...applyStyles(!display, {
                     display: 'none',
                 }),
-                ...getImageMarginStyling(doublePage, position),
+                ...(!aiTranslateEnabled ? getImageMarginStyling(doublePage, position) : {}),
             }}
             spinnerStyle={getImagePlaceholderStyling(
                 readingMode,
@@ -231,7 +268,7 @@ const BaseReaderPage = ({
                 objectFit: 'contain',
                 objectPosition: position,
                 userSelect: 'none',
-                ...getImageMarginStyling(doublePage, position),
+                ...(!aiTranslateEnabled ? getImageMarginStyling(doublePage, position) : { margin: 0 }),
                 display: 'block',
                 ...applyStyles(!display, {
                     display: 'none',
@@ -244,7 +281,7 @@ const BaseReaderPage = ({
                 ...baseImgStyle,
                 ...lockedOriginalWidthStyle,
                 filter: getCustomFilterString(customFilter),
-                ...applyCSS(marginTop !== undefined, { marginTop: `${marginTop}px` }),
+                ...applyCSS(!aiTranslateEnabled && marginTop !== undefined, { marginTop: `${marginTop}px` }),
             }}
             hideImgSx={{
                 visibility: 'hidden',
@@ -254,6 +291,39 @@ const BaseReaderPage = ({
                 height: 0,
             }}
         />
+    );
+
+    if (!aiTranslateEnabled) {
+        return imageNode;
+    }
+
+    return (
+        <Box
+            sx={{
+                position: 'relative',
+                display: display ? 'block' : 'none',
+                width: 'fit-content',
+                maxWidth: '100%',
+                flexShrink: 0,
+                lineHeight: 0,
+                ...getImageMarginStyling(doublePage, position),
+            }}
+            style={applyCSS(marginTop !== undefined, { marginTop: `${marginTop}px` })}
+        >
+            {imageNode}
+            {isLoaded && (
+                <ReaderTranslationOverlay
+                    mangaId={currentMangaId}
+                    chapterId={currentChapterId}
+                    pageIndex={pageIndex}
+                    bubbles={pageTranslation.result?.bubbles ?? []}
+                    targetLang={effectiveTargetLang}
+                    loading={pageTranslation.loading}
+                    error={pageTranslation.error}
+                    enabled={aiTranslateEnabled}
+                />
+            )}
+        </Box>
     );
 };
 

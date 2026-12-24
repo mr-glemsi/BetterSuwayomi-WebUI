@@ -8,9 +8,9 @@ This repository is the **WebUI** fork for **[BetterSuwayomi](https://github.com/
 
 ### AI Reader Controls & Status
 
-- **Settings → AI Hub** — GPU/VRAM hardware compatibility checks before downloading, on-demand install/uninstall, per-model GPU benchmarks, per-model **Show in reader** visibility checkboxes, lookahead buffers, and cache management.
-- **Reader Sidebar AI & Sharpness Controls** — One-click **AI Upscale**, **AI Colorize**, and halo-free **Sharpness** toggles with weak-to-strong model selectors and quick settings dialog.
-- **Live Visual Feedback** — Separate bottom-left percentage progress bars plus 2px AI ready/processing lines above the reader progress bar.
+- **Settings → AI Hub** — Tabbed hub for Upscaling, Colorization, and Live Translation with GPU/VRAM hardware checks, on-demand model downloads, GPU benchmarks, per-model **Show in reader** visibility toggles, translation provider priority routing, lookahead buffers, and cache management.
+- **Reader Sidebar AI, Translation & Sharpness Controls** — One-click **Live Translation** (with inline bubble editing, original-text peek, and per-series glossary), **AI Upscale**, **AI Colorize**, and halo-free **Sharpness** controls in the reader sidebar.
+- **Live Visual Feedback** — Separate bottom-left percentage progress bars for upscaling, colorization, and translation, plus 2px AI ready/processing lines above the reader progress bar.
 
 <br>
 
@@ -39,7 +39,7 @@ This repository is the **WebUI** fork for **[BetterSuwayomi](https://github.com/
 ## Download
 
 - **Windows:** Bundled in **[BetterSuwayomi Releases](https://github.com/mr-glemsi/BetterSuwayomi/releases/latest)**.
-- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.0.9.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
+- **Standalone / Manual Server Setup:** Download `BetterSuwayomi-WebUI-v1.1.0.zip` from **[BetterSuwayomi WebUI Releases](https://github.com/mr-glemsi/BetterSuwayomi-WebUI/releases/latest)** and extract into your server's `webUI` folder (`server.webUIFlavor = CUSTOM`).
 
 ---
 

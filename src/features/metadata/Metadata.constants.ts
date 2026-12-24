@@ -423,6 +423,23 @@ export const APP_METADATA: Record<
             return ReaderAiColorizeStrength.BALANCED;
         },
     },
+    aiTranslateEnabled: {
+        convert: convertToBoolean,
+    },
+    aiTranslateTargetLang: {
+        convert: (value: string) => {
+            const parsed = jsonSaveParse<string>(value);
+            const normalized = typeof parsed === 'string' ? parsed : value.replaceAll(/^"|"$/g, '');
+            return normalized.trim() || 'tr';
+        },
+    },
+    aiTranslateSourceLang: {
+        convert: (value: string) => {
+            const parsed = jsonSaveParse<string>(value);
+            const normalized = typeof parsed === 'string' ? parsed : value.replaceAll(/^"|"$/g, '');
+            return normalized.trim() || 'auto';
+        },
+    },
     hideHistory: {
         convert: convertToBoolean,
     },

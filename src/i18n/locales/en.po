@@ -1674,6 +1674,7 @@ msgstr "Could not load data"
 msgid "Could not load language"
 msgstr "Could not load language"
 
+#: src/features/manga/hooks/useRefreshManga.ts
 #: src/features/tracker/components/TrackManga.tsx
 msgid "Could not load latest track info from tracker"
 msgstr "Could not load latest track info from tracker"
@@ -2107,6 +2108,10 @@ msgstr "Devices"
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Did you mean:"
 msgstr "Did you mean:"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "DirectML / ONNX Native Runtime"
+msgstr "DirectML / ONNX Native Runtime"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Disable authentication"

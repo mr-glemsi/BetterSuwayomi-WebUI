@@ -104,7 +104,7 @@ export class SourceChecks {
         }
     }
 
-    public async check(id: string, request: Check, timeoutMs = 20000, batch?: AbortSignal) {
+    public async check(id: string, request: Check, timeoutMs = 60000, batch?: AbortSignal) {
         this.active.get(id)?.abort();
         const controller = new AbortController();
         this.active.set(id, controller);

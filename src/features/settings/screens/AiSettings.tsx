@@ -14,13 +14,14 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
-import Divider from '@mui/material/Divider';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import IconButton from '@mui/material/IconButton';
 import LinearProgress from '@mui/material/LinearProgress';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import Stack from '@mui/material/Stack';
+import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -31,6 +32,7 @@ import DownloadIcon from '@mui/icons-material/Download';
 import MemoryIcon from '@mui/icons-material/Memory';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import SpeedIcon from '@mui/icons-material/Speed';
+import TranslateIcon from '@mui/icons-material/Translate';
 import { useLingui } from '@lingui/react/macro';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
@@ -56,6 +58,7 @@ import {
     setActiveColorizeModelId,
 } from '@/features/reader/services/ReaderAiColorizeService.ts';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
+import { LiveTranslationSettingsSection } from '@/features/settings/components/LiveTranslationSettingsSection.tsx';
 
 const formatBytes = (raw: string | number): string => {
     const bytes = Number(raw) || 0;
@@ -94,10 +97,37 @@ const getTierChipColor = (tier: AiUpscaleTier): 'success' | 'info' | 'warning' |
     return 'default';
 };
 
+type AiSettingsTab = 'upscale' | 'colorize' | 'translation';
+const AI_SETTINGS_TAB_STORAGE_KEY = 'betterSuwayomi.aiSettingsActiveTab.v1';
+
+const parseAiSettingsTab = (raw: string | null | undefined): AiSettingsTab | null => {
+    if (raw === 'upscale' || raw === 'colorize' || raw === 'translation') {
+        return raw;
+    }
+    return null;
+};
+
+const getInitialAiSettingsTab = (): AiSettingsTab => {
+    try {
+        const hashTab = parseAiSettingsTab(window.location.hash.replace(/^#/, ''));
+        if (hashTab) {
+            return hashTab;
+        }
+        const savedTab = parseAiSettingsTab(window.sessionStorage.getItem(AI_SETTINGS_TAB_STORAGE_KEY));
+        if (savedTab) {
+            return savedTab;
+        }
+    } catch {
+        // ignore storage errors
+    }
+    return 'upscale';
+};
+
 export function AiSettings() {
     const { t } = useLingui();
     useAppTitle(t`AI Models & GPU`);
 
+    const [activeTab, setActiveTab] = useState<AiSettingsTab>(getInitialAiSettingsTab);
     const [catalog, setCatalog] = useState<AiCatalogPayload | null>(null);
     const [loading, setLoading] = useState(true);
     const [busyModelId, setBusyModelId] = useState<string | null>(null);
@@ -107,6 +137,16 @@ export function AiSettings() {
     const [forwardBuffer, setForwardBuffer] = useState<AiForwardBufferSize>(() => getAiUpscaleForwardBuffer());
     const [colorizeBuffer, setColorizeBuffer] = useState<AiColorizeBufferSize>(() => getAiColorizeForwardBuffer());
     const hiddenReaderModels = useHiddenReaderAiModels();
+
+    const handleTabChange = (_: unknown, nextTab: AiSettingsTab) => {
+        setActiveTab(nextTab);
+        try {
+            window.sessionStorage.setItem(AI_SETTINGS_TAB_STORAGE_KEY, nextTab);
+            window.history.replaceState(null, '', `#${nextTab}`);
+        } catch {
+            // ignore storage/history errors
+        }
+    };
 
     const loadCatalog = useCallback(async (refreshHardware: boolean = false) => {
         try {
@@ -492,65 +532,67 @@ export function AiSettings() {
                                             label={t`Server Native AI (DirectML / CUDA / CPU)`}
                                         />
                                     </Stack>
+                                </Stack>
+                            )}
+                        </Stack>
+                    </CardContent>
+                </Card>
 
-                                    <Divider sx={{ my: 0.5 }} />
+                <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                    <Tabs value={activeTab} onChange={handleTabChange} variant="scrollable" scrollButtons="auto">
+                        <Tab
+                            value="upscale"
+                            icon={<AutoAwesomeIcon fontSize="small" />}
+                            iconPosition="start"
+                            label="Upscale"
+                        />
+                        <Tab
+                            value="colorize"
+                            icon={<ColorLensIcon fontSize="small" />}
+                            iconPosition="start"
+                            label="Colorize"
+                        />
+                        <Tab
+                            value="translation"
+                            icon={<TranslateIcon fontSize="small" />}
+                            iconPosition="start"
+                            label="Live Translation"
+                        />
+                    </Tabs>
+                </Box>
 
-                                    <Stack
-                                        sx={{
-                                            flexDirection: { xs: 'column', sm: 'row' },
-                                            justifyContent: 'space-between',
-                                            alignItems: { xs: 'flex-start', sm: 'center' },
-                                            gap: 1.5,
-                                        }}
-                                    >
-                                        <Stack
-                                            sx={{
-                                                flexDirection: 'row',
-                                                alignItems: 'center',
-                                                gap: 1.5,
-                                                flexWrap: 'wrap',
+                {activeTab === 'upscale' && (
+                    <Stack sx={{ gap: 2 }}>
+                        <Card variant="outlined">
+                            <CardContent>
+                                <Stack
+                                    sx={{
+                                        flexDirection: { xs: 'column', sm: 'row' },
+                                        justifyContent: 'space-between',
+                                        alignItems: { xs: 'flex-start', sm: 'center' },
+                                        gap: 1.5,
+                                    }}
+                                >
+                                    <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                                        <Typography variant="body2">
+                                            <strong>{t`Upscale lookahead buffer:`}</strong>
+                                        </Typography>
+                                        <Select
+                                            size="small"
+                                            value={forwardBuffer}
+                                            onChange={(e) => {
+                                                const next = Number(e.target.value) as AiForwardBufferSize;
+                                                setForwardBuffer(next);
+                                                setAiUpscaleForwardBuffer(next);
                                             }}
                                         >
-                                            <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
-                                                <Typography variant="body2">
-                                                    <strong>{t`Upscale lookahead buffer:`}</strong>
-                                                </Typography>
-                                                <Select
-                                                    size="small"
-                                                    value={forwardBuffer}
-                                                    onChange={(e) => {
-                                                        const next = Number(e.target.value) as AiForwardBufferSize;
-                                                        setForwardBuffer(next);
-                                                        setAiUpscaleForwardBuffer(next);
-                                                    }}
-                                                >
-                                                    <MenuItem value={3}>{t`3 pages (Low RAM)`}</MenuItem>
-                                                    <MenuItem value={6}>{t`6 pages (Recommended)`}</MenuItem>
-                                                    <MenuItem value={10}>{t`10 pages (Fast Scroll)`}</MenuItem>
-                                                </Select>
-                                            </Stack>
+                                            <MenuItem value={3}>{t`3 pages (Low RAM)`}</MenuItem>
+                                            <MenuItem value={6}>{t`6 pages (Recommended)`}</MenuItem>
+                                            <MenuItem value={10}>{t`10 pages (Fast Scroll)`}</MenuItem>
+                                        </Select>
+                                    </Stack>
 
-                                            <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
-                                                <Typography variant="body2">
-                                                    <strong>{t`Colorize lookahead buffer:`}</strong>
-                                                </Typography>
-                                                <Select
-                                                    size="small"
-                                                    value={colorizeBuffer}
-                                                    onChange={(e) => {
-                                                        const next = Number(e.target.value) as AiColorizeBufferSize;
-                                                        setColorizeBuffer(next);
-                                                        setAiColorizeForwardBuffer(next);
-                                                    }}
-                                                >
-                                                    <MenuItem value={2}>{t`2 pages (Low RAM)`}</MenuItem>
-                                                    <MenuItem value={4}>{t`4 pages (Recommended)`}</MenuItem>
-                                                    <MenuItem value={6}>{t`6 pages (Smooth)`}</MenuItem>
-                                                    <MenuItem value={10}>{t`10 pages (Fast Scroll)`}</MenuItem>
-                                                </Select>
-                                            </Stack>
-                                        </Stack>
-
+                                    {catalog && (
                                         <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
                                             <Typography variant="caption" color="text.secondary">
                                                 {t`AI Cache:`} {formatBytes(catalog.cacheSizeBytes)} (
@@ -568,35 +610,103 @@ export function AiSettings() {
                                                 {t`Clear cache`}
                                             </Button>
                                         </Stack>
-                                    </Stack>
+                                    )}
                                 </Stack>
-                            )}
+                            </CardContent>
+                        </Card>
+
+                        <Alert severity="info" variant="outlined">
+                            {t`AI models are never bundled with the installer. Compatibility badges are calculated from your GPU and VRAM before downloading, so you only download models your PC can run smoothly.`}
+                        </Alert>
+
+                        <Stack sx={{ gap: 1.5 }}>
+                            <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                                <AutoAwesomeIcon color="primary" />
+                                <Typography variant="h6">{t`AI Upscale Models (Native Vulkan GPU)`}</Typography>
+                            </Stack>
+                            <Stack sx={{ gap: 1.5 }}>{upscaleModels.map(renderModelCard)}</Stack>
                         </Stack>
-                    </CardContent>
-                </Card>
-
-                <Alert severity="info" variant="outlined">
-                    {t`AI models are never bundled with the installer. Compatibility badges are calculated from your GPU and VRAM before downloading, so you only download models your PC can run smoothly.`}
-                </Alert>
-
-                <Stack sx={{ gap: 1.5 }}>
-                    <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
-                        <AutoAwesomeIcon color="primary" />
-                        <Typography variant="h6">{t`AI Upscale Models (Native Vulkan GPU)`}</Typography>
                     </Stack>
-                    <Stack sx={{ gap: 1.5 }}>{upscaleModels.map(renderModelCard)}</Stack>
-                </Stack>
+                )}
 
-                <Stack sx={{ gap: 1.5 }}>
-                    <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
-                        <ColorLensIcon color="secondary" />
-                        <Typography variant="h6">{t`AI Manga Colorization Models (B&W Manga)`}</Typography>
+                {activeTab === 'colorize' && (
+                    <Stack sx={{ gap: 2 }}>
+                        <Card variant="outlined">
+                            <CardContent>
+                                <Stack
+                                    sx={{
+                                        flexDirection: { xs: 'column', sm: 'row' },
+                                        justifyContent: 'space-between',
+                                        alignItems: { xs: 'flex-start', sm: 'center' },
+                                        gap: 1.5,
+                                    }}
+                                >
+                                    <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                                        <Typography variant="body2">
+                                            <strong>{t`Colorize lookahead buffer:`}</strong>
+                                        </Typography>
+                                        <Select
+                                            size="small"
+                                            value={colorizeBuffer}
+                                            onChange={(e) => {
+                                                const next = Number(e.target.value) as AiColorizeBufferSize;
+                                                setColorizeBuffer(next);
+                                                setAiColorizeForwardBuffer(next);
+                                            }}
+                                        >
+                                            <MenuItem value={2}>{t`2 pages (Low RAM)`}</MenuItem>
+                                            <MenuItem value={4}>{t`4 pages (Recommended)`}</MenuItem>
+                                            <MenuItem value={6}>{t`6 pages (Smooth)`}</MenuItem>
+                                            <MenuItem value={10}>{t`10 pages (Fast Scroll)`}</MenuItem>
+                                        </Select>
+                                    </Stack>
+
+                                    {catalog && (
+                                        <Stack
+                                            sx={{
+                                                flexDirection: 'row',
+                                                alignItems: 'center',
+                                                gap: 1,
+                                                flexWrap: 'wrap',
+                                            }}
+                                        >
+                                            <Chip
+                                                size="small"
+                                                color={catalog.hardware.platformSupported ? 'success' : 'warning'}
+                                                variant="outlined"
+                                                label={t`DirectML / ONNX Native Runtime`}
+                                            />
+                                            <Button
+                                                size="small"
+                                                variant="outlined"
+                                                startIcon={<CleaningServicesIcon />}
+                                                disabled={clearingCache || catalog.cacheFileCount === 0}
+                                                onClick={() => {
+                                                    void handleClearCache();
+                                                }}
+                                            >
+                                                {t`Clear cache`}
+                                            </Button>
+                                        </Stack>
+                                    )}
+                                </Stack>
+                            </CardContent>
+                        </Card>
+
+                        <Stack sx={{ gap: 1.5 }}>
+                            <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                                <ColorLensIcon color="secondary" />
+                                <Typography variant="h6">{t`AI Manga Colorization Models (B&W Manga)`}</Typography>
+                            </Stack>
+                            <Typography variant="body2" color="text.secondary">
+                                {t`Automatically detects and skips already-colored manhwa/webtoon pages. Preserves original black ink and speech-bubble text crispness.`}
+                            </Typography>
+                            <Stack sx={{ gap: 1.5 }}>{colorizeModels.map(renderModelCard)}</Stack>
+                        </Stack>
                     </Stack>
-                    <Typography variant="body2" color="text.secondary">
-                        {t`Automatically detects and skips already-colored manhwa/webtoon pages. Preserves original black ink and speech-bubble text crispness.`}
-                    </Typography>
-                    <Stack sx={{ gap: 1.5 }}>{colorizeModels.map(renderModelCard)}</Stack>
-                </Stack>
+                )}
+
+                {activeTab === 'translation' && <LiveTranslationSettingsSection />}
             </Stack>
         </Box>
     );

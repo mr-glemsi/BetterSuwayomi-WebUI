@@ -42,6 +42,7 @@ const createCacheFirstRuntimeCache = (cache: Omit<RuntimeCaching, 'handler'>): R
 
 export default defineConfig(({ command }) => ({
     base: command === 'serve' ? process.env.VITE_SUBPATH || './' : './',
+    envDir: process.env.VITE_ENV_DIR || undefined,
     build: {
         outDir: 'build',
     },

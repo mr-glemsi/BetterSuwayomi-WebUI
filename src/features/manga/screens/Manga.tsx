@@ -47,7 +47,7 @@ export const Manga: React.FC = () => {
     const isValidating = isNetworkRequestInFlight(networkStatus);
     const manga = data?.manga;
 
-    const [refresh, { loading: refreshing, error: refreshError }] = useRefreshManga(id);
+    const [refresh, { loading: refreshing, error: refreshError }] = useRefreshManga(id, manga?.trackRecords.nodes);
 
     const error = mangaError ?? refreshError;
 

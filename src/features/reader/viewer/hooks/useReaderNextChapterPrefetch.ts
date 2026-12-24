@@ -28,29 +28,41 @@ export const useReaderNextChapterPrefetch = (
     aiUpscaleMode?: ReaderAiUpscaleMode,
 ) => {
     const prefetchedChapterIdsRef = useRef<Set<number>>(new Set());
+    const activeAbortRef = useRef<AbortController | null>(null);
+
+    useEffect(
+        () => () => {
+            activeAbortRef.current?.abort();
+            activeAbortRef.current = null;
+        },
+        [currentChapterId, nextChapterId],
+    );
 
     useEffect(() => {
         if (!enabled || !currentChapterId || !nextChapterId || totalPages <= 0) {
-            return undefined;
+            return;
         }
 
         const progressRatio = (currentPageIndex + 1) / totalPages;
         if (progressRatio < PREFETCH_TRIGGER_RATIO) {
-            return undefined;
+            return;
         }
 
         if (prefetchedChapterIdsRef.current.has(nextChapterId)) {
-            return undefined;
+            return;
         }
 
         prefetchedChapterIdsRef.current.add(nextChapterId);
+        activeAbortRef.current?.abort();
         const abortController = new AbortController();
+        activeAbortRef.current = abortController;
 
         const run = async () => {
             try {
                 const pagesReq = requestManager.getChapterPagesFetch(nextChapterId);
                 const result = await pagesReq.response;
                 if (abortController.signal.aborted) {
+                    prefetchedChapterIdsRef.current.delete(nextChapterId);
                     return;
                 }
 
@@ -71,6 +83,7 @@ export const useReaderNextChapterPrefetch = (
 
                 for (const baseUrl of resolvedBaseUrls) {
                     if (abortController.signal.aborted) {
+                        prefetchedChapterIdsRef.current.delete(nextChapterId);
                         return;
                     }
                     const fullUrl =
@@ -91,6 +104,9 @@ export const useReaderNextChapterPrefetch = (
                         await resp.arrayBuffer();
                     } catch {
                         // Silently abort prefetch on rate limit, Cloudflare, or cancellation.
+                        if (abortController.signal.aborted) {
+                            prefetchedChapterIdsRef.current.delete(nextChapterId);
+                        }
                         return;
                     }
                 }
@@ -100,9 +116,5 @@ export const useReaderNextChapterPrefetch = (
         };
 
         void run();
-
-        return () => {
-            abortController.abort();
-        };
     }, [enabled, currentChapterId, nextChapterId, currentPageIndex, totalPages, aiUpscaleEnabled, aiUpscaleMode]);
 };

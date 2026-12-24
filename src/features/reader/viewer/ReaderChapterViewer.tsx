@@ -133,6 +133,7 @@ const BaseReaderChapterViewer = ({
     const isCurrentChapterRef = useRef(isCurrentChapter);
     const imageRefs = useRef<(HTMLElement | null)[]>(pages.map(() => null));
     const pagerRef = useRef<HTMLDivElement>(null);
+    const autoRetryCountRef = useRef(0);
 
     const actualPages = useMemo(() => {
         const arePagesLoaded = !!totalPages;
@@ -226,8 +227,25 @@ const BaseReaderChapterViewer = ({
     );
 
     useEffect(() => {
+        autoRetryCountRef.current = 0;
         doFetchPages();
     }, [chapterId]);
+
+    useEffect(() => {
+        if (!pagesResponse.error || pagesResponse.loading || autoRetryCountRef.current >= 1) {
+            return undefined;
+        }
+        const errMsg = getErrorMessage(pagesResponse.error).toLowerCase();
+        // Do not auto-retry explicit Cloudflare WebView prompts or permanent 404s.
+        if (errMsg.includes('open in webview') || errMsg.includes('http 404')) {
+            return undefined;
+        }
+        autoRetryCountRef.current += 1;
+        const timer = window.setTimeout(() => {
+            doFetchPages();
+        }, 1000);
+        return () => window.clearTimeout(timer);
+    }, [pagesResponse.error, pagesResponse.loading, doFetchPages]);
 
     useResizeObserver(
         ref,

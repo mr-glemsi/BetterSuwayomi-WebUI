@@ -14,13 +14,21 @@ import { coerceIn } from '@/lib/HelperFunctions.ts';
 import { DirectionOffset } from '@/base/Base.types.ts';
 
 export const getPage = (pageIndex: number, pages: ReaderStatePages['pages']): TReaderProgressCurrentPage => {
+    if (!pages.length) {
+        return {
+            name: '',
+            primary: { index: 0, alt: '', url: '' },
+            pagesIndex: 0,
+        };
+    }
     const pagesIndex = pages.findIndex(({ primary, secondary }) =>
         [primary.index, secondary?.index].includes(pageIndex),
     );
-    const page = pages[coerceIn(pagesIndex, 0, pages.length - 1)];
+    const safeIndex = coerceIn(pagesIndex, 0, pages.length - 1);
+    const page = pages[safeIndex];
     return {
         ...page,
-        pagesIndex,
+        pagesIndex: safeIndex,
     };
 };
 

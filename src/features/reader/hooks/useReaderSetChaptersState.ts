@@ -40,8 +40,13 @@ export const useReaderSetChaptersState = (
 
     useEffect(() => {
         const newMangaChapters = chaptersResponse.data?.chapters.nodes;
+        const candidateByIndex = newMangaChapters?.[newMangaChapters.length - chapterSourceOrder];
         const newCurrentChapter = newMangaChapters
-            ? (newMangaChapters[newMangaChapters.length - chapterSourceOrder] ?? null)
+            ? ((candidateByIndex?.sourceOrder === chapterSourceOrder
+                  ? candidateByIndex
+                  : newMangaChapters.find((chapter) => chapter.sourceOrder === chapterSourceOrder)) ??
+              candidateByIndex ??
+              null)
             : undefined;
         const newInitialChapter = finalInitialChapter ?? newCurrentChapter;
         const newChapterForDuplicatesHandling = chapterForDuplicatesHandling ?? newCurrentChapter;
@@ -58,18 +63,18 @@ export const useReaderSetChaptersState = (
                 ? Chapters.removeDuplicates(newChapterForDuplicatesHandling, filteredChapters)
                 : filteredChapters;
 
-            return uniqueChapters.map((chapter) => getReaderChapterFromCache(chapter.id)!);
+            return uniqueChapters.map((chapter) => getReaderChapterFromCache(chapter.id) ?? chapter);
         })();
-        const nextChapter =
-            newCurrentChapter &&
-            Chapters.getNextChapter(newCurrentChapter, visibleChapters, {
-                offset: DirectionOffset.NEXT,
-            });
-        const previousChapter =
-            newCurrentChapter &&
-            Chapters.getNextChapter(newCurrentChapter, visibleChapters, {
-                offset: DirectionOffset.PREVIOUS,
-            });
+        const nextChapter = newCurrentChapter
+            ? Chapters.getNextChapter(newCurrentChapter, visibleChapters, {
+                  offset: DirectionOffset.NEXT,
+              })
+            : undefined;
+        const previousChapter = newCurrentChapter
+            ? Chapters.getNextChapter(newCurrentChapter, visibleChapters, {
+                  offset: DirectionOffset.PREVIOUS,
+              })
+            : undefined;
 
         const hasInitialChapterChanged = newInitialChapter != null && newInitialChapter.id !== finalInitialChapter?.id;
 

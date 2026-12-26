@@ -16,15 +16,12 @@ import Typography from '@mui/material/Typography';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CloseIcon from '@mui/icons-material/Close';
 import ColorLensIcon from '@mui/icons-material/ColorLens';
-import TranslateIcon from '@mui/icons-material/Translate';
+import TextFieldsIcon from '@mui/icons-material/TextFields';
 import { useLingui } from '@lingui/react/macro';
 import { useNavBarContext } from '@/features/navigation-bar/NavbarContext.tsx';
 import { cancelAllAiUpscaleJobs, useAiUpscaleProgress } from '@/features/reader/services/ReaderAiUpscaleService.ts';
 import { cancelAllAiColorizeJobs, useAiColorizeProgress } from '@/features/reader/services/ReaderAiColorizeService.ts';
-import {
-    cancelAllClientTranslationJobs,
-    useAiTranslateProgress,
-} from '@/features/reader/services/ReaderTranslationService.ts';
+import { cancelAllClientOcrJobs, useAiOcrProgress } from '@/features/reader/services/ReaderOcrService.ts';
 import { ReaderService } from '@/features/reader/services/ReaderService.ts';
 
 const formatElapsed = (ms: number): string => `${(ms / 1000).toFixed(1)}s`;
@@ -39,9 +36,9 @@ const handleCancelColorize = () => {
     ReaderService.updateSetting('aiColorizeEnabled', false, true);
 };
 
-const handleCancelTranslate = () => {
-    cancelAllClientTranslationJobs();
-    ReaderService.updateSetting('aiTranslateEnabled', false, true);
+const handleCancelOcr = () => {
+    cancelAllClientOcrJobs();
+    ReaderService.updateSetting('aiOcrEnabled', false, true);
 };
 
 export const ReaderAiProgressToasts = () => {
@@ -49,13 +46,13 @@ export const ReaderAiProgressToasts = () => {
     const { readerNavBarWidth } = useNavBarContext();
     const upscale = useAiUpscaleProgress();
     const colorize = useAiColorizeProgress();
-    const translate = useAiTranslateProgress();
+    const ocr = useAiOcrProgress();
     const [, setTick] = useState(0);
 
     const anyActive =
         (upscale.visible && upscale.stage !== 'done') ||
         (colorize.visible && colorize.stage !== 'done') ||
-        (translate.visible && translate.stage !== 'done');
+        (ocr.visible && ocr.stage !== 'done');
 
     useEffect(() => {
         if (!anyActive) {
@@ -67,7 +64,7 @@ export const ReaderAiProgressToasts = () => {
         return () => window.clearInterval(timer);
     }, [anyActive]);
 
-    if (!upscale.visible && !colorize.visible && !translate.visible) {
+    if (!upscale.visible && !colorize.visible && !ocr.visible) {
         return null;
     }
 
@@ -189,7 +186,7 @@ export const ReaderAiProgressToasts = () => {
                 </Paper>
             )}
 
-            {translate.visible && (
+            {ocr.visible && (
                 <Paper
                     elevation={6}
                     sx={{
@@ -208,14 +205,14 @@ export const ReaderAiProgressToasts = () => {
                             sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}
                         >
                             <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 0.75, minWidth: 0 }}>
-                                <TranslateIcon fontSize="small" color="primary" />
+                                <TextFieldsIcon fontSize="small" color="primary" />
                                 <Typography variant="caption" sx={{ fontWeight: 700 }} noWrap>
-                                    Live Translate
+                                    OCR Text Layer
                                 </Typography>
-                                {translate.providerUsed && (
+                                {ocr.modelUsed && (
                                     <Chip
                                         size="small"
-                                        label={translate.providerUsed}
+                                        label={ocr.modelUsed}
                                         color="primary"
                                         variant="outlined"
                                         sx={{ height: 18, fontSize: '0.65rem', '& .MuiChip-label': { px: 0.75 } }}
@@ -224,12 +221,12 @@ export const ReaderAiProgressToasts = () => {
                             </Stack>
                             <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 0.5 }}>
                                 <Typography variant="caption" color="text.secondary">
-                                    {translate.percent}% ({translate.completed}/{translate.total})
+                                    {ocr.percent}% ({ocr.completed}/{ocr.total})
                                 </Typography>
-                                {translate.stage !== 'done' && (
+                                {ocr.stage !== 'done' && (
                                     <IconButton
                                         size="small"
-                                        onClick={handleCancelTranslate}
+                                        onClick={handleCancelOcr}
                                         aria-label={t`Cancel`}
                                         sx={{ p: 0.25 }}
                                     >
@@ -239,8 +236,8 @@ export const ReaderAiProgressToasts = () => {
                             </Stack>
                         </Stack>
                         <LinearProgress
-                            variant={translate.percent > 0 ? 'determinate' : 'indeterminate'}
-                            value={translate.percent}
+                            variant={ocr.percent > 0 ? 'determinate' : 'indeterminate'}
+                            value={ocr.percent}
                             color="primary"
                             sx={{ height: 5, borderRadius: 1 }}
                         />

@@ -345,7 +345,16 @@ const BaseReaderViewer = ({
                     gap: `${getPageGap(pageGap, readingMode)}px`,
                 }),
             }}
-            onClick={(e) => !isDragging && ReaderControls.handleClick(scrollElementRef.current, e)}
+            onClick={(e) => {
+                if (isDragging) {
+                    return;
+                }
+                const selectedText = window.getSelection()?.toString().trim();
+                if (selectedText) {
+                    return;
+                }
+                ReaderControls.handleClick(scrollElementRef.current, e);
+            }}
             onScroll={() =>
                 ReaderControls.updateCurrentPageOnScroll(
                     imageRefs,

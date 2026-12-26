@@ -216,6 +216,11 @@ export const useMouseDragScroll = (
                 return;
             }
 
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('[data-ocr-selectable="true"]')) {
+                return;
+            }
+
             e.preventDefault();
 
             // Store initial positions for absolute positioning during drag

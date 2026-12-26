@@ -32,7 +32,7 @@ import DownloadIcon from '@mui/icons-material/Download';
 import MemoryIcon from '@mui/icons-material/Memory';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import SpeedIcon from '@mui/icons-material/Speed';
-import TranslateIcon from '@mui/icons-material/Translate';
+import TextFieldsIcon from '@mui/icons-material/TextFields';
 import { useLingui } from '@lingui/react/macro';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
@@ -58,7 +58,7 @@ import {
     setActiveColorizeModelId,
 } from '@/features/reader/services/ReaderAiColorizeService.ts';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
-import { LiveTranslationSettingsSection } from '@/features/settings/components/LiveTranslationSettingsSection.tsx';
+import { OcrSettingsSection } from '@/features/settings/components/OcrSettingsSection.tsx';
 
 const formatBytes = (raw: string | number): string => {
     const bytes = Number(raw) || 0;
@@ -97,11 +97,11 @@ const getTierChipColor = (tier: AiUpscaleTier): 'success' | 'info' | 'warning' |
     return 'default';
 };
 
-type AiSettingsTab = 'upscale' | 'colorize' | 'translation';
+type AiSettingsTab = 'upscale' | 'colorize' | 'ocr';
 const AI_SETTINGS_TAB_STORAGE_KEY = 'betterSuwayomi.aiSettingsActiveTab.v1';
 
 const parseAiSettingsTab = (raw: string | null | undefined): AiSettingsTab | null => {
-    if (raw === 'upscale' || raw === 'colorize' || raw === 'translation') {
+    if (raw === 'upscale' || raw === 'colorize' || raw === 'ocr') {
         return raw;
     }
     return null;
@@ -553,10 +553,10 @@ export function AiSettings() {
                             label="Colorize"
                         />
                         <Tab
-                            value="translation"
-                            icon={<TranslateIcon fontSize="small" />}
+                            value="ocr"
+                            icon={<TextFieldsIcon fontSize="small" />}
                             iconPosition="start"
-                            label="Live Translation"
+                            label="Text Layer (OCR)"
                         />
                     </Tabs>
                 </Box>
@@ -706,7 +706,7 @@ export function AiSettings() {
                     </Stack>
                 )}
 
-                {activeTab === 'translation' && <LiveTranslationSettingsSection />}
+                {activeTab === 'ocr' && <OcrSettingsSection />}
             </Stack>
         </Box>
     );

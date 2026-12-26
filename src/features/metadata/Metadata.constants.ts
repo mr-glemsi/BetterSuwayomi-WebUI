@@ -423,22 +423,18 @@ export const APP_METADATA: Record<
             return ReaderAiColorizeStrength.BALANCED;
         },
     },
-    aiTranslateEnabled: {
+    aiOcrEnabled: {
         convert: convertToBoolean,
     },
-    aiTranslateTargetLang: {
+    aiOcrLang: {
         convert: (value: string) => {
             const parsed = jsonSaveParse<string>(value);
             const normalized = typeof parsed === 'string' ? parsed : value.replaceAll(/^"|"$/g, '');
-            return normalized.trim() || 'tr';
+            return normalized.trim() || 'en';
         },
     },
-    aiTranslateSourceLang: {
-        convert: (value: string) => {
-            const parsed = jsonSaveParse<string>(value);
-            const normalized = typeof parsed === 'string' ? parsed : value.replaceAll(/^"|"$/g, '');
-            return normalized.trim() || 'auto';
-        },
+    aiOcrVisibleMode: {
+        convert: convertToBoolean,
     },
     hideHistory: {
         convert: convertToBoolean,

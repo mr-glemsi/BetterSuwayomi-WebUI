@@ -225,9 +225,9 @@ export interface IReaderSettingsManga {
     aiUpscaleMode: ReaderAiUpscaleMode;
     aiColorizeEnabled: boolean;
     aiColorizeStrength: ReaderAiColorizeStrength;
-    aiTranslateEnabled: boolean;
-    aiTranslateTargetLang: string;
-    aiTranslateSourceLang: string;
+    aiOcrEnabled: boolean;
+    aiOcrLang: string;
+    aiOcrVisibleMode: boolean;
 }
 
 export type IReaderSettings = IReaderSettingsGlobal & IReaderSettingsManga;

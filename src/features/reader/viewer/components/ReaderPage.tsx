@@ -35,11 +35,11 @@ import { useReaderAiColorize } from '@/features/reader/services/ReaderAiColorize
 import { useAiSharpnessLevel } from '@/features/reader/services/ReaderAiPreferences.ts';
 import { useReaderCasSharpness } from '@/features/reader/services/ReaderCasSharpnessService.ts';
 import {
-    useDefaultTranslationSourceLang,
-    useDefaultTranslationTargetLang,
-    useReaderPageTranslation,
-} from '@/features/reader/services/ReaderTranslationService.ts';
-import { ReaderTranslationOverlay } from '@/features/reader/viewer/components/ReaderTranslationOverlay.tsx';
+    parsePageIdentityFromSrc,
+    useDefaultOcrLang,
+    useReaderPageOcr,
+} from '@/features/reader/services/ReaderOcrService.ts';
+import { ReaderOcrOverlay } from '@/features/reader/viewer/components/ReaderOcrOverlay.tsx';
 
 const getCustomFilterString = (customFilter: ReaderCustomFilter): string =>
     Object.keys(customFilter)
@@ -119,34 +119,30 @@ const BaseReaderPage = ({
     const aiUpscaleMode = useReaderSettingsStore((state) => state.aiUpscaleMode.value);
     const aiColorizeEnabled = useReaderSettingsStore((state) => state.aiColorizeEnabled.value);
     const aiColorizeStrength = useReaderSettingsStore((state) => state.aiColorizeStrength.value);
-    const aiTranslateEnabled = useReaderSettingsStore((state) => state.aiTranslateEnabled.value);
-    const aiTranslateTargetLang = useReaderSettingsStore((state) => state.aiTranslateTargetLang.value);
-    const aiTranslateSourceLang = useReaderSettingsStore((state) => state.aiTranslateSourceLang.value);
-    const defaultTargetLang = useDefaultTranslationTargetLang();
-    const defaultSourceLang = useDefaultTranslationSourceLang();
-    const effectiveTargetLang = aiTranslateTargetLang || defaultTargetLang || 'tr';
-    const effectiveSourceLang = aiTranslateSourceLang || defaultSourceLang || 'auto';
+    const aiOcrEnabled = useReaderSettingsStore((state) => state.aiOcrEnabled.value);
+    const aiOcrLang = useReaderSettingsStore((state) => state.aiOcrLang.value);
+    const aiOcrVisibleMode = useReaderSettingsStore((state) => state.aiOcrVisibleMode.value);
+    const defaultOcrLang = useDefaultOcrLang();
+    const effectiveOcrLang = aiOcrLang || defaultOcrLang || 'en';
     const readingDirection = useReaderSettingsStore((state) => state.readingDirection.value);
     const currentMangaId = useReaderStore((state) => state.manga?.id);
     const currentChapterId = useReaderChaptersStore((state) => state.currentChapter?.id);
     const totalPages = useReaderPagesStore((state) => state.totalPages);
     const sharpnessLevel = useAiSharpnessLevel();
 
-    let translationReadingMode: 'WEBTOON' | 'RTL' | 'LTR' = 'LTR';
+    let ocrReadingMode: 'WEBTOON' | 'RTL' | 'LTR' = 'LTR';
     if (readingMode === ReadingMode.WEBTOON) {
-        translationReadingMode = 'WEBTOON';
+        ocrReadingMode = 'WEBTOON';
     } else if (readingDirection === ReadingDirection.RTL) {
-        translationReadingMode = 'RTL';
+        ocrReadingMode = 'RTL';
     }
-    const pageTranslation = useReaderPageTranslation(
-        currentMangaId,
-        currentChapterId,
-        pageIndex,
+    const pageIdentity = parsePageIdentityFromSrc(src, currentMangaId, currentChapterId, pageIndex);
+    const pageOcr = useReaderPageOcr(
+        pageIdentity,
         totalPages,
-        aiTranslateEnabled,
-        effectiveTargetLang,
-        effectiveSourceLang,
-        translationReadingMode,
+        aiOcrEnabled,
+        effectiveOcrLang,
+        ocrReadingMode,
         Boolean(isLoaded || shouldLoad),
     );
 
@@ -252,7 +248,6 @@ const BaseReaderPage = ({
                 ...applyStyles(!display, {
                     display: 'none',
                 }),
-                ...(!aiTranslateEnabled ? getImageMarginStyling(doublePage, position) : {}),
             }}
             spinnerStyle={getImagePlaceholderStyling(
                 readingMode,
@@ -268,7 +263,8 @@ const BaseReaderPage = ({
                 objectFit: 'contain',
                 objectPosition: position,
                 userSelect: 'none',
-                ...(!aiTranslateEnabled ? getImageMarginStyling(doublePage, position) : { margin: 0 }),
+                WebkitUserSelect: 'none',
+                margin: 0,
                 display: 'block',
                 ...applyStyles(!display, {
                     display: 'none',
@@ -281,7 +277,6 @@ const BaseReaderPage = ({
                 ...baseImgStyle,
                 ...lockedOriginalWidthStyle,
                 filter: getCustomFilterString(customFilter),
-                ...applyCSS(!aiTranslateEnabled && marginTop !== undefined, { marginTop: `${marginTop}px` }),
             }}
             hideImgSx={{
                 visibility: 'hidden',
@@ -293,34 +288,34 @@ const BaseReaderPage = ({
         />
     );
 
-    if (!aiTranslateEnabled) {
-        return imageNode;
-    }
-
     return (
         <Box
+            onDragStart={(e) => {
+                if (aiOcrEnabled) {
+                    e.preventDefault();
+                }
+            }}
             sx={{
                 position: 'relative',
                 display: display ? 'block' : 'none',
                 width: 'fit-content',
-                maxWidth: '100%',
                 flexShrink: 0,
                 lineHeight: 0,
+                userSelect: 'none',
+                WebkitUserSelect: 'none',
                 ...getImageMarginStyling(doublePage, position),
             }}
             style={applyCSS(marginTop !== undefined, { marginTop: `${marginTop}px` })}
         >
             {imageNode}
-            {isLoaded && (
-                <ReaderTranslationOverlay
-                    mangaId={currentMangaId}
-                    chapterId={currentChapterId}
-                    pageIndex={pageIndex}
-                    bubbles={pageTranslation.result?.bubbles ?? []}
-                    targetLang={effectiveTargetLang}
-                    loading={pageTranslation.loading}
-                    error={pageTranslation.error}
-                    enabled={aiTranslateEnabled}
+            {aiOcrEnabled && isLoaded && (
+                <ReaderOcrOverlay
+                    bubbles={pageOcr.result?.bubbles ?? []}
+                    ocrLang={effectiveOcrLang}
+                    visibleTextMode={aiOcrVisibleMode}
+                    loading={pageOcr.loading}
+                    error={pageOcr.error}
+                    enabled={aiOcrEnabled}
                 />
             )}
         </Box>

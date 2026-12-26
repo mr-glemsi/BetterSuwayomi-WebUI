@@ -266,9 +266,9 @@ export const DEFAULT_READER_SETTINGS: IReaderSettings = {
     aiUpscaleMode: ReaderAiUpscaleMode.BALANCED,
     aiColorizeEnabled: false,
     aiColorizeStrength: ReaderAiColorizeStrength.BALANCED,
-    aiTranslateEnabled: false,
-    aiTranslateTargetLang: '',
-    aiTranslateSourceLang: '',
+    aiOcrEnabled: false,
+    aiOcrLang: '',
+    aiOcrVisibleMode: false,
     safeAreaInset: {
         top: true,
         right: true,

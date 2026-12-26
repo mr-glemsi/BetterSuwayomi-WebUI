@@ -96,6 +96,18 @@ interface ScrollPreservationInfo {
     visibleElementOffsetTop: number;
 }
 
+const getElementScrollOffset = (element: HTMLElement | undefined, scrollElement: HTMLElement) => {
+    if (!element) {
+        return { left: 0, top: 0 };
+    }
+    const elRect = element.getBoundingClientRect();
+    const scrollRect = scrollElement.getBoundingClientRect();
+    return {
+        left: elRect.left - scrollRect.left + scrollElement.scrollLeft,
+        top: elRect.top - scrollRect.top + scrollElement.scrollTop,
+    };
+};
+
 const useScrollPreservationData = (
     scrollElementRef: RefObject<HTMLElement | null>,
 ): RefObject<ScrollPreservationInfo> => {
@@ -116,12 +128,13 @@ const useScrollPreservationData = (
 
         const onScroll = () => {
             const { visibleElement } = dataRef.current;
+            const elOffset = getElementScrollOffset(visibleElement, scrollElement);
             dataRef.current = {
                 ...dataRef.current,
                 left: scrollElement.scrollLeft,
                 top: scrollElement.scrollTop,
-                visibleElementOffsetLeft: visibleElement?.offsetLeft ?? 0,
-                visibleElementOffsetTop: visibleElement?.offsetTop ?? 0,
+                visibleElementOffsetLeft: elOffset.left,
+                visibleElementOffsetTop: elOffset.top,
             };
         };
 
@@ -151,11 +164,12 @@ const useScrollPreservationData = (
                 return;
             }
 
+            const elOffset = getElementScrollOffset(firstVisibleElement.target, scrollElement);
             dataRef.current = {
                 ...dataRef.current,
                 visibleElement: firstVisibleElement.target,
-                visibleElementOffsetLeft: firstVisibleElement.target.offsetLeft,
-                visibleElementOffsetTop: firstVisibleElement.target.offsetTop,
+                visibleElementOffsetLeft: elOffset.left,
+                visibleElementOffsetTop: elOffset.top,
             };
         });
         const mutationObserver = new MutationObserver((entries) => {
@@ -230,8 +244,9 @@ const usePreserveOnLeadingPageRender = (
                 return;
             }
 
-            const newLeft = left - visibleElementOffsetLeft + visibleElement.offsetLeft;
-            const newTop = top - visibleElementOffsetTop + visibleElement.offsetTop;
+            const elOffset = getElementScrollOffset(visibleElement, scrollElement);
+            const newLeft = left - visibleElementOffsetLeft + elOffset.left;
+            const newTop = top - visibleElementOffsetTop + elOffset.top;
 
             scrollElement.scrollTo(newLeft, newTop);
         };
@@ -307,8 +322,9 @@ const usePreserveOnInfiniteScrollPreviousChapterInitialRender = (
             return false;
         }
 
-        const newLeft = left - visibleElementOffsetLeft + visibleElement.offsetLeft;
-        const newTop = top - visibleElementOffsetTop + visibleElement.offsetTop;
+        const elOffset = getElementScrollOffset(visibleElement, scrollElement);
+        const newLeft = left - visibleElementOffsetLeft + elOffset.left;
+        const newTop = top - visibleElementOffsetTop + elOffset.top;
 
         scrollElement.scrollTo(newLeft, newTop);
         return true;

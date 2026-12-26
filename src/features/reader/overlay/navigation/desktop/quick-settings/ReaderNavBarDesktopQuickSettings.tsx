@@ -22,7 +22,7 @@ import { ReaderNavBarDesktopPageZoom } from '@/features/reader/overlay/navigatio
 import { ReaderNavBarDesktopAiUpscale } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx';
 import { ReaderNavBarDesktopAiColorize } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx';
 import { ReaderNavBarDesktopSharpness } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopSharpness.tsx';
-import { ReaderNavBarDesktopAiTranslate } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiTranslate.tsx';
+import { ReaderNavBarDesktopOcr } from '@/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopOcr.tsx';
 import { useReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
 
 const BaseReaderNavBarDesktopQuickSettings = ({ openSettings }: Pick<ReaderNavBarDesktopProps, 'openSettings'>) => {
@@ -71,7 +71,7 @@ const BaseReaderNavBarDesktopQuickSettings = ({ openSettings }: Pick<ReaderNavBa
             <ReaderNavBarDesktopAiUpscale />
             <ReaderNavBarDesktopAiColorize />
             <ReaderNavBarDesktopSharpness />
-            <ReaderNavBarDesktopAiTranslate />
+            <ReaderNavBarDesktopOcr />
             <Button
                 onClick={() => openSettings()}
                 size="large"

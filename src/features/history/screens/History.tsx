@@ -8,6 +8,7 @@
 
 import CheckBoxOutlinedIcon from '@mui/icons-material/CheckBoxOutlined';
 import CloseIcon from '@mui/icons-material/Close';
+import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import DeleteIcon from '@mui/icons-material/Delete';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import DeselectIcon from '@mui/icons-material/Deselect';
@@ -188,6 +189,68 @@ export const History: React.FC = () => {
         setSelectedIds(new Set(allLoadedChapterIds));
     }, [areAllSelected, allLoadedChapterIds]);
 
+    const selectedMangas = useMemo(() => {
+        const byId = new Map<number, { id: number; inLibrary: boolean }>();
+        for (const entry of allReadEntries) {
+            if (selectedIds.has(entry.id) && !byId.has(entry.mangaId)) {
+                byId.set(entry.mangaId, { id: entry.mangaId, inLibrary: entry.manga.inLibrary });
+            }
+        }
+        return [...byId.values()];
+    }, [allReadEntries, selectedIds]);
+
+    const handlePurgeSelectedData = useCallback(async () => {
+        if (!selectedMangas.length) {
+            return;
+        }
+
+        const libraryCount = selectedMangas.filter((m) => m.inLibrary).length;
+        const nonLibraryCount = selectedMangas.length - libraryCount;
+        let message: string;
+        if (libraryCount > 0 && nonLibraryCount > 0) {
+            message = t`Permanently wipe all reading data, read status, bookmarks, caches, OCR/AI cache, and downloads for ${selectedMangas.length} manga? ${libraryCount} library manga will remain in your library as if freshly added, while ${nonLibraryCount} non-library manga will be completely deleted.`;
+        } else if (libraryCount > 0) {
+            message = t`Permanently reset all reading history, read status, bookmarks, page cache, OCR/AI cache, and downloads for ${libraryCount} library manga? They will remain in your library as if freshly added.`;
+        } else {
+            message = t`Permanently delete all data (history, read status, bookmarks, cover, page cache, OCR/AI cache, downloads, and database records) for ${nonLibraryCount} manga? This cannot be undone.`;
+        }
+
+        try {
+            await Confirmation.show({
+                title: t`Delete all data`,
+                message,
+                actions: {
+                    confirm: {
+                        title: t`Delete all data`,
+                    },
+                },
+            });
+            const res = await requestManager.purgeMangaData({
+                mangaIds: selectedMangas.map((m) => m.id),
+            }).response;
+            if (res.error) {
+                throw res.error;
+            }
+            const payload = res.data?.purgeMangaData;
+            const freedBytes = Number(payload?.freedBytes ?? 0);
+            let freedLabel = `${freedBytes} B`;
+            if (freedBytes >= 1024 * 1024) {
+                freedLabel = `${(freedBytes / (1024 * 1024)).toFixed(1)} MB`;
+            } else if (freedBytes >= 1024) {
+                freedLabel = `${Math.round(freedBytes / 1024)} KB`;
+            }
+            exitSelectionMode();
+            await refetch();
+            Notifications.show(t`Deleted all data for ${selectedMangas.length} manga (${freedLabel} freed)`, {
+                variant: 'success',
+            });
+        } catch (err) {
+            if (err) {
+                Notifications.error(t`Failed to delete manga data`, getErrorMessage(err));
+            }
+        }
+    }, [selectedMangas, t, exitSelectionMode, refetch]);
+
     const handleDeleteSelected = useCallback(async () => {
         if (!selectedIds.size) {
             return;
@@ -269,6 +332,18 @@ export const History: React.FC = () => {
                             </IconButton>
                         </span>
                     </CustomTooltip>
+                    <CustomTooltip title={t`Delete all data`} disabled={selectedMangas.length === 0}>
+                        <span>
+                            <IconButton
+                                onClick={handlePurgeSelectedData}
+                                disabled={selectedMangas.length === 0}
+                                color="error"
+                                aria-label={t`Delete all data`}
+                            >
+                                <DeleteForeverIcon />
+                            </IconButton>
+                        </span>
+                    </CustomTooltip>
                     <CustomTooltip title={t`Cancel`}>
                         <IconButton onClick={exitSelectionMode} color="inherit" aria-label={t`Cancel`}>
                             <CloseIcon />
@@ -300,9 +375,11 @@ export const History: React.FC = () => {
         isSelectionMode,
         areAllSelected,
         selectedIds.size,
+        selectedMangas.length,
         readEntries.length,
         handleSelectAllToggle,
         handleDeleteSelected,
+        handlePurgeSelectedData,
         exitSelectionMode,
         handleClearAllHistory,
         t,

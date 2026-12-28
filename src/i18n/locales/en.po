@@ -160,15 +160,46 @@ msgstr "{0} custom"
 msgid "{0} days"
 msgstr "{0} days"
 
+#. placeholder {0}: summary.logsFileCount
+#. placeholder {1}: formatBytes(summary.logsSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} files ({1})"
+msgstr "{0} files ({1})"
+
+#. placeholder {0}: summary.backupsFileCount
+#. placeholder {1}: formatBytes(summary.backupsSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} files ({1}) — older backups keep snapshots from when they were created"
+msgstr "{0} files ({1}) — older backups keep snapshots from when they were created"
+
+#. placeholder {0}: visibleItems.length
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} loaded series are selected out of {currentCategoryCount} total in this category."
+msgstr "{0} loaded series are selected out of {currentCategoryCount} total in this category."
+
 #. placeholder {0}: activeModel.benchmarkMs
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
 msgid "{0} ms / page"
 msgstr "{0} ms / page"
 
+#. placeholder {0}: item.readChapterCount
+#. placeholder {1}: item.chapterCount
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} read / {1} chapters"
+msgstr "{0} read / {1} chapters"
+
 #. placeholder {0}: selectedIds.size
 #: src/features/history/screens/History.tsx
 msgid "{0} selected"
 msgstr "{0} selected"
+
+#. placeholder {0}: summary.filteredCount
+#. placeholder {1}: formatBytes(summary.filteredSizeBytes)
+#. placeholder {2}: summary.totalCount
+#. placeholder {3}: formatBytes(summary.totalSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} series ({1}) · {2} total non-library series ({3})"
+msgstr "{0} series ({1}) · {2} total non-library series ({3})"
 
 #. placeholder {0}: targetEntries.length
 #. placeholder {1}: outputText.length
@@ -736,9 +767,14 @@ msgstr "All"
 #. placeholder {0}: filterCounts.all
 #: src/features/browse/extensions/Extensions.tsx
 #: src/features/cloudflare/screens/CloudflareManager.tsx
+#: src/features/history/screens/HistorySettings.tsx
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "All ({0})"
 msgstr "All ({0})"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "All {currentCategoryCount} series in this category are selected."
+msgstr "All {currentCategoryCount} series in this category are selected."
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
 msgid "All AI Models"
@@ -860,6 +896,10 @@ msgstr "Auto scroll speed"
 msgid "Auto webtoon mode"
 msgstr "Auto webtoon mode"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Auto-clean unvisited browse data"
+msgstr "Auto-clean unvisited browse data"
+
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
 msgid "Auto-crop borders"
 msgstr "Auto-crop borders"
@@ -875,6 +915,10 @@ msgstr "Auto-download"
 #: src/features/backup/screens/Backup.tsx
 msgid "Automated backup"
 msgstr "Automated backup"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Automated backups"
+msgstr "Automated backups"
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 msgid "Automatic progress bar vertical position"
@@ -1336,6 +1380,7 @@ msgstr "Cleanup database"
 #: src/base/collection/components/SelectableCollectionSelectAll.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Clear"
 msgstr "Clear"
@@ -1371,6 +1416,10 @@ msgstr "Clear filters"
 msgid "Clear history"
 msgstr "Clear history"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clear logs"
+msgstr "Clear logs"
+
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Clear notes"
 msgstr "Clear notes"
@@ -1378,6 +1427,14 @@ msgstr "Clear notes"
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Clear online page cache"
 msgstr "Clear online page cache"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clear selection"
+msgstr "Clear selection"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clear server logs?"
+msgstr "Clear server logs?"
 
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Clear thumbnail cache"
@@ -1394,6 +1451,10 @@ msgstr "Cleared the cache"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Cleared WebView cookies and cache"
 msgstr "Cleared WebView cookies and cache"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clears application.log and removes archived log files from the logs folder."
+msgstr "Clears application.log and removes archived log files from the logs folder."
 
 #: src/features/reader/hotkeys/settings/ReaderHotkeysSettings.tsx
 msgid "Click key to remove binding"
@@ -1479,9 +1540,21 @@ msgstr "Community rating"
 msgid "Community Rating"
 msgstr "Community Rating"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Compact"
+msgstr "Compact"
+
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "Compact (.txt)"
 msgstr "Compact (.txt)"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Compact database"
+msgstr "Compact database"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Compact database?"
+msgstr "Compact database?"
 
 #: src/base/components/GridLayouts.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -1874,6 +1947,11 @@ msgstr "Crop borders"
 msgid "CSV (.csv)"
 msgstr "CSV (.csv)"
 
+#. placeholder {0}: formatBytes(summary.databaseSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Current size: {0} — reclaims deleted blocks inside database.mv.db"
+msgstr "Current size: {0} — reclaims deleted blocks inside database.mv.db"
+
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Current size: {dbSummary}. Reclaims unused space in the embedded H2 database online without interrupting access."
 msgstr "Current size: {dbSummary}. Reclaims unused space in the embedded H2 database online without interrupting access."
@@ -1963,6 +2041,18 @@ msgstr "Darken"
 msgid "Database"
 msgstr "Database"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Database & Log Maintenance"
+msgstr "Database & Log Maintenance"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Database compacted ({before} → {after})"
+msgstr "Database compacted ({before} → {after})"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Database compaction skipped"
+msgstr "Database compaction skipped"
+
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Database optimization skipped"
 msgstr "Database optimization skipped"
@@ -1980,6 +2070,10 @@ msgstr "Database url"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Day"
 msgstr "Day"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "DB only"
+msgstr "DB only"
 
 #: src/features/settings/screens/About.tsx
 msgid "Debug information"
@@ -2033,6 +2127,23 @@ msgstr "Delete"
 msgid "Delete all"
 msgstr "Delete all"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all ({currentCategoryCount} series)"
+msgstr "Delete all ({currentCategoryCount} series)"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all {currentCategoryCount} series"
+msgstr "Delete all {currentCategoryCount} series"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all {targetCount} series"
+msgstr "Delete all {targetCount} series"
+
+#: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all data"
+msgstr "Delete all data"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Delete chapter after manually marking it as read"
 msgstr "Delete chapter after manually marking it as read"
@@ -2057,6 +2168,20 @@ msgstr "Delete search"
 msgid "Delete selected"
 msgstr "Delete selected"
 
+#. placeholder {0}: selectedMangaIds.size
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete selected ({0} series)"
+msgstr "Delete selected ({0} series)"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Deleted {deletedCount} series ({freed} freed)"
+msgstr "Deleted {deletedCount} series ({freed} freed)"
+
+#. placeholder {0}: selectedMangas.length
+#: src/features/history/screens/History.tsx
+msgid "Deleted all data for {0} manga ({freedLabel} freed)"
+msgstr "Deleted all data for {0} manga ({freedLabel} freed)"
+
 #. placeholder {0}: theme.getName()
 #: src/features/theme/components/ThemeList.tsx
 msgid "Deleted theme \"{0}\""
@@ -2080,6 +2205,7 @@ msgstr "Deselect"
 
 #: src/features/backup/component/ExtensionBackupActions.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
 msgid "Deselect all"
 msgstr "Deselect all"
 
@@ -2260,6 +2386,7 @@ msgid "Downloading..."
 msgstr "Downloading..."
 
 #: src/features/downloads/screens/DownloadSettings.tsx
+#: src/features/history/screens/HistorySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
 msgid "Downloads"
@@ -2405,6 +2532,10 @@ msgstr "Error ({0})"
 msgid "Every 12 hours"
 msgstr "Every 12 hours"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Every 3 days"
+msgstr "Every 3 days"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Every 3 hours"
 msgstr "Every 3 hours"
@@ -2416,6 +2547,10 @@ msgstr "Every 30 minutes"
 #: src/features/settings/Settings.constants.ts
 msgid "Every 6 hours"
 msgstr "Every 6 hours"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Every 7 days"
+msgstr "Every 7 days"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Every hour"
@@ -2522,9 +2657,17 @@ msgstr "Failed to clear history"
 msgid "Failed to clear online page cache"
 msgstr "Failed to clear online page cache"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to clear server logs"
+msgstr "Failed to clear server logs"
+
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Failed to clear thumbnail cache"
 msgstr "Failed to clear thumbnail cache"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to compact database"
+msgstr "Failed to compact database"
 
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to connect to KOReader Sync server."
@@ -2533,6 +2676,11 @@ msgstr "Failed to connect to KOReader Sync server."
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "Failed to copy to clipboard"
 msgstr "Failed to copy to clipboard"
+
+#: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to delete manga data"
+msgstr "Failed to delete manga data"
 
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to disconnect from KOReader Sync server."
@@ -2545,6 +2693,10 @@ msgstr "Failed to install model"
 #: src/features/settings/screens/AiSettings.tsx
 msgid "Failed to load AI models"
 msgstr "Failed to load AI models"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to load more items"
+msgstr "Failed to load more items"
 
 #: src/features/settings/components/StorageMaintenanceSection.tsx
 msgid "Failed to optimize database"
@@ -2873,6 +3025,11 @@ msgstr "H2"
 msgid "Hardware & Compatibility"
 msgstr "Hardware & Compatibility"
 
+#. placeholder {0}: summary?.hasDataNeverInLibraryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Has data · Never in library ({0})"
+msgstr "Has data · Never in library ({0})"
+
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Has results"
 msgstr "Has results"
@@ -2894,6 +3051,15 @@ msgstr "Hiatus"
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarType.tsx
 msgid "Hidden"
 msgstr "Hidden"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Hidden from history"
+msgstr "Hidden from history"
+
+#. placeholder {0}: summary?.hiddenFromHistoryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Hidden from history ({0})"
+msgstr "Hidden from history ({0})"
 
 #: src/features/browse/discover/Discover.tsx
 msgid "Hide"
@@ -2921,11 +3087,14 @@ msgstr "Hikari max pool size"
 
 #: src/features/backup/Backup.constants.ts
 #: src/features/history/screens/History.tsx
-#: src/features/history/screens/HistorySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
 msgid "History"
 msgstr "History"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "History & Data"
+msgstr "History & Data"
 
 #: src/features/history/screens/History.tsx
 msgid "History cleared"
@@ -3024,6 +3193,15 @@ msgid "In case no MIME-Type is defined, the \"default\" one will be used for the
 msgstr "In case no MIME-Type is defined, the \"default\" one will be used for the processing.\n"
 "Set the target mode to disabled to prevent processing for a MIME-Type"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "In history"
+msgstr "In history"
+
+#. placeholder {0}: summary?.inHistoryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "In history ({0})"
+msgstr "In history ({0})"
+
 #: src/features/browse/components/SeriesSourcePickerDialog.tsx
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/components/MangaBadges.tsx
@@ -3083,6 +3261,10 @@ msgstr "Inform about version update"
 #: src/base/components/feedback/SnackbarWithDescription.tsx
 msgid "Information"
 msgstr "Information"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Inspect series visited or removed from history that still have database or cache leftovers"
+msgstr "Inspect series visited or removed from history that still have database or cache leftovers"
 
 #: src/features/backup/component/BackupValidationDialog.tsx
 #: src/features/extension/Extensions.constants.ts
@@ -3375,6 +3557,11 @@ msgstr "List"
 msgid "Load more"
 msgstr "Load more"
 
+#. placeholder {0}: visibleItems.length
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Load more ({0} / {currentCategoryCount} series)"
+msgstr "Load more ({0} / {currentCategoryCount} series)"
+
 #: src/base/AppInitializer.ts
 msgid "Loading client settings…"
 msgstr "Loading client settings…"
@@ -3406,6 +3593,10 @@ msgstr "Loading theme fonts…"
 #: src/base/AppInitializer.ts
 msgid "Loading user settings…"
 msgstr "Loading user settings…"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Loading..."
+msgstr "Loading..."
 
 #: src/base/components/settings/SelectSetting.tsx
 msgid "Loading…"
@@ -3853,6 +4044,10 @@ msgstr "No downloads"
 msgid "No duplicate titles detected in your library."
 msgstr "No duplicate titles detected in your library."
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "No entries match the current filter"
+msgstr "No entries match the current filter"
+
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "No extensions installed"
 msgstr "No extensions installed"
@@ -3918,6 +4113,10 @@ msgstr "No missing extensions"
 msgid "No missing or uninstalled sources found in your library."
 msgstr "No missing or uninstalled sources found in your library."
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "No non-library residual manga data found"
+msgstr "No non-library residual manga data found"
+
 #: src/features/reader/viewer/ReaderChapterViewer.tsx
 msgid "No pages found"
 msgstr "No pages found"
@@ -3957,6 +4156,10 @@ msgstr "No supported tracker connected"
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "No tracker account is signed in. Sign in to AniList or MyAnimeList in Tracking settings to sync records."
 msgstr "No tracker account is signed in. Sign in to AniList or MyAnimeList in Tracking settings to sync records."
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Non-library & Residual Series Data"
+msgstr "Non-library & Residual Series Data"
 
 #: src/features/backup/Backup.utils.ts
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -4052,6 +4255,10 @@ msgstr "Obsolete ({0})"
 #: src/features/tracker/Tracker.constants.ts
 msgid "OEL"
 msgstr "OEL"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Off"
+msgstr "Off"
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopOffsetDoubleSpread.tsx
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
@@ -4281,6 +4488,37 @@ msgstr "Pending…"
 msgid "Percentage Tolerance"
 msgstr "Percentage Tolerance"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Periodically deletes series only listed in Discover, Browse, or Search that were never opened, along with their cached covers. Library, read, bookmarked, downloaded, and tracked series are never touched."
+msgstr "Periodically deletes series only listed in Discover, Browse, or Search that were never opened, along with their cached covers. Library, read, bookmarked, downloaded, and tracked series are never touched."
+
+#: src/features/history/screens/History.tsx
+msgid "Permanently delete all data (history, read status, bookmarks, cover, page cache, OCR/AI cache, downloads, and database records) for {nonLibraryCount} manga? This cannot be undone."
+msgstr "Permanently delete all data (history, read status, bookmarks, cover, page cache, OCR/AI cache, downloads, and database records) for {nonLibraryCount} manga? This cannot be undone."
+
+#. placeholder {0}: item.title
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Permanently delete all records, progress, cover, page cache, OCR/AI cache, and downloads for \"{0}\"?"
+msgstr "Permanently delete all records, progress, cover, page cache, OCR/AI cache, and downloads for \"{0}\"?"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Permanently remove all {targetCount} matching non-library series along with their database records, covers, page cache, OCR/AI cache, and downloads? Library series and their folders will not be touched."
+msgstr "Permanently remove all {targetCount} matching non-library series along with their database records, covers, page cache, OCR/AI cache, and downloads? Library series and their folders will not be touched."
+
+#. placeholder {0}: ids.length
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Permanently remove all database records, reading progress, covers, page cache, OCR/AI cache, and downloads for {0} selected series? This cannot be undone."
+msgstr "Permanently remove all database records, reading progress, covers, page cache, OCR/AI cache, and downloads for {0} selected series? This cannot be undone."
+
+#: src/features/history/screens/History.tsx
+msgid "Permanently reset all reading history, read status, bookmarks, page cache, OCR/AI cache, and downloads for {libraryCount} library manga? They will remain in your library as if freshly added."
+msgstr "Permanently reset all reading history, read status, bookmarks, page cache, OCR/AI cache, and downloads for {libraryCount} library manga? They will remain in your library as if freshly added."
+
+#. placeholder {0}: selectedMangas.length
+#: src/features/history/screens/History.tsx
+msgid "Permanently wipe all reading data, read status, bookmarks, caches, OCR/AI cache, and downloads for {0} manga? {libraryCount} library manga will remain in your library as if freshly added, while {nonLibraryCount} non-library manga will be completely deleted."
+msgstr "Permanently wipe all reading data, read status, bookmarks, caches, OCR/AI cache, and downloads for {0} manga? {libraryCount} library manga will remain in your library as if freshly added, while {nonLibraryCount} non-library manga will be completely deleted."
+
 #: src/features/browse/sources/components/SourceCard.tsx
 msgid "Pin source"
 msgstr "Pin source"
@@ -4484,6 +4722,10 @@ msgstr "Recently added"
 msgid "Recently read"
 msgstr "Recently read"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Reclaims deleted blocks inside database.mv.db"
+msgstr "Reclaims deleted blocks inside database.mv.db"
+
 #: src/features/settings/screens/AiSettings.tsx
 msgid "Recommended:"
 msgstr "Recommended:"
@@ -4503,6 +4745,7 @@ msgstr "Red"
 
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 #: src/features/browse/discover/Discover.tsx
+#: src/features/history/screens/HistorySettings.tsx
 #: src/features/library/screens/LibraryHealth.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Refresh"
@@ -4633,6 +4876,15 @@ msgstr "Removed \"{0}\" from {1}"
 msgid "Removed \"{0}\" from library"
 msgstr "Removed \"{0}\" from library"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Removed from library"
+msgstr "Removed from library"
+
+#. placeholder {0}: summary?.removedFromLibraryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Removed from library ({0})"
+msgstr "Removed from library ({0})"
+
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Removed non library manga from categories"
 msgstr "Removed non library manga from categories"
@@ -4715,13 +4967,30 @@ msgstr "Retry all"
 msgid "Retry errored pages"
 msgstr "Retry errored pages"
 
+#. placeholder {0}: errorGroupIds.length
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Retry errors ({0})"
+msgstr "Retry errors ({0})"
+
 #: src/features/browse/discover/Discover.tsx
 msgid "Retry loading filters ({failedCount})"
 msgstr "Retry loading filters ({failedCount})"
 
+#. placeholder {0}: retryState.round
+#. placeholder {1}: retryState.maxRounds
+#. placeholder {2}: scanProgress.done
+#. placeholder {3}: scanProgress.total
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Retrying errors ({0}/{1}): {2} / {3}..."
+msgstr "Retrying errors ({0}/{1}): {2} / {3}..."
+
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Review missing extensions before installing"
 msgstr "Review missing extensions before installing"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Rewrites unused space inside the H2 database file to reclaim disk space and remove leftover deleted blocks."
+msgstr "Rewrites unused space inside the H2 database file to reclaim disk space and remove leftover deleted blocks."
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
@@ -4932,6 +5201,10 @@ msgstr "Search results"
 msgid "Search results will include manga that do not match the current filters"
 msgstr "Search results will include manga that do not match the current filters"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Search series or source..."
+msgstr "Search series or source..."
+
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Search sources..."
 msgstr "Search sources..."
@@ -4993,8 +5266,13 @@ msgstr "Select a device to use its server stored UI settings"
 #: src/features/backup/component/ExtensionBackupActions.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
 msgid "Select all"
 msgstr "Select all"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Select all {currentCategoryCount} series"
+msgstr "Select all {currentCategoryCount} series"
 
 #: src/features/migration/screens/MigrationSelectDestinationSources.tsx
 msgid "Select destination sources"
@@ -5030,6 +5308,14 @@ msgstr "Server address"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Server bindings"
 msgstr "Server bindings"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Server logs"
+msgstr "Server logs"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Server logs cleared ({freed} freed)"
+msgstr "Server logs cleared ({freed} freed)"
 
 #: src/features/settings/screens/AiSettings.tsx
 msgid "Server Native AI (DirectML / CUDA / CPU)"
@@ -6111,6 +6397,15 @@ msgstr "Version"
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneInvertMode.tsx
 msgid "Vertical"
 msgstr "Vertical"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Visited only"
+msgstr "Visited only"
+
+#. placeholder {0}: summary?.visitedOnlyCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Visited only ({0})"
+msgstr "Visited only ({0})"
 
 #: src/features/settings/Settings.constants.ts
 msgid "VUI"

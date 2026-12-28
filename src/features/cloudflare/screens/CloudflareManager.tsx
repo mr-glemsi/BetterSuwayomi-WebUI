@@ -60,7 +60,7 @@ const requestCheck = async (id: string, signal: AbortSignal) => {
     return data.checkSourceCloudflareStatus;
 };
 
-const checkOne = (id: string) => sourceChecks.check(id, requestCheck);
+const checkOne = (id: string) => sourceChecks.check(id, requestCheck, undefined, undefined, { maxRetries: 2 });
 
 const STATUS_SORT_PRIORITY: Record<SourceCloudflareStatus, number> = {
     [SourceCloudflareStatus.CloudflareRequired]: 0,
@@ -108,7 +108,7 @@ export const CloudflareManager = () => {
     const httpSources = useMemo(() => sources.filter((source) => !Sources.isLocalSource(source)), [sources]);
     const sourceGroups = useMemo(() => groupCloudflareSources(httpSources, i18n.locale), [httpSources, i18n.locale]);
 
-    const { checkStates, isScanningAll, scanProgress } = useSyncExternalStore(
+    const { checkStates, isScanningAll, scanProgress, retryState } = useSyncExternalStore(
         sourceChecks.subscribe,
         sourceChecks.snapshot,
     );
@@ -120,9 +120,24 @@ export const CloudflareManager = () => {
             sourceChecks.start(
                 sourceGroups.map((group) => group.primary.id),
                 requestCheck,
-                3,
+                2,
+                { retryErrorRounds: 3 },
             ),
         [sourceGroups],
+    );
+    const errorGroupIds = useMemo(
+        () =>
+            sourceGroups
+                .filter((group) => getBucketForState(getGroupCheckState(group, checkStates)) === 'ERROR')
+                .map((group) => group.primary.id),
+        [sourceGroups, checkStates],
+    );
+    const retryErrors = useCallback(
+        () =>
+            sourceChecks.start(errorGroupIds, requestCheck, 1, {
+                retryErrorRounds: 3,
+            }),
+        [errorGroupIds],
     );
 
     const handleOpenWebView = useCallback(
@@ -203,17 +218,24 @@ export const CloudflareManager = () => {
 
     useAppTitleAndAction(
         t`Cloudflare`,
-        <Button
-            variant="contained"
-            size="small"
-            color={isScanningAll ? 'warning' : 'primary'}
-            startIcon={isScanningAll ? <StopIcon /> : <ShieldIcon />}
-            onClick={isScanningAll ? stopScan : scanAll}
-            disabled={!sourceGroups.length}
-        >
-            {isScanningAll ? t`Stop scan` : t`Scan all`}
-        </Button>,
-        [t, isScanningAll, sourceGroups.length, scanAll, stopScan],
+        <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+            {!isScanningAll && errorGroupIds.length > 0 && (
+                <Button variant="outlined" size="small" color="error" startIcon={<RefreshIcon />} onClick={retryErrors}>
+                    {t`Retry errors (${errorGroupIds.length})`}
+                </Button>
+            )}
+            <Button
+                variant="contained"
+                size="small"
+                color={isScanningAll ? 'warning' : 'primary'}
+                startIcon={isScanningAll ? <StopIcon /> : <ShieldIcon />}
+                onClick={isScanningAll ? stopScan : scanAll}
+                disabled={!sourceGroups.length}
+            >
+                {isScanningAll ? t`Stop scan` : t`Scan all`}
+            </Button>
+        </Stack>,
+        [t, isScanningAll, sourceGroups.length, errorGroupIds.length, scanAll, stopScan, retryErrors],
     );
 
     if (loading) {
@@ -319,7 +341,9 @@ export const CloudflareManager = () => {
                                 noWrap
                                 sx={{ minWidth: 0, fontVariantNumeric: 'tabular-nums' }}
                             >
-                                {t`Scanning ${scanProgress.done} / ${scanProgress.total}...`}{' '}
+                                {retryState
+                                    ? t`Retrying errors (${retryState.round}/${retryState.maxRounds}): ${scanProgress.done} / ${scanProgress.total}...`
+                                    : t`Scanning ${scanProgress.done} / ${scanProgress.total}...`}{' '}
                                 {sourceGroups.find((group) => checkStates[group.primary.id]?.checking)?.title}
                             </Typography>
                             <Button size="small" color="warning" onClick={stopScan} sx={{ flexShrink: 0 }}>

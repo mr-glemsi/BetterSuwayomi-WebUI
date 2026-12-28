@@ -58,6 +58,75 @@ export const COMPACT_DATABASE = gql`
     }
 `;
 
+export const GET_NON_LIBRARY_MANGA_DATA = gql`
+    query GET_NON_LIBRARY_MANGA_DATA(
+        $filter: NonLibraryDataFilter = HAS_DATA_NEVER_IN_LIBRARY
+        $search: String = null
+        $offset: Int = 0
+        $limit: Int = 80
+    ) {
+        nonLibraryMangaData(filter: $filter, search: $search, offset: $offset, limit: $limit) {
+            totalCount
+            filteredCount
+            hasMore
+            hasDataNeverInLibraryCount
+            hasDataNeverInLibrarySizeBytes
+            hiddenFromHistoryCount
+            inHistoryCount
+            removedFromLibraryCount
+            visitedOnlyCount
+            totalSizeBytes
+            filteredSizeBytes
+            logsSizeBytes
+            logsFileCount
+            backupsSizeBytes
+            backupsFileCount
+            databaseType
+            databaseSizeBytes
+            items {
+                mangaId
+                title
+                sourceId
+                sourceName
+                thumbnailUrl
+                status
+                neverInLibrary
+                hasData
+                chapterCount
+                readChapterCount
+                lastReadAt
+                cacheSizeBytes
+                downloadsSizeBytes
+                totalSizeBytes
+            }
+        }
+    }
+`;
+
+export const PURGE_MANGA_DATA = gql`
+    mutation PURGE_MANGA_DATA($input: PurgeMangaDataInput!) {
+        purgeMangaData(input: $input) {
+            clientMutationId
+            deletedMangaCount
+            resetLibraryMangaCount
+            freedBytes
+            deletedFiles
+            purgedMangaIds
+        }
+    }
+`;
+
+export const CLEAR_SERVER_LOGS = gql`
+    mutation CLEAR_SERVER_LOGS($input: ClearStorageCacheInput = {}) {
+        clearServerLogs(input: $input) {
+            clientMutationId
+            freedBytes
+            deletedFiles
+            deletedDirectories
+        }
+    }
+`;
+
 export const GET_LIBRARY_HEALTH = gql`
     query GET_LIBRARY_HEALTH($staleDays: Int = 180) {
         libraryHealth(staleDays: $staleDays) {

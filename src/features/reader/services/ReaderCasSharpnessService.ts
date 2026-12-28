@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import type { AiActiveSharpnessLevel, AiSharpnessLevel } from '@/features/reader/services/ReaderAiPreferences.ts';
 
-const MAX_CAS_CACHE = 90;
+const MAX_CAS_CACHE = 40;
 
 const casCache = new Map<string, string>();
 const inFlight = new Map<string, Promise<string | null>>();
@@ -344,32 +344,38 @@ const applyCasToImage = async (src: string, level: AiActiveSharpnessLevel): Prom
         const outCanvas = document.createElement('canvas');
         outCanvas.width = w;
         outCanvas.height = h;
-        const outCtx = outCanvas.getContext('2d');
-        if (!outCtx) {
-            return null;
-        }
-
         const tileCanvas = document.createElement('canvas');
         tileCanvas.width = Math.min(w, engine.maxTexSize);
-        const tileCtx = tileCanvas.getContext('2d');
-        if (!tileCtx) {
-            return null;
-        }
+        try {
+            const outCtx = outCanvas.getContext('2d');
+            if (!outCtx) {
+                return null;
+            }
+            const tileCtx = tileCanvas.getContext('2d');
+            if (!tileCtx) {
+                return null;
+            }
 
-        const stepH = Math.max(512, engine.maxTexSize - 8);
-        for (let y = 0; y < h; y += stepH) {
-            const srcY = Math.max(0, y - 2);
-            const endY = Math.min(h, y + stepH + 2);
-            const sliceH = endY - srcY;
-            tileCanvas.height = sliceH;
-            tileCtx.drawImage(img, 0, srcY, w, sliceH, 0, 0, tileCanvas.width, sliceH);
-            renderWebGlTile(engine, tileCanvas, tileCanvas.width, sliceH, params);
-            const topPad = y - srcY;
-            const copyH = Math.min(stepH, h - y);
-            outCtx.drawImage(engine.canvas, 0, topPad, tileCanvas.width, copyH, 0, y, w, copyH);
-        }
+            const stepH = Math.max(512, engine.maxTexSize - 8);
+            for (let y = 0; y < h; y += stepH) {
+                const srcY = Math.max(0, y - 2);
+                const endY = Math.min(h, y + stepH + 2);
+                const sliceH = endY - srcY;
+                tileCanvas.height = sliceH;
+                tileCtx.drawImage(img, 0, srcY, w, sliceH, 0, 0, tileCanvas.width, sliceH);
+                renderWebGlTile(engine, tileCanvas, tileCanvas.width, sliceH, params);
+                const topPad = y - srcY;
+                const copyH = Math.min(stepH, h - y);
+                outCtx.drawImage(engine.canvas, 0, topPad, tileCanvas.width, copyH, 0, y, w, copyH);
+            }
 
-        return await canvasToBlobUrl(outCanvas);
+            return await canvasToBlobUrl(outCanvas);
+        } finally {
+            tileCanvas.width = 0;
+            tileCanvas.height = 0;
+            outCanvas.width = 0;
+            outCanvas.height = 0;
+        }
     } finally {
         loaded.cleanup();
     }
@@ -412,6 +418,10 @@ const scheduleCasJob = <T>(fn: () => Promise<T>): Promise<T> =>
                     const next = jobQueue.shift();
                     if (next) {
                         next();
+                    } else if (activeJobs === 0 && cachedEngine) {
+                        // Release large GPU framebuffer backing store once the queue is idle
+                        cachedEngine.canvas.width = 1;
+                        cachedEngine.canvas.height = 1;
                     }
                 });
         };

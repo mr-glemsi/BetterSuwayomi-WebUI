@@ -3246,6 +3246,7 @@ export type ServerSettingsFragment = {
     pageCacheMaxSizeMb: number;
     pageCacheMaxAgeDays: number;
     streamOnlinePagesInMemory: boolean;
+    autoCleanBrowseDataDays: number;
     backupPath: string;
     backupTime: string;
     backupInterval: number;
@@ -3326,6 +3327,7 @@ export type ResetServerSettingsMutation = {
             pageCacheMaxSizeMb: number;
             pageCacheMaxAgeDays: number;
             streamOnlinePagesInMemory: boolean;
+            autoCleanBrowseDataDays: number;
             backupPath: string;
             backupTime: string;
             backupInterval: number;
@@ -3412,6 +3414,7 @@ export type UpdateServerSettingsMutation = {
             pageCacheMaxSizeMb: number;
             pageCacheMaxAgeDays: number;
             streamOnlinePagesInMemory: boolean;
+            autoCleanBrowseDataDays: number;
             backupPath: string;
             backupTime: string;
             backupInterval: number;
@@ -3494,6 +3497,7 @@ export type GetServerSettingsQuery = {
         pageCacheMaxSizeMb: number;
         pageCacheMaxAgeDays: number;
         streamOnlinePagesInMemory: boolean;
+        autoCleanBrowseDataDays: number;
         backupPath: string;
         backupTime: string;
         backupInterval: number;
@@ -5544,6 +5548,86 @@ export type CompactDatabaseMutation = {
         sizeBeforeBytes: string;
         sizeAfterBytes: string;
         message: string;
+    };
+};
+
+export type GetNonLibraryMangaDataQueryVariables = Exact<{
+    filter?: Types.InputMaybe<Types.NonLibraryDataFilter>;
+    search?: Types.InputMaybe<Types.Scalars['String']['input']>;
+    offset?: Types.InputMaybe<Types.Scalars['Int']['input']>;
+    limit?: Types.InputMaybe<Types.Scalars['Int']['input']>;
+}>;
+
+export type GetNonLibraryMangaDataQuery = {
+    __typename: 'Query';
+    nonLibraryMangaData: {
+        __typename: 'NonLibraryMangaDataPayload';
+        totalCount: number;
+        filteredCount: number;
+        hasMore: boolean;
+        hasDataNeverInLibraryCount: number;
+        hasDataNeverInLibrarySizeBytes: string;
+        hiddenFromHistoryCount: number;
+        inHistoryCount: number;
+        removedFromLibraryCount: number;
+        visitedOnlyCount: number;
+        totalSizeBytes: string;
+        filteredSizeBytes: string;
+        logsSizeBytes: string;
+        logsFileCount: number;
+        backupsSizeBytes: string;
+        backupsFileCount: number;
+        databaseType: Types.DatabaseType;
+        databaseSizeBytes: string;
+        items: Array<{
+            __typename: 'ResidualMangaDataPayloadItem';
+            mangaId: number;
+            title: string;
+            sourceId: string;
+            sourceName: string;
+            thumbnailUrl?: string | null;
+            status: Types.ResidualMangaStatus;
+            neverInLibrary: boolean;
+            hasData: boolean;
+            chapterCount: number;
+            readChapterCount: number;
+            lastReadAt: string;
+            cacheSizeBytes: string;
+            downloadsSizeBytes: string;
+            totalSizeBytes: string;
+        }>;
+    };
+};
+
+export type PurgeMangaDataMutationVariables = Exact<{
+    input: Types.PurgeMangaDataInput;
+}>;
+
+export type PurgeMangaDataMutation = {
+    __typename: 'Mutation';
+    purgeMangaData: {
+        __typename: 'PurgeMangaDataPayload';
+        clientMutationId?: string | null;
+        deletedMangaCount: number;
+        resetLibraryMangaCount: number;
+        freedBytes: string;
+        deletedFiles: number;
+        purgedMangaIds: Array<number>;
+    };
+};
+
+export type ClearServerLogsMutationVariables = Exact<{
+    input?: Types.InputMaybe<Types.ClearStorageCacheInput>;
+}>;
+
+export type ClearServerLogsMutation = {
+    __typename: 'Mutation';
+    clearServerLogs: {
+        __typename: 'ClearStorageCachePayload';
+        clientMutationId?: string | null;
+        freedBytes: string;
+        deletedFiles: number;
+        deletedDirectories: number;
     };
 };
 

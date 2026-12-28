@@ -16,7 +16,7 @@ import { ReaderService } from '@/features/reader/services/ReaderService.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 
-const MAX_CACHE_ENTRIES = 200;
+const MAX_CACHE_ENTRIES = 80;
 const MAX_CONCURRENT = 2;
 const MAX_BACKWARD_WINDOW = 1;
 const CLIENT_PAGE_WATCHDOG_MS = 18_000;

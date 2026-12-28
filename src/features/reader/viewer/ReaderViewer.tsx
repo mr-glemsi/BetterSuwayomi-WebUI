@@ -44,6 +44,7 @@ import {
     evictAiColorizeChapterCache,
     setActiveReaderPageIndexForColorize,
 } from '@/features/reader/services/ReaderAiColorizeService.ts';
+import { cancelAllClientOcrJobs, setActiveReaderPageIndexForOcr } from '@/features/reader/services/ReaderOcrService.ts';
 import { ReaderAiProgressToasts } from '@/features/reader/viewer/components/ReaderAiProgressToasts.tsx';
 import { ReaderChapterViewer } from '@/features/reader/viewer/ReaderChapterViewer.tsx';
 import {
@@ -277,18 +278,58 @@ const BaseReaderViewer = ({
     useEffect(() => {
         setActiveReaderPageIndexForUpscale(currentPageIndex);
         setActiveReaderPageIndexForColorize(currentPageIndex);
+        setActiveReaderPageIndexForOcr(currentPageIndex);
     }, [currentPageIndex]);
 
     useEffect(() => {
         const handleLeave = () => {
             cancelAllAiUpscaleJobs(true);
             cancelAllAiColorizeJobs();
+            cancelAllClientOcrJobs();
         };
         window.addEventListener('pagehide', handleLeave);
         return () => {
             window.removeEventListener('pagehide', handleLeave);
             handleLeave();
         };
+    }, []);
+
+    const scrollRafRef = useRef<number | null>(null);
+    const scrollParamsRef = useRef({
+        lastPageIndex: totalPages - 1,
+        updateCurrentPageIndex,
+        inViewportType,
+        readingDirection,
+    });
+    scrollParamsRef.current = {
+        lastPageIndex: totalPages - 1,
+        updateCurrentPageIndex,
+        inViewportType,
+        readingDirection,
+    };
+    useEffect(
+        () => () => {
+            if (scrollRafRef.current !== null) {
+                window.cancelAnimationFrame(scrollRafRef.current);
+                scrollRafRef.current = null;
+            }
+        },
+        [],
+    );
+    const handleReaderScroll = useCallback(() => {
+        if (scrollRafRef.current !== null) {
+            return;
+        }
+        scrollRafRef.current = window.requestAnimationFrame(() => {
+            scrollRafRef.current = null;
+            const {
+                lastPageIndex,
+                updateCurrentPageIndex: updateFn,
+                inViewportType: viewportType,
+                readingDirection: dir,
+            } = scrollParamsRef.current;
+            ReaderControls.updateCurrentPageOnScroll(imageRefs, lastPageIndex, updateFn, viewportType, dir);
+        });
     }, []);
 
     const { hudZoom } = useReaderPageZoom(scrollElementRef);
@@ -355,15 +396,7 @@ const BaseReaderViewer = ({
                 }
                 ReaderControls.handleClick(scrollElementRef.current, e);
             }}
-            onScroll={() =>
-                ReaderControls.updateCurrentPageOnScroll(
-                    imageRefs,
-                    totalPages - 1,
-                    updateCurrentPageIndex,
-                    inViewportType,
-                    readingDirection,
-                )
-            }
+            onScroll={handleReaderScroll}
         >
             {hudZoom !== null && (
                 <Box

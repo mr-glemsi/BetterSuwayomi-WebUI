@@ -2247,6 +2247,7 @@ export type PartialSettingsType = Settings & {
     pageCacheMaxAgeDays?: Maybe<Scalars['Int']['output']>;
     pageCacheMaxSizeMb?: Maybe<Scalars['Int']['output']>;
     streamOnlinePagesInMemory?: Maybe<Scalars['Boolean']['output']>;
+    autoCleanBrowseDataDays?: Maybe<Scalars['Int']['output']>;
     /** @deprecated Now per-user */
     opdsCbzMimetype?: Maybe<CbzMediaType>;
     /** @deprecated Now per-user */
@@ -2394,6 +2395,7 @@ export type PartialSettingsTypeInput = {
     pageCacheMaxAgeDays?: InputMaybe<Scalars['Int']['input']>;
     pageCacheMaxSizeMb?: InputMaybe<Scalars['Int']['input']>;
     streamOnlinePagesInMemory?: InputMaybe<Scalars['Boolean']['input']>;
+    autoCleanBrowseDataDays?: InputMaybe<Scalars['Int']['input']>;
     /** @deprecated Now per-user */
     opdsCbzMimetype?: InputMaybe<CbzMediaType>;
     /** @deprecated Now per-user */
@@ -3205,6 +3207,7 @@ export type Settings = {
     pageCacheMaxAgeDays?: Maybe<Scalars['Int']['output']>;
     pageCacheMaxSizeMb?: Maybe<Scalars['Int']['output']>;
     streamOnlinePagesInMemory?: Maybe<Scalars['Boolean']['output']>;
+    autoCleanBrowseDataDays?: Maybe<Scalars['Int']['output']>;
     /** @deprecated Now per-user */
     opdsCbzMimetype?: Maybe<CbzMediaType>;
     /** @deprecated Now per-user */
@@ -3397,6 +3400,7 @@ export type SettingsType = Settings & {
     pageCacheMaxAgeDays: Scalars['Int']['output'];
     pageCacheMaxSizeMb: Scalars['Int']['output'];
     streamOnlinePagesInMemory: Scalars['Boolean']['output'];
+    autoCleanBrowseDataDays: Scalars['Int']['output'];
     /** @deprecated Now per-user */
     opdsCbzMimetype: CbzMediaType;
     /** @deprecated Now per-user */
@@ -4592,6 +4596,29 @@ export type ClearStorageCacheInput = {
 
 export type CompactDatabaseInput = {
     clientMutationId?: InputMaybe<Scalars['String']['input']>;
+};
+
+export enum ResidualMangaStatus {
+    InHistory = 'IN_HISTORY',
+    HiddenFromHistory = 'HIDDEN_FROM_HISTORY',
+    VisitedOnly = 'VISITED_ONLY',
+}
+
+export enum NonLibraryDataFilter {
+    HasDataNeverInLibrary = 'HAS_DATA_NEVER_IN_LIBRARY',
+    HiddenFromHistory = 'HIDDEN_FROM_HISTORY',
+    InHistory = 'IN_HISTORY',
+    RemovedFromLibrary = 'REMOVED_FROM_LIBRARY',
+    VisitedOnly = 'VISITED_ONLY',
+    All = 'ALL',
+}
+
+export type PurgeMangaDataInput = {
+    clientMutationId?: InputMaybe<Scalars['String']['input']>;
+    mangaIds?: InputMaybe<Array<Scalars['Int']['input']>>;
+    purgeAllNonLibrary?: InputMaybe<Scalars['Boolean']['input']>;
+    filter?: InputMaybe<NonLibraryDataFilter>;
+    search?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type LibraryHealthMangaType = {

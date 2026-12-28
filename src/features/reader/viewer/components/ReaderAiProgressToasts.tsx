@@ -49,20 +49,17 @@ export const ReaderAiProgressToasts = () => {
     const ocr = useAiOcrProgress();
     const [, setTick] = useState(0);
 
-    const anyActive =
-        (upscale.visible && upscale.stage !== 'done') ||
-        (colorize.visible && colorize.stage !== 'done') ||
-        (ocr.visible && ocr.stage !== 'done');
+    const needsElapsedTicker = upscale.visible && upscale.stage !== 'done';
 
     useEffect(() => {
-        if (!anyActive) {
+        if (!needsElapsedTicker) {
             return undefined;
         }
         const timer = window.setInterval(() => {
             setTick((v) => v + 1);
         }, 300);
         return () => window.clearInterval(timer);
-    }, [anyActive]);
+    }, [needsElapsedTicker]);
 
     if (!upscale.visible && !colorize.visible && !ocr.visible) {
         return null;

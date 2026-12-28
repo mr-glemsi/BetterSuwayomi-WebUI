@@ -55,10 +55,16 @@ import type {
     ClearPageCacheMutationVariables,
     ClearServerCacheMutation,
     ClearServerCacheMutationVariables,
+    ClearServerLogsMutation,
+    ClearServerLogsMutationVariables,
     ClearThumbnailCacheMutation,
     ClearThumbnailCacheMutationVariables,
     CompactDatabaseMutation,
     CompactDatabaseMutationVariables,
+    GetNonLibraryMangaDataQuery,
+    GetNonLibraryMangaDataQueryVariables,
+    PurgeMangaDataMutation,
+    PurgeMangaDataMutationVariables,
     CreateBackupMutation,
     CreateBackupMutationVariables,
     CreateCategoryMutation,
@@ -266,6 +272,7 @@ import type {
     FetchSourceMangaInput,
     FilterChangeInput,
     InstallMissingExtensionsFromLibraryInput,
+    NonLibraryDataFilter,
     RestoreBackupInput,
     SetCategoryMetasInput,
     SetChapterMetasInput,
@@ -338,14 +345,17 @@ import {
     BENCHMARK_AI_UPSCALE,
     CLEAR_AI_UPSCALE_CACHE,
     CLEAR_PAGE_CACHE,
+    CLEAR_SERVER_LOGS,
     CLEAR_THUMBNAIL_CACHE,
     COMPACT_DATABASE,
     GET_AI_CATALOG,
     GET_AI_UPSCALE_STATUS,
     GET_LIBRARY_HEALTH,
+    GET_NON_LIBRARY_MANGA_DATA,
     GET_STORAGE_STATS,
     INSTALL_AI_MODEL,
     INSTALL_AI_UPSCALE_ENGINE,
+    PURGE_MANGA_DATA,
     SET_ACTIVE_AI_MODEL,
     UNINSTALL_AI_MODEL,
 } from '@/lib/graphql/storage/StorageOperations.ts';
@@ -4498,6 +4508,75 @@ export class RequestManager {
         options?: MutationOptions<CompactDatabaseMutation, CompactDatabaseMutationVariables>,
     ): AbortableApolloMutationResponse<CompactDatabaseMutation> {
         return this.doRequest(GQLMethod.MUTATION, COMPACT_DATABASE, { input: {} }, options);
+    }
+
+    public useGetNonLibraryMangaData(
+        variables: GetNonLibraryMangaDataQueryVariables = {},
+        options?: QueryHookOptions<GetNonLibraryMangaDataQuery, GetNonLibraryMangaDataQueryVariables>,
+    ): AbortableApolloUseQueryResponse<GetNonLibraryMangaDataQuery, GetNonLibraryMangaDataQueryVariables> {
+        return this.doRequest<GetNonLibraryMangaDataQuery, GetNonLibraryMangaDataQueryVariables>(
+            GQLMethod.USE_QUERY,
+            GET_NON_LIBRARY_MANGA_DATA,
+            variables,
+            {
+                fetchPolicy: 'network-only',
+                ...options,
+            },
+        );
+    }
+
+    public getNonLibraryMangaData(
+        variables: GetNonLibraryMangaDataQueryVariables = {},
+    ): AbortabaleApolloQueryResponse<GetNonLibraryMangaDataQuery> {
+        return this.doRequest<GetNonLibraryMangaDataQuery, GetNonLibraryMangaDataQueryVariables>(
+            GQLMethod.QUERY,
+            GET_NON_LIBRARY_MANGA_DATA,
+            variables,
+            { fetchPolicy: 'network-only' },
+        );
+    }
+
+    public purgeMangaData(
+        input: {
+            mangaIds?: number[];
+            purgeAllNonLibrary?: boolean;
+            filter?: NonLibraryDataFilter;
+            search?: string | null;
+        },
+        options?: MutationOptions<PurgeMangaDataMutation, PurgeMangaDataMutationVariables>,
+    ): AbortableApolloMutationResponse<PurgeMangaDataMutation> {
+        return this.doRequest<PurgeMangaDataMutation, PurgeMangaDataMutationVariables>(
+            GQLMethod.MUTATION,
+            PURGE_MANGA_DATA,
+            {
+                input: {
+                    mangaIds: input.mangaIds,
+                    purgeAllNonLibrary: input.purgeAllNonLibrary ?? false,
+                    filter: input.filter,
+                    search: input.search ?? undefined,
+                },
+            },
+            {
+                ...options,
+                update: (cache, result, ctx) => {
+                    const purgedIds = result.data?.purgeMangaData?.purgedMangaIds ?? [];
+                    for (const id of purgedIds) {
+                        cache.evict({ id: cache.identify({ __typename: 'MangaType', id }) });
+                    }
+                    cache.evict({ fieldName: 'chapters' });
+                    cache.evict({ fieldName: 'mangas' });
+                    cache.evict({ fieldName: 'nonLibraryMangaData' });
+                    cache.gc();
+                    options?.update?.(cache, result, ctx);
+                },
+            },
+        );
+    }
+
+    public clearServerLogs(
+        options?: MutationOptions<ClearServerLogsMutation, ClearServerLogsMutationVariables>,
+    ): AbortableApolloMutationResponse<ClearServerLogsMutation> {
+        return this.doRequest(GQLMethod.MUTATION, CLEAR_SERVER_LOGS, { input: {} }, options);
     }
 
     public useGetLibraryHealth(

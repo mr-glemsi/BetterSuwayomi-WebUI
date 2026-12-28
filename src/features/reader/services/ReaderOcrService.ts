@@ -203,22 +203,69 @@ export interface AiOcrProgressState {
 }
 
 const MAX_CONCURRENT_OCR_REQUESTS = 2;
+const MAX_OCR_CACHE_ENTRIES = 250;
 const pageCache = new Map<string, OcrPageResult>();
 const inFlightPages = new Map<string, Promise<OcrPageResult | null>>();
 const activeControllers = new Set<AbortController>();
-const pendingQueue: Array<{ run: () => void; cancel: () => void }> = [];
+const pendingQueue: Array<{ pageIndex: number; run: () => void; cancel: () => void }> = [];
 let activeRequestCount = 0;
+let activeReaderPageIndex = 0;
 const cacheListeners = new Set<() => void>();
 const progressListeners = new Set<() => void>();
 
+const getPageCacheLru = (key: string): OcrPageResult | undefined => {
+    const hit = pageCache.get(key);
+    if (hit) {
+        pageCache.delete(key);
+        pageCache.set(key, hit);
+    }
+    return hit;
+};
+
+const putPageCacheLru = (key: string, value: OcrPageResult) => {
+    pageCache.delete(key);
+    pageCache.set(key, value);
+    while (pageCache.size > MAX_OCR_CACHE_ENTRIES) {
+        const oldestKey = pageCache.keys().next().value;
+        if (!oldestKey) {
+            break;
+        }
+        pageCache.delete(oldestKey);
+    }
+};
+
+const getOcrTaskPriority = (pageIndex: number): number => {
+    const diff = pageIndex - activeReaderPageIndex;
+    if (diff === 0) {
+        return 0;
+    }
+    if (diff > 0) {
+        return diff;
+    }
+    return Math.abs(diff) + 20;
+};
+
 const drainRequestQueue = () => {
     while (activeRequestCount < MAX_CONCURRENT_OCR_REQUESTS && pendingQueue.length > 0) {
-        const next = pendingQueue.shift();
+        let bestIdx = 0;
+        let bestPrio = getOcrTaskPriority(pendingQueue[0].pageIndex);
+        for (let i = 1; i < pendingQueue.length; i += 1) {
+            const prio = getOcrTaskPriority(pendingQueue[i].pageIndex);
+            if (prio < bestPrio) {
+                bestPrio = prio;
+                bestIdx = i;
+            }
+        }
+        const [next] = pendingQueue.splice(bestIdx, 1);
         if (next) {
             activeRequestCount += 1;
             next.run();
         }
     }
+};
+
+export const setActiveReaderPageIndexForOcr = (pageIndex: number) => {
+    activeReaderPageIndex = pageIndex;
 };
 
 let progressState: AiOcrProgressState = {
@@ -335,7 +382,7 @@ const enqueuePageBatch = (
 ): Promise<OcrPageResult | null> => {
     const scope = buildChapterScopeKey(identity);
     const key = `${scope}:${ocrLang}:${identity.pageIndex}`;
-    const existing = pageCache.get(key);
+    const existing = getPageCacheLru(key);
     if (existing) {
         return Promise.resolve(existing);
     }
@@ -366,7 +413,7 @@ const enqueuePageBatch = (
                 .then((resp) => {
                     const page = resp.pages.find((p) => p.pageIndex === identity.pageIndex) ?? resp.pages[0] ?? null;
                     if (page && !page.error) {
-                        pageCache.set(key, page);
+                        putPageCacheLru(key, page);
                     }
                     notifyCacheChange();
                     updateProgressCounters(1, 0, resp.modelUsed ?? null);
@@ -397,6 +444,7 @@ const enqueuePageBatch = (
         };
 
         pendingQueue.push({
+            pageIndex: identity.pageIndex,
             run,
             cancel: () => {
                 inFlightPages.delete(key);

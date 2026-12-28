@@ -68,6 +68,7 @@ export const SERVER_SETTINGS = gql`
         pageCacheMaxSizeMb
         pageCacheMaxAgeDays
         streamOnlinePagesInMemory
+        autoCleanBrowseDataDays
 
         # backup
         backupPath

@@ -172,7 +172,8 @@ const BaseReaderPage = ({
     const finalOverrideSrc = casBlobUrl ?? colorizedBlobUrl ?? upscaledBlobUrl;
 
     const isTabletWidth = MediaQuery.useIsTabletWidth();
-    const scrollbar = useReaderScrollbarStore((state) => state);
+    const scrollbarXSize = useReaderScrollbarStore((state) => state.xSize);
+    const scrollbarYSize = useReaderScrollbarStore((state) => state.ySize);
     const imgElementRef = useRef<HTMLElement | null>(null);
     const [baseNaturalWidth, setBaseNaturalWidth] = useState<number | null>(null);
 
@@ -217,8 +218,8 @@ const BaseReaderPage = ({
         pageScaleMode,
         doublePage,
         readerWidth,
-        [readerNavBarWidth, scrollbar.ySize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.X)],
-        [scrollbar.xSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.Y)],
+        [readerNavBarWidth, scrollbarYSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.X)],
+        [scrollbarXSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.Y)],
         pageZoom,
     );
 
@@ -254,8 +255,8 @@ const BaseReaderPage = ({
                 shouldStretchPage,
                 pageScaleMode,
                 readerWidth,
-                [readerNavBarWidth, scrollbar.ySize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.X)],
-                [scrollbar.xSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.Y)],
+                [readerNavBarWidth, scrollbarYSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.X)],
+                [scrollbarXSize, ...getSafeAreaInsets(safeAreaInset, ScrollDirection.Y)],
                 doublePage,
                 isTabletWidth,
             )}

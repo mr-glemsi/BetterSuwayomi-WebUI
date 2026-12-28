@@ -13,7 +13,7 @@ import { ControlledPromise } from '@/lib/ControlledPromise.ts';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
 
 const MAX_DETECTION_DIMENSION = 400;
-const MAX_CROP_CACHE_SIZE = 150;
+const MAX_CROP_CACHE_SIZE = 60;
 const CORNER_SAMPLE_SIZE = 8;
 const TRANSPARENT_ALPHA_THRESHOLD = 32;
 

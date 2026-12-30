@@ -17,9 +17,10 @@ export class SourceAwareQueue {
     constructor(
         private readonly areConnectionsLimited: boolean,
         private readonly concurrencyPerSource = 5,
+        private readonly coalesceMs = 0,
     ) {
         this.queueBySource = new Map<string, Queue>([
-            [SourceAwareQueue.DEFAULT_ID, new Queue(this.concurrencyPerSource)],
+            [SourceAwareQueue.DEFAULT_ID, new Queue(this.concurrencyPerSource, this.coalesceMs)],
         ]);
     }
 
@@ -38,7 +39,7 @@ export class SourceAwareQueue {
         const queueKey = this.areConnectionsLimited ? SourceAwareQueue.DEFAULT_ID : finalSourceId;
 
         if (!this.queueBySource.has(queueKey)) {
-            this.queueBySource.set(queueKey, new Queue(this.getConcurrencyFor(finalSourceId)));
+            this.queueBySource.set(queueKey, new Queue(this.getConcurrencyFor(finalSourceId), this.coalesceMs));
         }
 
         return this.queueBySource.get(queueKey)!;
@@ -48,6 +49,12 @@ export class SourceAwareQueue {
         const queue = this.getQueueFor(sourceId);
 
         return queue.enqueue(key, fn, priority);
+    }
+
+    cancel(sourceId: string | null, key: string, reason?: Error): boolean {
+        const queue = this.getQueueFor(sourceId);
+
+        return queue.cancel(key, reason);
     }
 
     isProcessing(sourceId: string | null, key: string): boolean {

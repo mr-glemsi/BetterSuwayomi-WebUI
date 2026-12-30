@@ -29,6 +29,10 @@ export interface OcrBubble {
     textColorHex: string;
     isDarkBg: boolean;
     angle?: number;
+    fontWeight?: number;
+    textAlign?: 'left' | 'center' | string;
+    lineHeightRatio?: number;
+    hasComplexBg?: boolean;
 }
 
 export interface OcrPageResult {
@@ -172,6 +176,26 @@ export const useDefaultOcrLang = (): string => {
         };
     }, []);
     return val;
+};
+
+export const buildCleanPageUrl = (identity: PageIdentity | null, ocrLang: string, cacheKey?: string): string | null => {
+    if (!identity) {
+        return null;
+    }
+    const params = new URLSearchParams();
+    params.set('mangaId', String(identity.mangaId));
+    if (identity.chapterId !== undefined) {
+        params.set('chapterId', String(identity.chapterId));
+    }
+    if (identity.chapterIndex !== undefined) {
+        params.set('chapterIndex', String(identity.chapterIndex));
+    }
+    params.set('pageIndex', String(identity.pageIndex));
+    params.set('ocrLang', ocrLang || 'en');
+    if (cacheKey) {
+        params.set('v', cacheKey);
+    }
+    return apiUrl(`/api/v1/ai/ocr/clean-page?${params.toString()}`);
 };
 
 export const fetchOcrModels = (): Promise<OcrModelStatus[]> => fetchJson<OcrModelStatus[]>('/api/v1/ai/ocr/models');

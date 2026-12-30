@@ -273,19 +273,19 @@ const getPageDownloadPriority = (
     shouldLoad: boolean,
     isPreloadMode: boolean,
 ): number => {
+    // Queue pops the HIGHEST priority number first: never give preload/off-window pages MAX_SAFE_INTEGER.
     if (isLoaded || !shouldLoad || isPreloadMode) {
-        return Number.MAX_SAFE_INTEGER;
+        return -1;
     }
 
+    const base = Math.max(100_000, totalPages + 10_000);
     const distanceToCurrentPage = Math.abs(pageIndex - currentPageIndex);
-    const priorityBasedOnDistance = totalPages - distanceToCurrentPage;
-
-    const isPreviousPage = pageIndex < currentPageIndex;
-    if (isPreviousPage) {
-        return priorityBasedOnDistance - 1;
+    if (pageIndex < currentPageIndex) {
+        // Keep trailing pages below forward pages so upcoming pages always load first in order.
+        return Math.floor(base / 2) - distanceToCurrentPage;
     }
 
-    return priorityBasedOnDistance;
+    return base - distanceToCurrentPage;
 };
 
 export const createReaderPage = (

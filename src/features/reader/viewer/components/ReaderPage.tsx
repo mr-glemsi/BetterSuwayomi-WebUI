@@ -35,6 +35,7 @@ import { useReaderAiColorize } from '@/features/reader/services/ReaderAiColorize
 import { useAiSharpnessLevel } from '@/features/reader/services/ReaderAiPreferences.ts';
 import { useReaderCasSharpness } from '@/features/reader/services/ReaderCasSharpnessService.ts';
 import {
+    buildCleanPageUrl,
     parsePageIdentityFromSrc,
     useDefaultOcrLang,
     useReaderPageOcr,
@@ -137,13 +138,15 @@ const BaseReaderPage = ({
         ocrReadingMode = 'RTL';
     }
     const pageIdentity = parsePageIdentityFromSrc(src, currentMangaId, currentChapterId, pageIndex);
+    // Run OCR once the page image finishes loading so OCR reads directly from server cache
+    // without competing against raw image downloads or causing concurrent file-fetch races.
     const pageOcr = useReaderPageOcr(
         pageIdentity,
         totalPages,
         aiOcrEnabled,
         effectiveOcrLang,
         ocrReadingMode,
-        Boolean(isLoaded || shouldLoad),
+        Boolean(isLoaded),
     );
 
     const autoCroppedSrc = useReaderAutoCrop(src, Boolean(shouldCropBorders && (shouldLoad || isLoaded)));
@@ -289,6 +292,15 @@ const BaseReaderPage = ({
         />
     );
 
+    const cleanPageUrl =
+        aiOcrEnabled && !aiColorizeEnabled && !shouldCropBorders
+            ? buildCleanPageUrl(
+                  pageIdentity,
+                  effectiveOcrLang,
+                  pageOcr.result ? `${pageOcr.result.bubbles.length}_${pageOcr.result.modelUsed ?? ''}` : undefined,
+              )
+            : null;
+
     return (
         <Box
             onDragStart={(e) => {
@@ -314,6 +326,7 @@ const BaseReaderPage = ({
                     bubbles={pageOcr.result?.bubbles ?? []}
                     ocrLang={effectiveOcrLang}
                     visibleTextMode={aiOcrVisibleMode}
+                    cleanPageUrl={cleanPageUrl}
                     loading={pageOcr.loading}
                     error={pageOcr.error}
                     enabled={aiOcrEnabled}

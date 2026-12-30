@@ -610,11 +610,16 @@ export class RequestManager {
 
     private readonly imageQueue: SourceAwareQueue;
 
+    // Dedicated strict-priority queue for reader chapter pages (concurrency=2 + 16ms coalesce window)
+    // so pages load sequentially ahead of the current page instead of jumping ahead or saturating sources.
+    private readonly readerPageQueue: SourceAwareQueue;
+
     constructor() {
         const isHttps = typeof window !== 'undefined' && window.location.protocol === 'https:';
         const isHttp2 = isHttps && this.detectHttp2();
 
         this.imageQueue = new SourceAwareQueue(!isHttp2, 5);
+        this.readerPageQueue = new SourceAwareQueue(!isHttp2, 2, 16);
         sourceChecks.setScope(this.getBaseUrl());
 
         BaseClient.setTokenRefreshCompleteCallback(() => {
@@ -655,6 +660,7 @@ export class RequestManager {
         void clearAllFeeds();
         sourceChecks.reset();
         this.imageQueue.clear();
+        this.readerPageQueue.clear();
     }
 
     public processQueues(): void {
@@ -1058,6 +1064,14 @@ export class RequestManager {
         return `${this.getValidUrlFor(imageUrl, apiVersion)}`;
     }
 
+    private isReaderChapterPageUrl(url: string): boolean {
+        return /\/chapter\/\d+\/page\/\d+/.test(url);
+    }
+
+    private getImageQueueForUrl(url: string): SourceAwareQueue {
+        return this.isReaderChapterPageUrl(url) ? this.readerPageQueue : this.imageQueue;
+    }
+
     /**
      * Aborts pending image requests
      *
@@ -1066,11 +1080,19 @@ export class RequestManager {
      * will just cause new source image requests to be sent to the server, which then will cause the server
      * to become really slow for image requests to the same source
      */
-    private abortImageRequest(key: string, sourceId: string | null, abort: () => void): void {
-        if (this.imageQueue.isProcessing(sourceId, key)) {
+    private abortImageRequest(
+        url: string,
+        key: string,
+        sourceId: string | null,
+        abort: () => void,
+        reason?: any,
+    ): void {
+        const queue = this.getImageQueueForUrl(url);
+        if (queue.isProcessing(sourceId, key)) {
             return;
         }
 
+        queue.cancel(sourceId, key, reason instanceof Error ? reason : new Error('Component was unmounted'));
         abort();
     }
 
@@ -1086,7 +1108,6 @@ export class RequestManager {
         if (!disableCors) {
             img.crossOrigin = 'anonymous';
         }
-        img.src = url;
 
         img.onload = async () => {
             try {
@@ -1100,6 +1121,7 @@ export class RequestManager {
 
         img.onerror = (error) => decodePromise.reject(error);
         img.onabort = (error) => decodePromise.reject(error);
+        img.src = url;
 
         await decodePromise.promise;
 
@@ -1121,6 +1143,7 @@ export class RequestManager {
         ignoreQueue?: boolean,
     ): Promise<ReturnType<typeof this.imageQueue.enqueue<T>> & { fromCache?: boolean }> {
         const sourceId = this.getSourceIdFromUrl(url);
+        const queue = this.getImageQueueForUrl(url);
 
         try {
             const isCached = await ImageCache.has(url);
@@ -1132,9 +1155,9 @@ export class RequestManager {
                 };
             }
 
-            return this.imageQueue.enqueue(sourceId, url, request, priority);
+            return queue.enqueue(sourceId, url, request, priority);
         } catch (error) {
-            return this.imageQueue.enqueue(sourceId, url, request, priority);
+            return queue.enqueue(sourceId, url, request, priority);
         }
     }
 
@@ -1167,7 +1190,6 @@ export class RequestManager {
                 if (!disableCors) {
                     img.crossOrigin = 'anonymous';
                 }
-                img.src = url;
 
                 img.onload = async () => {
                     try {
@@ -1180,6 +1202,7 @@ export class RequestManager {
 
                 img.onerror = (error) => imgRequest.reject(error);
                 img.onabort = (error) => imgRequest.reject(error);
+                img.src = url;
 
                 return imgRequest.promise;
             },
@@ -1190,7 +1213,7 @@ export class RequestManager {
         return {
             response,
             abortRequest: (reason?: any) =>
-                this.abortImageRequest(key, this.getSourceIdFromUrl(url), () => abortRequest(reason)),
+                this.abortImageRequest(url, key, this.getSourceIdFromUrl(url), () => abortRequest(reason), reason),
             cleanup: () => {},
             fromCache: !!fromCache,
         };
@@ -1247,7 +1270,7 @@ export class RequestManager {
         return {
             response,
             abortRequest: (reason?: any) =>
-                this.abortImageRequest(key, this.getSourceIdFromUrl(url), () => abortRequest(reason)),
+                this.abortImageRequest(url, key, this.getSourceIdFromUrl(url), () => abortRequest(reason), reason),
             cleanup: () => URL.revokeObjectURL(objectUrl),
             fromCache: !!fromCache,
         };

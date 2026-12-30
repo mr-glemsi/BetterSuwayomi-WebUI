@@ -6,8 +6,6 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import type { LimitFunction } from 'p-limit';
-import pLimit from 'p-limit';
 import { ControlledPromise } from '@/lib/ControlledPromise.ts';
 import { getUniqueId } from '@/lib/HelperFunctions.ts';
 
@@ -21,27 +19,39 @@ export type QueuePriority = Priority | number;
 type Key = string;
 type QueueItemFunction<T = any> = () => PromiseLike<T> | T;
 
+interface PendingQueueEntry {
+    priority: QueuePriority;
+    fn: QueueItemFunction;
+    promise: ControlledPromise<any>;
+}
+
 export class Queue {
-    private readonly queue: LimitFunction;
+    private readonly concurrency: number;
 
-    private pendingKeyToPriorityMap = new Map<Key, QueuePriority>();
+    private readonly coalesceMs: number;
 
-    private pendingKeyToFnMap = new Map<Key, QueueItemFunction>();
+    private activeCount = 0;
 
-    private pendingKeyToPromiseMap = new Map<Key, ControlledPromise<any>>();
+    private pumpTimer: ReturnType<typeof setTimeout> | null = null;
 
-    constructor(concurrency: number) {
-        this.queue = pLimit(concurrency);
+    private pending = new Map<Key, PendingQueueEntry>();
+
+    constructor(concurrency: number, coalesceMs: number = 0) {
+        this.concurrency = Math.max(1, concurrency);
+        this.coalesceMs = Math.max(0, coalesceMs);
     }
 
     clear(): void {
-        this.pendingKeyToPromiseMap.forEach((promise) => {
+        if (this.pumpTimer !== null) {
+            clearTimeout(this.pumpTimer);
+            this.pumpTimer = null;
+        }
+
+        this.pending.forEach(({ promise }) => {
             promise.reject(new Error('Queue::clear: called'));
         });
 
-        this.pendingKeyToPriorityMap.clear();
-        this.pendingKeyToFnMap.clear();
-        this.pendingKeyToPromiseMap.clear();
+        this.pending.clear();
     }
 
     enqueue<T>(
@@ -50,43 +60,83 @@ export class Queue {
         priority: QueuePriority = Priority.NORMAL,
     ): { key: string; promise: Promise<T> } {
         const actualKey = `${key}_${getUniqueId()}`;
-
-        this.pendingKeyToPriorityMap.set(actualKey, priority);
-        this.pendingKeyToFnMap.set(actualKey, fn);
-
         const processPromise = new ControlledPromise<T>();
-        this.pendingKeyToPromiseMap.set(actualKey, processPromise);
 
-        this.queue(() => this.process());
+        this.pending.set(actualKey, {
+            priority,
+            fn,
+            promise: processPromise,
+        });
+
+        this.schedulePump();
 
         return { key: actualKey, promise: processPromise.promise };
     }
 
-    isProcessing(key: string): boolean {
-        return !this.pendingKeyToFnMap.has(key);
-    }
-
-    private async process(): Promise<void> {
-        const { fn, promise } = this.getNextItemToProcess();
-        try {
-            const result = await fn();
-            promise.resolve(result);
-        } catch (e) {
-            promise.reject(e);
+    cancel(key: string, reason: Error = new Error('Queue::cancel: called')): boolean {
+        const entry = this.pending.get(key);
+        if (!entry) {
+            return false;
         }
+
+        this.pending.delete(key);
+        entry.promise.reject(reason);
+        return true;
     }
 
-    private getNextItemToProcess<T>(): { key: Key; fn: QueueItemFunction<T>; promise: ControlledPromise<T> } {
-        const [[key]] = [...this.pendingKeyToPriorityMap.entries()].toSorted(
-            ([, priorityA], [, priorityB]) => priorityB - priorityA,
-        );
-        const fn = this.pendingKeyToFnMap.get(key) as () => PromiseLike<T> | T;
-        const promise = this.pendingKeyToPromiseMap.get(key) as ControlledPromise<T>;
+    isProcessing(key: string): boolean {
+        return !this.pending.has(key);
+    }
 
-        this.pendingKeyToPriorityMap.delete(key);
-        this.pendingKeyToFnMap.delete(key);
-        this.pendingKeyToPromiseMap.delete(key);
+    private schedulePump(): void {
+        if (this.pending.size === 0 || this.activeCount >= this.concurrency) {
+            return;
+        }
 
-        return { key, fn, promise };
+        if (this.coalesceMs > 0) {
+            if (this.pumpTimer !== null) {
+                return;
+            }
+            this.pumpTimer = setTimeout(() => {
+                this.pumpTimer = null;
+                this.pump();
+            }, this.coalesceMs);
+            return;
+        }
+
+        this.pump();
+    }
+
+    private pump(): void {
+        while (this.activeCount < this.concurrency && this.pending.size > 0) {
+            let bestKey: Key | null = null;
+            let bestPriority = -Infinity;
+
+            for (const [key, entry] of this.pending.entries()) {
+                if (bestKey === null || entry.priority > bestPriority) {
+                    bestKey = key;
+                    bestPriority = entry.priority;
+                }
+            }
+
+            if (bestKey === null) {
+                break;
+            }
+
+            const entry = this.pending.get(bestKey)!;
+            this.pending.delete(bestKey);
+            this.activeCount += 1;
+
+            Promise.resolve()
+                .then(() => entry.fn())
+                .then(
+                    (result) => entry.promise.resolve(result),
+                    (error) => entry.promise.reject(error),
+                )
+                .finally(() => {
+                    this.activeCount = Math.max(0, this.activeCount - 1);
+                    this.pump();
+                });
+        }
     }
 }

@@ -174,7 +174,9 @@ export function OcrSettingsSection() {
                 <Typography variant="h6">Local OCR Models (100% Offline)</Typography>
                 <Typography variant="body2" color="text.secondary">
                     Install <strong>Comic Text Detector</strong> plus at least one <strong>PP-OCRv5</strong> language
-                    pack for your manga/webtoon language.
+                    pack for your manga/webtoon language. Optionally install <strong>LaMa Background Cleaner</strong> so
+                    browser page translations erase only letters while preserving stamps, paper borders, and background
+                    artwork.
                 </Typography>
 
                 {loading && <LinearProgress />}

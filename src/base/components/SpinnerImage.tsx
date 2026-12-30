@@ -86,6 +86,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
 
     const [imageSourceUrl, setImageSourceUrl] = useState<string>();
     const [imgLoadRetryKey, setImgLoadRetryKey] = useState(0);
+    const [autoRetryCount, setAutoRetryCount] = useState(0);
     const [isLoading, setIsLoading] = useState<boolean>();
     const [hasError, setHasError] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
@@ -93,6 +94,8 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
     const previousSrc = usePrevious(src);
     const previousImgLoadRetryKey = usePrevious(imgLoadRetryKey);
     const previousRetryKeyPrefix = usePrevious(retryKeyPrefix);
+    const previousAutoRetryCount = usePrevious(autoRetryCount);
+    const effectiveShouldLoad = Boolean(shouldLoad || isVisible);
 
     const updateImageState = (loading: boolean, error: boolean = false, aborted: boolean = false) => {
         setIsLoading(loading);
@@ -113,6 +116,27 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
     );
 
     useEffect(() => {
+        if (previousSrc !== undefined && previousSrc !== src) {
+            setImageSourceUrl(undefined);
+            setHasError(false);
+            setIsLoading(undefined);
+            setAutoRetryCount(0);
+        }
+    }, [src, previousSrc]);
+
+    // Auto-heal transient CDN/network failures (up to 2 retries) while the page is inside the active load window.
+    useEffect(() => {
+        if (!hasError || isLoading !== false || !effectiveShouldLoad || showMissingImageIcon || autoRetryCount >= 2) {
+            return undefined;
+        }
+        const delayMs = autoRetryCount === 0 ? 900 : 2200;
+        const timer = window.setTimeout(() => {
+            setAutoRetryCount((count) => count + 1);
+        }, delayMs);
+        return () => window.clearTimeout(timer);
+    }, [hasError, isLoading, effectiveShouldLoad, showMissingImageIcon, autoRetryCount]);
+
+    useEffect(() => {
         const didSrcChange = previousSrc !== src;
         const isLoadedAndSrcUnchanged = !!imageSourceUrl && !didSrcChange;
 
@@ -120,11 +144,16 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
             hasError && previousImgLoadRetryKey !== undefined && previousImgLoadRetryKey !== imgLoadRetryKey;
         const isGlobalRetry =
             hasError && previousRetryKeyPrefix !== undefined && previousRetryKeyPrefix !== retryKeyPrefix;
-        const isRetry = isLocalRetry || isGlobalRetry;
+        const isAutoRetry =
+            hasError && previousAutoRetryCount !== undefined && previousAutoRetryCount !== autoRetryCount;
+        const isRetry = isLocalRetry || isGlobalRetry || isAutoRetry;
 
-        const finalShouldLoad = shouldLoad || isRetry || isVisible;
+        const finalShouldLoad = effectiveShouldLoad || isRetry;
 
         if (showMissingImageIcon || !finalShouldLoad || isLoadedAndSrcUnchanged) {
+            if (!finalShouldLoad && !imageSourceUrl) {
+                setIsLoading(false);
+            }
             return () => {};
         }
 
@@ -150,10 +179,11 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                     ignoreQueue,
                 });
 
-                // In case the request got aborted before it was queued, the abort was called against the "default noop" function and did nothing.
-                // Thus, abort again to ensure that the actual queued request gets aborted.
+                // In case the request got aborted before it was queued, abort the actual queued request and stop immediately
+                // so a cancelled effect can never clobber loading/loaded state of a newer effect.
                 if (isAborted) {
                     abortRequest();
+                    return;
                 }
 
                 if (!imageRequest.fromCache) {
@@ -161,10 +191,16 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                 }
 
                 const image = await imageRequest.response;
+                if (isAborted) {
+                    return;
+                }
 
-                updateImageState(false);
                 setImageSourceUrl(image);
+                updateImageState(false);
             } catch (e) {
+                if (isAborted) {
+                    return;
+                }
                 const wasAborted =
                     e instanceof Error && (e.name === 'AbortError' || e.message === 'Component was unmounted');
                 updateImageState(false, !wasAborted, wasAborted);
@@ -176,7 +212,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
         return () => {
             abortRequest();
         };
-    }, [src, imgLoadRetryKey, retryKeyPrefix, showMissingImageIcon, shouldLoad, isVisible]);
+    }, [src, imgLoadRetryKey, retryKeyPrefix, autoRetryCount, showMissingImageIcon, effectiveShouldLoad]);
 
     return (
         <>
@@ -249,6 +285,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         e.preventDefault();
+                                        setAutoRetryCount(0);
                                         setImgLoadRetryKey((prevState) => (prevState + 1) % 100);
                                     }}
                                     size={small ? 'small' : 'large'}

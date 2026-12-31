@@ -13,11 +13,13 @@ import {
     loadFeed,
     nextBatch,
     orderedSourcePages,
+    pruneMissingMangaIds,
     saveFeed,
     type Feed,
     type Feeds,
 } from '@/features/browse/discover/FeedStorage.ts';
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Autocomplete from '@mui/material/Autocomplete';
 import Badge from '@mui/material/Badge';
 import Box from '@mui/material/Box';
@@ -49,6 +51,7 @@ import FilterListIcon from '@mui/icons-material/FilterList';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import RemoveIcon from '@mui/icons-material/Remove';
 import SearchIcon from '@mui/icons-material/Search';
+import ShieldIcon from '@mui/icons-material/Shield';
 import { useLingui } from '@lingui/react/macro';
 import { requestManager } from '@/lib/requests/RequestManager.ts';
 import { GET_SOURCE_BROWSE } from '@/lib/graphql/source/SourceQuery.ts';
@@ -72,10 +75,18 @@ import { BaseMangaGrid } from '@/features/manga/components/BaseMangaGrid.tsx';
 import { EmptyViewAbsoluteCentered } from '@/base/components/feedback/EmptyViewAbsoluteCentered.tsx';
 import { LoadingPlaceholder } from '@/base/components/feedback/LoadingPlaceholder.tsx';
 import { CustomTooltip } from '@/base/components/CustomTooltip.tsx';
-import { getErrorMessage } from '@/lib/HelperFunctions.ts';
+import { extractCloudflareWebViewUrl, getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { loadSources } from '@/features/browse/discover/Discovery.ts';
 import { groupSeriesPages, type SeriesGroup } from '@/features/browse/discover/SeriesGrouping.ts';
 import { SeriesSourcePickerDialog } from '@/features/browse/components/SeriesSourcePickerDialog.tsx';
+import { AppRoutes } from '@/base/AppRoute.constants.ts';
+import {
+    getPrimaryErrorMessage,
+    isCloudflareErrorMessage,
+    isRetryableErrorMessage,
+    sourceChecks,
+    waitWithSignal,
+} from '@/features/cloudflare/SourceChecks.ts';
 import { useAppTitle } from '@/features/navigation-bar/hooks/useAppTitle.ts';
 import { useNavBarContext } from '@/features/navigation-bar/NavbarContext.tsx';
 
@@ -83,6 +94,9 @@ type Source = GetSourcesListQuery['sources']['nodes'][number];
 type FeedProps = { sources: Source[]; type: FetchSourceMangaType; hideLibrary: boolean; scope: string };
 
 const MAX_EMPTY_CONTINUATION_BATCHES = 4;
+const MAX_DISCOVERY_ERROR_RETRY_ROUNDS = 5;
+const DISCOVERY_RETRY_DELAY_MS = 1000;
+const MAX_DISCOVERY_RETRY_DELAY_MS = 3000;
 const INITIAL_GROUP_TAG_LIMIT = 48;
 const TOOLTIP_NO_POINTER_SLOT_PROPS = {
     popper: {
@@ -108,11 +122,13 @@ function DiscoveryFeed({
     isFilteredSearch: boolean;
 }) {
     const { t } = useLingui();
+    const navigate = useNavigate();
     const run = useRef<AbortController | null>(null);
     const [feeds, setFeeds] = useState<Feeds>({});
     const feedsRef = useRef<Feeds>({});
     const [restored, setRestored] = useState(false);
     const [progress, setProgress] = useState<{ done: number; total: number }>();
+    const [retryState, setRetryState] = useState<{ round: number; maxRounds: number } | null>(null);
     const [cancelled, setCancelled] = useState(false);
     const autoStartedRef = useRef(false);
     const order = useRef(0);
@@ -144,30 +160,55 @@ function DiscoveryFeed({
 
     useEffect(() => {
         let current = true;
+        const validationController = new AbortController();
         autoStartedRef.current = false;
         setRestored(false);
         feedsRef.current = {};
         setFeeds({});
         const ids: string[] = JSON.parse(selection);
         const saved: Feeds = {};
-        Promise.all(
-            ids.map(async (id) => {
-                const feed = await loadFeed(prefix + id);
-                if (feed) {
-                    saved[id] = feed;
-                }
-            }),
-        ).then(() => {
+        const restoreFeeds = async () => {
+            await Promise.all(
+                ids.map(async (id) => {
+                    const feed = await loadFeed(prefix + id);
+                    if (feed) {
+                        saved[id] = feed;
+                    }
+                }),
+            );
             if (!current) {
                 return;
             }
-            order.current = Math.max(0, ...Object.values(saved).map((feed) => feed.chunks.at(-1)?.order ?? 0));
-            feedsRef.current = saved;
-            setFeeds(saved);
+
+            let resolvedFeeds = saved;
+            const cachedMangaIds = Object.values(saved).flatMap((feed) =>
+                feed.chunks.flatMap((chunk) => chunk.mangas.map((manga) => manga.id)),
+            );
+            if (cachedMangaIds.length > 0) {
+                try {
+                    const validationSignal = AbortSignal.any([validationController.signal, AbortSignal.timeout(2500)]);
+                    const existingIds = await requestManager.getExistingMangaIds(cachedMangaIds, validationSignal);
+                    if (!current) {
+                        return;
+                    }
+                    resolvedFeeds = pruneMissingMangaIds(saved, existingIds, prefix).feeds;
+                } catch {
+                    // Fail open if the server is temporarily unreachable or times out.
+                }
+            }
+
+            if (!current) {
+                return;
+            }
+            order.current = Math.max(0, ...Object.values(resolvedFeeds).map((feed) => feed.chunks.at(-1)?.order ?? 0));
+            feedsRef.current = resolvedFeeds;
+            setFeeds(resolvedFeeds);
             setRestored(true);
-        });
+        };
+        void restoreFeeds();
         return () => {
             current = false;
+            validationController.abort();
             run.current?.abort();
             run.current = null;
         };
@@ -181,59 +222,69 @@ function DiscoveryFeed({
             const controller = new AbortController();
             run.current = controller;
             setCancelled(false);
+            setRetryState(null);
+
+            const attemptedById = new Map<string, Source>();
+
+            const fetchSource = async (source: Source, forceRefresh: boolean) => {
+                attemptedById.set(source.id, source);
+                const currentFeed = feedsRef.current[source.id];
+                const page = forceRefresh ? 1 : (currentFeed?.next ?? 1);
+                const timeout = AbortSignal.timeout(30000);
+                const signal = AbortSignal.any([controller.signal, timeout]);
+                try {
+                    const data = await requestManager.getDiscoveryPage(
+                        {
+                            source: source.id,
+                            type,
+                            page,
+                            ...(type === FetchSourceMangaType.Search && {
+                                query: '',
+                                filters: filters[source.id],
+                            }),
+                        },
+                        signal,
+                        forceRefresh,
+                    );
+                    if (controller.signal.aborted) {
+                        return;
+                    }
+                    const nextFeed = appendPage(feedsRef.current[source.id], page, data, ++order.current);
+                    feedsRef.current = { ...feedsRef.current, [source.id]: nextFeed };
+                    setFeeds(feedsRef.current);
+                    void saveFeed(prefix + source.id, nextFeed);
+                } catch (e) {
+                    if (controller.signal.aborted) {
+                        return;
+                    }
+                    const rawError = getErrorMessage(e);
+                    const primaryError = getPrimaryErrorMessage(rawError) || t`Unable to load data`;
+                    if (isCloudflareErrorMessage(primaryError)) {
+                        sourceChecks.markCloudflareRequired(
+                            source.id,
+                            primaryError,
+                            extractCloudflareWebViewUrl(rawError),
+                        );
+                    }
+                    const fallback = feedsRef.current[source.id] ?? { next: page, hasMore: true, chunks: [] };
+                    const erroredFeed: Feed = {
+                        ...fallback,
+                        error: primaryError,
+                    };
+                    feedsRef.current = { ...feedsRef.current, [source.id]: erroredFeed };
+                    setFeeds(feedsRef.current);
+                } finally {
+                    if (!controller.signal.aborted) {
+                        setProgress((previous) => previous && { ...previous, done: previous.done + 1 });
+                    }
+                }
+            };
 
             const runBatch = async (batch: Source[], attempt: number): Promise<void> => {
                 const itemsBefore = groupSeriesPages(orderedSourcePages(feedsRef.current), hideLibrary).length;
                 setProgress({ done: 0, total: batch.length });
 
-                await loadSources(
-                    batch,
-                    controller.signal,
-                    async (source) => {
-                        const currentFeed = feedsRef.current[source.id];
-                        const page = refresh ? 1 : (currentFeed?.next ?? 1);
-                        const timeout = AbortSignal.timeout(30000);
-                        const signal = AbortSignal.any([controller.signal, timeout]);
-                        try {
-                            const data = await requestManager.getDiscoveryPage(
-                                {
-                                    source: source.id,
-                                    type,
-                                    page,
-                                    ...(type === FetchSourceMangaType.Search && {
-                                        query: '',
-                                        filters: filters[source.id],
-                                    }),
-                                },
-                                signal,
-                                refresh,
-                            );
-                            if (controller.signal.aborted) {
-                                return;
-                            }
-                            const nextFeed = appendPage(feedsRef.current[source.id], page, data, ++order.current);
-                            feedsRef.current = { ...feedsRef.current, [source.id]: nextFeed };
-                            setFeeds(feedsRef.current);
-                            void saveFeed(prefix + source.id, nextFeed);
-                        } catch (e) {
-                            if (controller.signal.aborted) {
-                                return;
-                            }
-                            const fallback = feedsRef.current[source.id] ?? { next: page, hasMore: true, chunks: [] };
-                            const erroredFeed: Feed = {
-                                ...fallback,
-                                error: getErrorMessage(e) || t`Unable to load data`,
-                            };
-                            feedsRef.current = { ...feedsRef.current, [source.id]: erroredFeed };
-                            setFeeds(feedsRef.current);
-                        } finally {
-                            if (!controller.signal.aborted) {
-                                setProgress((previous) => previous && { ...previous, done: previous.done + 1 });
-                            }
-                        }
-                    },
-                    batchSize,
-                );
+                await loadSources(batch, controller.signal, (source) => fetchSource(source, refresh), batchSize);
 
                 if (!controller.signal.aborted && !refresh && attempt + 1 < MAX_EMPTY_CONTINUATION_BATCHES) {
                     const itemsAfter = groupSeriesPages(orderedSourcePages(feedsRef.current), hideLibrary).length;
@@ -248,10 +299,46 @@ function DiscoveryFeed({
 
             try {
                 await runBatch(initialBatch, 0);
+
+                for (
+                    let round = 1;
+                    round <= MAX_DISCOVERY_ERROR_RETRY_ROUNDS && !controller.signal.aborted;
+                    round += 1
+                ) {
+                    const retrySources = [...attemptedById.values()].filter((source) => {
+                        const errorMessage = feedsRef.current[source.id]?.error;
+                        return Boolean(errorMessage && isRetryableErrorMessage(errorMessage));
+                    });
+
+                    if (!retrySources.length) {
+                        break;
+                    }
+
+                    const delayMs = Math.min(MAX_DISCOVERY_RETRY_DELAY_MS, DISCOVERY_RETRY_DELAY_MS * round);
+                    // Retry rounds wait sequentially with brief backoff before re-querying errored sources.
+                    // oxlint-disable-next-line no-await-in-loop
+                    const waited = await waitWithSignal(delayMs, controller.signal);
+                    if (!waited || controller.signal.aborted) {
+                        break;
+                    }
+
+                    setRetryState({ round, maxRounds: MAX_DISCOVERY_ERROR_RETRY_ROUNDS });
+                    setProgress({ done: 0, total: retrySources.length });
+
+                    for (const source of retrySources) {
+                        if (controller.signal.aborted) {
+                            break;
+                        }
+                        // Retry one source at a time to avoid concurrent connection bursts.
+                        // oxlint-disable-next-line no-await-in-loop
+                        await fetchSource(source, refresh);
+                    }
+                }
             } finally {
                 if (run.current === controller) {
                     run.current = null;
                     setProgress(undefined);
+                    setRetryState(null);
                     setCancelled(controller.signal.aborted);
                 }
             }
@@ -354,7 +441,9 @@ function DiscoveryFeed({
                                     role="status"
                                     sx={{ fontVariantNumeric: 'tabular-nums' }}
                                 >
-                                    {t`${doneCount} / ${totalCount}`}
+                                    {retryState
+                                        ? t`Retrying (${retryState.round}/${retryState.maxRounds}) · ${doneCount} / ${totalCount}`
+                                        : t`${doneCount} / ${totalCount}`}
                                 </Typography>
                                 <Button size="small" color="warning" onClick={() => run.current?.abort()}>
                                     {t`Cancel`}
@@ -397,19 +486,38 @@ function DiscoveryFeed({
                         <Typography variant="caption" color="warning.main">
                             {t`Failed:`}
                         </Typography>
-                        {failed.map((source) => (
-                            <CustomTooltip key={source.id} title={feeds[source.id].error ?? t`Retry`}>
-                                <Chip
-                                    size="small"
-                                    color="warning"
-                                    variant="outlined"
-                                    label={source.displayName}
-                                    onClick={() => !progress && fetchPages([source])}
-                                    onDelete={!progress ? () => fetchPages([source]) : undefined}
-                                    deleteIcon={<RefreshIcon />}
-                                />
-                            </CustomTooltip>
-                        ))}
+                        {failed.map((source) => {
+                            const errorMessage = feeds[source.id]?.error;
+                            const isCloudflare = isCloudflareErrorMessage(errorMessage);
+                            const tooltipTitle = isCloudflare
+                                ? `${errorMessage ?? t`Cloudflare verification required`} — ${t`Click to verify in Cloudflare`}`
+                                : (errorMessage ?? t`Retry`);
+
+                            return (
+                                <CustomTooltip key={source.id} title={tooltipTitle}>
+                                    <Chip
+                                        size="small"
+                                        color="warning"
+                                        variant="outlined"
+                                        icon={isCloudflare ? <ShieldIcon sx={{ fontSize: 15 }} /> : undefined}
+                                        label={source.displayName}
+                                        onClick={() => {
+                                            if (isCloudflare) {
+                                                navigate(
+                                                    `${AppRoutes.cloudflare.path}?q=${encodeURIComponent(source.name)}`,
+                                                );
+                                                return;
+                                            }
+                                            if (!progress) {
+                                                void fetchPages([source]);
+                                            }
+                                        }}
+                                        onDelete={!progress ? () => fetchPages([source]) : undefined}
+                                        deleteIcon={<RefreshIcon />}
+                                    />
+                                </CustomTooltip>
+                            );
+                        })}
                     </Stack>
                 )}
 
@@ -879,7 +987,7 @@ const FilterPanelContent = memo(function FilterPanelContent({
                                             key={group.title}
                                             sx={{
                                                 p: 1.25,
-                                                borderRadius: '10px',
+                                                borderRadius: '12px',
                                                 border: 1,
                                                 borderColor: 'divider',
                                                 bgcolor: 'background.default',

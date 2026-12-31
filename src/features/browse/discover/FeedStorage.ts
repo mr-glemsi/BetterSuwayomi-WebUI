@@ -177,6 +177,130 @@ export async function saveFeed(key: string, feed: Feed) {
     }
 }
 
+export async function deleteFeed(key: string) {
+    memory.delete(key);
+    try {
+        const db = await openDatabase();
+        await new Promise<void>((resolve, reject) => {
+            const tx = db.transaction('feeds', 'readwrite');
+            tx.oncomplete = () => resolve();
+            tx.onabort = () => reject(tx.error);
+            tx.objectStore('feeds').delete(key);
+        });
+    } catch {
+        // Ignore when storage is unavailable.
+    }
+}
+
+export function pruneMissingMangaIds(
+    feeds: Feeds,
+    existingIds: ReadonlySet<number>,
+    prefix: string,
+): { feeds: Feeds; changed: boolean } {
+    let changed = false;
+    const nextFeeds: Feeds = {};
+
+    Object.entries(feeds).forEach(([sourceId, feed]) => {
+        let originalCount = 0;
+        let keptCount = 0;
+        const nextChunks: Feed['chunks'] = [];
+
+        feed.chunks.forEach((chunk) => {
+            originalCount += chunk.mangas.length;
+            const keptMangas = chunk.mangas.filter((manga) => existingIds.has(manga.id));
+            keptCount += keptMangas.length;
+            if (keptMangas.length > 0) {
+                nextChunks.push({ ...chunk, mangas: keptMangas });
+            }
+        });
+
+        if (keptCount === originalCount) {
+            nextFeeds[sourceId] = feed;
+            return;
+        }
+
+        changed = true;
+        // If most or all cached entries for this source were deleted from the DB, drop the stale feed
+        // so Discover cleanly fetches a fresh page 1 with valid IDs.
+        if (keptCount === 0 || keptCount < originalCount * 0.5) {
+            void deleteFeed(prefix + sourceId);
+            return;
+        }
+
+        const prunedFeed: Feed = {
+            ...feed,
+            chunks: nextChunks,
+        };
+        nextFeeds[sourceId] = prunedFeed;
+        void saveFeed(prefix + sourceId, prunedFeed);
+    });
+
+    return { feeds: changed ? nextFeeds : feeds, changed };
+}
+
+export async function removeMangaIdsFromFeeds(mangaIds: Iterable<number>) {
+    const idSet = new Set(mangaIds);
+    if (idSet.size === 0) {
+        return;
+    }
+
+    const pruneFeed = (feed: Feed): Feed | null => {
+        let removedAny = false;
+        const nextChunks: Feed['chunks'] = [];
+        feed.chunks.forEach((chunk) => {
+            const kept = chunk.mangas.filter((manga) => !idSet.has(manga.id));
+            if (kept.length !== chunk.mangas.length) {
+                removedAny = true;
+            }
+            if (kept.length > 0) {
+                nextChunks.push({ ...chunk, mangas: kept });
+            }
+        });
+        if (!removedAny) {
+            return feed;
+        }
+        return nextChunks.length > 0 ? { ...feed, chunks: nextChunks } : null;
+    };
+
+    for (const [key, feed] of memory.entries()) {
+        const next = pruneFeed(feed);
+        if (next === null) {
+            memory.delete(key);
+        } else if (next !== feed) {
+            memory.set(key, next);
+        }
+    }
+
+    try {
+        const db = await openDatabase();
+        await new Promise<void>((resolve, reject) => {
+            const tx = db.transaction('feeds', 'readwrite');
+            tx.oncomplete = () => resolve();
+            tx.onabort = () => reject(tx.error);
+            const store = tx.objectStore('feeds');
+            const cursorReq = store.openCursor();
+            cursorReq.onsuccess = () => {
+                const cursor = cursorReq.result;
+                if (!cursor) {
+                    return;
+                }
+                const feed = cursor.value as Feed | undefined;
+                if (feed) {
+                    const next = pruneFeed(feed);
+                    if (next === null) {
+                        cursor.delete();
+                    } else if (next !== feed) {
+                        cursor.update(next);
+                    }
+                }
+                cursor.continue();
+            };
+        });
+    } catch {
+        // Ignore when storage is unavailable.
+    }
+}
+
 export async function clearAllFeeds() {
     memory.clear();
     writesSincePrune = 0;

@@ -64,7 +64,7 @@ const TitleWithSizeTag = styled('span')({
 });
 
 const TitleSizeTag = ({ sx, ...props }: ChipProps) => (
-    <Chip {...props} size="small" sx={MUIUtil.mergeSx(sx, { marginLeft: '5px' })} />
+    <Chip {...props} size="small" sx={MUIUtil.mergeSx({ ml: 0.75, fontVariantNumeric: 'tabular-nums' }, sx)} />
 );
 
 export function Library() {

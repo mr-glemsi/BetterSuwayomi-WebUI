@@ -20,6 +20,7 @@ import ListItem from '@mui/material/ListItem';
 import Badge from '@mui/material/Badge';
 import Typography from '@mui/material/Typography';
 import { useLingui } from '@lingui/react/macro';
+import { preloadRoutePath } from '@/base/AppRoutePreload.ts';
 
 export const NavigationBarItem = ({
     path,
@@ -57,6 +58,14 @@ export const NavigationBarItem = ({
             selected={!isCollapsed && isActive}
             sx={{ p: 0, m: 0, ...slots?.listItemLink?.sx }}
             to={path}
+            onPointerEnter={(event) => {
+                preloadRoutePath(path);
+                slots?.listItemLink?.onPointerEnter?.(event);
+            }}
+            onFocus={(event) => {
+                preloadRoutePath(path);
+                slots?.listItemLink?.onFocus?.(event);
+            }}
         >
             <CustomTooltip
                 title={
@@ -99,12 +108,12 @@ export const NavigationBarItem = ({
                         }
                         secondary={
                             !isCollapsed && (
-                                <Typography variant="caption" color="textSecondary">
+                                <Typography variant="caption" color="textSecondary" noWrap>
                                     {badgeInfo?.title}
                                 </Typography>
                             )
                         }
-                        sx={{ maxWidth: '100%', m: 0, display: 'flex', flexDirection: 'column' }}
+                        sx={{ maxWidth: '100%', minWidth: 0, m: 0, display: 'flex', flexDirection: 'column' }}
                     />
                 </ListItem>
             </CustomTooltip>

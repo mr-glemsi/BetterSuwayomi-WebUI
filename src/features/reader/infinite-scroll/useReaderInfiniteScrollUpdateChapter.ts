@@ -20,6 +20,7 @@ import { ReaderControls } from '@/features/reader/services/ReaderControls.ts';
 import { d } from 'koration';
 import { maybeExecuteWithDelay } from '@/lib/HelperFunctions.ts';
 import { usePrevious } from '@mantine/hooks';
+import { isReaderZoomTransitionActive } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
 
 interface ElementIntersection {
     start: boolean;
@@ -279,6 +280,9 @@ export const useReaderInfiniteScrollUpdateChapter = (
         }
 
         const onScroll = () => {
+            if (isReaderZoomTransitionActive()) {
+                return;
+            }
             const THRESHOLD = 1;
 
             const isAtStartX = Math.abs(scrollElement.scrollLeft) <= THRESHOLD;
@@ -334,6 +338,9 @@ export const useReaderInfiniteScrollUpdateChapter = (
         image,
         useCallback(
             (entries) => {
+                if (isReaderZoomTransitionActive()) {
+                    return;
+                }
                 if (
                     !shouldUseInfiniteScroll ||
                     !isContinuousReadingMode(readingMode) ||

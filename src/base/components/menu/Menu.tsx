@@ -25,7 +25,7 @@ export const Menu = ({
             {...props}
             open={props.open}
             onClose={onClose}
-            sx={{ visibility: !props.open || shouldHideMenu ? 'hidden' : 'visible' }}
+            sx={shouldHideMenu ? { visibility: 'hidden' } : undefined}
         >
             {children(() => {
                 onClose({}, 'backdropClick');

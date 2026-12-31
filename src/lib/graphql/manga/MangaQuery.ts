@@ -362,3 +362,23 @@ export const GET_LIBRARY_RATING_SYNC_STATUS = gql`
         }
     }
 `;
+
+export type GetMangasExistingIdsQuery = {
+    mangas: {
+        nodes: Array<{ id: number }>;
+    };
+};
+
+export type GetMangasExistingIdsQueryVariables = {
+    ids: number[];
+};
+
+export const GET_MANGAS_EXISTING_IDS = gql`
+    query GET_MANGAS_EXISTING_IDS($ids: [Int!]!) {
+        mangas(filter: { id: { in: $ids } }) {
+            nodes {
+                id
+            }
+        }
+    }
+`;

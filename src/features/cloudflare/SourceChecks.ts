@@ -7,6 +7,7 @@
  */
 
 import type { CheckSourceCloudflareStatusQuery } from '@/lib/graphql/generated/graphql.ts';
+import { SourceCloudflareStatus } from '@/lib/graphql/generated/graphql-base.types.ts';
 
 type CheckResult = CheckSourceCloudflareStatusQuery['checkSourceCloudflareStatus'];
 
@@ -25,14 +26,52 @@ const TRANSIENT_ERROR_PATTERN =
     /connection reset|timed out|timeout|econnreset|econnrefused|etimedout|socket|eof|broken pipe|unexpected end of stream|network|failed to fetch|load failed|protocol|stream|ssl|tls|502|503|504|520|521|522|523|524/i;
 const PERMANENT_ERROR_PATTERN =
     /sslpeerunverified|certificate|certpath|unknownhost|not an http source|invalid source url/i;
+const CLOUDFLARE_ERROR_PATTERN =
+    /cloudflare|cf[-_ ]?mitigated|just a moment|attention required|turnstile|verify you are human|open in webview|ddos-guard/i;
+const NON_RETRYABLE_HTTP_PATTERN = /\bhttp(?:\s+error)?\s*(400|401|403|404|410|451)\b/i;
+const RETRYABLE_HTTP_PATTERN = /\bhttp(?:\s+error)?\s*(408|429|500|502|503|504|520|521|522|523|524)\b/i;
 const RETRYABLE_HTTP_CODES = new Set([408, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524]);
+const GRAPHQL_DATA_FETCH_PREFIX = /^.*Exception while fetching data \([^)]*\)\s*:\s*/i;
+
+/**
+ * Extracts only the primary error headline before any appended Java/GraphQL stack trace
+ * so stack frames like `CloudflareInterceptor.intercept` never cause false-positive matches.
+ */
+export const getPrimaryErrorMessage = (message?: string | null): string => {
+    if (!message) {
+        return '';
+    }
+    const beforeStack = message.split(/\r?\n\r?\n|\r?\n\s*at\s+/)[0] ?? message;
+    const firstLine = beforeStack.split(/\r?\n/)[0] ?? beforeStack;
+    return firstLine.replace(GRAPHQL_DATA_FETCH_PREFIX, '').trim();
+};
+
+export const isCloudflareErrorMessage = (message?: string | null): boolean => {
+    const primary = getPrimaryErrorMessage(message);
+    return Boolean(primary && CLOUDFLARE_ERROR_PATTERN.test(primary));
+};
+
+export const isRetryableErrorMessage = (message?: string | null): boolean => {
+    const primary = getPrimaryErrorMessage(message);
+    if (!primary) {
+        return false;
+    }
+    if (
+        CLOUDFLARE_ERROR_PATTERN.test(primary) ||
+        PERMANENT_ERROR_PATTERN.test(primary) ||
+        NON_RETRYABLE_HTTP_PATTERN.test(primary)
+    ) {
+        return false;
+    }
+    return TRANSIENT_ERROR_PATTERN.test(primary) || RETRYABLE_HTTP_PATTERN.test(primary);
+};
 
 export const isRetryableSourceCheckError = (state?: SourceCheckState): boolean => {
     if (!state || state.checking) {
         return false;
     }
     if (state.error) {
-        return !PERMANENT_ERROR_PATTERN.test(state.error) && TRANSIENT_ERROR_PATTERN.test(state.error);
+        return isRetryableErrorMessage(state.error);
     }
     if (!state.result || state.result.status !== 'ERROR') {
         return false;
@@ -44,10 +83,10 @@ export const isRetryableSourceCheckError = (state?: SourceCheckState): boolean =
     if (!message) {
         return true;
     }
-    return !PERMANENT_ERROR_PATTERN.test(message) && TRANSIENT_ERROR_PATTERN.test(message);
+    return isRetryableErrorMessage(message);
 };
 
-const waitWithSignal = (delayMs: number, signal?: AbortSignal): Promise<boolean> => {
+export const waitWithSignal = (delayMs: number, signal?: AbortSignal): Promise<boolean> => {
     if (delayMs <= 0) {
         return Promise.resolve(!signal?.aborted);
     }
@@ -252,6 +291,22 @@ export class SourceChecks {
                 this.active.delete(id);
             }
         }
+    }
+
+    public markCloudflareRequired(id: string, message?: string | null, url?: string | null) {
+        const previous = this.state.checkStates[id];
+        this.update(id, {
+            checking: false,
+            result: {
+                __typename: 'SourceCloudflareCheckType',
+                sourceId: id,
+                url: url ?? previous?.result?.url ?? null,
+                status: SourceCloudflareStatus.CloudflareRequired,
+                httpCode: previous?.result?.httpCode ?? 403,
+                hasClearanceCookie: previous?.result?.hasClearanceCookie ?? false,
+                message: getPrimaryErrorMessage(message) || 'Cloudflare verification required',
+            },
+        });
     }
 
     public stop = () => {

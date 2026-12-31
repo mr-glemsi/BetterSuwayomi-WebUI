@@ -50,17 +50,17 @@ export const CategorySettingsCard = ({
             <Card>
                 <ListCardContent sx={{ gap: 2 }}>
                     <DragHandleIcon />
-                    <Typography sx={{ flexGrow: 1 }} variant="h6" component="h2">
+                    <Typography noWrap sx={{ flexGrow: 1, minWidth: 0 }} variant="h6" component="h2">
                         {category.name}
                     </Typography>
-                    <Stack sx={{ flexDirection: 'row' }}>
+                    <Stack sx={{ flexDirection: 'row', flexShrink: 0 }}>
                         <CustomTooltip title={t`Edit`}>
-                            <IconButton component={Box} onClick={onEdit}>
+                            <IconButton component={Box} aria-label={t`Edit`} onClick={onEdit}>
                                 <EditIcon />
                             </IconButton>
                         </CustomTooltip>
                         <CustomTooltip title={t`Delete`}>
-                            <IconButton component={Box} onClick={deleteCategory}>
+                            <IconButton component={Box} aria-label={t`Delete`} onClick={deleteCategory}>
                                 <DeleteIcon />
                             </IconButton>
                         </CustomTooltip>

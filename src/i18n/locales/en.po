@@ -972,6 +972,10 @@ msgstr "Automatically use webtoon mode for entries that are detected to likely u
 msgid "Available"
 msgstr "Available"
 
+#: src/features/navigation-bar/components/DefaultNavBar.tsx
+msgid "Back"
+msgstr "Back"
+
 #: src/features/backup/screens/Backup.tsx
 msgid "Back up library as a Tachiyomi backup"
 msgstr "Back up library as a Tachiyomi backup"
@@ -1382,6 +1386,7 @@ msgstr "Cleanup database"
 #: src/features/history/screens/History.tsx
 #: src/features/history/screens/HistorySettings.tsx
 #: src/features/settings/components/StorageMaintenanceSection.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Clear"
 msgstr "Clear"
 
@@ -1469,6 +1474,10 @@ msgstr "Click to include · click again to exclude"
 msgid "Click to reset zoom to 100% (Ctrl + 0)"
 msgstr "Click to reset zoom to 100% (Ctrl + 0)"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Click to verify in Cloudflare"
+msgstr "Click to verify in Cloudflare"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Client"
 msgstr "Client"
@@ -1484,6 +1493,7 @@ msgstr "Client data"
 #: src/features/browse/components/SeriesSourcePickerDialog.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
+#: src/features/navigation-bar/components/DesktopSideBar.tsx
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
 #: src/features/tracker/lists/TrackerListExportDialog.tsx
 #: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
@@ -1507,6 +1517,10 @@ msgstr "Cloudflare bypass"
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Cloudflare Required"
 msgstr "Cloudflare Required"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Cloudflare verification required"
+msgstr "Cloudflare verification required"
 
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Color filter blend mode"
@@ -3562,6 +3576,10 @@ msgstr "Load more"
 msgid "Load more ({0} / {currentCategoryCount} series)"
 msgstr "Load more ({0} / {currentCategoryCount} series)"
 
+#: src/features/manga/screens/Manga.tsx
+msgid "Loading"
+msgstr "Loading"
+
 #: src/base/AppInitializer.ts
 msgid "Loading client settings…"
 msgstr "Loading client settings…"
@@ -4489,8 +4507,8 @@ msgid "Percentage Tolerance"
 msgstr "Percentage Tolerance"
 
 #: src/features/history/screens/HistorySettings.tsx
-msgid "Periodically deletes series only listed in Discover, Browse, or Search that were never opened, along with their cached covers. Library, read, bookmarked, downloaded, and tracked series are never touched."
-msgstr "Periodically deletes series only listed in Discover, Browse, or Search that were never opened, along with their cached covers. Library, read, bookmarked, downloaded, and tracked series are never touched."
+msgid "Periodically removes cached covers for unvisited Discover, Browse, or Search series, and deletes expired database entries after 14 days. Library, read, bookmarked, downloaded, and tracked series are never touched."
+msgstr "Periodically removes cached covers for unvisited Discover, Browse, or Search series, and deletes expired database entries after 14 days. Library, read, bookmarked, downloaded, and tracked series are never touched."
 
 #: src/features/history/screens/History.tsx
 msgid "Permanently delete all data (history, read status, bookmarks, cover, page cache, OCR/AI cache, downloads, and database records) for {nonLibraryCount} manga? This cannot be undone."
@@ -4954,6 +4972,7 @@ msgstr "Resume"
 #: src/features/browse/discover/Discover.tsx
 #: src/features/chapter/components/buttons/ChapterDownloadRetryButton.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
+#: src/features/manga/screens/Manga.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Retry"
@@ -4975,6 +4994,12 @@ msgstr "Retry errors ({0})"
 #: src/features/browse/discover/Discover.tsx
 msgid "Retry loading filters ({failedCount})"
 msgstr "Retry loading filters ({failedCount})"
+
+#. placeholder {0}: retryState.round
+#. placeholder {1}: retryState.maxRounds
+#: src/features/browse/discover/Discover.tsx
+msgid "Retrying ({0}/{1}) · {doneCount} / {totalCount}"
+msgstr "Retrying ({0}/{1}) · {doneCount} / {totalCount}"
 
 #. placeholder {0}: retryState.round
 #. placeholder {1}: retryState.maxRounds
@@ -5417,6 +5442,7 @@ msgstr "Show in sources and extensions lists"
 
 #: src/base/components/feedback/EmptyView.tsx
 #: src/features/browse/discover/Discover.tsx
+#: src/features/manga/components/details/DescriptionGenre.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Show less"
 msgstr "Show less"
@@ -5424,6 +5450,7 @@ msgstr "Show less"
 #: src/base/components/feedback/EmptyView.tsx
 #: src/base/components/feedback/SnackbarWithDescription.tsx
 #: src/features/global-search/screens/SearchAll.tsx
+#: src/features/manga/components/details/DescriptionGenre.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Show more"

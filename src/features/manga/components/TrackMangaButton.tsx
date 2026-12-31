@@ -19,13 +19,22 @@ import { Trackers } from '@/features/tracker/services/Trackers.ts';
 import { FlexWrapButton } from '@/base/components/buttons/FlexWrapButton.tsx';
 import type { GetTrackersSettingsQuery } from '@/lib/graphql/generated/graphql.ts';
 import { GET_TRACKERS_SETTINGS } from '@/lib/graphql/tracker/TrackerQuery.ts';
-import type { MangaTitleInfo, MangaTrackRecordInfo } from '@/features/manga/Manga.types.ts';
+import type {
+    MangaArtistInfo,
+    MangaAuthorInfo,
+    MangaTitleInfo,
+    MangaTrackRecordInfo,
+} from '@/features/manga/Manga.types.ts';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { STABLE_EMPTY_ARRAY } from '@/base/Base.constants.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
 
-export const TrackMangaButton = ({ manga }: { manga: MangaTrackRecordInfo & MangaTitleInfo }) => {
+export const TrackMangaButton = ({
+    manga,
+}: {
+    manga: MangaTrackRecordInfo & MangaTitleInfo & Partial<MangaAuthorInfo & MangaArtistInfo>;
+}) => {
     const { t } = useLingui();
     const navigate = useNavigate();
     const isMobileWidth = MediaQuery.useIsMobileWidth();

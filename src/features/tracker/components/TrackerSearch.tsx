@@ -28,7 +28,8 @@ import { LoadingPlaceholder } from '@/base/components/feedback/LoadingPlaceholde
 import { SearchTextField } from '@/base/components/inputs/SearchTextField.tsx';
 import { useGetOptionForDirection } from '@/features/theme/services/ThemeCreator.ts';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
-import type { MangaIdInfo, MangaTitleInfo } from '@/features/manga/Manga.types.ts';
+import type { MangaArtistInfo, MangaAuthorInfo, MangaIdInfo, MangaTitleInfo } from '@/features/manga/Manga.types.ts';
+import { getPreferredSearchTitle } from '@/base/utils/MangaTitleCleaner.ts';
 
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { applyStyles } from '@/base/utils/ApplyStyles.ts';
@@ -118,7 +119,7 @@ export const TrackerSearch = ({
     trackedId,
     trackedTitle,
 }: {
-    manga: MangaIdInfo & MangaTitleInfo;
+    manga: MangaIdInfo & MangaTitleInfo & Partial<MangaAuthorInfo & MangaArtistInfo>;
     tracker: TTrackerBind;
     closeSearchMode: () => void;
     trackedId?: string;
@@ -127,7 +128,9 @@ export const TrackerSearch = ({
     const { t } = useLingui();
     const getOptionForDirection = useGetOptionForDirection();
 
-    const [searchString, setSearchString] = useState<string>(trackedTitle ?? manga.title);
+    const [searchString, setSearchString] = useState<string>(
+        () => trackedTitle ?? getPreferredSearchTitle(manga.title, { author: manga.author, artist: manga.artist }),
+    );
     const [tmpSearchString, setTmpSearchString] = useState(searchString);
 
     const [selectedTrackerRemoteId, setSelectedTrackerRemoteId] = useState<string | undefined>(trackedId);

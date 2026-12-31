@@ -46,7 +46,7 @@ const ExtraMessage = ({ messageExtra }: Pick<EmptyViewProps, 'messageExtra'>) =>
         return (
             <Typography
                 variant="body1"
-                sx={{ wordBreak: 'break-word', whiteSpace: 'pre-line', pointerEvents: 'all' }}
+                sx={{ wordBreak: 'break-word', whiteSpace: 'pre-line', maxWidth: '68ch', pointerEvents: 'all' }}
                 color="textSecondary"
             >
                 {messageExtra}
@@ -79,7 +79,7 @@ const ExtraMessage = ({ messageExtra }: Pick<EmptyViewProps, 'messageExtra'>) =>
                 <Typography
                     variant="body1"
                     color="textSecondary"
-                    sx={{ wordBreak: 'break-word', whiteSpace: 'pre-line', pointerEvents: 'all' }}
+                    sx={{ wordBreak: 'break-word', whiteSpace: 'pre-line', maxWidth: '68ch', pointerEvents: 'all' }}
                 >
                     {graphqlStackTrace}
                 </Typography>
@@ -120,7 +120,7 @@ export function EmptyView({ message, messageExtra, retry, noFaces, sx }: EmptyVi
                     textAlign: 'center',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    minWidth: 'fill-available',
+                    minWidth: '100%',
                     maxWidth: '100%',
                     minHeight: '100%',
                     pointerEvents: 'none',

@@ -26,6 +26,10 @@ import { applyStyles } from '@/base/utils/ApplyStyles.ts';
 import { useIntersectionObserver } from '@/base/hooks/useIntersectionObserver.tsx';
 import { noOp } from '@/lib/HelperFunctions.ts';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
+import { AuthManager } from '@/features/authentication/AuthManager.ts';
+import { ImageCache } from '@/lib/service-worker/ImageCache.ts';
+
+const SPINNER_SHOW_DELAY_MS = 180;
 
 export interface SpinnerImageProps {
     shouldLoad?: boolean;
@@ -81,15 +85,23 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
     const { t } = useLingui();
 
     const loadingIndicatorRef = useRef<HTMLDivElement | null>(null);
+    const onLoadRef = useRef(onLoad);
+    onLoadRef.current = onLoad;
+    const notifiedSyncSrcRef = useRef<string | null>(null);
 
     const showMissingImageIcon = !src.length;
+    const effectiveUseFetchApi = useFetchApi ?? AuthManager.isAuthRequired();
+    const isSyncCacheEligible = Boolean(src && shouldLoad && !effectiveUseFetchApi && !hideImgSx);
+    const initialCachedUrl = isSyncCacheEligible && ImageCache.isSessionLoaded(src) ? src : undefined;
 
-    const [imageSourceUrl, setImageSourceUrl] = useState<string>();
+    const [imageSourceUrl, setImageSourceUrl] = useState<string | undefined>(initialCachedUrl);
+    const [wasSyncCached, setWasSyncCached] = useState<boolean>(initialCachedUrl !== undefined);
     const [imgLoadRetryKey, setImgLoadRetryKey] = useState(0);
     const [autoRetryCount, setAutoRetryCount] = useState(0);
-    const [isLoading, setIsLoading] = useState<boolean>();
+    const [isLoading, setIsLoading] = useState<boolean | undefined>(initialCachedUrl !== undefined ? false : undefined);
     const [hasError, setHasError] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
+    const [showSpinner, setShowSpinner] = useState(false);
 
     const previousSrc = usePrevious(src);
     const previousImgLoadRetryKey = usePrevious(imgLoadRetryKey);
@@ -110,19 +122,54 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
         }
     };
 
+    const handleSyncCachedImgError = useCallback(() => {
+        if (!wasSyncCached) {
+            return;
+        }
+        ImageCache.forgetSessionLoaded(src);
+        notifiedSyncSrcRef.current = null;
+        setWasSyncCached(false);
+        setImageSourceUrl(undefined);
+        setIsLoading(true);
+        setHasError(false);
+    }, [wasSyncCached, src]);
+
     useIntersectionObserver(
         loadingIndicatorRef,
         useCallback((entries) => setIsVisible(entries[0].isIntersecting), []),
     );
 
     useEffect(() => {
+        if (wasSyncCached && imageSourceUrl === src && notifiedSyncSrcRef.current !== src) {
+            notifiedSyncSrcRef.current = src;
+            onLoadRef.current?.();
+        }
+        if (!wasSyncCached) {
+            notifiedSyncSrcRef.current = null;
+        }
+    }, [wasSyncCached, imageSourceUrl, src]);
+
+    useEffect(() => {
+        if (!isVisible || !isLoading) {
+            setShowSpinner(false);
+            return undefined;
+        }
+        const timer = window.setTimeout(() => {
+            setShowSpinner(true);
+        }, SPINNER_SHOW_DELAY_MS);
+        return () => window.clearTimeout(timer);
+    }, [isVisible, isLoading]);
+
+    useEffect(() => {
         if (previousSrc !== undefined && previousSrc !== src) {
-            setImageSourceUrl(undefined);
+            const cachedUrl = isSyncCacheEligible && ImageCache.isSessionLoaded(src) ? src : undefined;
+            setImageSourceUrl(cachedUrl);
+            setWasSyncCached(cachedUrl !== undefined);
             setHasError(false);
-            setIsLoading(undefined);
+            setIsLoading(cachedUrl !== undefined ? false : undefined);
             setAutoRetryCount(0);
         }
-    }, [src, previousSrc]);
+    }, [src, previousSrc, isSyncCacheEligible]);
 
     // Auto-heal transient CDN/network failures (up to 2 retries) while the page is inside the active load window.
     useEffect(() => {
@@ -147,6 +194,16 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
         const isAutoRetry =
             hasError && previousAutoRetryCount !== undefined && previousAutoRetryCount !== autoRetryCount;
         const isRetry = isLocalRetry || isGlobalRetry || isAutoRetry;
+
+        if (!isRetry && isSyncCacheEligible && ImageCache.isSessionLoaded(src)) {
+            if (imageSourceUrl !== src || !wasSyncCached || isLoading !== false || hasError) {
+                setImageSourceUrl(src);
+                setWasSyncCached(true);
+                setIsLoading(false);
+                setHasError(false);
+            }
+            return () => {};
+        }
 
         const finalShouldLoad = effectiveShouldLoad || isRetry;
 
@@ -195,6 +252,10 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                     return;
                 }
 
+                if (!effectiveUseFetchApi && !image.startsWith('blob:')) {
+                    ImageCache.markSessionLoaded(src);
+                }
+
                 setImageSourceUrl(image);
                 updateImageState(false);
             } catch (e) {
@@ -212,7 +273,19 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
         return () => {
             abortRequest();
         };
-    }, [src, imgLoadRetryKey, retryKeyPrefix, autoRetryCount, showMissingImageIcon, effectiveShouldLoad]);
+    }, [
+        src,
+        imgLoadRetryKey,
+        retryKeyPrefix,
+        autoRetryCount,
+        showMissingImageIcon,
+        effectiveShouldLoad,
+        wasSyncCached,
+        isSyncCacheEligible,
+        effectiveUseFetchApi,
+    ]);
+
+    const shouldFadeIn = !wasSyncCached && !hideImgSx && !!imageSourceUrl && !isLoading && !hasError;
 
     return (
         <>
@@ -238,6 +311,9 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                     key={`${src}_${imgLoadRetryKey}_${retryKeyPrefix}`}
                     sx={[
                         ...(Array.isArray(imgSx) ? (imgSx ?? []) : [imgSx]),
+                        applyStyles(shouldFadeIn, {
+                            animation: 'bs-fade-in 150ms cubic-bezier(0.2, 0, 0, 1)',
+                        }),
                         applyStyles(!imageSourceUrl || isLoading || hasError, {
                             ...hideImgSx,
                             ...applyStyles(!hideImgSx, {
@@ -254,6 +330,7 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                     src={overrideSrc || imageSourceUrl}
                     alt={alt}
                     draggable={false}
+                    onError={wasSyncCached ? handleSyncCachedImgError : undefined}
                 />
             )}
             {(!!isLoading || (src && !imageSourceUrl) || hasError) && (
@@ -276,7 +353,11 @@ export const SpinnerImage = ({ ref, ...props }: SpinnerImageProps) => {
                             justifyContent: 'center',
                         }}
                     >
-                        {isVisible && !!isLoading && <CircularProgress thickness={5} />}
+                        {showSpinner && (
+                            <Box sx={{ display: 'inline-flex', animation: 'bs-fade-in 140ms ease-out both' }}>
+                                <CircularProgress thickness={5} />
+                            </Box>
+                        )}
                         {hasError && isLoading === false && (
                             <>
                                 <BrokenImageIcon />

@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { SourceChecks } from '@/features/cloudflare/SourceChecks.ts';
+import {
+    SourceChecks,
+    getPrimaryErrorMessage,
+    isCloudflareErrorMessage,
+    isRetryableErrorMessage,
+} from '@/features/cloudflare/SourceChecks.ts';
 
 test('keeps checking after navigating away, skips offline sites and leaves manual checks visible', async () => {
     const store = new SourceChecks();
@@ -170,4 +175,35 @@ test('single check retries transient reset errors when maxRetries is set and sto
     assert.equal(stoppedAttempts, 1);
     assert.equal(store.snapshot().isScanningAll, false);
     assert.equal(store.snapshot().retryState, null);
+});
+
+test('classifies Cloudflare verification errors separately from retryable transient errors', () => {
+    assert.equal(
+        isCloudflareErrorMessage('Cloudflare verification required. Open in WebView: https://example.com'),
+        true,
+    );
+    assert.equal(isCloudflareErrorMessage('Cloudflare verification failed (Turnstile). Open in WebView'), true);
+    assert.equal(isCloudflareErrorMessage('Connection reset'), false);
+
+    // Regression: GraphQL network errors include `CloudflareInterceptor.intercept` in their Java stack trace.
+    const connectionResetWithStack =
+        'Exception while fetching data (/fetchSourceManga) : Connection reset\r\n\r\n' +
+        'java.io.IOException: Connection reset\n' +
+        '\tat eu.kanade.tachiyomi.network.interceptor.CloudflareInterceptor.intercept(CloudflareInterceptor.kt:57)';
+    assert.equal(getPrimaryErrorMessage(connectionResetWithStack), 'Connection reset');
+    assert.equal(isCloudflareErrorMessage(connectionResetWithStack), false);
+    assert.equal(isRetryableErrorMessage(connectionResetWithStack), true);
+
+    const realCloudflareWithStack =
+        'Exception while fetching data (/fetchSourceManga) : Cloudflare verification required. Open in WebView: https://example.com\r\n\r\n' +
+        'eu.kanade.tachiyomi.network.interceptor.CloudflareChallengeException';
+    assert.equal(isCloudflareErrorMessage(realCloudflareWithStack), true);
+    assert.equal(isRetryableErrorMessage(realCloudflareWithStack), false);
+
+    assert.equal(isRetryableErrorMessage('Connection reset'), true);
+    assert.equal(isRetryableErrorMessage('The operation timed out.'), true);
+    assert.equal(isRetryableErrorMessage('HTTP error 503'), true);
+    assert.equal(isRetryableErrorMessage('Cloudflare verification required. Open in WebView'), false);
+    assert.equal(isRetryableErrorMessage('HTTP error 404'), false);
+    assert.equal(isRetryableErrorMessage('UnknownHostException: example.invalid'), false);
 });

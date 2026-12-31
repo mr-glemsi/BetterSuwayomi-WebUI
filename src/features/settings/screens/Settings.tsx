@@ -93,13 +93,18 @@ export function SettingsIndex() {
 }
 
 export function Settings() {
+    const { pathname } = useLocation();
     const isMobileWidth = MediaQuery.useIsMobileWidth();
     const isDesktopWidth = MediaQuery.useIsDesktopWidth();
     const { topOffset } = useOffsetComponent();
     const { bottomBarHeight } = useNavBarContext();
 
     if (isMobileWidth) {
-        return <Outlet />;
+        return (
+            <Box key={pathname} sx={{ animation: 'bs-fade-in 130ms cubic-bezier(0.2, 0, 0, 1)' }}>
+                <Outlet />
+            </Box>
+        );
     }
 
     return (
@@ -119,7 +124,7 @@ export function Settings() {
                 <SettingsMenu slots={{ listItemLink: { sx: { pr: 8 } } }} />
             </OffsetComponent>
 
-            <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Box key={pathname} sx={{ flex: 1, minWidth: 0, animation: 'bs-fade-in 130ms cubic-bezier(0.2, 0, 0, 1)' }}>
                 <Outlet />
             </Box>
         </Box>

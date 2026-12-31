@@ -17,6 +17,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import MenuIcon from '@mui/icons-material/Menu';
 import Stack from '@mui/material/Stack';
 import { useTheme } from '@mui/material/styles';
+import { useLingui } from '@lingui/react/macro';
 import { useBackButton } from '@/base/hooks/useBackButton.ts';
 import { useGetOptionForDirection } from '@/features/theme/services/ThemeCreator.ts';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
@@ -41,6 +42,7 @@ export function DefaultNavBar() {
         setNavBarWidth,
     } = useNavBarContext();
 
+    const { t } = useLingui();
     const theme = useTheme();
     const getOptionForDirection = useGetOptionForDirection();
     const { pathname } = useLocation();
@@ -166,7 +168,7 @@ export function DefaultNavBar() {
                                 edge="start"
                                 component="button"
                                 sx={{ marginRight: 2 }}
-                                aria-label="menu"
+                                aria-label={t`Back`}
                                 onClick={handleBack}
                                 color="inherit"
                             >

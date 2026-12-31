@@ -8,3 +8,32 @@
 body {
     margin: 0;
 }
+
+@keyframes bs-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *:not(.MuiCircularProgress-root):not(.MuiCircularProgress-circle):not(.MuiLinearProgress-bar) {
+        animation-name: none !important;
+    }
+
+    .manga-card-surface,
+    .manga-card-surface img,
+    .MuiButton-root,
+    .MuiIconButton-root,
+    .MuiListItemButton-root,
+    .MuiToggleButton-root,
+    .MuiChip-root {
+        transition-property: color, background-color, border-color, opacity !important;
+    }
+}

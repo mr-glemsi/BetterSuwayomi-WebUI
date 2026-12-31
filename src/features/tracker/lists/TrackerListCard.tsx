@@ -58,11 +58,8 @@ export const TrackerListCard = memo(
                     display: 'flex',
                     flexDirection: 'column',
                     height: '100%',
-                    borderRadius: 2,
                     overflow: 'hidden',
                     bgcolor: 'background.paper',
-                    border: 1,
-                    borderColor: 'divider',
                     transition: 'border-color 0.15s ease, transform 0.15s ease',
                     '&:hover': {
                         borderColor: 'primary.main',

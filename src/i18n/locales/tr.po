@@ -127,6 +127,12 @@ msgstr "{0, plural, one {Saniye} other {Saniye}}"
 msgid "{0} / {1}"
 msgstr "{0} / {1}"
 
+#. placeholder {0}: sortedEntries.length
+#. placeholder {1}: entries.length
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "{0} / {1} titles"
+msgstr "{0} / {1} seri"
+
 #. placeholder {0}: progress.completed
 #. placeholder {1}: progress.total
 #. placeholder {2}: progress.failed > 0 ? ` (${progress.failed} failed)` : ''
@@ -134,15 +140,77 @@ msgstr "{0} / {1}"
 msgid "{0} / {1}{2}"
 msgstr "{0} / {1}{2}"
 
+#. placeholder {0}: item.chapterCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} ch"
+msgstr "{0} bölüm"
+
+#. placeholder {0}: report.completedStillUpdatingCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} completed entries are still included in global updates. You can skip completed entries under Library Settings → Global update to save bandwidth and time."
+msgstr "{0} tamamlanmış seri hâlâ genel güncellemelere dahil. Bant genişliği ve zamandan tasarruf etmek için Kütüphane Ayarları → Genel güncelleme altından tamamlananları atlayabilirsiniz."
+
 #. placeholder {0}: overriddenLayoutKeys.length
 #: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
 msgid "{0} custom"
 msgstr "{0} özel"
 
+#. placeholder {0}: serverSettings.pageCacheMaxAgeDays
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "{0} days"
+msgstr "{0} gün"
+
+#. placeholder {0}: summary.logsFileCount
+#. placeholder {1}: formatBytes(summary.logsSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} files ({1})"
+msgstr "{0} dosya ({1})"
+
+#. placeholder {0}: summary.backupsFileCount
+#. placeholder {1}: formatBytes(summary.backupsSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} files ({1}) — older backups keep snapshots from when they were created"
+msgstr "{0} dosya ({1}) — eski yedekler oluşturuldukları zamanki anlık görüntüleri saklar"
+
+#. placeholder {0}: visibleItems.length
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} loaded series are selected out of {currentCategoryCount} total in this category."
+msgstr "Bu kategorideki toplam {currentCategoryCount} seriden yüklenen {0} seri seçili."
+
+#. placeholder {0}: activeModel.benchmarkMs
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "{0} ms / page"
+msgstr "{0} ms / sayfa"
+
+#. placeholder {0}: item.readChapterCount
+#. placeholder {1}: item.chapterCount
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} read / {1} chapters"
+msgstr "{0} okundu / {1} bölüm"
+
 #. placeholder {0}: selectedIds.size
 #: src/features/history/screens/History.tsx
 msgid "{0} selected"
 msgstr "{0} seçili"
+
+#. placeholder {0}: summary.filteredCount
+#. placeholder {1}: formatBytes(summary.filteredSizeBytes)
+#. placeholder {2}: summary.totalCount
+#. placeholder {3}: formatBytes(summary.totalSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "{0} series ({1}) · {2} total non-library series ({3})"
+msgstr "{0} seri ({1}) · toplam {2} kütüphane dışı seri ({3})"
+
+#. placeholder {0}: targetEntries.length
+#. placeholder {1}: outputText.length
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "{0} titles · {1} chars"
+msgstr "{0} seri · {1} karakter"
+
+#. placeholder {0}: item.unreadCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "{0} unread"
+msgstr "{0} okunmamış"
 
 #. placeholder {0}: updateStatus.progress
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
@@ -394,6 +462,10 @@ msgstr "{otherResultsCount, plural, one {# eşleşme daha} other {# eşleşme da
 msgid "{progress}% | Updating…"
 msgstr "{progress}% | Güncelleniyor…"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "{ratedCount}/{totalCount} rated"
+msgstr "{ratedCount}/{totalCount} puanlı"
+
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "{skippedMangasCount} completed skipped"
 msgstr "{skippedMangasCount} tamamlanan atlandı"
@@ -411,9 +483,88 @@ msgstr "{ttl, plural, one {# günden eski yedekleri sil} other {# günden eski y
 msgid "{ttl, plural, one {Delete log files that are older than # day} other {Delete log files that are older than # days}}"
 msgstr "{ttl, plural, one {# günden eski günlük dosyalarını sil} other {# günden eski günlük dosyalarını sil}}"
 
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "{unmatchedCount} source(s) could not be matched in configured stores"
+msgstr "{unmatchedCount} kaynak yapılandırılmış mağazalarda eşleştirilemedi"
+
 #: src/features/reader/settings/components/DefaultSettingFootnote.tsx
 msgid "*: Active setting"
 msgstr "*: Etkin ayar"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "< 25"
+msgstr "< 25"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "10 pages (Fast Scroll)"
+msgstr "10 sayfa (Hızlı Kaydırma)"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "100+"
+msgstr "100+"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "2 pages (Low RAM)"
+msgstr "2 sayfa (Düşük RAM)"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "200+"
+msgstr "200+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "25+"
+msgstr "25+"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "3 pages (Low RAM)"
+msgstr "3 sayfa (Düşük RAM)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "4 pages (Recommended)"
+msgstr "4 sayfa (Önerilen)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "4x Ultra"
+msgstr "4x Ultra"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "50+"
+msgstr "50+"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "6 pages (Recommended)"
+msgstr "6 sayfa (Önerilen)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "6 pages (Smooth)"
+msgstr "6 sayfa (Akıcı)"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "6.0+"
+msgstr "6.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "6.5+"
+msgstr "6.5+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "7.0+"
+msgstr "7.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "7.5+"
+msgstr "7.5+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "8.0+"
+msgstr "8.0+"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "8.5+"
+msgstr "8.5+"
 
 #: src/features/manga/services/Mangas.ts
 msgid "A migration is already in progress"
@@ -447,9 +598,17 @@ msgstr "İptal edildi"
 msgid "About"
 msgstr "Hakkında"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Active"
+msgstr "Aktif"
+
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Active device"
 msgstr "Aktif cihaz"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Active model updated"
+msgstr "Aktif model güncellendi"
 
 #: src/base/components/buttons/SelectButton.tsx
 msgid "Active setting"
@@ -468,6 +627,10 @@ msgstr "Etkin ayar ({title})"
 #: src/features/settings/screens/ImageProcessingSetting.tsx
 msgid "Add"
 msgstr "Ekle"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Add & bind"
+msgstr "Ekle ve bağla"
 
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Add a private note about this manga"
@@ -500,6 +663,12 @@ msgstr "Kütüphaneye ekle"
 msgid "Add tracking"
 msgstr "İzleme ekle"
 
+#. placeholder {0}: candidate.title
+#. placeholder {1}: tracker.name
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Added \"{0}\" to library and bound {1}"
+msgstr "\"{0}\" kütüphaneye eklendi ve {1} ile bağlandı"
+
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 msgid "Added manga to library!"
 msgstr "Manga kütüphaneye eklendi!"
@@ -524,19 +693,96 @@ msgstr "Bu ayarı değiştirdikten sonra \"Hakkında\" sayfasına gidin ve bir w
 msgid "Age rating"
 msgstr "Yaş sınırlaması"
 
+#: src/features/settings/screens/Settings.tsx
+msgid "AI"
+msgstr "Yapay Zeka (AI)"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "AI / Recommendations (.txt)"
+msgstr "AI / Öneri (.txt)"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI cache cleared"
+msgstr "AI önbelleği temizlendi"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Cache:"
+msgstr "AI Önbellek:"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
+msgid "AI Colorize"
+msgstr "AI Renklendir"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "AI Colorize model"
+msgstr "AI Renklendirme modeli"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "AI Manga Colorization"
+msgstr "AI Manga Renklendirme"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Manga Colorization Models (B&W Manga)"
+msgstr "AI Manga Renklendirme Modelleri (Siyah-Beyaz Manga)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Models & GPU"
+msgstr "AI Modelleri & GPU"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI models are never bundled with the installer. Compatibility badges are calculated from your GPU and VRAM before downloading, so you only download models your PC can run smoothly."
+msgstr "AI modelleri kurulum paketine dahil edilmez. Uyumluluk etiketleri indirmeden önce GPU ve VRAM bilginize göre hesaplanır; yalnızca bilgisayarınızın rahatça çalıştırabileceği modelleri indirirsiniz."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
+msgid "AI Upscale"
+msgstr "AI Upscale"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "AI Upscale GPU test & setup"
+msgstr "AI Upscale GPU testi ve kurulumu"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
+msgid "AI Upscale model"
+msgstr "AI Upscale modeli"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "AI Upscale Models (Native Vulkan GPU)"
+msgstr "AI Upscale Modelleri (Yerel Vulkan GPU)"
+
 #: src/features/backup/Backup.utils.ts
 #: src/features/category/components/CategoriesInclusionSetting.tsx
 #: src/features/chapter/components/actions/ChaptersDownloadActionMenuItems.tsx
 #: src/features/global-search/screens/SearchAll.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "All"
 msgstr "Hepsi"
 
+#. placeholder {0}: allEntries.length
 #. placeholder {0}: counts.ALL
 #. placeholder {0}: filterCounts.all
 #: src/features/browse/extensions/Extensions.tsx
 #: src/features/cloudflare/screens/CloudflareManager.tsx
+#: src/features/history/screens/HistorySettings.tsx
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "All ({0})"
 msgstr "Tümü ({0})"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "All {currentCategoryCount} series in this category are selected."
+msgstr "Bu kategorideki {currentCategoryCount} serinin tamamı seçili."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "All AI Models"
+msgstr "Tüm AI Modelleri"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "All library extensions are already installed"
+msgstr "Kitaplıktaki tüm eklentiler zaten yüklü"
 
 #: src/features/reader/settings/layout/ReaderDefaultLayoutSettings.tsx
 msgid "All profiles"
@@ -567,14 +813,30 @@ msgstr "Bir öğe aynı anda hem Varsayılan kategoride hem de diğer kategorile
 msgid "and"
 msgstr "ve"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Any"
+msgstr "Tümü"
+
 #: src/features/settings/screens/Appearance.tsx
 #: src/features/settings/screens/Settings.tsx
 msgid "Appearance"
 msgstr "Görünüm"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Apply"
+msgstr "Uygula"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Apply {zoomValue}% zoom as default for all series from this source"
+msgstr "Bu kaynaktaki tüm seriler için varsayılan olarak %{zoomValue} yakınlaştırma uygula"
+
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
 msgid "Apply safe area padding"
 msgstr "Güvenli alan boşluğu uygula"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Apply zoom to source"
+msgstr "Yakınlaştırmayı kaynağa uygula"
 
 #: src/features/migration/MigrationManager.ts
 msgid "Are you sure you want to abort the migration?"
@@ -595,6 +857,7 @@ msgstr "Sanatçı"
 
 #: src/features/migration/Migration.constants.ts
 #: src/features/settings/screens/ServerSettings.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Ascending"
 msgstr "Artan"
 
@@ -633,6 +896,18 @@ msgstr "Otomatik kaydırma hızı"
 msgid "Auto webtoon mode"
 msgstr "Otomatik webtoon modu"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Auto-clean unvisited browse data"
+msgstr "Ziyaret edilmeyen göz atma verilerini otomatik temizle"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Auto-crop borders"
+msgstr "Kenarlıkları otomatik kırp"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Auto-crop white or black page borders"
+msgstr "Sayfalardaki beyaz veya siyah kenar boşluklarını otomatik kırp"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Auto-download"
 msgstr "Otomatik İndir"
@@ -640,6 +915,10 @@ msgstr "Otomatik İndir"
 #: src/features/backup/screens/Backup.tsx
 msgid "Automated backup"
 msgstr "Otomatik yedekleme"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Automated backups"
+msgstr "Otomatik yedekler"
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 msgid "Automatic progress bar vertical position"
@@ -652,6 +931,14 @@ msgstr "Otomatik güncelleme aralığı"
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsInterval.tsx
 msgid "Automatic updates"
 msgstr "Otomatik güncellemeler"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Automatically delete cached online pages older than this many days (0 = never)."
+msgstr "Bu gün sayısından eski önbelleğe alınmış çevrimiçi sayfaları otomatik siler (0 = asla)."
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Automatically detects and skips already-colored manhwa/webtoon pages. Preserves original black ink and speech-bubble text crispness."
+msgstr "Zaten renkli olan manhwa/webtoon sayfalarını otomatik algılayıp atlar. Orijinal siyah çizgi ve konuşma balonu yazı netliğini korur."
 
 #: src/features/settings/components/webUI/WebUIUpdateIntervalSetting.tsx
 msgid "Automatically download the latest version"
@@ -684,6 +971,10 @@ msgstr "Uzun şerit biçimini kullandığı tespit edilen öğeler için otomati
 #: src/features/migration/components/MigrationDestinationSourceList.tsx
 msgid "Available"
 msgstr "Mevcut"
+
+#: src/features/navigation-bar/components/DefaultNavBar.tsx
+msgid "Back"
+msgstr "Geri"
 
 #: src/features/backup/screens/Backup.tsx
 msgid "Back up library as a Tachiyomi backup"
@@ -730,6 +1021,10 @@ msgstr "Yedekleme doğrulaması"
 msgid "Badges"
 msgstr "Rozetler"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Balanced"
+msgstr "Dengeli"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Basic Authentication"
 msgstr "Temel Kimlik Doğrulama"
@@ -757,6 +1052,10 @@ msgstr "İkili (Binary)"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Binary file size"
 msgstr "İkili dosya boyutu"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Bind tracker"
+msgstr "İzleyiciyi bağla"
 
 #: src/features/reader/settings/general/components/ReaderSettingBackgroundColor.tsx
 msgid "Black"
@@ -849,6 +1148,10 @@ msgstr "Kaynak adına göre"
 msgid "By upload date"
 msgstr "Yüklenme tarihine göre"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Calculating…"
+msgstr "Hesaplanıyor…"
+
 #: src/features/settings/components/images/Processing.tsx
 msgid "Call timeout"
 msgstr "Çağrı zaman aşımı"
@@ -883,6 +1186,8 @@ msgstr "Bir öğe kendisine taşınamaz"
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 #: src/features/migration/components/MigrationOptionsDialog.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
 #: src/features/settings/components/globalUpdate/GlobalUpdateSettingsEntries.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
 #: src/features/source/components/SourceLanguageSelect.tsx
@@ -891,6 +1196,7 @@ msgstr "Bir öğe kendisine taşınamaz"
 #: src/features/source/configuration/components/MultiSelectListPreference.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
 msgid "Cancel"
 msgstr "İptal"
 
@@ -936,6 +1242,17 @@ msgstr "Kategori seçimi iletişim kutusu"
 msgid "CBZ MIME-Type"
 msgstr "CBZ MIME Türü"
 
+#. placeholder {0}: formatChapterNumber(entry.lastChapterRead)
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Ch. {0}"
+msgstr "Bölüm {0}"
+
+#. placeholder {0}: formatChapterNumber(entry.lastChapterRead)
+#. placeholder {1}: entry.totalChapters
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Ch. {0} / {1}"
+msgstr "Bölüm {0} / {1}"
+
 #: src/base/notification/BasicAuthDeprecationReminder.ts
 msgid "Change"
 msgstr "Değiştir"
@@ -976,6 +1293,12 @@ msgstr "Kanal"
 msgid "Chapter"
 msgstr "Bölüm"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Chapter count"
+msgstr "Bölüm sayısı"
+
 #: src/features/reader/screens/Reader.tsx
 msgid "Chapter does not exist"
 msgstr "Bölüm mevcut değil"
@@ -1003,6 +1326,15 @@ msgstr "Bölüm geçiş uyarısı"
 #: src/features/backup/Backup.constants.ts
 msgid "Chapters"
 msgstr "Bölümler"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Chapters read"
+msgstr "Okunan bölüm"
+
+#. placeholder {0}: entry.totalChapters
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Chapters read (/ {0})"
+msgstr "Okunan bölüm (/ {0})"
 
 #: src/features/library/screens/LibraryDuplicates.tsx
 msgid "Check description"
@@ -1052,13 +1384,22 @@ msgstr "Veritabanını temizle"
 #: src/base/collection/components/SelectableCollectionSelectAll.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Clear"
 msgstr "Temizle"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Clear all"
+msgstr "Tümünü temizle"
 
 #: src/features/history/screens/History.tsx
 msgid "Clear all history"
 msgstr "Tüm geçmişi temizle"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Clear cache"
 msgstr "Sunucu önbelleğini temizle"
@@ -1072,6 +1413,7 @@ msgid "Clear cookies and cache"
 msgstr "Çerezleri ve önbelleği temizle"
 
 #: src/features/browse/discover/Discover.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Clear filters"
 msgstr "Filtreleri temizle"
 
@@ -1079,9 +1421,33 @@ msgstr "Filtreleri temizle"
 msgid "Clear history"
 msgstr "Geçmişi temizle"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clear logs"
+msgstr "Günlükleri temizle"
+
 #: src/features/manga/components/details/MangaNotes.tsx
 msgid "Clear notes"
 msgstr "Notları temizle"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear online page cache"
+msgstr "Çevrimiçi sayfa önbelleğini temizle"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clear selection"
+msgstr "Seçimi temizle"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clear server logs?"
+msgstr "Sunucu günlükleri temizlensin mi?"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear thumbnail cache"
+msgstr "Kapak önbelleğini temizle"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Clear thumbnail cache?"
+msgstr "Kapak önbelleği temizlensin mi?"
 
 #: src/features/settings/screens/ImagesSettings.tsx
 msgid "Cleared the cache"
@@ -1091,13 +1457,26 @@ msgstr "Sunucu önbelleği temizlendi"
 msgid "Cleared WebView cookies and cache"
 msgstr "WebView çerezleri ve önbelleği temizlendi"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Clears application.log and removes archived log files from the logs folder."
+msgstr "application.log dosyasını sıfırlar ve logs klasöründeki arşivlenmiş günlük dosyalarını siler."
+
 #: src/features/reader/hotkeys/settings/ReaderHotkeysSettings.tsx
 msgid "Click key to remove binding"
 msgstr "Atamayı kaldırmak için tuşa tıklayın"
 
 #: src/features/browse/discover/Discover.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "Click to include · click again to exclude"
 msgstr "Dahil etmek için tıklayın · hariç tutmak için tekrar tıklayın"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Click to reset zoom to 100% (Ctrl + 0)"
+msgstr "Yakınlaştırmayı %100'e sıfırlamak için tıklayın (Ctrl + 0)"
+
+#: src/features/browse/discover/Discover.tsx
+msgid "Click to verify in Cloudflare"
+msgstr "Cloudflare doğrulaması için tıklayın"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Client"
@@ -1114,9 +1493,17 @@ msgstr "İstemci verileri"
 #: src/features/browse/components/SeriesSourcePickerDialog.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
+#: src/features/navigation-bar/components/DesktopSideBar.tsx
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Close"
 msgstr "Kapat"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Close filters"
+msgstr "Filtreleri kapat"
 
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
@@ -1131,9 +1518,21 @@ msgstr "Cloudflare baypas"
 msgid "Cloudflare Required"
 msgstr "Cloudflare Doğrulaması Gerekli"
 
+#: src/features/browse/discover/Discover.tsx
+msgid "Cloudflare verification required"
+msgstr "Cloudflare doğrulaması gerekli"
+
 #: src/features/reader/filters/settings/components/ReaderSettingRGBA.tsx
 msgid "Color filter blend mode"
 msgstr "Renk filtresi karıştırma modu"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Colorize B&W manga pages locally with AI"
+msgstr "Siyah-beyaz manga sayfalarını yerel AI ile renklendir"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Colorize lookahead buffer:"
+msgstr "Renklendirme ön-yükleme tamponu:"
 
 #: src/base/components/GridLayouts.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -1145,6 +1544,31 @@ msgstr "Rahat gösterim"
 #: src/features/manga/Manga.constants.ts
 msgid "entry-type-detection-comic"
 msgstr "Çizgi Roman"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Community rating"
+msgstr "Topluluk puanı"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Community Rating"
+msgstr "Topluluk Puanı"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Compact"
+msgstr "Sıkıştır"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Compact (.txt)"
+msgstr "Sade (.txt)"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Compact database"
+msgstr "Veritabanını sıkıştır"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Compact database?"
+msgstr "Veritabanı sıkıştırılsın mı?"
 
 #: src/base/components/GridLayouts.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
@@ -1167,6 +1591,10 @@ msgstr "Tamamlandı"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Compression level"
 msgstr "Sıkıştırma seviyesi"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Confirm remove"
+msgstr "Silmeyi onayla"
 
 #: src/features/settings/components/images/Processing.tsx
 msgid "Connect timeout"
@@ -1222,6 +1650,7 @@ msgstr "Suwayomi'nin CBZ arşivleri için OPDS öğelerinde gönderdiği MIME t�
 msgid "Convert images to different formats"
 msgstr "Görüntüleri farklı formatlara dönüştür"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 #: src/lib/HelperFunctions.ts
 msgid "Copied to clipboard"
 msgstr "Panoya kopyalandı"
@@ -1235,6 +1664,10 @@ msgstr "Kopyala"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Copy index url"
 msgstr "Dizin URL'sini kopyala"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
 
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Could not add extension store"
@@ -1298,9 +1731,22 @@ msgstr "\"{0}\" teması silinemedi"
 msgid "Could not find source. Check your installed extensions."
 msgstr "Kaynak bulunamadı. Yüklü uzantılarınızı kontrol edin."
 
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Could not install missing extension"
+msgstr "Eksik eklenti yüklenemedi"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Could not install missing extensions"
+msgstr "Eksik eklentiler yüklenemedi"
+
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Could not install the extension"
 msgstr "Eklenti yüklenemedi"
+
+#. placeholder {0}: activeTracker.name
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not load {0} list"
+msgstr "{0} listesi yüklenemedi"
 
 #: src/features/category/screens/CategorySettings.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
@@ -1315,6 +1761,7 @@ msgstr "Veri yüklenemedi"
 msgid "Could not load language"
 msgstr "Dil yüklenemedi"
 
+#: src/features/manga/hooks/useRefreshManga.ts
 #: src/features/tracker/components/TrackManga.tsx
 msgid "Could not load latest track info from tracker"
 msgstr "İzleyiciden en son parça bilgisi yüklenemedi"
@@ -1331,6 +1778,10 @@ msgstr "Tema fontları yüklenemedi"
 #: src/features/manga/components/TrackMangaButton.tsx
 msgid "Could not load track info"
 msgstr "Parça bilgisi yüklenemedi"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not load tracker accounts"
+msgstr "Tracker hesapları yüklenemedi"
 
 #. placeholder {0}: tracker.name
 #: src/features/tracker/components/cards/SettingsTrackerCard.tsx
@@ -1373,6 +1824,10 @@ msgstr "\"{name}\" eklenti deposu kaldırılamadı"
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Could not remove non library manga from categories"
 msgstr "Kütüphane dışı mangalar kategorilerden kaldırılamadı"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not remove tracker entry"
+msgstr "Tracker kaydı kaldırılamadı"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Could not reset filters"
@@ -1439,6 +1894,10 @@ msgstr "Manga izlenemedi"
 msgid "Could not untrack manga"
 msgstr "Manganın takibi kaldırılamadı"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Could not update tracker entry"
+msgstr "Tracker kaydı güncellenemedi"
+
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 msgid "Could not update WebUI"
 msgstr "WebUI güncellenemedi"
@@ -1446,6 +1905,18 @@ msgstr "WebUI güncellenemedi"
 #: src/features/backup/screens/Backup.tsx
 msgid "Could not validate backup"
 msgstr "Yedekleme doğrulanamadı"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Cover Reference"
+msgstr "Kapak Referanslı"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Covers will be re-downloaded from sources when viewed. Cloudflare cookies, library data, and downloads are not affected."
+msgstr "Kapaklar görüntülendiğinde kaynaklardan yeniden indirilir. Cloudflare çerezleri, kütüphane verileri ve indirmeler etkilenmez."
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "CPU threads"
+msgstr "CPU çekirdeği"
 
 #: src/features/category/components/CategorySelect.tsx
 #: src/features/device/screens/DeviceSetting.tsx
@@ -1486,9 +1957,35 @@ msgstr "Kızıl"
 msgid "Crop borders"
 msgstr "Kenarlıkları kırp"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "CSV (.csv)"
+msgstr "CSV (.csv)"
+
+#. placeholder {0}: formatBytes(summary.databaseSizeBytes)
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Current size: {0} — reclaims deleted blocks inside database.mv.db"
+msgstr "Mevcut boyut: {0} — database.mv.db içindeki silinmiş blokları geri kazanır"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {dbSummary}. Reclaims unused space in the embedded H2 database online without interrupting access."
+msgstr "Mevcut boyut: {dbSummary}. Yerleşik H2 veritabanındaki kullanılmayan alanı erişimi kesmeden geri kazanır."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {pageCacheSummary}. Active downloads, covers, and Cloudflare cookies are preserved."
+msgstr "Mevcut boyut: {pageCacheSummary}. Aktif indirmeler, kapaklar ve Cloudflare çerezleri korunur."
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Current size: {thumbCacheSummary}. Covers will be fetched again when viewed."
+msgstr "Mevcut boyut: {thumbCacheSummary}. Kapaklar görüntülendiğinde tekrar çekilir."
+
 #: src/features/migration/components/MigrationDestinationSourceList.tsx
 msgid "Current source"
 msgstr "Mevcut kaynak"
+
+#. placeholder {0}: filteredEntries.length
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Current view ({0})"
+msgstr "Mevcut görünüm ({0})"
 
 #: src/features/reader/viewer/components/ReaderTransitionPage.tsx
 msgid "Current:"
@@ -1558,14 +2055,39 @@ msgstr "Koyulaştır"
 msgid "Database"
 msgstr "Veritabanı"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Database & Log Maintenance"
+msgstr "Veritabanı ve Günlük Bakımı"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Database compacted ({before} → {after})"
+msgstr "Veritabanı sıkıştırıldı ({before} → {after})"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Database compaction skipped"
+msgstr "Veritabanı sıkıştırma atlandı"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Database optimization skipped"
+msgstr "Veritabanı optimizasyonu atlandı"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Database optimized ({before} → {after})"
+msgstr "Veritabanı optimize edildi ({before} → {after})"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Database url"
 msgstr "Veritabanı URL'si"
 
 #: src/features/backup/screens/Backup.tsx
+#: src/features/settings/components/StorageMaintenanceSection.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Day"
 msgstr "Gün"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "DB only"
+msgstr "Yalnızca VT"
 
 #: src/features/settings/screens/About.tsx
 msgid "Debug information"
@@ -1619,6 +2141,23 @@ msgstr "Sil"
 msgid "Delete all"
 msgstr "Hepsini sil"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all ({currentCategoryCount} series)"
+msgstr "Tümünü sil ({currentCategoryCount} seri)"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all {currentCategoryCount} series"
+msgstr "{currentCategoryCount} serinin tamamını sil"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all {targetCount} series"
+msgstr "{targetCount} serinin tamamını sil"
+
+#: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete all data"
+msgstr "Tüm verileri sil"
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Delete chapter after manually marking it as read"
 msgstr "Okundu olarak işaretlendikten sonra bölümü sil"
@@ -1643,6 +2182,20 @@ msgstr "Aramayı sil"
 msgid "Delete selected"
 msgstr "Seçileni sil"
 
+#. placeholder {0}: selectedMangaIds.size
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Delete selected ({0} series)"
+msgstr "Seçilenleri sil ({0} seri)"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Deleted {deletedCount} series ({freed} freed)"
+msgstr "{deletedCount} seri silindi ({freed} boşaltıldı)"
+
+#. placeholder {0}: selectedMangas.length
+#: src/features/history/screens/History.tsx
+msgid "Deleted all data for {0} manga ({freedLabel} freed)"
+msgstr "{0} manga için tüm veriler silindi ({freedLabel} boşaltıldı)"
+
 #. placeholder {0}: theme.getName()
 #: src/features/theme/components/ThemeList.tsx
 msgid "Deleted theme \"{0}\""
@@ -1655,6 +2208,7 @@ msgstr "\"{0}\" teması siliniyor…"
 
 #: src/features/migration/Migration.constants.ts
 #: src/features/settings/screens/ServerSettings.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Descending"
 msgstr "Azalan"
 
@@ -1665,6 +2219,7 @@ msgstr "Seçimi kaldır"
 
 #: src/features/backup/component/ExtensionBackupActions.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
 msgid "Deselect all"
 msgstr "Tüm seçimleri kaldır"
 
@@ -1676,6 +2231,10 @@ msgstr "Masaüstü"
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 msgid "Destination — {0}"
 msgstr "Hedef — {0}"
+
+#: src/features/library/screens/LibrarySettings.tsx
+msgid "Detect missing sources, stale entries, and duplicate titles with quick migration"
+msgstr "Eksik kaynakları, uzun süredir güncellenmeyenleri ve çift başlıkları tespit edip hızlıca taşıyın"
 
 #: src/features/device/screens/DeviceSetting.tsx
 #: src/features/settings/screens/Settings.tsx
@@ -1689,6 +2248,10 @@ msgstr "Cihazlar"
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Did you mean:"
 msgstr "Bunu mu demek istediniz:"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "DirectML / ONNX Native Runtime"
+msgstr "DirectML / ONNX Yerel Çalışma Zamanı"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Disable authentication"
@@ -1767,8 +2330,14 @@ msgstr "Doujinshi"
 #: src/features/chapter/Chapter.constants.ts
 #: src/features/chapter/components/buttons/ChapterDownloadButton.tsx
 #: src/features/chapter/components/ChaptersToolbarMenu.tsx
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "Download"
 msgstr "İndir"
+
+#. placeholder {0}: model.downloadSizeMb
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Download ({0} MB)"
+msgstr "İndir ({0} MB)"
 
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Download ahead"
@@ -1799,18 +2368,39 @@ msgstr "İndirme kuyruğu"
 msgid "Download selected"
 msgstr "Seçileni indir"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Download:"
+msgstr "İndirme:"
+
 #: src/features/chapter/components/cards/ChapterCard.tsx
 #: src/features/chapter/components/ChapterOptions.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Downloaded"
 msgstr "İndirildi"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Downloaded {filename}"
+msgstr "{filename} indirildi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Downloaded chapters storage"
+msgstr "İndirilen bölümlerin kapladığı alan"
+
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 #: src/features/settings/Settings.constants.ts
 msgid "Downloading"
 msgstr "İndiriliyor"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Downloading model..."
+msgstr "Model indiriliyor..."
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Downloading..."
+msgstr "İndiriliyor..."
+
 #: src/features/downloads/screens/DownloadSettings.tsx
+#: src/features/history/screens/HistorySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
 msgid "Downloads"
@@ -1833,6 +2423,14 @@ msgstr "Yinelenen bölümler"
 msgid "Duplicated entries"
 msgstr "Yinelenen girişler"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Duplicates ({duplicateCount})"
+msgstr "Çift kayıtlar ({duplicateCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Duplicates: {duplicateCount}"
+msgstr "Çift kayıt: {duplicateCount}"
+
 #: src/features/settings/screens/Appearance.tsx
 msgid "Dynamic theme colors on manga page"
 msgstr "Manga sayfasında dinamik tema renkleri"
@@ -1845,6 +2443,7 @@ msgstr "Kenar"
 #: src/features/category/components/CategorySettingsCard.tsx
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/theme/components/ThemePreview.tsx
+#: src/features/tracker/lists/TrackerListCard.tsx
 msgid "Edit"
 msgstr "Düzenle"
 
@@ -1905,6 +2504,10 @@ msgstr "Etkin diller"
 msgid "Enabled languages and sources"
 msgstr "Etkin diller ve kaynaklar"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Enhances blurry or low-resolution manga and webtoon pages locally on your GPU. Original files and downloads are never modified."
+msgstr "Bulanık veya düşük çözünürlüklü manga ve webtoon sayfalarını GPU'nuzda yerel olarak iyileştirir. Orijinal dosyalar ve indirmeler asla değiştirilmez."
+
 #: src/features/downloads/screens/DownloadSettings.tsx
 msgid "Entries in excluded categories will not be downloaded even if they are also in included categories"
 msgstr "Hariç tutulan kategorilerdeki girişler, aynı zamanda dahil edilen kategorilerde olsalar bile indirilmeyecektir"
@@ -1943,6 +2546,10 @@ msgstr "Hata ({0})"
 msgid "Every 12 hours"
 msgstr "Her 12 saatte bir"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Every 3 days"
+msgstr "3 günde bir"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Every 3 hours"
 msgstr "Her 3 saatte bir"
@@ -1954,6 +2561,10 @@ msgstr "Her 30 dakikada bir"
 #: src/features/settings/Settings.constants.ts
 msgid "Every 6 hours"
 msgstr "Her 6 saatte bir"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Every 7 days"
+msgstr "7 günde bir"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Every hour"
@@ -1997,6 +2608,15 @@ msgstr "Manga sayfasına çık"
 msgid "Exit to previous page"
 msgstr "Önceki sayfaya çık"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Export"
+msgstr "Dışa aktar"
+
+#. placeholder {0}: tracker.name
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Export {0} list"
+msgstr "{0} listesini dışa aktar"
+
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Export extensions and favorites"
 msgstr "Eklentileri ve favorileri dışa aktar"
@@ -2030,21 +2650,83 @@ msgstr "Eklenti depoları"
 msgid "Extensions"
 msgstr "Eklentiler"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Extracting files..."
+msgstr "Dosyalar çıkarılıyor..."
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Failed to add and bind entry"
+msgstr "Kayıt eklenip bağlanamadı"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to clear AI cache"
+msgstr "AI önbelleği temizlenemedi"
+
 #: src/features/history/screens/History.tsx
 msgid "Failed to clear history"
 msgstr "Geçmiş temizlenemedi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to clear online page cache"
+msgstr "Çevrimiçi sayfa önbelleği temizlenemedi"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to clear server logs"
+msgstr "Sunucu günlükleri temizlenemedi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to clear thumbnail cache"
+msgstr "Kapak önbelleği temizlenemedi"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to compact database"
+msgstr "Veritabanı sıkıştırılamadı"
 
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to connect to KOReader Sync server."
 msgstr "KOReader Sync sunucusuna bağlanılamadı."
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Failed to copy to clipboard"
+msgstr "Panoya kopyalanamadı"
+
+#: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to delete manga data"
+msgstr "Manga verileri silinemedi"
+
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Failed to disconnect from KOReader Sync server."
 msgstr "KOReader Sync sunucusu bağlantısı kesilemedi."
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to install model"
+msgstr "Model indirilemedi"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to load AI models"
+msgstr "AI modelleri yüklenemedi"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Failed to load more items"
+msgstr "Daha fazla öğe yüklenemedi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Failed to optimize database"
+msgstr "Veritabanı optimize edilemedi"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Failed to remove entry from library"
+msgstr "Kayıt kütüphaneden kaldırılamadı"
+
 #: src/features/history/screens/History.tsx
 msgid "Failed to remove history entries"
 msgstr "Geçmiş kayıtları kaldırılamadı"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to remove model"
+msgstr "Model silinemedi"
 
 #: src/features/backup/screens/Backup.tsx
 #: src/features/browse/extensions/Extensions.tsx
@@ -2080,6 +2762,14 @@ msgstr "Geçmiş kayıtları kaldırılamadı"
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Failed to save changes"
 msgstr "Değişiklikler kaydedilemedi"
+
+#: src/features/library/screens/Library.tsx
+msgid "Failed to sync community ratings"
+msgstr "Topluluk puanları eşitlenemedi"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Failed to update active model"
+msgstr "Aktif model güncellenemedi"
 
 #: src/features/browse/discover/Discover.tsx
 msgid "Failed:"
@@ -2125,6 +2815,10 @@ msgstr "Dosya boyutu 2 MiB altında olmalıdır"
 msgid "Filename"
 msgstr "Dosya adı"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "files"
+msgstr "dosya"
+
 #: src/features/chapter/components/ChapterOptions.tsx
 #: src/features/library/components/LibraryOptionsPanel.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
@@ -2135,6 +2829,10 @@ msgstr "Filtrele"
 #: src/features/chapter/components/ChaptersToolbarMenu.tsx
 msgid "Filter and sort"
 msgstr "Filtrele ve sırala"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Filter genres…"
+msgstr "Türleri filtrele…"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Filter manga feed to display only chapters you have downloaded."
@@ -2153,8 +2851,14 @@ msgid "Filtered search"
 msgstr "Filtreli arama"
 
 #: src/features/browse/discover/Discover.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
 msgid "Filters"
 msgstr "Filtreler"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Find and install extensions for library manga whose source is missing"
+msgstr "Kaynağı eksik kitaplık mangaları için eklentileri bulup yükle"
 
 #: src/features/manga/components/cards/MangaGridCard.tsx
 #: src/features/manga/components/cards/MangaListCard.tsx
@@ -2230,9 +2934,18 @@ msgstr "Orman Yeşili"
 msgid "Forget manga categories"
 msgstr "Manga kategorilerini unutun"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Format"
+msgstr "Format"
+
 #: src/features/downloads/components/DeleteChaptersWhileReadingSetting.tsx
 msgid "Fourth to last read chapter"
 msgstr "Sondan dördüncü okunan bölüm"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Frees decoded images far from the current page in Webtoon and continuous vertical modes while locking their heights to prevent scroll jumps."
+msgstr "Webtoon ve sürekli dikey modlarda mevcut sayfadan uzak görselleri bellekten boşaltır; kaydırma zıplamasını önlemek için yüksekliklerini sabit tutar."
 
 #: src/features/reader/settings/general/ReaderGeneralSettings.tsx
 msgid "Fullscreen"
@@ -2247,6 +2960,14 @@ msgstr "Bulanık arama"
 #: src/features/reader/settings/ReaderSettings.constants.tsx
 msgid "General"
 msgstr "Genel"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Genre"
+msgstr "Tür"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Genres"
+msgstr "Türler"
 
 #: src/features/settings/screens/About.tsx
 msgid "GitHub Server"
@@ -2268,6 +2989,27 @@ msgstr "Genel güncelleme"
 #: src/features/updates/components/UpdateChecker.tsx
 msgid "Global update (last update: {date})"
 msgstr "Genel güncelleme (son güncelleme: {date})"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "GPU benchmark completed"
+msgstr "GPU testi tamamlandı"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "GPU benchmark failed"
+msgstr "GPU testi başarısız"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "GPU Ready — Smooth"
+msgstr "GPU Hazır — Akıcı"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "GPU Ready — Very Fast"
+msgstr "GPU Hazır — Çok Hızlı"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "GPU:"
+msgstr "Ekran Kartı:"
 
 #: src/features/reader/settings/general/components/ReaderSettingBackgroundColor.tsx
 msgid "Gray"
@@ -2294,6 +3036,15 @@ msgstr "h"
 msgid "H2"
 msgstr "H2"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Hardware & Compatibility"
+msgstr "Donanım & Uyumluluk"
+
+#. placeholder {0}: summary?.hasDataNeverInLibraryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Has data · Never in library ({0})"
+msgstr "Verisi var · Hiç kütüphanede olmadı ({0})"
+
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Has results"
 msgstr "Sonuç var"
@@ -2316,6 +3067,15 @@ msgstr "Molada"
 msgid "Hidden"
 msgstr "Gizli"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Hidden from history"
+msgstr "Geçmişten gizlendi"
+
+#. placeholder {0}: summary?.hiddenFromHistoryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Hidden from history ({0})"
+msgstr "Geçmişten gizlendi ({0})"
+
 #: src/features/browse/discover/Discover.tsx
 msgid "Hide"
 msgstr "Gizle"
@@ -2328,6 +3088,10 @@ msgstr "Kütüphanede bulunan girdileri gizle"
 msgid "Hide history"
 msgstr "Geçimişi gizle"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "High Quality"
+msgstr "Yüksek Kalite"
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Hikari connection pool"
 msgstr "Hikari bağlantı havuzu"
@@ -2338,11 +3102,14 @@ msgstr "Hikari maksimum havuz boyutu"
 
 #: src/features/backup/Backup.constants.ts
 #: src/features/history/screens/History.tsx
-#: src/features/history/screens/HistorySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
 msgid "History"
 msgstr "Geçmiş"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "History & Data"
+msgstr "Geçmiş ve Veriler"
 
 #: src/features/history/screens/History.tsx
 msgid "History cleared"
@@ -2442,16 +3209,36 @@ msgstr "MIME türü tanımlanmamışsa, işleme için “varsayılan” tür kul
 "MIME türü için işlemeyi önlemek için hedef modunu devre dışı olarak ayarlayın\n"
 ""
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "In history"
+msgstr "Geçmişte"
+
+#. placeholder {0}: summary?.inHistoryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "In history ({0})"
+msgstr "Geçmişte ({0})"
+
 #: src/features/browse/components/SeriesSourcePickerDialog.tsx
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/migration/components/migration-entry/MigrationEntryThumbnail.tsx
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 msgid "In Library"
 msgstr "Kütüphanede"
 
 #: src/features/migration/components/migration-entry/MigrationEntrySearchExcludeActions.tsx
 msgid "Include"
 msgstr "Dahil et"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Include community rating"
+msgstr "Topluluk puanını dahil et"
+
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Include genres"
+msgstr "Türleri dahil et"
 
 #: src/features/backup/screens/Backup.tsx
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -2491,14 +3278,26 @@ msgstr "Sürüm güncellemesi hakkında bilgilendir"
 msgid "Information"
 msgstr "Bilgi"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Inspect series visited or removed from history that still have database or cache leftovers"
+msgstr "Ziyaret edilmiş veya geçmişten kaldırılmış ancak hâlâ veritabanı ya da önbellek kalıntısı bulunan serileri inceleyin"
+
 #: src/features/backup/component/BackupValidationDialog.tsx
 #: src/features/extension/Extensions.constants.ts
 msgid "Install"
 msgstr "Yükle"
 
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Install extension"
+msgstr "Eklentiyi yükle"
+
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Install external extension"
 msgstr "Harici eklenti yükle"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Install missing extensions from library"
+msgstr "Kitaplıktaki eksik eklentileri yükle"
 
 #: src/features/extension/Extensions.constants.ts
 msgid "Installed"
@@ -2509,6 +3308,14 @@ msgstr "Yüklendi"
 msgid "Installed ({0})"
 msgstr "Yüklü ({0})"
 
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Installed {extName}"
+msgstr "{extName} yüklendi"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "Installed {installedCount} missing extension(s)"
+msgstr "{installedCount} eksik eklenti kuruldu"
+
 #: src/features/extension/Extensions.constants.ts
 msgid "Installing"
 msgstr "Yükleniyor"
@@ -2516,6 +3323,10 @@ msgstr "Yükleniyor"
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Installing extension file…"
 msgstr "Eklenti dosyası yükleniyor…"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "Installing…"
+msgstr "Yükleniyor…"
 
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Interface"
@@ -2576,6 +3387,10 @@ msgstr "JWT yenileme belirteci süresi"
 msgid "Keep local"
 msgstr "Yereli koru"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Keep online-read pages in a bounded RAM cache (64 MB) instead of writing them to disk. Reduces SSD writes; downloaded chapters are unaffected."
+msgstr "Çevrimiçi okunan sayfaları diske yazmak yerine sınırlı bir RAM önbelleğinde (64 MB) tutar. SSD yazımını azaltır; indirilen bölümler etkilenmez."
+
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Keep previous and upcoming chapters visible while reading in continuous reading modes, allowing seamless scrolling between chapters."
 msgstr "Kesintisiz okuma modlarında okurken önceki ve sonraki bölümleri görünür tutarak bölümler arasında akıcı geçiş sağlar."
@@ -2605,6 +3420,7 @@ msgid "L-Shape"
 msgstr "L-Şeklinde"
 
 #: src/features/extension/info/components/Meta.tsx
+#: src/features/library/components/LibraryOptionsPanel.tsx
 #: src/features/settings/screens/Appearance.tsx
 msgid "Language"
 msgstr "Dil"
@@ -2628,6 +3444,15 @@ msgstr "Son eşitleme: {syncDate}"
 #: src/features/updates/screens/Updates.tsx
 msgid "Last update: {date}"
 msgstr "Son Güncelleme: {date}"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Last updated"
+msgstr "Son güncelleme"
+
+#. placeholder {0}: formatUploadDate(item.latestUploadDate)
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Last upload: {0}"
+msgstr "Son yükleme: {0}"
 
 #: src/base/utils/Languages.ts
 #: src/features/extension/Extensions.constants.ts
@@ -2687,6 +3512,7 @@ msgstr "eski yedeklemeler desteklenmiyor!"
 #: src/features/library/screens/LibrarySettings.tsx
 #: src/features/navigation-bar/NavigationBar.constants.ts
 #: src/features/settings/screens/Settings.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Library"
 msgstr "Kütüphane"
@@ -2699,6 +3525,20 @@ msgstr "Kütüphane ve takip servisleri"
 #: src/features/backup/Backup.constants.ts
 msgid "Library entries"
 msgstr "Kütüphane öğeleri"
+
+#: src/features/library/screens/LibraryHealth.tsx
+#: src/features/library/screens/LibrarySettings.tsx
+msgid "Library health & audit"
+msgstr "Kütüphane sağlığı ve denetimi"
+
+#. placeholder {0}: report.totalLibraryCount
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Library: {0}"
+msgstr "Kütüphane: {0}"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "License:"
+msgstr "Lisans:"
 
 #: src/features/manga/Manga.constants.ts
 msgid "Licensed"
@@ -2733,6 +3573,15 @@ msgstr "Liste"
 msgid "Load more"
 msgstr "Daha fazla yükle"
 
+#. placeholder {0}: visibleItems.length
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Load more ({0} / {currentCategoryCount} series)"
+msgstr "Daha fazla yükle ({0} / {currentCategoryCount} seri)"
+
+#: src/features/manga/screens/Manga.tsx
+msgid "Loading"
+msgstr "Yükleniyor"
+
 #: src/base/AppInitializer.ts
 msgid "Loading client settings…"
 msgstr "İstemci ayarları yükleniyor…"
@@ -2740,6 +3589,10 @@ msgstr "İstemci ayarları yükleniyor…"
 #: src/features/browse/discover/Discover.tsx
 msgid "Loading filters: {filterDone}/{filterTotal}"
 msgstr "Filtreler yükleniyor: {filterDone}/{filterTotal}"
+
+#: src/features/reader/viewer/components/ReaderAiProgressToasts.tsx
+msgid "Loading model..."
+msgstr "Model yükleniyor..."
 
 #: src/features/browse/discover/Discover.tsx
 msgid "Loading more..."
@@ -2760,6 +3613,10 @@ msgstr "Tema fontları yükleniyor…"
 #: src/base/AppInitializer.ts
 msgid "Loading user settings…"
 msgstr "Kullanıcı ayarları yükleniyor…"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Loading..."
+msgstr "Yükleniyor..."
 
 #: src/base/components/settings/SelectSetting.tsx
 msgid "Loading…"
@@ -2816,6 +3673,10 @@ msgstr "{trackerName}'e giriş yapılıyor…"
 #: src/features/manga/Manga.constants.ts
 msgid "entry-type-detection-long-strip"
 msgstr "Uzun Şerit"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Manage AI models & GPU compatibility"
+msgstr "AI modellerini ve GPU uyumluluğunu yönet"
 
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Manage your existing devices.\n"
@@ -2934,6 +3795,15 @@ msgstr "Eşleşmeler"
 msgid "Matching sources: {compatibleCount}/{totalSourcesCount}"
 msgstr "Eşleşen kaynaklar: {compatibleCount}/{totalSourcesCount}"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Max"
+msgstr "Maks"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Maximum disk space used by temporary online-read pages (0 = unlimited). Does not affect downloads, covers, or cookies."
+msgstr "Geçici çevrimiçi sayfa önbelleğinin kullanabileceği en fazla disk alanı (0 = sınırsız). İndirmeleri, kapakları ve çerezleri etkilemez."
+
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Maximum log file size"
 msgstr "Maksimum log dosyası boyutu"
@@ -2941,6 +3811,10 @@ msgstr "Maksimum log dosyası boyutu"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Maximum size of all log files"
 msgstr "Tüm log dosyalarının maksimum boyutu"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "May be slow"
+msgstr "Yavaş Olabilir"
 
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Medium"
@@ -3012,6 +3886,23 @@ msgstr "MIME Tipi"
 msgid "MIME-Type target"
 msgstr "Hedef MIME Tipi"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Min"
+msgstr "Min"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Min VRAM:"
+msgstr "Min VRAM:"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Mini / Fast"
+msgstr "Mini / Hızlı"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Minimum rating"
+msgstr "Minimum puan"
+
 #: src/features/theme/Themes.ts
 msgid "Minty Miracles"
 msgstr "Taze açık yeşil tonlar"
@@ -3024,6 +3915,18 @@ msgstr "Dakika"
 msgid "Misc"
 msgstr "Çeşitli"
 
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Missing"
+msgstr "Kütüphanede Yok"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Missing sources ({brokenCount})"
+msgstr "Eksik kaynaklar ({brokenCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Missing sources: {brokenCount}"
+msgstr "Eksik kaynak: {brokenCount}"
+
 #. placeholder {0}: entry.missingChapters
 #: src/features/migration/components/migration-entry/MigrationEntryMetadataText.tsx
 msgid "Missing: {0}"
@@ -3032,6 +3935,14 @@ msgstr "Eksik: {0}"
 #: src/features/reader/overlay/settings/ReaderSettingOverlayMode.tsx
 msgid "Mobile"
 msgstr "Mobil"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Model installed"
+msgstr "Model indirildi"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Model removed"
+msgstr "Model silindi"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Modern"
@@ -3071,6 +3982,19 @@ msgstr "Çoklu"
 msgid "Multiply"
 msgstr "Çoğalt"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "My score"
+msgstr "Puanım"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "My Score"
+msgstr "Puanım"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "My tracker score"
+msgstr "Takipçi puanım"
+
 #: src/features/settings/components/images/KeyValueItem.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Name"
@@ -3082,6 +4006,7 @@ msgid "Needs Verification ({0})"
 msgstr "Doğrulama Gerekli ({0})"
 
 #: src/features/backup/Backup.utils.ts
+#: src/features/settings/components/StorageMaintenanceSection.tsx
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Never"
 msgstr "Asla"
@@ -3112,6 +4037,18 @@ msgstr "Sonraki:"
 msgid "No additional sources found"
 msgstr "Ek kaynak bulunamadı"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "No AI colorization model is installed yet."
+msgstr "Henüz kurulu bir AI renklendirme modeli yok."
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "No AI upscale model is installed yet. Open Settings → AI to download a model matched to your GPU."
+msgstr "Henüz bir yapay zeka yükseltme modeli kurulu değil. GPU'nuza uygun bir model indirmek için Ayarlar → Yapay Zeka bölümünü açın."
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No chapters"
+msgstr "Bölüm yok"
+
 #: src/features/chapter/components/ChapterList.tsx
 msgid "No chapters found"
 msgstr "Herhangi bir bölüm bulunamadı"
@@ -3124,9 +4061,21 @@ msgstr "Kriterlere uygun herhangi bir bölüm bulunamadı"
 msgid "No downloads"
 msgstr "İndirme bulunamadı"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No duplicate titles detected in your library."
+msgstr "Kütüphanenizde çift başlık tespit edilmedi."
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "No entries match the current filter"
+msgstr "Mevcut filtreyle eşleşen öğe yok"
+
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "No extensions installed"
 msgstr "Yüklü eklenti yok"
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "No installed sources available."
+msgstr "Yüklü kaynak bulunamadı."
 
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "No linked trackers in your library"
@@ -3149,9 +4098,25 @@ msgstr "Bu filtreye uyan manga yok"
 msgid "No match found"
 msgstr "Eşleşme bulunamadı"
 
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "No matches found. Try editing the search title or selecting more sources."
+msgstr "Eşleşme bulunamadı. Arama başlığını düzenlemeyi veya daha fazla kaynak seçmeyi deneyin."
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "No matching entries"
+msgstr "Eşleşen seri yok"
+
+#: src/features/manga/components/details/MangaDetails.tsx
+msgid "No matching extension found in configured stores"
+msgstr "Yapılandırılan depolarda eşleşen eklenti bulunamadı"
+
 #: src/features/browse/extensions/Extensions.tsx
 msgid "No matching extensions"
 msgstr "Eşleşen eklenti bulunamadı"
+
+#: src/features/backup/component/ExtensionBackupActions.tsx
+msgid "No matching extensions found for {unmatchedCount} missing library source(s)"
+msgstr "{unmatchedCount} eksik kütüphane kaynağı için eşleşen eklenti bulunamadı"
 
 #: src/features/browse/discover/Discover.tsx
 msgid "No matching filters"
@@ -3164,6 +4129,14 @@ msgstr "Eşleşen kaynak bulunamadı"
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "No missing extensions"
 msgstr "Eksik eklenti yok"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No missing or uninstalled sources found in your library."
+msgstr "Kütüphanenizde eksik veya kaldırılmış kaynak bulunamadı."
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "No non-library residual manga data found"
+msgstr "Kütüphane dışı kalıntı manga verisi bulunamadı"
 
 #: src/features/reader/viewer/ReaderChapterViewer.tsx
 msgid "No pages found"
@@ -3194,9 +4167,21 @@ msgstr "Seçilen filtreyle eşleşen kaynak yok"
 msgid "No sources support the selected filters"
 msgstr "Seçilen filtreleri destekleyen kaynak yok"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "No stale or empty entries detected."
+msgstr "Bayat veya boş kayıt tespit edilmedi."
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "No supported tracker connected"
+msgstr "Bağlı desteklenen tracker yok"
+
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "No tracker account is signed in. Sign in to AniList or MyAnimeList in Tracking settings to sync records."
 msgstr "Giriş yapılmış takip servisi hesabı yok. Kayıtları eşitlemek için Takip ayarlarından AniList veya MyAnimeList'e giriş yapın."
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Non-library & Residual Series Data"
+msgstr "Kütüphane Dışı ve Kalıntı Seri Verileri"
 
 #: src/features/backup/Backup.utils.ts
 #: src/features/category/components/CategoriesInclusionSetting.tsx
@@ -3207,10 +4192,22 @@ msgstr "Giriş yapılmış takip servisi hesabı yok. Kayıtları eşitlemek iç
 msgid "None"
 msgstr "Hiç"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Not detected"
+msgstr "Algılanamadı"
+
 #. placeholder {0}: filterCounts.available
 #: src/features/browse/extensions/Extensions.tsx
 msgid "Not installed ({0})"
 msgstr "Yüklü değil ({0})"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Not recommended"
+msgstr "Önerilmez"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Not Recommended — GPU Too Slow or Unsupported"
+msgstr "Önerilmez — GPU Çok Yavaş veya Desteklenmiyor"
 
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Not scanned"
@@ -3220,6 +4217,10 @@ msgstr "Taranmadı"
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Not Scanned ({0})"
 msgstr "Taranmadı ({0})"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Not Tested Yet"
+msgstr "Henüz Test Edilmedi"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Not yet published"
@@ -3277,6 +4278,10 @@ msgstr "Eskimiş ({0})"
 msgid "OEL"
 msgstr "OEL"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Off"
+msgstr "Kapalı"
+
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopOffsetDoubleSpread.tsx
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Offset double spreads"
@@ -3326,6 +4331,18 @@ msgstr "Tek Bölümlük (Oneshot)"
 msgid "Ongoing"
 msgstr "Devam ediyor"
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache cleared ({freed} freed)"
+msgstr "Çevrimiçi sayfa önbelleği temizlendi ({freed} boşaltıldı)"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache retention"
+msgstr "Çevrimiçi sayfa önbelleği saklama süresi"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Online page cache size limit"
+msgstr "Çevrimiçi sayfa önbelleği boyut sınırı"
+
 #: src/features/migration/Migration.constants.ts
 msgid "Only outdated matches found"
 msgstr "Yalnızca eski eşleşmeler bulundu"
@@ -3362,6 +4379,12 @@ msgstr "Discord'u aç"
 msgid "Open in browser"
 msgstr "Tarayıcıda aç"
 
+#: src/features/library/screens/LibraryHealth.tsx
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Open in Library"
+msgstr "Kütüphanede Aç"
+
 #: src/base/components/modals/WebViewDialog.tsx
 msgid "Open in new tab"
 msgstr "Yeni sekmede aç"
@@ -3377,6 +4400,11 @@ msgstr "Yeni sekmede aç"
 msgid "Open in WebView"
 msgstr "WebView'de aç"
 
+#. placeholder {0}: tracker.name
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Open on {0}"
+msgstr "{0} üzerinde aç"
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingExitMode.tsx
 msgid "Open page on exit"
 msgstr "Çıkışta sayfayı aç"
@@ -3385,13 +4413,29 @@ msgstr "Çıkışta sayfayı aç"
 msgid "Open random entry"
 msgstr "Rastgele öğe aç"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Open Settings → AI"
+msgstr "Ayarlar → AI Aç"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiColorize.tsx
+msgid "Open Settings → AI to see which colorization models your GPU can run smoothly and download the one that fits your PC (Mini 32 MB, Balanced 62 MB, or Cover-Referenced 122 MB)."
+msgstr "Bilgisayarınızın hangi renklendirme modellerini rahatça çalıştıracağını görmek ve uygun olanı indirmek için Ayarlar → AI sayfasını açın (Mini 32 MB, Dengeli 62 MB veya Kapak Referanslı 122 MB)."
+
 #: src/features/settings/screens/WebUISettings.tsx
 msgid "Open the WebUI when starting the server"
 msgstr "Sunucuyu başlatırken WebUI dosyasını açın"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Open Tracking Settings"
+msgstr "İzleme Ayarlarını Aç"
+
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Open website"
 msgstr "Web sitesini aç"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Optimize database"
+msgstr "Veritabanını optimize et"
 
 #: src/features/chapter/components/cards/ChapterCard.tsx
 #: src/features/manga/components/MangaOptionButton.tsx
@@ -3466,6 +4510,37 @@ msgstr "Bekliyor…"
 msgid "Percentage Tolerance"
 msgstr "Yüzde Toleransı"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Periodically removes cached covers for unvisited Discover, Browse, or Search series, and deletes expired database entries after 14 days. Library, read, bookmarked, downloaded, and tracked series are never touched."
+msgstr "Ziyaret edilmemiş Keşfet, Göz At veya Arama serilerinin önbelleğe alınmış kapaklarını düzenli olarak temizler ve süresi dolan veritabanı kayıtlarını 14 gün sonra siler. Kütüphane, okunan, yer imli, indirilen ve takip edilen serilere asla dokunulmaz."
+
+#: src/features/history/screens/History.tsx
+msgid "Permanently delete all data (history, read status, bookmarks, cover, page cache, OCR/AI cache, downloads, and database records) for {nonLibraryCount} manga? This cannot be undone."
+msgstr "{nonLibraryCount} manga için tüm veriler (geçmiş, okuma durumu, yer imleri, kapak, sayfa önbelleği, OCR/YZ önbelleği, indirmeler ve veritabanı kayıtları) kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+
+#. placeholder {0}: item.title
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Permanently delete all records, progress, cover, page cache, OCR/AI cache, and downloads for \"{0}\"?"
+msgstr "\"{0}\" için tüm kayıtlar, ilerleme, kapak, sayfa önbelleği, OCR/YZ önbelleği ve indirmeler kalıcı olarak silinsin mi?"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Permanently remove all {targetCount} matching non-library series along with their database records, covers, page cache, OCR/AI cache, and downloads? Library series and their folders will not be touched."
+msgstr "Eşleşen {targetCount} kütüphane dışı serinin tamamı veritabanı kayıtları, kapaklar, sayfa önbelleği, OCR/YZ önbelleği ve indirmelerle birlikte kalıcı olarak silinsin mi? Kütüphane serilerine ve klasörlerine dokunulmayacaktır."
+
+#. placeholder {0}: ids.length
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Permanently remove all database records, reading progress, covers, page cache, OCR/AI cache, and downloads for {0} selected series? This cannot be undone."
+msgstr "Seçili {0} seri için tüm veritabanı kayıtları, okuma ilerlemesi, kapaklar, sayfa önbelleği, OCR/YZ önbelleği ve indirmeler kalıcı olarak silinsin mi? Bu işlem geri alınamaz."
+
+#: src/features/history/screens/History.tsx
+msgid "Permanently reset all reading history, read status, bookmarks, page cache, OCR/AI cache, and downloads for {libraryCount} library manga? They will remain in your library as if freshly added."
+msgstr "{libraryCount} kütüphane mangası için tüm okuma geçmişi, okuma durumu, yer imleri, sayfa önbelleği, OCR/YZ önbelleği ve indirmeler kalıcı olarak sıfırlansın mı? Yeni eklenmiş gibi kütüphanenizde kalacaklardır."
+
+#. placeholder {0}: selectedMangas.length
+#: src/features/history/screens/History.tsx
+msgid "Permanently wipe all reading data, read status, bookmarks, caches, OCR/AI cache, and downloads for {0} manga? {libraryCount} library manga will remain in your library as if freshly added, while {nonLibraryCount} non-library manga will be completely deleted."
+msgstr "{0} manga için tüm okuma verileri, okuma durumu, yer imleri, önbellekler, OCR/YZ önbelleği ve indirmeler kalıcı olarak temizlensin mi? {libraryCount} kütüphane mangası yeni eklenmiş gibi kütüphanenizde kalırken, {nonLibraryCount} kütüphane dışı manga tamamen silinecektir."
+
 #: src/features/browse/sources/components/SourceCard.tsx
 msgid "Pin source"
 msgstr "Kaynağı sabitle"
@@ -3490,6 +4565,10 @@ msgid "PostgreSQL"
 msgstr "PostgreSQL"
 
 #: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Prefetch next chapter near the end"
+msgstr "Bölüm sonuna yaklaşırken sonraki bölümü hazırla"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
 msgid "Preload images"
 msgstr "Resimleri önceden yükle"
 
@@ -3502,6 +4581,7 @@ msgid "Prevents content from overlapping device cutouts and screen edges"
 msgstr "İçeriğin cihaz çentikleri ve ekran kenarlarıyla çakışmasını önler"
 
 #: src/features/settings/Settings.constants.ts
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
 msgid "Preview"
 msgstr "Ön izleme"
 
@@ -3524,6 +4604,10 @@ msgstr "Önceki sayfa"
 msgid "Previous:"
 msgstr "Önceki:"
 
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Private entry"
+msgstr "Gizli kayıt"
+
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 msgid "Progress bar position"
 msgstr "İlerleme çubuğu konumu"
@@ -3544,6 +4628,10 @@ msgstr "Sor"
 msgid "Publishing finished"
 msgstr "Yayımı tamamlandı"
 
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Publishing Status"
+msgstr "Yayın Durumu"
+
 #: src/features/settings/screens/Appearance.tsx
 msgid "Pure black dark mode"
 msgstr "Tam siyah karanlık mod"
@@ -3556,6 +4644,11 @@ msgstr "px"
 #: src/base/components/downloads/DownloadStateIndicatorCircular.tsx
 msgid "Queued"
 msgstr "Kuyruğa eklendi"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Quick add to library"
+msgstr "Kütüphaneye hızlı ekle"
 
 #: src/features/reader/settings/layout/ReaderLayoutSettings.tsx
 msgid "Quick presets"
@@ -3573,13 +4666,30 @@ msgstr "Hızlı kurulum ön ayarları"
 msgid "Random"
 msgstr "Rastgele"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Rated"
+msgstr "Puanlı"
+
 #: src/features/manga/components/details/MangaRatingRow.tsx
 msgid "Rating"
 msgstr "Puan"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Rating badges"
+msgstr "Puan rozetleri"
+
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Re-rank source results by title similarity"
 msgstr "Kaynak sonuçlarını başlık benzerliğine göre yeniden sırala"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Re-scan PC"
+msgstr "PC'yi Yeniden Tara"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Re-test GPU"
+msgstr "GPU'yu Yeniden Test Et"
 
 #: src/features/reader/settings/screens/GlobalReaderSettings.tsx
 #: src/features/settings/screens/Settings.tsx
@@ -3603,6 +4713,11 @@ msgstr "Okuma yönü"
 #: src/features/reader/settings/layout/components/ReaderSettingReadingMode.tsx
 msgid "Reading mode"
 msgstr "Okuma modu"
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Reading progress"
+msgstr "Okuma ilerlemesi"
 
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Ready"
@@ -3629,6 +4744,14 @@ msgstr "Son eklenenler"
 msgid "Recently read"
 msgstr "Son zamanlarda okunanlar"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Reclaims deleted blocks inside database.mv.db"
+msgstr "database.mv.db içindeki silinmiş blokları geri kazanır"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Recommended:"
+msgstr "Önerilen:"
+
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
 msgid "Record keybind"
 msgstr "Tuş atamasını kaydet"
@@ -3644,6 +4767,8 @@ msgstr "Kırmızı"
 
 #: src/features/app-updates/components/WebUIUpdateChecker.tsx
 #: src/features/browse/discover/Discover.tsx
+#: src/features/history/screens/HistorySettings.tsx
+#: src/features/library/screens/LibraryHealth.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Refresh"
 msgstr "Yenile"
@@ -3651,6 +4776,11 @@ msgstr "Yenile"
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Refresh covers & metadata"
 msgstr "Kapakları ve meta verileri yenile"
+
+#. placeholder {0}: activeTracker.name
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Refresh from {0}"
+msgstr "{0} listesini yenile"
 
 #: src/features/tracker/Tracker.constants.ts
 msgid "Releasing"
@@ -3666,10 +4796,23 @@ msgstr "Sonra hatırlat"
 
 #: src/base/components/settings/DateSetting.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/library/screens/LibraryHealth.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Remove"
 msgstr "Kaldır"
+
+#. placeholder {0}: item.title
+#. placeholder {1}: item.sourceName ?? item.sourceId
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove \"{0}\" ({1}) from your library?"
+msgstr "\"{0}\" ({1}) kütüphanenizden kaldırılsın mı?"
+
+#. placeholder {0}: entry.title
+#. placeholder {1}: tracker.name
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Remove \"{0}\" from your {1} account?"
+msgstr "\"{0}\" serisi {1} hesabından kaldırılsın mı?"
 
 #. placeholder {0}: selectedIds.size
 #: src/features/history/screens/History.tsx
@@ -3693,6 +4836,19 @@ msgstr "Yer imini sil"
 msgid "Remove bookmarks from selected"
 msgstr "Seçilenleri yer imlerinden sil"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Remove downloaded model"
+msgstr "İndirilen modeli sil"
+
+#. placeholder {0}: tracker.name
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Remove from {0}"
+msgstr "{0} hesabından kaldır"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+msgid "Remove from account"
+msgstr "Hesaptan kaldır"
+
 #: src/features/browse/extensions/components/ExtensionCard.tsx
 msgid "Remove from favorites"
 msgstr "Favorilerden çıkar"
@@ -3700,6 +4856,14 @@ msgstr "Favorilerden çıkar"
 #: src/features/history/screens/History.tsx
 msgid "Remove from history"
 msgstr "Geçmişten kaldır"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove from library"
+msgstr "Kütüphaneden kaldır"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Remove from library?"
+msgstr "Kütüphaneden kaldırılsın mı?"
 
 #: src/features/manga/components/MangaBadges.tsx
 #: src/features/manga/Manga.constants.ts
@@ -3723,14 +4887,39 @@ msgstr "Seçilenleri kaldır"
 msgid "Remove selected from the library"
 msgstr "Seçilenleri kütüphaneden kaldır"
 
+#. placeholder {0}: dialogEntry.title
+#. placeholder {1}: activeTracker.name
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Removed \"{0}\" from {1}"
+msgstr "\"{0}\" {1} hesabından kaldırıldı"
+
+#. placeholder {0}: item.title
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Removed \"{0}\" from library"
+msgstr "\"{0}\" kütüphaneden kaldırıldı"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Removed from library"
+msgstr "Kütüphaneden kaldırıldı"
+
+#. placeholder {0}: summary?.removedFromLibraryCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Removed from library ({0})"
+msgstr "Kütüphaneden kaldırıldı ({0})"
+
 #: src/features/library/screens/LibrarySettings.tsx
 msgid "Removed non library manga from categories"
 msgstr "Kütüphane dışı mangalar kategorilerden kaldırıldı"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Removing…"
+msgstr "Kaldırılıyor…"
 
 #: src/base/components/buttons/ResetButton.tsx
 #: src/base/components/settings/CheckboxListSetting.tsx
 #: src/features/reader/hotkeys/settings/components/RecordHotkey.tsx
 #: src/features/source/browse/components/SourceOptions.tsx
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
 msgid "Reset"
 msgstr "Sıfırla"
 
@@ -3787,6 +4976,7 @@ msgstr "Devam et"
 #: src/features/browse/discover/Discover.tsx
 #: src/features/chapter/components/buttons/ChapterDownloadRetryButton.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
+#: src/features/manga/screens/Manga.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Retry"
@@ -3800,13 +4990,36 @@ msgstr "Tümünü yeniden dene"
 msgid "Retry errored pages"
 msgstr "Hatalı sayfaları yeniden yükle"
 
+#. placeholder {0}: errorGroupIds.length
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Retry errors ({0})"
+msgstr "Hatalıları yeniden dene ({0})"
+
 #: src/features/browse/discover/Discover.tsx
 msgid "Retry loading filters ({failedCount})"
 msgstr "Filtreleri yüklemeyi yeniden dene ({failedCount})"
 
+#. placeholder {0}: retryState.round
+#. placeholder {1}: retryState.maxRounds
+#: src/features/browse/discover/Discover.tsx
+msgid "Retrying ({0}/{1}) · {doneCount} / {totalCount}"
+msgstr "Yeniden deneniyor ({0}/{1}) · {doneCount} / {totalCount}"
+
+#. placeholder {0}: retryState.round
+#. placeholder {1}: retryState.maxRounds
+#. placeholder {2}: scanProgress.done
+#. placeholder {3}: scanProgress.total
+#: src/features/cloudflare/screens/CloudflareManager.tsx
+msgid "Retrying errors ({0}/{1}): {2} / {3}..."
+msgstr "Hatalılar yeniden deneniyor ({0}/{1}): {2} / {3}..."
+
 #: src/features/backup/component/ExtensionBackupActions.tsx
 msgid "Review missing extensions before installing"
 msgstr "Kurulumdan önce eksik eklentileri incele"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Rewrites unused space inside the H2 database file to reclaim disk space and remove leftover deleted blocks."
+msgstr "Disk alanı kazanmak ve kalan silinmiş blokları temizlemek için H2 veritabanı dosyasındaki kullanılmayan alanı yeniden yazar."
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarPosition.tsx
 #: src/features/reader/settings/general/components/ReaderSettingSafeAreaInset.tsx
@@ -3826,9 +5039,18 @@ msgstr "Sağdan sola"
 msgid "Rosegold"
 msgstr "Pembe altın"
 
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Run GPU test"
+msgstr "GPU testi yap"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Runs effortlessly"
+msgstr "Rahat Kaldırır"
+
 #: src/features/manga/components/details/MangaNotes.tsx
 #: src/features/settings/screens/ImageProcessingSetting.tsx
 #: src/features/theme/components/CreateThemeDialog.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
 msgid "Save"
 msgstr "Kaydet"
 
@@ -3853,6 +5075,10 @@ msgstr "Dinamik tema rengini kaydet"
 msgid "Save search"
 msgstr "Aramayı kaydet"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
+msgid "Saved {zoomValue}% default zoom for {sourceLabel}"
+msgstr "{sourceLabel} için varsayılan %{zoomValue} yakınlaştırma kaydedildi"
+
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Saved theme changes"
 msgstr "Tema değişiklikleri kaydedildi"
@@ -3860,6 +5086,10 @@ msgstr "Tema değişiklikleri kaydedildi"
 #: src/features/theme/components/CreateThemeDialog.tsx
 msgid "Saving theme changes…"
 msgstr "Tema değişiklikleri kaydediliyor…"
+
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Saving…"
+msgstr "Kaydediliyor…"
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageScale.tsx
 #: src/features/reader/settings/layout/components/ReaderSettingPageScaleMode.tsx
@@ -3902,6 +5132,10 @@ msgstr "Taranıyor..."
 msgid "Schema"
 msgstr "Şema"
 
+#: src/features/tracker/lists/TrackerListExportDialog.tsx
+msgid "Scope"
+msgstr "Kapsam"
+
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Score"
@@ -3925,6 +5159,7 @@ msgstr "İleri kaydır"
 
 #: src/base/components/AppbarSearch.tsx
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
 msgid "Search"
 msgstr "Ara"
 
@@ -3956,6 +5191,21 @@ msgstr "\"id:<ID>\" yoluyla bir kayıt arayın (ör. \"id:13\")\n"
 msgid "Search for titles across your enabled sources."
 msgstr "Etkin kaynaklarınızda seri arayın."
 
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Search genres…"
+msgstr "Tür ara…"
+
+#: src/features/tracker/lists/TrackerListCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
+msgid "Search in Sources"
+msgstr "Kaynaklarda Ara"
+
+#. placeholder {0}: entry.title
+#. placeholder {1}: tracker.name
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Search installed sources for \"{0}\", add to your library, and automatically bind {1}."
+msgstr "Yüklü kaynaklarda \"{0}\" için arama yapın, kütüphaneye ekleyin ve {1} hesabına otomatik bağlayın."
+
 #: src/features/migration/components/MigrationBulkSearchOptionsDialog.tsx
 msgid "Search options"
 msgstr "Arama seçenekleri"
@@ -3981,13 +5231,29 @@ msgstr "Arama sonuçları"
 msgid "Search results will include manga that do not match the current filters"
 msgstr "Arama sonuçları mevcut filtrelerle eşleşmeyen mangaları içerecektir"
 
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Search series or source..."
+msgstr "Seri veya kaynak ara..."
+
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Search sources..."
 msgstr "Kaynak ara..."
 
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Search title…"
+msgstr "Başlık ara…"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Search your list…"
+msgstr "Listende ara…"
+
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Searching {doneSearchSources} / {totalSearchSources} sources..."
 msgstr "{doneSearchSources} / {totalSearchSources} kaynak aranıyor..."
+
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Searching selected sources…"
+msgstr "Seçili kaynaklar taranıyor…"
 
 #: src/features/migration/Migration.constants.ts
 msgid "Searching…"
@@ -4030,8 +5296,13 @@ msgstr "Sunucusunda depolanan kullanıcı arayüzü ayarlarını kullanmak için
 #: src/features/backup/component/ExtensionBackupActions.tsx
 #: src/features/browse/discover/Discover.tsx
 #: src/features/history/screens/History.tsx
+#: src/features/history/screens/HistorySettings.tsx
 msgid "Select all"
 msgstr "Hepsini seç"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Select all {currentCategoryCount} series"
+msgstr "{currentCategoryCount} serinin tamamını seç"
 
 #: src/features/migration/screens/MigrationSelectDestinationSources.tsx
 msgid "Select destination sources"
@@ -4067,6 +5338,18 @@ msgstr "Sunucu adresi"
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "Server bindings"
 msgstr "Sunucu bağlayıcıları"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Server logs"
+msgstr "Sunucu günlükleri"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Server logs cleared ({freed} freed)"
+msgstr "Sunucu günlükleri temizlendi ({freed} boşaltıldı)"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Server Native AI (DirectML / CUDA / CPU)"
+msgstr "Sunucu Yerel AI (DirectML / CUDA / CPU)"
 
 #: src/features/backup/Backup.constants.ts
 msgid "Server settings"
@@ -4164,6 +5447,7 @@ msgstr "Kaynak ve eklenti listelerinde göster"
 
 #: src/base/components/feedback/EmptyView.tsx
 #: src/features/browse/discover/Discover.tsx
+#: src/features/manga/components/details/DescriptionGenre.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Show less"
 msgstr "Daha az göster"
@@ -4171,6 +5455,7 @@ msgstr "Daha az göster"
 #: src/base/components/feedback/EmptyView.tsx
 #: src/base/components/feedback/SnackbarWithDescription.tsx
 #: src/features/global-search/screens/SearchAll.tsx
+#: src/features/manga/components/details/DescriptionGenre.tsx
 #: src/features/migration/components/migration-entry/MigrationDestinationEntry.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
 msgid "Show more"
@@ -4225,9 +5510,17 @@ msgstr "Sunucu sürümü değiştiğinde bir iletişim kutusu gösterir"
 msgid "Sign in"
 msgstr "Giriş yap"
 
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Sign in to AniList, MyAnimeList, Kitsu, or MangaUpdates in Tracking settings to browse your lists."
+msgstr "Listelerini görmek için İzleme ayarlarından AniList, MyAnimeList, Kitsu veya MangaUpdates hesabına giriş yap."
+
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Signed in: {activeTrackersText}"
 msgstr "Giriş yapılan: {activeTrackersText}"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Silently prepares the next chapter page list and first pages once you pass 80% of the current chapter."
+msgstr "Mevcut bölümün %80'ini geçtiğinizde sonraki bölümün sayfa listesini ve ilk sayfalarını sessizce hazırlar."
 
 #: src/features/settings/Settings.constants.ts
 msgid "Simple Login"
@@ -4261,6 +5554,18 @@ msgstr "Atlanan öğeler giriş yapılmamış bir takip servisi kullanıyor veya
 msgid "Small"
 msgstr "Küçük"
 
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate"
+msgstr "Akıllı taşıma"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate all ({brokenCount})"
+msgstr "Tümünü akıllı taşı ({brokenCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Smart migrate all ({staleCount})"
+msgstr "Tümünü akıllı taşı ({staleCount})"
+
 #: src/features/global-search/screens/SearchAll.tsx
 msgid "Smart search"
 msgstr "Akıllı arama"
@@ -4268,6 +5573,10 @@ msgstr "Akıllı arama"
 #: src/features/device/screens/DeviceSetting.tsx
 msgid "Smartphone_Name-1 | length: 16, chars: letters, numbers, -, _"
 msgstr "Smartphone_Name-1 | length: 16, chars: letters, numbers, -, _"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Smooth"
+msgstr "Akıcı"
 
 #: src/features/reader/auto-scroll/settings/ReaderSettingAutoScroll.tsx
 msgid "Smooth auto scrolling"
@@ -4343,9 +5652,30 @@ msgstr "Kaynak URL'si kullanılamıyor"
 msgid "Sources"
 msgstr "Kaynaklar"
 
+#. placeholder {0}: selectedSourceIds.length
+#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
+msgid "Sources to search ({0} selected)"
+msgstr "Aranacak kaynaklar ({0} seçili)"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Stable"
 msgstr "Stabil"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale / empty ({staleCount})"
+msgstr "Bayat / boş ({staleCount})"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale / empty: {staleCount}"
+msgstr "Bayat / boş: {staleCount}"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale after {days}d"
+msgstr "{days} günden eski"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Stale threshold"
+msgstr "Bayatlık süresi"
 
 #: src/features/reader/overlay/progress-bar/settings/components/ReaderSettingProgressBarType.tsx
 msgid "Standard"
@@ -4394,6 +5724,7 @@ msgstr "Statik gezinme"
 #: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
+#: src/features/tracker/lists/TrackerListEntryDialog.tsx
 msgid "Status"
 msgstr "Durum"
 
@@ -4411,6 +5742,14 @@ msgstr "Genel güncellemeyi durdur"
 #: src/features/cloudflare/screens/CloudflareManager.tsx
 msgid "Stop scan"
 msgstr "Taramayı durdur"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Storage & Cache"
+msgstr "Depolama ve Önbellek"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Stream online pages in memory"
+msgstr "Çevrimiçi sayfaları bellekte tut"
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageScale.tsx
 #: src/features/reader/settings/layout/components/ReaderSettingStretchPage.tsx
@@ -4459,6 +5798,10 @@ msgstr "Eşitleme aralığı"
 msgid "Sync now"
 msgstr "Şimdi eşitle"
 
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Sync ratings"
+msgstr "Puanları eşitle"
+
 #: src/features/settings/Settings.constants.ts
 msgid "Sync started"
 msgstr "Eşitleme başlatıldı"
@@ -4479,6 +5822,10 @@ msgstr "Daha eski duruma eşitle"
 #: src/features/settings/components/koreaderSync/KoreaderSyncSettings.tsx
 msgid "Sync will not be triggered if the progress difference is within this tolerance."
 msgstr "İlerleme farkı bu tolerans dahilindeyse eşitleme tetiklenmez."
+
+#: src/features/library/components/LibraryOptionsPanel.tsx
+msgid "Syncing {processed}/{total}"
+msgstr "Eşitleniyor {processed}/{total}"
 
 #: src/features/settings/screens/ServerSettings.tsx
 msgid "SyncYomi"
@@ -4511,6 +5858,14 @@ msgstr "Dokunma bölgeleri"
 #: src/features/settings/components/images/Processing.tsx
 msgid "Target mode"
 msgstr "Hedef modu"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Testing your GPU with a 720×1080 sample page…"
+msgstr "GPU'nuz 720×1080 örnek sayfa ile test ediliyor…"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Testing..."
+msgstr "Test ediliyor..."
 
 #: src/features/browse/discover/Discover.tsx
 msgid "Text"
@@ -4654,9 +6009,17 @@ msgstr "\"{savedSearch}\" kayıtlı araması silinecek"
 msgid "This will remove the tracking locally."
 msgstr "Bu, izlemeyi yerel olarak kaldıracaktır."
 
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Thumbnail cache cleared ({freed} freed)"
+msgstr "Kapak önbelleği temizlendi ({freed} boşaltıldı)"
+
 #: src/features/reader/settings/behaviour/components/ReaderSettingScrollAmount.tsx
 msgid "Tiny"
 msgstr "Çok küçük"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Title"
+msgstr "Başlık"
 
 #: src/base/utils/DateHelper.ts
 msgid "Today"
@@ -4713,6 +6076,7 @@ msgid "Track publicly"
 msgstr "Herkese açık takip et"
 
 #: src/features/library/components/LibraryOptionsPanel.tsx
+#: src/features/library/screens/LibraryHealth.tsx
 msgid "Tracked"
 msgstr "Takip edildi"
 
@@ -4720,6 +6084,11 @@ msgstr "Takip edildi"
 #: src/features/tracker/components/TrackerSearch.tsx
 msgid "Tracked manga"
 msgstr "İzlenen manga"
+
+#: src/features/navigation-bar/NavigationBar.constants.ts
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Tracker Lists"
+msgstr "Tracker Listeleri"
 
 #: src/features/tracker/screens/TrackingSettings.tsx
 #: src/features/updates/components/LibraryRefreshDialog.tsx
@@ -4737,6 +6106,10 @@ msgstr "Takip"
 #: src/features/theme/Themes.ts
 msgid "Tree Frog Green"
 msgstr "Ağaç Kurbağası Yeşili"
+
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Try clearing your search or filters."
+msgstr "Aramayı veya filtreleri temizlemeyi dene."
 
 #: src/features/settings/screens/ServerSettings.tsx
 #: src/features/tracker/components/cards/TrackerMangaCard.tsx
@@ -4772,6 +6145,7 @@ msgstr "İstemci ayarları yüklenemedi"
 #: src/features/library/screens/Library.tsx
 #: src/features/library/screens/LibraryDuplicates.tsx
 #: src/features/library/screens/LibrarySettings.tsx
+#: src/features/manga/components/details/MangaDetails.tsx
 #: src/features/manga/hooks/useManageMangaLibraryState.tsx
 #: src/features/migration/screens/MigrationSelectMangas.tsx
 #: src/features/migration/screens/MigrationSelectSource.tsx
@@ -4797,6 +6171,10 @@ msgstr "Veri yüklenemiyor"
 #: src/features/extension/store/screens/ExtensionStores.tsx
 msgid "Unable to load extension stores"
 msgstr "Eklenti depoları yüklenemedi"
+
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Unable to load library health report"
+msgstr "Kütüphane sağlık raporu yüklenemedi"
 
 #: src/base/AppInitializer.ts
 msgid "Unable to load server settings"
@@ -4841,9 +6219,26 @@ msgstr "Bilinmiyor"
 msgid "Unknown source"
 msgstr "Bilinmeyen kaynak"
 
+#. placeholder {0}: item.sourceId
+#: src/features/library/screens/LibraryHealth.tsx
+msgid "Unknown source ({0})"
+msgstr "Bilinmeyen kaynak ({0})"
+
+#: src/features/settings/components/StorageMaintenanceSection.tsx
+msgid "Unlimited"
+msgstr "Sınırsız"
+
+#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
+msgid "Unload distant vertical pages from memory"
+msgstr "Uzak dikey sayfaları bellekten boşalt"
+
 #: src/features/browse/sources/components/SourceCard.tsx
 msgid "Unpin source"
 msgstr "Kaynak sabitlemesini kaldır"
+
+#: src/features/tracker/lists/TrackerListFilterPanel.tsx
+msgid "Unrated"
+msgstr "Puansız"
 
 #: src/features/chapter/components/actions/ChaptersDownloadActionMenuItems.tsx
 #: src/features/chapter/components/ChapterOptions.tsx
@@ -4858,6 +6253,10 @@ msgstr "Okunmamış rozetleri"
 #: src/features/library/components/LibraryOptionsPanel.tsx
 msgid "Unread chapters"
 msgstr "Okunmamış bölümler"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Untested"
+msgstr "Test Edilmedi"
 
 #: src/features/tracker/components/cards/TrackerActiveCard.tsx
 msgid "Untracked manga"
@@ -4914,6 +6313,11 @@ msgstr "Manuel olarak okundu olarak işaretledikten sonra ilerleme durumunu gün
 msgid "Update progress after reading"
 msgstr "Okuduktan sonra ilerlemeyi güncelleyin"
 
+#. placeholder {0}: dialogEntry.title
+#: src/features/tracker/screens/TrackerLists.tsx
+msgid "Updated \"{0}\""
+msgstr "\"{0}\" güncellendi"
+
 #: src/features/updates/components/LibraryRefreshDialog.tsx
 msgid "Updated {updatedCount} · Skipped {skippedCount} · Failed {failedCount}"
 msgstr "Güncellenen {updatedCount} · Atlanan {skippedCount} · Başarısız {failedCount}"
@@ -4942,9 +6346,18 @@ msgstr "Güncelleniyor"
 msgid "Uploading"
 msgstr "Yükleniyor"
 
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Upscale lookahead buffer:"
+msgstr "Upscale ön-yükleme tamponu:"
+
 #: src/features/settings/Settings.constants.ts
 msgid "URL"
 msgstr "URL"
+
+#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
+msgid "Usable — Slower GPU"
+msgstr "Kullanılabilir — Daha Yavaş GPU"
 
 #: src/features/settings/Settings.constants.ts
 msgid "Use a custom WebUI.\n"
@@ -4976,6 +6389,10 @@ msgstr "En son yayınlanan sürümü kullanın."
 #: src/features/settings/Settings.constants.ts
 msgid "Use the version that was delivered with the server release"
 msgstr "Sunucu sürümüyle birlikte teslim edilen sürümü kullanın"
+
+#: src/features/settings/screens/AiSettings.tsx
+msgid "Use this model"
+msgstr "Bu modeli kullan"
 
 #: src/features/backup/Backup.constants.ts
 msgid "User settings"
@@ -5014,6 +6431,15 @@ msgstr "Versiyon"
 #: src/features/reader/settings/layout/components/ReaderSettingTapZoneInvertMode.tsx
 msgid "Vertical"
 msgstr "Dikey"
+
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Visited only"
+msgstr "Yalnızca ziyaret edilenler"
+
+#. placeholder {0}: summary?.visitedOnlyCount ?? 0
+#: src/features/history/screens/HistorySettings.tsx
+msgid "Visited only ({0})"
+msgstr "Yalnızca ziyaret edilenler ({0})"
 
 #: src/features/settings/Settings.constants.ts
 msgid "VUI"
@@ -5167,669 +6593,9 @@ msgstr "Kütüphaneniz boş"
 msgid "Your library will be accessible. Use this only on private networks or when otherwise securing access."
 msgstr "Kütüphaneniz erişilebilir olacaktır. Bunu yalnızca özel ağlarda veya erişimi güvence altına aldığınızda kullanın."
 
-#: src/features/backup/component/ExtensionBackupActions.tsx
-msgid "Install missing extensions from library"
-msgstr "Kitaplıktaki eksik eklentileri yükle"
-
-#: src/features/backup/component/ExtensionBackupActions.tsx
-msgid "Find and install extensions for library manga whose source is missing"
-msgstr "Kaynağı eksik kitaplık mangaları için eklentileri bulup yükle"
-
-#: src/features/backup/component/ExtensionBackupActions.tsx
-msgid "All library extensions are already installed"
-msgstr "Kitaplıktaki tüm eklentiler zaten yüklü"
-
-#: src/features/backup/component/ExtensionBackupActions.tsx
-msgid "Installed {0} missing extension(s)"
-msgstr "{0} eksik eklenti yüklendi"
-
-#: src/features/backup/component/ExtensionBackupActions.tsx
-msgid "{0} source(s) could not be matched in configured stores"
-msgstr "{0} kaynak yapılandırılan depolarda bulunamadı"
-
-#: src/features/backup/component/ExtensionBackupActions.tsx
-msgid "No matching extensions found for {0} missing library source(s)"
-msgstr "{0} eksik kitaplık kaynağı için eşleşen eklenti bulunamadı"
-
-#: src/features/backup/component/ExtensionBackupActions.tsx
-msgid "Could not install missing extensions"
-msgstr "Eksik eklentiler yüklenemedi"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Community rating"
-msgstr "Topluluk puanı"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "My tracker score"
-msgstr "Takipçi puanım"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Reading progress"
-msgstr "Okuma ilerlemesi"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Genre"
-msgstr "Tür"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Minimum rating"
-msgstr "Minimum puan"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Chapter count"
-msgstr "Bölüm sayısı"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Filter genres…"
-msgstr "Türleri filtrele…"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Any"
-msgstr "Tümü"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Rated"
-msgstr "Puanlı"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "6.0+"
-msgstr "6.0+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "6.5+"
-msgstr "6.5+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "7.0+"
-msgstr "7.0+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "7.5+"
-msgstr "7.5+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "8.0+"
-msgstr "8.0+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "8.5+"
-msgstr "8.5+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "< 25"
-msgstr "< 25"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "25+"
-msgstr "25+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "50+"
-msgstr "50+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "100+"
-msgstr "100+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "200+"
-msgstr "200+"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Min"
-msgstr "Min"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Max"
-msgstr "Maks"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Syncing {processed}/{total}"
-msgstr "Eşitleniyor {processed}/{total}"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "{ratedCount}/{totalCount} rated"
-msgstr "{ratedCount}/{totalCount} puanlı"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Sync ratings"
-msgstr "Puanları eşitle"
-
-#: src/features/library/components/LibraryOptionsPanel.tsx
-msgid "Rating badges"
-msgstr "Puan rozetleri"
-
-#: src/features/library/screens/Library.tsx
-msgid "Failed to sync community ratings"
-msgstr "Topluluk puanları eşitlenemedi"
-
-#: src/features/manga/components/details/MangaDetails.tsx
-msgid "Install extension"
-msgstr "Eklentiyi yükle"
-
-#: src/features/manga/components/details/MangaDetails.tsx
-msgid "Installing…"
-msgstr "Yükleniyor…"
-
-#: src/features/manga/components/details/MangaDetails.tsx
-msgid "Installed {extName}"
-msgstr "{extName} yüklendi"
-
-#: src/features/manga/components/details/MangaDetails.tsx
-msgid "No matching extension found in configured stores"
-msgstr "Yapılandırılan depolarda eşleşen eklenti bulunamadı"
-
-#: src/features/manga/components/details/MangaDetails.tsx
-msgid "Could not install missing extension"
-msgstr "Eksik eklenti yüklenemedi"
-
-#: src/features/navigation-bar/NavigationBar.constants.ts
-msgid "Tracker Lists"
-msgstr "Tracker Listeleri"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Missing"
-msgstr "Kütüphanede Yok"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "My Score"
-msgstr "Puanım"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "My score"
-msgstr "Puanım"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Unrated"
-msgstr "Puansız"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Publishing Status"
-msgstr "Yayın Durumu"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Format"
-msgstr "Format"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "One-shot"
-msgstr "Tek Bölüm"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Genres"
-msgstr "Türler"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Search genres…"
-msgstr "Tür ara…"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Clear all"
-msgstr "Tümünü temizle"
-
-#: src/features/tracker/lists/TrackerListFilterPanel.tsx
-msgid "Close filters"
-msgstr "Filtreleri kapat"
-
-#: src/features/tracker/lists/TrackerListCard.tsx
-msgid "Open in Library"
-msgstr "Kütüphanede Aç"
-
-#: src/features/tracker/lists/TrackerListCard.tsx
-msgid "Search in Sources"
-msgstr "Kaynaklarda Ara"
-
-#: src/features/tracker/lists/TrackerListCard.tsx
-msgid "Remove from account"
-msgstr "Hesaptan kaldır"
-
-#: src/features/tracker/lists/TrackerListCard.tsx
-msgid "Ch. {0} / {1}"
-msgstr "Bölüm {0} / {1}"
-
-#: src/features/tracker/lists/TrackerListCard.tsx
-msgid "Ch. {0}"
-msgstr "Bölüm {0}"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Open on {0}"
-msgstr "{0} üzerinde aç"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Chapters read"
-msgstr "Okunan bölüm"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Chapters read (/ {0})"
-msgstr "Okunan bölüm (/ {0})"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Private entry"
-msgstr "Gizli kayıt"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Confirm remove"
-msgstr "Silmeyi onayla"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Removing…"
-msgstr "Kaldırılıyor…"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Saving…"
-msgstr "Kaydediliyor…"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Remove from {0}"
-msgstr "{0} hesabından kaldır"
-
-#: src/features/tracker/lists/TrackerListEntryDialog.tsx
-msgid "Remove \"{0}\" from your {1} account?"
-msgstr "\"{0}\" serisi {1} hesabından kaldırılsın mı?"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Search your list…"
-msgstr "Listende ara…"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Last updated"
-msgstr "Son güncelleme"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Title"
-msgstr "Başlık"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Refresh from {0}"
-msgstr "{0} listesini yenile"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "{0} / {1} titles"
-msgstr "{0} / {1} seri"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "No supported tracker connected"
-msgstr "Bağlı desteklenen tracker yok"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Sign in to AniList, MyAnimeList, Kitsu, or MangaUpdates in Tracking settings to browse your lists."
-msgstr "Listelerini görmek için İzleme ayarlarından AniList, MyAnimeList, Kitsu veya MangaUpdates hesabına giriş yap."
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Open Tracking Settings"
-msgstr "İzleme Ayarlarını Aç"
-
 #: src/features/tracker/screens/TrackerLists.tsx
 msgid "Your list is empty"
 msgstr "Listen boş"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "No matching entries"
-msgstr "Eşleşen seri yok"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Try clearing your search or filters."
-msgstr "Aramayı veya filtreleri temizlemeyi dene."
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Could not load tracker accounts"
-msgstr "Tracker hesapları yüklenemedi"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Could not load {0} list"
-msgstr "{0} listesi yüklenemedi"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Could not update tracker entry"
-msgstr "Tracker kaydı güncellenemedi"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Could not remove tracker entry"
-msgstr "Tracker kaydı kaldırılamadı"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Updated \"{0}\""
-msgstr "\"{0}\" güncellendi"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Removed \"{0}\" from {1}"
-msgstr "\"{0}\" {1} hesabından kaldırıldı"
-
-#: src/features/tracker/screens/TrackerLists.tsx
-msgid "Export"
-msgstr "Dışa aktar"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Export {0} list"
-msgstr "{0} listesini dışa aktar"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Scope"
-msgstr "Kapsam"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Current view ({0})"
-msgstr "Mevcut görünüm ({0})"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "AI / Recommendations (.txt)"
-msgstr "AI / Öneri (.txt)"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Compact (.txt)"
-msgstr "Sade (.txt)"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "CSV (.csv)"
-msgstr "CSV (.csv)"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Include genres"
-msgstr "Türleri dahil et"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Include community rating"
-msgstr "Topluluk puanını dahil et"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "{0} titles · {1} chars"
-msgstr "{0} seri · {1} karakter"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Copy to clipboard"
-msgstr "Panoya kopyala"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Failed to copy to clipboard"
-msgstr "Panoya kopyalanamadı"
-
-#: src/features/tracker/lists/TrackerListExportDialog.tsx
-msgid "Downloaded {0}"
-msgstr "{0} indirildi"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Storage & Cache"
-msgstr "Depolama ve Önbellek"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Stream online pages in memory"
-msgstr "Çevrimiçi sayfaları bellekte tut"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Keep online-read pages in a bounded RAM cache (64 MB) instead of writing them to disk. Reduces SSD writes; downloaded chapters are unaffected."
-msgstr "Çevrimiçi okunan sayfaları diske yazmak yerine sınırlı bir RAM önbelleğinde (64 MB) tutar. SSD yazımını azaltır; indirilen bölümler etkilenmez."
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Online page cache size limit"
-msgstr "Çevrimiçi sayfa önbelleği boyut sınırı"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Maximum disk space used by temporary online-read pages (0 = unlimited). Does not affect downloads, covers, or cookies."
-msgstr "Geçici çevrimiçi sayfa önbelleğinin kullanabileceği en fazla disk alanı (0 = sınırsız). İndirmeleri, kapakları ve çerezleri etkilemez."
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Online page cache retention"
-msgstr "Çevrimiçi sayfa önbelleği saklama süresi"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Automatically delete cached online pages older than this many days (0 = never)."
-msgstr "Bu gün sayısından eski önbelleğe alınmış çevrimiçi sayfaları otomatik siler (0 = asla)."
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Unlimited"
-msgstr "Sınırsız"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "{0} days"
-msgstr "{0} gün"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "files"
-msgstr "dosya"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Calculating…"
-msgstr "Hesaplanıyor…"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Clear online page cache"
-msgstr "Çevrimiçi sayfa önbelleğini temizle"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Current size: {pageCacheSummary}. Active downloads, covers, and Cloudflare cookies are preserved."
-msgstr "Mevcut boyut: {pageCacheSummary}. Aktif indirmeler, kapaklar ve Cloudflare çerezleri korunur."
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Online page cache cleared ({freed} freed)"
-msgstr "Çevrimiçi sayfa önbelleği temizlendi ({freed} boşaltıldı)"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Failed to clear online page cache"
-msgstr "Çevrimiçi sayfa önbelleği temizlenemedi"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Clear thumbnail cache"
-msgstr "Kapak önbelleğini temizle"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Clear thumbnail cache?"
-msgstr "Kapak önbelleği temizlensin mi?"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Covers will be re-downloaded from sources when viewed. Cloudflare cookies, library data, and downloads are not affected."
-msgstr "Kapaklar görüntülendiğinde kaynaklardan yeniden indirilir. Cloudflare çerezleri, kütüphane verileri ve indirmeler etkilenmez."
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Current size: {thumbCacheSummary}. Covers will be fetched again when viewed."
-msgstr "Mevcut boyut: {thumbCacheSummary}. Kapaklar görüntülendiğinde tekrar çekilir."
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Thumbnail cache cleared ({freed} freed)"
-msgstr "Kapak önbelleği temizlendi ({freed} boşaltıldı)"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Failed to clear thumbnail cache"
-msgstr "Kapak önbelleği temizlenemedi"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Optimize database"
-msgstr "Veritabanını optimize et"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Current size: {dbSummary}. Reclaims unused space in the embedded H2 database online without interrupting access."
-msgstr "Mevcut boyut: {dbSummary}. Yerleşik H2 veritabanındaki kullanılmayan alanı erişimi kesmeden geri kazanır."
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Database optimized ({before} → {after})"
-msgstr "Veritabanı optimize edildi ({before} → {after})"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Database optimization skipped"
-msgstr "Veritabanı optimizasyonu atlandı"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Failed to optimize database"
-msgstr "Veritabanı optimize edilemedi"
-
-#: src/features/settings/components/StorageMaintenanceSection.tsx
-msgid "Downloaded chapters storage"
-msgstr "İndirilen bölümlerin kapladığı alan"
-
-#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
-msgid "Unload distant vertical pages from memory"
-msgstr "Uzak dikey sayfaları bellekten boşalt"
-
-#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
-msgid "Frees decoded images far from the current page in Webtoon and continuous vertical modes while locking their heights to prevent scroll jumps."
-msgstr "Webtoon ve sürekli dikey modlarda mevcut sayfadan uzak görselleri bellekten boşaltır; kaydırma zıplamasını önlemek için yüksekliklerini sabit tutar."
-
-#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
-msgid "Prefetch next chapter near the end"
-msgstr "Bölüm sonuna yaklaşırken sonraki bölümü hazırla"
-
-#: src/features/reader/settings/behaviour/ReaderBehaviourSettings.tsx
-msgid "Silently prepares the next chapter page list and first pages once you pass 80% of the current chapter."
-msgstr "Mevcut bölümün %80'ini geçtiğinizde sonraki bölümün sayfa listesini ve ilk sayfalarını sessizce hazırlar."
-
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "Library health & audit"
-msgstr "Kütüphane sağlığı ve denetimi"
-
-#: src/features/library/screens/LibrarySettings.tsx
-msgid "Detect missing sources, stale entries, and duplicate titles with quick migration"
-msgstr "Eksik kaynakları, uzun süredir güncellenmeyenleri ve çift başlıkları tespit edip hızlıca taşıyın"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Unable to load library health report"
-msgstr "Kütüphane sağlık raporu yüklenemedi"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Library: {0}"
-msgstr "Kütüphane: {0}"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Missing sources: {brokenCount}"
-msgstr "Eksik kaynak: {brokenCount}"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Stale / empty: {staleCount}"
-msgstr "Bayat / boş: {staleCount}"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Duplicates: {duplicateCount}"
-msgstr "Çift kayıt: {duplicateCount}"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Stale threshold"
-msgstr "Bayatlık süresi"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Stale after {days}d"
-msgstr "{days} günden eski"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "{0} completed entries are still included in global updates. You can skip completed entries under Library Settings → Global update to save bandwidth and time."
-msgstr "{0} tamamlanmış seri hâlâ genel güncellemelere dahil. Bant genişliği ve zamandan tasarruf etmek için Kütüphane Ayarları → Genel güncelleme altından tamamlananları atlayabilirsiniz."
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Missing sources ({brokenCount})"
-msgstr "Eksik kaynaklar ({brokenCount})"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Stale / empty ({staleCount})"
-msgstr "Bayat / boş ({staleCount})"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Duplicates ({duplicateCount})"
-msgstr "Çift kayıtlar ({duplicateCount})"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Smart migrate"
-msgstr "Akıllı taşıma"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Smart migrate all ({brokenCount})"
-msgstr "Tümünü akıllı taşı ({brokenCount})"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Smart migrate all ({staleCount})"
-msgstr "Tümünü akıllı taşı ({staleCount})"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Unknown source ({0})"
-msgstr "Bilinmeyen kaynak ({0})"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "{0} ch"
-msgstr "{0} bölüm"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "{0} unread"
-msgstr "{0} okunmamış"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "No chapters"
-msgstr "Bölüm yok"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Last upload: {0}"
-msgstr "Son yükleme: {0}"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "No missing or uninstalled sources found in your library."
-msgstr "Kütüphanenizde eksik veya kaldırılmış kaynak bulunamadı."
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "No stale or empty entries detected."
-msgstr "Bayat veya boş kayıt tespit edilmedi."
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "No duplicate titles detected in your library."
-msgstr "Kütüphanenizde çift başlık tespit edilmedi."
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Remove from library"
-msgstr "Kütüphaneden kaldır"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Remove from library?"
-msgstr "Kütüphaneden kaldırılsın mı?"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Remove \"{0}\" ({1}) from your library?"
-msgstr "\"{0}\" ({1}) kütüphanenizden kaldırılsın mı?"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Removed \"{0}\" from library"
-msgstr "\"{0}\" kütüphaneden kaldırıldı"
-
-#: src/features/library/screens/LibraryHealth.tsx
-msgid "Failed to remove entry from library"
-msgstr "Kayıt kütüphaneden kaldırılamadı"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Quick add to library"
-msgstr "Kütüphaneye hızlı ekle"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Search installed sources for \"{0}\", add to your library, and automatically bind {1}."
-msgstr "Yüklü kaynaklarda \"{0}\" için arama yapın, kütüphaneye ekleyin ve {1} hesabına otomatik bağlayın."
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Search title…"
-msgstr "Başlık ara…"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Sources to search ({0} selected)"
-msgstr "Aranacak kaynaklar ({0} seçili)"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Searching selected sources…"
-msgstr "Seçili kaynaklar taranıyor…"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "No installed sources available."
-msgstr "Yüklü kaynak bulunamadı."
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "No matches found. Try editing the search title or selecting more sources."
-msgstr "Eşleşme bulunamadı. Arama başlığını düzenlemeyi veya daha fazla kaynak seçmeyi deneyin."
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Add & bind"
-msgstr "Ekle ve bağla"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Bind tracker"
-msgstr "İzleyiciyi bağla"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Added \"{0}\" to library and bound {1}"
-msgstr "\"{0}\" kütüphaneye eklendi ve {1} ile bağlandı"
-
-#: src/features/tracker/lists/TrackerListQuickImportDialog.tsx
-msgid "Failed to add and bind entry"
-msgstr "Kayıt eklenip bağlanamadı"
 
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
 msgid "Zoom"
@@ -5850,373 +6616,3 @@ msgstr "Uzaklaştır"
 #: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
 msgid "Zoom out (Ctrl + Scroll)"
 msgstr "Uzaklaştır (Ctrl + Tekerlek)"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
-msgid "Click to reset zoom to 100% (Ctrl + 0)"
-msgstr "Yakınlaştırmayı %100'e sıfırlamak için tıklayın (Ctrl + 0)"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
-msgid "Apply {zoomValue}% zoom as default for all series from this source"
-msgstr "Bu kaynaktaki tüm seriler için varsayılan olarak %{zoomValue} yakınlaştırma uygula"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
-msgid "Apply zoom to source"
-msgstr "Yakınlaştırmayı kaynağa uygula"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
-msgid "Saved {zoomValue}% default zoom for {sourceLabel}"
-msgstr "{sourceLabel} için varsayılan %{zoomValue} yakınlaştırma kaydedildi"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
-msgid "Auto-crop borders"
-msgstr "Kenarlıkları otomatik kırp"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopPageZoom.tsx
-msgid "Auto-crop white or black page borders"
-msgstr "Sayfalardaki beyaz veya siyah kenar boşluklarını otomatik kırp"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
-msgid "AI Upscale"
-msgstr "AI Upscale"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
-msgid "AI Upscale mode"
-msgstr "AI Upscale modu"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
-msgid "AI Upscale GPU test & setup"
-msgstr "AI Upscale GPU testi ve kurulumu"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
-msgid "Conservative"
-msgstr "Korumacı"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
-msgid "Balanced"
-msgstr "Dengeli"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderNavBarDesktopAiUpscale.tsx
-msgid "Aggressive"
-msgstr "Agresif"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "AI Upscale (Real-CUGAN 2x)"
-msgstr "AI Upscale (Real-CUGAN 2x)"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Enhances blurry or low-resolution manga and webtoon pages using a local Vulkan GPU model. Original files and downloads are never modified."
-msgstr "Bulanık veya düşük çözünürlüklü manga ve webtoon sayfalarını yerel Vulkan GPU modeliyle netleştirir. Orijinal dosyalar ve indirmeler asla değiştirilmez."
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "The native Real-CUGAN Vulkan engine (~46 MB) is downloaded once into your BetterSuwayomi data folder and tested on your GPU before enabling."
-msgstr "Yerel Real-CUGAN Vulkan motoru (~46 MB) BetterSuwayomi veri klasörüne bir kez indirilir ve etkinleştirmeden önce GPU'nuzda test edilir."
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Downloading Real-CUGAN Vulkan engine ({0}%)…"
-msgstr "Real-CUGAN Vulkan motoru indiriliyor (%{0})…"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Extracting engine and models…"
-msgstr "Motor ve modeller çıkarılıyor…"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Testing your GPU with a 720×1080 sample page…"
-msgstr "GPU'nuz 720×1080 örnek sayfa ile test ediliyor…"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "GPU Ready — Very Fast"
-msgstr "GPU Hazır — Çok Hızlı"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "GPU Ready — Smooth"
-msgstr "GPU Hazır — Akıcı"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Usable — Slower GPU"
-msgstr "Kullanılabilir — Daha Yavaş GPU"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Not Recommended — GPU Too Slow or Unsupported"
-msgstr "Önerilmez — GPU Çok Yavaş veya Desteklenmiyor"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Not Tested Yet"
-msgstr "Henüz Test Edilmedi"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "{0} ms / page"
-msgstr "{0} ms / sayfa"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Engine is installed. Run a quick GPU test to verify performance on your PC before applying."
-msgstr "Motor kurulu. Uygulamadan önce PC'nizdeki performansı doğrulamak için hızlı bir GPU testi çalıştırın."
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Upscale Mode"
-msgstr "Upscale Modu"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Conservative (Text & Clean Art)"
-msgstr "Korumacı (Yazı ve Temiz Çizim)"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Best for already clean series and crisp speech bubble text without over-smoothing."
-msgstr "Zaten temiz seriler ve konuşma balonu yazılarının fazla yumuşatılmadan keskinleşmesi için en iyisidir."
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Balanced (Recommended)"
-msgstr "Dengeli (Önerilen)"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Cleans typical webtoon compression noise while keeping lines and text sharp."
-msgstr "Tipik webtoon sıkıştırma gürültüsünü temizlerken çizgileri ve yazıları keskin tutar."
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Aggressive (Heavy Compression Cleanup)"
-msgstr "Agresif (Ağır Sıkıştırma Temizliği)"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Strongest artifact removal for muddy, heavily compressed scans."
-msgstr "Çamurlu ve ağır sıkıştırılmış taramalar için en güçlü bozulma temizliği."
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Upscale cache: {0} cached pages"
-msgstr "Upscale önbelleği: {0} önbelleklenmiş sayfa"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "AI upscale cache cleared"
-msgstr "AI upscale önbelleği temizlendi"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Failed to clear AI upscale cache"
-msgstr "AI upscale önbelleği temizlenemedi"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Download & Test GPU"
-msgstr "İndir ve GPU'yu Test Et"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Test GPU"
-msgstr "GPU'yu Test Et"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Re-test GPU"
-msgstr "GPU'yu Yeniden Test Et"
-
-#: src/features/reader/overlay/navigation/desktop/quick-settings/components/ReaderAiUpscaleDialog.tsx
-msgid "Apply"
-msgstr "Uygula"
-
-
-msgid "AI"
-msgstr "Yapay Zeka (AI)"
-
-msgid "AI Models & GPU"
-msgstr "AI Modelleri & GPU"
-
-msgid "Hardware & Compatibility"
-msgstr "Donanım & Uyumluluk"
-
-msgid "Re-scan PC"
-msgstr "PC'yi Yeniden Tara"
-
-msgid "GPU:"
-msgstr "Ekran Kartı:"
-
-msgid "Not detected"
-msgstr "Algılanamadı"
-
-msgid "CPU threads"
-msgstr "CPU çekirdeği"
-
-msgid "Server Native AI (DirectML / CUDA / CPU)"
-msgstr "Sunucu Yerel AI (DirectML / CUDA / CPU)"
-
-msgid "WebGPU ready"
-msgstr "WebGPU hazır"
-
-msgid "WebGPU unavailable (WASM fallback)"
-msgstr "WebGPU yok (WASM yedek)"
-
-msgid "Upscale lookahead buffer:"
-msgstr "Upscale ön-yükleme tamponu:"
-
-msgid "3 pages (Low RAM)"
-msgstr "3 sayfa (Düşük RAM)"
-
-msgid "6 pages (Recommended)"
-msgstr "6 sayfa (Önerilen)"
-
-msgid "10 pages (Fast Scroll)"
-msgstr "10 sayfa (Hızlı Kaydırma)"
-
-msgid "AI Cache:"
-msgstr "AI Önbellek:"
-
-msgid "AI models are never bundled with the installer. Compatibility badges are calculated from your GPU and VRAM before downloading, so you only download models your PC can run smoothly."
-msgstr "AI modelleri kurulum paketine dahil edilmez. Uyumluluk etiketleri indirmeden önce GPU ve VRAM bilginize göre hesaplanır; yalnızca bilgisayarınızın rahatça çalıştırabileceği modelleri indirirsiniz."
-
-msgid "AI Upscale Models (Native Vulkan GPU)"
-msgstr "AI Upscale Modelleri (Yerel Vulkan GPU)"
-
-msgid "AI Manga Colorization Models (B&W Manga)"
-msgstr "AI Manga Renklendirme Modelleri (Siyah-Beyaz Manga)"
-
-msgid "Automatically detects and skips already-colored manhwa/webtoon pages. Preserves original black ink and speech-bubble text crispness."
-msgstr "Zaten renkli olan manhwa/webtoon sayfalarını otomatik algılayıp atlar. Orijinal siyah çizgi ve konuşma balonu yazı netliğini korur."
-
-msgid "Runs effortlessly"
-msgstr "Rahat Kaldırır"
-
-msgid "Smooth"
-msgstr "Akıcı"
-
-msgid "May be slow"
-msgstr "Yavaş Olabilir"
-
-msgid "Not recommended"
-msgstr "Önerilmez"
-
-msgid "Untested"
-msgstr "Test Edilmedi"
-
-msgid "Mini / Fast"
-msgstr "Mini / Hızlı"
-
-msgid "High Quality"
-msgstr "Yüksek Kalite"
-
-msgid "4x Ultra"
-msgstr "4x Ultra"
-
-msgid "Cover Reference"
-msgstr "Kapak Referanslı"
-
-msgid "Active"
-msgstr "Aktif"
-
-msgid "Download:"
-msgstr "İndirme:"
-
-msgid "Min VRAM:"
-msgstr "Min VRAM:"
-
-msgid "Recommended:"
-msgstr "Önerilen:"
-
-msgid "License:"
-msgstr "Lisans:"
-
-msgid "Extracting files..."
-msgstr "Dosyalar çıkarılıyor..."
-
-msgid "Downloading model..."
-msgstr "Model indiriliyor..."
-
-msgid "Downloading..."
-msgstr "İndiriliyor..."
-
-msgid "Download ({0} MB)"
-msgstr "İndir ({0} MB)"
-
-msgid "Use this model"
-msgstr "Bu modeli kullan"
-
-msgid "Testing..."
-msgstr "Test ediliyor..."
-
-msgid "Run GPU test"
-msgstr "GPU testi yap"
-
-msgid "Remove downloaded model"
-msgstr "İndirilen modeli sil"
-
-msgid "Model installed"
-msgstr "Model indirildi"
-
-msgid "Model removed"
-msgstr "Model silindi"
-
-msgid "Active model updated"
-msgstr "Aktif model güncellendi"
-
-msgid "GPU benchmark completed"
-msgstr "GPU testi tamamlandı"
-
-msgid "AI cache cleared"
-msgstr "AI önbelleği temizlendi"
-
-msgid "Failed to load AI models"
-msgstr "AI modelleri yüklenemedi"
-
-msgid "Failed to install model"
-msgstr "Model indirilemedi"
-
-msgid "Failed to remove model"
-msgstr "Model silinemedi"
-
-msgid "Failed to update active model"
-msgstr "Aktif model güncellenemedi"
-
-msgid "GPU benchmark failed"
-msgstr "GPU testi başarısız"
-
-msgid "Failed to clear AI cache"
-msgstr "AI önbelleği temizlenemedi"
-
-msgid "AI Colorize"
-msgstr "AI Renklendir"
-
-msgid "Colorize B&W manga pages locally with AI"
-msgstr "Siyah-beyaz manga sayfalarını yerel AI ile renklendir"
-
-msgid "AI Colorize strength"
-msgstr "AI Renklendirme yoğunluğu"
-
-msgid "Pastel"
-msgstr "Pastel"
-
-msgid "Vivid"
-msgstr "Canlı"
-
-msgid "Manage AI models & GPU compatibility"
-msgstr "AI modellerini ve GPU uyumluluğunu yönet"
-
-msgid "AI Manga Colorization"
-msgstr "AI Manga Renklendirme"
-
-msgid "No AI colorization model is installed yet."
-msgstr "Henüz kurulu bir AI renklendirme modeli yok."
-
-msgid "Open Settings → AI to see which colorization models your GPU can run smoothly and download the one that fits your PC (Mini 32 MB, Balanced 62 MB, or Cover-Referenced 122 MB)."
-msgstr "Bilgisayarınızın hangi renklendirme modellerini rahatça çalıştıracağını görmek ve uygun olanı indirmek için Ayarlar → AI sayfasını açın (Mini 32 MB, Dengeli 62 MB veya Kapak Referanslı 122 MB)."
-
-msgid "Open Settings → AI"
-msgstr "Ayarlar → AI Aç"
-
-msgid "All AI Models"
-msgstr "Tüm AI Modelleri"
-
-msgid "AI Upscale model"
-msgstr "AI Upscale modeli"
-
-msgid "AI Colorize model"
-msgstr "AI Renklendirme modeli"
-
-msgid "Not installed"
-msgstr "Kurulu değil"
-
-msgid "Loading model..."
-msgstr "Model yükleniyor..."
-
-msgid "Colorize lookahead buffer:"
-msgstr "Renklendirme ön-yükleme tamponu:"
-
-msgid "2 pages (Low RAM)"
-msgstr "2 sayfa (Düşük RAM)"
-
-msgid "4 pages (Recommended)"
-msgstr "4 sayfa (Önerilen)"
-
-msgid "6 pages (Smooth)"
-msgstr "6 sayfa (Akıcı)"

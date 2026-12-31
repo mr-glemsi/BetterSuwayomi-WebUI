@@ -463,7 +463,7 @@ export const HistorySettings = () => {
                 <ListItem sx={{ gap: 2, flexWrap: 'wrap', justifyContent: 'space-between' }}>
                     <ListItemText
                         primary={t`Auto-clean unvisited browse data`}
-                        secondary={t`Periodically deletes series only listed in Discover, Browse, or Search that were never opened, along with their cached covers. Library, read, bookmarked, downloaded, and tracked series are never touched.`}
+                        secondary={t`Periodically removes cached covers for unvisited Discover, Browse, or Search series, and deletes expired database entries after 14 days. Library, read, bookmarked, downloaded, and tracked series are never touched.`}
                         sx={{ flex: '1 1 260px', mr: 1 }}
                     />
                     <Select

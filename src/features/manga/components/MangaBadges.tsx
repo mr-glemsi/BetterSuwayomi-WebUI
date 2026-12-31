@@ -22,7 +22,7 @@ const BadgeContainer = styled('div')({
     display: 'inline-flex',
     alignItems: 'center',
     height: 'fit-content',
-    borderRadius: '7px',
+    borderRadius: '8px',
     overflow: 'hidden',
     boxShadow: '0 2px 6px rgba(0, 0, 0, 0.45)',
     border: '1px solid rgba(255, 255, 255, 0.18)',
@@ -88,6 +88,7 @@ export const MangaBadges = ({
                     }}
                     sx={{
                         display: 'none',
+                        animation: 'bs-fade-in 130ms cubic-bezier(0.2, 0, 0, 1)',
                     }}
                     color={isInLibrary ? 'error' : 'primary'}
                 >

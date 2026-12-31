@@ -111,6 +111,8 @@ const TopContentWrapper = ({
                         width: '100%',
                         height: '100%',
                         objectFit: 'cover',
+                        filter: 'blur(6px) brightness(0.72)',
+                        transform: 'scale(1.06)',
                     }}
                     src={url}
                     alt="Manga Thumbnail"
@@ -127,7 +129,6 @@ const TopContentWrapper = ({
                                 width: '100%',
                                 height: '100%',
                                 background: `linear-gradient(to top, ${theme.vars.palette.background.default}, transparent 100%, transparent 1px),linear-gradient(to right, ${theme.vars.palette.background.default}, transparent 50%, transparent 1px),linear-gradient(to bottom, ${theme.vars.palette.background.default}, transparent 50%, transparent 1px),linear-gradient(to left, ${theme.vars.palette.background.default}, transparent 50%, transparent 1px)`,
-                                backdropFilter: 'blur(4.5px) brightness(0.75)',
                             }),
                     }}
                 />
@@ -144,6 +145,8 @@ const ThumbnailMetadataWrapper = styled('div')(({ theme }) => ({
 
 const MetadataContainer = styled('div')(({ theme }) => ({
     zIndex: 1,
+    minWidth: 0,
+    flex: 1,
     marginLeft: theme.spacing(1),
 }));
 
@@ -169,6 +172,7 @@ const OpenSourceButton = ({ url }: { url?: string | null }) => {
                     target="_blank"
                     rel="noreferrer"
                     variant="outlined"
+                    aria-label={t`Open in browser`}
                 >
                     <IconBrowser />
                 </CustomIconButton>
@@ -182,6 +186,7 @@ const OpenSourceButton = ({ url }: { url?: string | null }) => {
                     target="_blank"
                     rel="noreferrer"
                     variant="outlined"
+                    aria-label={t`Open in WebView`}
                 >
                     <IconWebView />
                 </CustomIconButton>
@@ -305,7 +310,13 @@ export const MangaDetails = ({
                             </SearchLink>
                             <ClipBoardGuard>
                                 <CustomTooltip title={t`Copy`}>
-                                    <IconButton onClick={() => copyToClipboard(manga.title)} color="inherit">
+                                    <IconButton
+                                        size="small"
+                                        aria-label={t`Copy`}
+                                        onClick={() => copyToClipboard(manga.title)}
+                                        color="inherit"
+                                        sx={{ flexShrink: 0 }}
+                                    >
                                         <ContentCopyIcon fontSize="small" />
                                     </IconButton>
                                 </CustomTooltip>

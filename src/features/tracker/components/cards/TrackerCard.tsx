@@ -10,7 +10,7 @@ import { TrackerUntrackedCard } from '@/features/tracker/components/cards/Tracke
 import { TrackerSearch } from '@/features/tracker/components/TrackerSearch.tsx';
 import { TrackerActiveCard } from '@/features/tracker/components/cards/TrackerActiveCard.tsx';
 
-import type { MangaIdInfo, MangaTitleInfo } from '@/features/manga/Manga.types.ts';
+import type { MangaArtistInfo, MangaAuthorInfo, MangaIdInfo, MangaTitleInfo } from '@/features/manga/Manga.types.ts';
 import type { TTrackerBind, TTrackRecordBind } from '@/features/tracker/Tracker.types.ts';
 
 export enum TrackerMode {
@@ -27,7 +27,7 @@ export const TrackerCard = ({
     setSearchMode,
 }: {
     tracker: TTrackerBind;
-    manga: MangaIdInfo & MangaTitleInfo;
+    manga: MangaIdInfo & MangaTitleInfo & Partial<MangaAuthorInfo & MangaArtistInfo>;
     trackRecord?: TTrackRecordBind;
     mode: TrackerMode;
     setSearchMode: (id?: number) => void;

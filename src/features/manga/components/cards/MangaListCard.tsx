@@ -25,6 +25,7 @@ import { ListCardAvatar } from '@/base/components/lists/cards/ListCardAvatar.tsx
 import { ListCardContent } from '@/base/components/lists/cards/ListCardContent';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
+import { preloadRoutePath } from '@/base/AppRoutePreload.ts';
 
 export const MangaListCard = memo(
     ({
@@ -56,10 +57,12 @@ export const MangaListCard = memo(
                     to={mangaLinkTo}
                     state={Mangas.createLocationState(manga, mode)}
                     {...longPressBind(() => popupState.open(optionButtonRef.current))}
+                    onPointerEnter={() => preloadRoutePath(mangaLinkTo)}
+                    onFocus={() => preloadRoutePath(mangaLinkTo)}
                     sx={MUIUtil.mergeSx(MediaQuery.preventMobileContextMenuSx(), {
                         '@media (hover: hover) and (pointer: fine)': {
-                            '&:hover .manga-option-button': {
-                                visibility: 'visible',
+                            '&:hover .manga-option-button, &:focus-within .manga-option-button': {
+                                opacity: 1,
                                 pointerEvents: 'all',
                             },
                             '&:hover .source-manga-library-state-button': {
@@ -83,7 +86,6 @@ export const MangaListCard = memo(
                             slots={{
                                 spinnerImageProps: {
                                     imgSx: {
-                                        imageRendering: 'pixelated',
                                         filter: inLibraryIndicator && isInLibrary ? 'brightness(0.4)' : undefined,
                                     },
                                 },

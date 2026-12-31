@@ -336,6 +336,9 @@ import {
     GET_MANGA_SCREEN,
     GET_MANGA_TO_MIGRATE,
     GET_MANGA_TRACK_RECORDS,
+    GET_MANGAS_EXISTING_IDS,
+    type GetMangasExistingIdsQuery,
+    type GetMangasExistingIdsQueryVariables,
     GET_MANGAS_LIBRARY,
     type GetMangaRatingQuery,
     type GetMangaRatingQueryVariables,
@@ -415,7 +418,7 @@ import {
 } from '@/lib/graphql/updater/UpdaterQuery.ts';
 import { CustomCache } from '@/lib/storage/CustomCache.ts';
 import { DiscoveryCache } from '@/lib/storage/DiscoveryCache.ts';
-import { clearAllFeeds } from '@/features/browse/discover/FeedStorage.ts';
+import { clearAllFeeds, removeMangaIdsFromFeeds } from '@/features/browse/discover/FeedStorage.ts';
 import { sourceChecks } from '@/features/cloudflare/SourceChecks.ts';
 import {
     CREATE_BACKUP,
@@ -4308,7 +4311,7 @@ export class RequestManager {
             TRACKER_BIND,
             undefined,
             {
-                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY],
+                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY, GET_MANGA_RATING],
                 ...options,
             } as MutationHookOptions<TrackerBindMutation, TrackerBindMutationVariables>,
         );
@@ -4326,7 +4329,7 @@ export class RequestManager {
             TRACKER_BIND,
             { input: { mangaId, remoteId, trackerId, private: asPrivate } },
             {
-                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY],
+                refetchQueries: [GET_CHAPTERS_MANGA, GET_MANGA_SCREEN, GET_MANGAS_LIBRARY, GET_MANGA_RATING],
                 ...options,
             } as MutationOptions<TrackerBindMutation, TrackerBindMutationVariables>,
         );
@@ -4341,7 +4344,7 @@ export class RequestManager {
             GQLMethod.MUTATION,
             TRACK_BIND_TRACK_RECORD,
             { input: { mangaId, trackRecordId } },
-            options,
+            { refetchQueries: [GET_MANGA_RATING], ...options },
         );
     }
 
@@ -4354,7 +4357,7 @@ export class RequestManager {
             GQLMethod.MUTATION,
             TRACKER_UNBIND,
             { input: { recordId, deleteRemoteTrack } },
-            { refetchQueries: [GET_MANGA_TRACK_RECORDS], ...options } as MutationOptions<
+            { refetchQueries: [GET_MANGA_TRACK_RECORDS, GET_MANGA_RATING], ...options } as MutationOptions<
                 TrackerUnbindMutation,
                 TrackerUnbindMutationVariables
             >,
@@ -4559,6 +4562,43 @@ export class RequestManager {
         );
     }
 
+    public async getExistingMangaIds(ids: number[], signal?: AbortSignal): Promise<Set<number>> {
+        const uniqueIds = [...new Set(ids)];
+        if (uniqueIds.length === 0) {
+            return new Set();
+        }
+
+        const CHUNK_SIZE = 400;
+        const chunks: number[][] = [];
+        for (let i = 0; i < uniqueIds.length; i += CHUNK_SIZE) {
+            chunks.push(uniqueIds.slice(i, i + CHUNK_SIZE));
+        }
+
+        const responses = await Promise.all(
+            chunks.map(
+                (chunk) =>
+                    this.doRequest<GetMangasExistingIdsQuery, GetMangasExistingIdsQueryVariables>(
+                        GQLMethod.QUERY,
+                        GET_MANGAS_EXISTING_IDS,
+                        { ids: chunk },
+                        { fetchPolicy: 'no-cache', context: { fetchOptions: { signal } } },
+                    ).response,
+            ),
+        );
+
+        const existingIds = new Set<number>();
+        responses.forEach((response) => {
+            if (response.error) {
+                throw response.error;
+            }
+            response.data?.mangas.nodes.forEach((node) => {
+                existingIds.add(node.id);
+            });
+        });
+
+        return existingIds;
+    }
+
     public purgeMangaData(
         input: {
             mangaIds?: number[];
@@ -4585,6 +4625,12 @@ export class RequestManager {
                     const purgedIds = result.data?.purgeMangaData?.purgedMangaIds ?? [];
                     for (const id of purgedIds) {
                         cache.evict({ id: cache.identify({ __typename: 'MangaType', id }) });
+                    }
+                    if (purgedIds.length > 0) {
+                        ImageCache.forgetMangaThumbnails(purgedIds);
+                        void removeMangaIdsFromFeeds(purgedIds);
+                    } else if (input.purgeAllNonLibrary) {
+                        void clearAllFeeds();
                     }
                     cache.evict({ fieldName: 'chapters' });
                     cache.evict({ fieldName: 'mangas' });

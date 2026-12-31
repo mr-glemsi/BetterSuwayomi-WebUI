@@ -343,7 +343,11 @@ export function TrackerLists() {
                                         ),
                                         endAdornment: searchQuery ? (
                                             <InputAdornment position="end">
-                                                <IconButton size="small" onClick={() => setSearchQuery('')}>
+                                                <IconButton
+                                                    size="small"
+                                                    aria-label={t`Clear`}
+                                                    onClick={() => setSearchQuery('')}
+                                                >
                                                     <ClearIcon fontSize="small" />
                                                 </IconButton>
                                             </InputAdornment>
@@ -366,6 +370,7 @@ export function TrackerLists() {
                             <CustomTooltip title={sortDir === 'desc' ? t`Descending` : t`Ascending`}>
                                 <IconButton
                                     size="small"
+                                    aria-label={sortDir === 'desc' ? t`Descending` : t`Ascending`}
                                     onClick={() => setSortDir(sortDir === 'desc' ? 'asc' : 'desc')}
                                     sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}
                                 >
@@ -381,6 +386,7 @@ export function TrackerLists() {
                                 <span>
                                     <IconButton
                                         size="small"
+                                        aria-label={t`Refresh from ${activeTracker.name}`}
                                         disabled={loadingList}
                                         onClick={() => void loadList(activeTracker.id, true)}
                                         sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}

@@ -61,6 +61,7 @@ import { Confirmation } from '@/base/AppAwaitableComponent.ts';
 import { defaultPromiseErrorHandler } from '@/lib/DefaultPromiseErrorHandler.ts';
 import { t } from '@lingui/core/macro';
 import { enhancedCleanup } from '@/base/utils/Strings.ts';
+import { areTitlesEquivalentForMigration, getPreferredSearchTitle } from '@/base/utils/MangaTitleCleaner.ts';
 import { BrowseTab } from '@/features/browse/Browse.types.ts';
 import { Mangas } from '@/features/manga/services/Mangas.ts';
 import { MANGA_MIGRATION_FIELDS } from '@/lib/graphql/manga/MangaFragments.ts';
@@ -715,7 +716,13 @@ export class MigrationManager {
     }
 
     static openManualSearch(mangaId: MangaIdInfo['id'], title: string): void {
-        ReactRouter.navigate(AppRoutes.migrate.children.manualSearch.path(mangaId, title), {
+        const entry = MigrationManager.getState().entries[mangaId];
+        const cleanedSearchTitle = getPreferredSearchTitle(title, {
+            author: entry?.mangaAuthor,
+            artist: entry?.mangaArtist,
+        });
+
+        ReactRouter.navigate(AppRoutes.migrate.children.manualSearch.path(mangaId, cleanedSearchTitle), {
             state: AppRoutes.migrate.children.manualSearch.state({
                 title: t`Manual migration search for "${title}"`,
                 mode: 'migrate.select.bulk',
@@ -803,6 +810,8 @@ export class MigrationManager {
     private static async findMatchesForMangaInSource(
         mangaId: MangaIdInfo['id'],
         mangaTitle: string,
+        mangaAuthor: string | null | undefined,
+        mangaArtist: string | null | undefined,
         sourceId: SourceIdInfo['id'],
         signal: AbortSignal,
         { selectHighestChapterNumberSource, performAdvancedSearch }: MigrationBulkSearchSettings,
@@ -813,14 +822,22 @@ export class MigrationManager {
             throw new Error('Entry already has a selected match from a higher priority source');
         }
 
+        const preferredSearchTitle = getPreferredSearchTitle(mangaTitle, {
+            author: mangaAuthor,
+            artist: mangaArtist,
+        });
+
         const searchQueries = performAdvancedSearch
             ? [
-                  mangaTitle,
-                  ...enhancedCleanup(mangaTitle)
-                      .split(' ')
-                      .filter((query) => query.length >= 3),
+                  ...new Set([
+                      preferredSearchTitle,
+                      ...(preferredSearchTitle !== mangaTitle ? [mangaTitle] : []),
+                      ...enhancedCleanup(preferredSearchTitle)
+                          .split(' ')
+                          .filter((query) => query.length >= 3),
+                  ]),
               ]
-            : [mangaTitle];
+            : [preferredSearchTitle];
 
         const searchRequests = searchQueries.map((query) =>
             MigrationManager.getOrCreateSourceQueue(sourceId)(() =>
@@ -859,7 +876,13 @@ export class MigrationManager {
         const uniqueSearchResults = uniqBy('id', searchResults);
         const matches = uniqueSearchResults.filter(
             (searchMatch) =>
-                searchMatch.id !== mangaId && enhancedCleanup(searchMatch.title) === enhancedCleanup(mangaTitle),
+                searchMatch.id !== mangaId &&
+                areTitlesEquivalentForMigration(
+                    mangaTitle,
+                    searchMatch.title,
+                    { author: mangaAuthor, artist: mangaArtist },
+                    { author: searchMatch.author, artist: searchMatch.artist },
+                ),
         );
 
         const matchUpdatePromises = matches.map(async (match) => {
@@ -982,6 +1005,8 @@ export class MigrationManager {
         sourceId: SourceIdInfo['id'],
         mangaId: MangaIdInfo['id'],
         mangaTitle: string,
+        mangaAuthor: string | null | undefined,
+        mangaArtist: string | null | undefined,
         signal: AbortSignal,
         searchController: AbortController,
         options: MigrationBulkSearchSettings,
@@ -999,6 +1024,8 @@ export class MigrationManager {
                 return await MigrationManager.findMatchesForMangaInSource(
                     mangaId,
                     mangaTitle,
+                    mangaAuthor,
+                    mangaArtist,
                     sourceId,
                     signal,
                     options,
@@ -1073,6 +1100,8 @@ export class MigrationManager {
                             destSourceId,
                             mangaId,
                             mangaTitle,
+                            entry.mangaAuthor,
+                            entry.mangaArtist,
                             signal,
                             searchController,
                             options,

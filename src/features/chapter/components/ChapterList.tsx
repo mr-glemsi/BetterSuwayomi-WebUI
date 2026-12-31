@@ -208,7 +208,7 @@ export const ChapterList = ({
                     scrollbarWidth={scrollbarYSize}
                 >
                     <Stack>
-                        <Typography variant="h5" component="h3">
+                        <Typography variant="h5" component="h3" sx={{ fontVariantNumeric: 'tabular-nums' }}>
                             {plural(visibleChapters.length, {
                                 one: '# chapter',
                                 other: '# chapters',

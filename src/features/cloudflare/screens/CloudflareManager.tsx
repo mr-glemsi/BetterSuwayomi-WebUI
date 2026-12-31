@@ -29,8 +29,8 @@ import {
     groupCloudflareSources,
     type CloudflareSourceGroup,
 } from '@/features/cloudflare/SourceGrouping.ts';
-import { useCallback, useMemo, useState, useSyncExternalStore } from 'react';
-import { Link } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLingui } from '@lingui/react/macro';
 import { IconWebView } from '@/assets/icons/IconWebView.tsx';
 import { WebViewModal } from '@/base/AppAwaitableComponent.ts';
@@ -112,8 +112,17 @@ export const CloudflareManager = () => {
         sourceChecks.subscribe,
         sourceChecks.snapshot,
     );
+    const [searchParams] = useSearchParams();
+    const initialSearchQuery = searchParams.get('q') ?? '';
     const [filter, setFilter] = useState<FilterKey>('ALL');
-    const [searchQuery, setSearchQuery] = useState('');
+    const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
+
+    useEffect(() => {
+        if (initialSearchQuery) {
+            setFilter('ALL');
+            setSearchQuery(initialSearchQuery);
+        }
+    }, [initialSearchQuery]);
     const stopScan = sourceChecks.stop;
     const scanAll = useCallback(
         () =>

@@ -7,6 +7,7 @@
  */
 
 import { enhancedCleanup } from '@/base/utils/Strings.ts';
+import { cleanMangaTitle, getPreferredSearchTitle } from '@/base/utils/MangaTitleCleaner.ts';
 
 export type GroupableManga = {
     id: number;
@@ -22,9 +23,6 @@ export type SeriesGroup<T extends GroupableManga = GroupableManga> = {
     primary: T;
     entries: T[];
 };
-
-const EDITION_TAG_SUFFIX_REGEX =
-    /(?:\s*[([](?:official(?:\s+release)?|uncensored|censored|full\s*color|colored|digital|manga|manhwa|webtoon|webcomic|complete|raw)[)\]])+\s*$/iu;
 
 const ALT_TITLE_STORAGE_KEY = 'bettersuwayomi.altTitles.v1';
 const ALT_TITLE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -50,7 +48,7 @@ export function canonicalSeriesKey(title: string): string {
     const fullClean = enhancedCleanup(normalized);
     let result = '';
     if (fullClean) {
-        const stripped = normalized.replace(EDITION_TAG_SUFFIX_REGEX, '').trim();
+        const stripped = normalizeRawTitle(cleanMangaTitle(title));
         const strippedClean = enhancedCleanup(stripped);
         result = strippedClean.length >= 4 ? strippedClean : fullClean;
     }
@@ -65,7 +63,7 @@ export function canonicalSeriesKey(title: string): string {
 }
 
 function tokenizeTitle(title: string): string[] {
-    const normalized = normalizeRawTitle(title).replace(EDITION_TAG_SUFFIX_REGEX, '').trim();
+    const normalized = normalizeRawTitle(cleanMangaTitle(title));
     return normalized
         .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
         .trim()
@@ -263,7 +261,7 @@ export async function fetchAlternativeTitles(title: string, signal?: AbortSignal
                 'Content-Type': 'application/json',
                 Accept: 'application/json',
             },
-            body: JSON.stringify({ query, variables: { search: title.trim() } }),
+            body: JSON.stringify({ query, variables: { search: getPreferredSearchTitle(title) } }),
             signal: combinedSignal,
         });
         if (!response.ok) {

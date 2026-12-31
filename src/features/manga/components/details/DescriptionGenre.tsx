@@ -13,6 +13,7 @@ import Stack from '@mui/material/Stack';
 import IconButton from '@mui/material/IconButton';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { useLingui } from '@lingui/react/macro';
 import { useLocalStorage } from '@/base/hooks/useStorage.tsx';
 import { useResizeObserver } from '@/base/hooks/useResizeObserver.tsx';
 import type {
@@ -39,6 +40,7 @@ export const DescriptionGenre = ({
     manga: MangaDescriptionInfo & MangaGenreInfo & MangaIdInfo & MangaMetaInfo & MangaSourceIdInfo;
     mode: MangaLocationState['mode'];
 }) => {
+    const { t } = useLingui();
     const { description, genre: mangaGenres, sourceId } = manga;
     const { notes } = useGetMangaMetadata(manga);
     const hasNotes = notes.trim().length > 0;
@@ -87,7 +89,11 @@ export const DescriptionGenre = ({
                                 `linear-gradient(transparent -15px, ${theme.vars.palette.background.default})`,
                         }}
                     >
-                        <IconButton sx={{ color: (theme) => theme.applyStyles('light', { color: 'black' }) }}>
+                        <IconButton
+                            size="small"
+                            aria-label={isCollapsed ? t`Show more` : t`Show less`}
+                            sx={{ color: 'text.primary' }}
+                        >
                             {isCollapsed ? <ExpandMoreIcon /> : <ExpandLessIcon />}
                         </IconButton>
                     </Stack>
@@ -98,7 +104,7 @@ export const DescriptionGenre = ({
             <Stack
                 sx={{
                     flexDirection: 'row',
-                    flexWrap: isCollapsed ? 'no-wrap' : 'wrap',
+                    flexWrap: isCollapsed ? 'nowrap' : 'wrap',
                     gap: 1,
                     overflowX: isCollapsed ? 'auto' : null,
                 }}

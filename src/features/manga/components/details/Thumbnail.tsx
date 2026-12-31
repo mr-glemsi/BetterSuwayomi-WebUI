@@ -9,6 +9,7 @@
 import { useTheme } from '@mui/material/styles';
 import { useLayoutEffect, useState } from 'react';
 import Stack from '@mui/material/Stack';
+import Fade from '@mui/material/Fade';
 import OpenInFullIcon from '@mui/icons-material/OpenInFull';
 import Modal from '@mui/material/Modal';
 import { bindPopover, bindTrigger, usePopupState } from 'material-ui-popup-state/hooks';
@@ -120,7 +121,9 @@ export const Thumbnail = ({
             <Stack
                 sx={{
                     position: 'relative',
-                    borderRadius: 1,
+                    borderRadius: '12px',
+                    border: 1,
+                    borderColor: 'divider',
                     overflow: 'hidden',
                     backgroundColor: 'background.paper',
                     width: '125px',
@@ -154,9 +157,10 @@ export const Thumbnail = ({
                             width: '100%',
                             justifyContent: 'center',
                             alignItems: 'center',
+                            background: 'rgba(0, 0, 0, 0.42)',
                             opacity: 0,
+                            transition: 'opacity 150ms cubic-bezier(0.2, 0, 0, 1)',
                             '&:hover': {
-                                background: 'rgba(0, 0, 0, 0.4)',
                                 cursor: 'pointer',
                                 opacity: 1,
                             },
@@ -166,17 +170,24 @@ export const Thumbnail = ({
                     </Stack>
                 )}
             </Stack>
-            <Modal {...bindPopover(popupState)} sx={{ outline: 0 }}>
-                <Stack
-                    onClick={() => popupState.close()}
-                    sx={{ height: '100dvh', p: 2, outline: 0, justifyContent: 'center', alignItems: 'center' }}
-                >
-                    <SpinnerImage
-                        src={url}
-                        alt="Manga Thumbnail"
-                        imgSx={{ height: '100%', width: '100%', objectFit: 'contain' }}
-                    />
-                </Stack>
+            <Modal
+                {...bindPopover(popupState)}
+                closeAfterTransition
+                slotProps={{ backdrop: { timeout: 160 } }}
+                sx={{ outline: 0 }}
+            >
+                <Fade in={popupState.isOpen} timeout={{ enter: 160, exit: 120 }}>
+                    <Stack
+                        onClick={() => popupState.close()}
+                        sx={{ height: '100dvh', p: 2, outline: 0, justifyContent: 'center', alignItems: 'center' }}
+                    >
+                        <SpinnerImage
+                            src={url}
+                            alt="Manga Thumbnail"
+                            imgSx={{ height: '100%', width: '100%', objectFit: 'contain' }}
+                        />
+                    </Stack>
+                </Fade>
             </Modal>
         </>
     );

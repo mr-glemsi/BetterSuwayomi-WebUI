@@ -81,13 +81,13 @@ export const Manga: React.FC = () => {
                         </>
                     }
                 >
-                    <IconButton onClick={() => refetch()}>
+                    <IconButton aria-label={t`Retry`} onClick={() => refetch()}>
                         <Warning color="error" />
                     </IconButton>
                 </CustomTooltip>
             )}
             {manga && (refreshing || isValidating) && (
-                <IconButton disabled>
+                <IconButton aria-label={t`Loading`} disabled>
                     <CircularProgress size={16} />
                 </IconButton>
             )}

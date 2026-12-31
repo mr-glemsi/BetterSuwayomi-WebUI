@@ -21,7 +21,9 @@ export function TabPanel(props: IProps) {
 
     return (
         <Box {...boxProps} role="tabpanel" hidden={index !== currentIndex} id={`simple-tabpanel-${index}`}>
-            {currentIndex === index && children}
+            {currentIndex === index && (
+                <Box sx={{ animation: 'bs-fade-in 130ms cubic-bezier(0.2, 0, 0, 1)' }}>{children}</Box>
+            )}
         </Box>
     );
 }

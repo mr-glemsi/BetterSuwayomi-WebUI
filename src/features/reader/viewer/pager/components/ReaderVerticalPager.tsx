@@ -45,11 +45,28 @@ const BaseReaderVerticalPager = ({
 
     const measuredSizesRef = useRef<Map<number, MeasuredPageBox>>(new Map());
     const elementRefsRef = useRef<Map<number, HTMLElement>>(new Map());
+    const prevPageZoomRef = useRef<number>(pageZoom);
 
     useEffect(() => {
         measuredSizesRef.current.clear();
         elementRefsRef.current.clear();
-    }, [pages, readingMode, pageZoom]);
+    }, [pages, readingMode]);
+
+    // Synchronously rescale cached virtualized page boxes before rendering JSX so virtualized
+    // placeholders above the viewport update in the exact same commit as live images (zero scroll jump).
+    if (prevPageZoomRef.current !== pageZoom) {
+        const prevZoom = prevPageZoomRef.current;
+        prevPageZoomRef.current = pageZoom;
+        if (prevZoom > 0 && pageZoom > 0) {
+            const ratio = pageZoom / prevZoom;
+            measuredSizesRef.current.forEach((box, key) => {
+                measuredSizesRef.current.set(key, {
+                    width: Math.max(20, Math.round(box.width * ratio)),
+                    height: Math.max(20, Math.round(box.height * ratio)),
+                });
+            });
+        }
+    }
 
     useEffect(() => {
         const handleResize = () => {

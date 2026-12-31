@@ -6,9 +6,11 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
-import React, { type JSX } from 'react';
+import React, { useEffect, useState, type JSX } from 'react';
 import CircularProgress from '@mui/material/CircularProgress';
 import Box from '@mui/material/Box';
+
+const SPINNER_SHOW_DELAY_MS = 160;
 
 export function LoadingPlaceholder({
     children,
@@ -30,6 +32,22 @@ export function LoadingPlaceholder({
         condition = shouldRender instanceof Function ? shouldRender() : shouldRender;
     }
 
+    const isShowingPlaceholder = !(condition && (component || children));
+    const [showSpinner, setShowSpinner] = useState(false);
+
+    useEffect(() => {
+        if (!isShowingPlaceholder) {
+            setShowSpinner(false);
+            return undefined;
+        }
+
+        const timer = window.setTimeout(() => {
+            setShowSpinner(true);
+        }, SPINNER_SHOW_DELAY_MS);
+
+        return () => window.clearTimeout(timer);
+    }, [isShowingPlaceholder]);
+
     if (condition) {
         if (component) {
             return React.createElement(component, componentProps);
@@ -47,11 +65,17 @@ export function LoadingPlaceholder({
                 marginTop: usePadding ? 'unset' : '10px',
                 marginBottom: usePadding ? 'unset' : '10px',
                 padding: usePadding ? '10px 0' : 'unset',
+                minHeight: size ?? 40,
                 display: 'flex',
                 justifyContent: 'center',
+                alignItems: 'center',
             }}
         >
-            <CircularProgress thickness={5} size={size} />
+            {showSpinner && (
+                <Box sx={{ display: 'inline-flex', animation: 'bs-fade-in 140ms ease-out both' }}>
+                    <CircularProgress thickness={5} size={size} />
+                </Box>
+            )}
         </Box>
     );
 }

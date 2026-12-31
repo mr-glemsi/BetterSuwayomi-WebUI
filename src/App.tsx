@@ -38,27 +38,22 @@ import { useLingui } from '@lingui/react/macro';
 import { TypographyMaxLines } from '@/base/components/texts/TypographyMaxLines.tsx';
 import Stack from '@mui/material/Stack';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
+import { RouteLoaders } from '@/base/AppRoutePreload.ts';
 
-const { Browse } = loadable(() => import('@/features/browse/screens/Browse.tsx'), lazyLoadFallback);
-const { Discover } = loadable(() => import('@/features/browse/discover/Discover.tsx'), lazyLoadFallback);
-const { TrackerLists } = loadable(() => import('@/features/tracker/screens/TrackerLists.tsx'), lazyLoadFallback);
-const { CloudflareManager } = loadable(
-    () => import('@/features/cloudflare/screens/CloudflareManager.tsx'),
-    lazyLoadFallback,
-);
-const { DownloadQueue } = loadable(() => import('@/features/downloads/screens/DownloadQueue.tsx'), lazyLoadFallback);
-const { Library } = loadable(() => import('@/features/library/screens/Library.tsx'), lazyLoadFallback);
-const { Manga } = loadable(() => import('@/features/manga/screens/Manga.tsx'), lazyLoadFallback);
+const { Browse } = loadable(RouteLoaders.browse, lazyLoadFallback);
+const { Discover } = loadable(RouteLoaders.discover, lazyLoadFallback);
+const { TrackerLists } = loadable(RouteLoaders.trackerLists, lazyLoadFallback);
+const { CloudflareManager } = loadable(RouteLoaders.cloudflare, lazyLoadFallback);
+const { DownloadQueue } = loadable(RouteLoaders.downloads, lazyLoadFallback);
+const { Library } = loadable(RouteLoaders.library, lazyLoadFallback);
+const { Manga } = loadable(RouteLoaders.manga, lazyLoadFallback);
 const { SearchAll } = loadable(() => import('@/features/global-search/screens/SearchAll.tsx'), lazyLoadFallback);
 const { MigrationManualSearch } = loadable(
     () => import('@/features/migration/screens/MigrationManualSearch.tsx'),
     lazyLoadFallback,
 );
-const { Settings, SettingsIndex } = loadable(
-    () => import('@/features/settings/screens/Settings.tsx'),
-    lazyLoadFallback,
-);
-const { About } = loadable(() => import('@/features/settings/screens/About.tsx'), lazyLoadFallback);
+const { Settings, SettingsIndex } = loadable(RouteLoaders.settings, lazyLoadFallback);
+const { About } = loadable(RouteLoaders.about, lazyLoadFallback);
 const { Backup } = loadable(() => import('@/features/backup/screens/Backup.tsx'), lazyLoadFallback);
 const { CategorySettings } = loadable(
     () => import('@/features/category/screens/CategorySettings.tsx'),
@@ -68,13 +63,13 @@ const { SourceConfigure } = loadable(
     () => import('@/features/source/configuration/screens/SourceConfigure.tsx'),
     lazyLoadFallback,
 );
-const { SourceMangas } = loadable(() => import('@/features/source/browse/screens/SourceMangas.tsx'), lazyLoadFallback);
+const { SourceMangas } = loadable(RouteLoaders.sourceMangas, lazyLoadFallback);
 const { ExtensionInfo } = loadable(
     () => import('@/features/extension/info/screens/ExtensionInfo.tsx'),
     lazyLoadFallback,
 );
-const { Updates } = loadable(() => import('@/features/updates/screens/Updates.tsx'), lazyLoadFallback);
-const { History } = loadable(() => import('@/features/history/screens/History.tsx'), lazyLoadFallback);
+const { Updates } = loadable(RouteLoaders.updates, lazyLoadFallback);
+const { History } = loadable(RouteLoaders.history, lazyLoadFallback);
 const { LibrarySettings } = loadable(() => import('@/features/library/screens/LibrarySettings.tsx'), lazyLoadFallback);
 const { DownloadSettings } = loadable(
     () => import('@/features/downloads/screens/DownloadSettings.tsx'),
@@ -109,7 +104,7 @@ const { GlobalReaderSettings } = loadable(
     () => import('@/features/reader/settings/screens/GlobalReaderSettings.tsx'),
     lazyLoadFallback,
 );
-const { More } = loadable(() => import('@/features/settings/screens/More.tsx'), lazyLoadFallback);
+const { More } = loadable(RouteLoaders.more, lazyLoadFallback);
 const { Reader } = loadable(() => import('@/features/reader/screens/Reader.tsx'), lazyLoadFallback);
 const { HistorySettings } = loadable(() => import('@/features/history/screens/HistorySettings.tsx'), lazyLoadFallback);
 const { ExtensionStores } = loadable(
@@ -208,6 +203,8 @@ const PrivateRoutes = () => {
 const MainApp = () => {
     const { navBarWidth, appBarHeight, bottomBarHeight } = useNavBarContext();
     const isMobileWidth = MediaQuery.useIsMobileWidth();
+    const { pathname } = useLocation();
+    const routeTransitionKey = pathname.startsWith(AppRoutes.settings.path) ? AppRoutes.settings.path : pathname;
 
     const {
         settings: { hideHistory },
@@ -231,118 +228,137 @@ const MainApp = () => {
             }}
         >
             <ErrorBoundary>
-                <Routes>
-                    <Route path={AppRoutes.authentication.match}>
-                        <Route path={AppRoutes.authentication.children.login.match} element={<LoginPage />} />
-                    </Route>
-
-                    <Route element={<PrivateRoutes />}>
-                        {/* General Routes */}
-                        <Route
-                            path={AppRoutes.root.match}
-                            element={<Navigate to={AppRoutes.library.path()} replace />}
-                        />
-                        <Route
-                            path={AppRoutes.matchAll.match}
-                            element={<Navigate to={AppRoutes.root.path} replace />}
-                        />
-                        {isMobileWidth && <Route path={AppRoutes.more.match} element={<More />} />}
-                        <Route path={AppRoutes.about.match} element={<About />} />
-                        <Route path={AppRoutes.settings.match} element={<Settings />}>
-                            <Route index element={<SettingsIndex />} />
-                            <Route path={AppRoutes.settings.children.categories.match} element={<CategorySettings />} />
-                            <Route path={AppRoutes.settings.children.reader.match} element={<GlobalReaderSettings />} />
-                            <Route path={AppRoutes.settings.children.library.match}>
-                                <Route index element={<LibrarySettings />} />
-                                <Route
-                                    path={AppRoutes.settings.children.library.children.duplicates.match}
-                                    element={<LibraryDuplicates />}
-                                />
-                                <Route
-                                    path={AppRoutes.settings.children.library.children.health.match}
-                                    element={<LibraryHealth />}
-                                />
-                            </Route>
-                            <Route path={AppRoutes.settings.children.download.match}>
-                                <Route index element={<DownloadSettings />} />
-                                {/* TODO: deprecated - got moved to "settings/images/processing/downloads" */}
-                                <Route
-                                    path={AppRoutes.settings.children.download.children.conversions.match}
-                                    element={
-                                        <Navigate
-                                            to={AppRoutes.settings.children.images.children.processingDownloads.path}
-                                            replace
-                                        />
-                                    }
-                                />
-                            </Route>
-                            <Route path={AppRoutes.settings.children.images.match}>
-                                <Route index element={<ImagesSettings />} />
-                                <Route
-                                    path={AppRoutes.settings.children.images.children.processingDownloads.match}
-                                    element={<ImageProcessingSetting type={ImageProcessingType.DOWNLOAD} />}
-                                />
-                                <Route
-                                    path={AppRoutes.settings.children.images.children.processingServe.match}
-                                    element={<ImageProcessingSetting type={ImageProcessingType.SERVE} />}
-                                />
-                            </Route>
-                            <Route path={AppRoutes.settings.children.ai.match} element={<AiSettings />} />
-                            <Route path={AppRoutes.settings.children.backup.match} element={<Backup />} />
-                            <Route path={AppRoutes.settings.children.server.match} element={<ServerSettings />} />
-                            <Route path={AppRoutes.settings.children.webui.match} element={<WebUISettings />} />
-                            <Route path={AppRoutes.settings.children.browse.match}>
-                                <Route index element={<BrowseSettings />} />
-                                <Route
-                                    path={AppRoutes.settings.children.browse.children.extensionStores.match}
-                                    element={<ExtensionStores />}
-                                />
-                            </Route>
-                            <Route path={AppRoutes.settings.children.history.match} element={<HistorySettings />} />
-                            <Route path={AppRoutes.settings.children.device.match} element={<DeviceSetting />} />
-                            <Route path={AppRoutes.settings.children.tracking.match} element={<TrackingSettings />} />
-                            <Route path={AppRoutes.settings.children.appearance.match} element={<Appearance />} />
+                <Box key={routeTransitionKey} sx={{ animation: 'bs-fade-in 130ms cubic-bezier(0.2, 0, 0, 1)' }}>
+                    <Routes>
+                        <Route path={AppRoutes.authentication.match}>
+                            <Route path={AppRoutes.authentication.children.login.match} element={<LoginPage />} />
                         </Route>
 
-                        {/* Manga Routes */}
-
-                        <Route path={AppRoutes.sources.match}>
-                            {/* TODO: deprecated - "source" and "extension" page got merged into "browse" */}
-                            <Route index element={<Navigate to={AppRoutes.browse.path(BrowseTab.SOURCES)} replace />} />
-                            <Route path={AppRoutes.sources.children.browse.match} element={<SourceMangas />} />
-                            <Route path={AppRoutes.sources.children.configure.match} element={<SourceConfigure />} />
-                            <Route path={AppRoutes.sources.children.searchAll.match} element={<SearchAll />} />
-                        </Route>
-                        <Route path={AppRoutes.extension.match}>
-                            {/* TODO: deprecated - "source" and "extension" page got merged into "browse" */}
+                        <Route element={<PrivateRoutes />}>
+                            {/* General Routes */}
                             <Route
-                                index
-                                element={<Navigate to={AppRoutes.browse.path(BrowseTab.EXTENSIONS)} replace />}
+                                path={AppRoutes.root.match}
+                                element={<Navigate to={AppRoutes.library.path()} replace />}
                             />
-                            <Route path={AppRoutes.extension.children.info.match} element={<ExtensionInfo />} />
-                        </Route>
-                        <Route path={AppRoutes.downloads.match} element={<DownloadQueue />} />
-                        <Route path={AppRoutes.cloudflare.match} element={<CloudflareManager />} />
-                        <Route path={AppRoutes.manga.match}>
-                            <Route path={AppRoutes.manga.children.reader.match} element={null} />
-                            <Route index element={<Manga />} />
-                        </Route>
-                        <Route path={AppRoutes.library.match} element={<Library />} />
-                        <Route path={AppRoutes.updates.match} element={<Updates />} />
-                        {!hideHistory && <Route path={AppRoutes.history.match} element={<History />} />}
-                        <Route path={AppRoutes.browse.match} element={<Browse />} />
-                        <Route path={AppRoutes.discover.match} element={<Discover />} />
-                        <Route path={AppRoutes.trackerLists.match} element={<TrackerLists />} />
-                        <Route path={AppRoutes.migrate.match}>
-                            <Route index element={<Migration />} />
                             <Route
-                                path={AppRoutes.migrate.children.manualSearch.match}
-                                element={<MigrationManualSearch />}
+                                path={AppRoutes.matchAll.match}
+                                element={<Navigate to={AppRoutes.root.path} replace />}
                             />
+                            {isMobileWidth && <Route path={AppRoutes.more.match} element={<More />} />}
+                            <Route path={AppRoutes.about.match} element={<About />} />
+                            <Route path={AppRoutes.settings.match} element={<Settings />}>
+                                <Route index element={<SettingsIndex />} />
+                                <Route
+                                    path={AppRoutes.settings.children.categories.match}
+                                    element={<CategorySettings />}
+                                />
+                                <Route
+                                    path={AppRoutes.settings.children.reader.match}
+                                    element={<GlobalReaderSettings />}
+                                />
+                                <Route path={AppRoutes.settings.children.library.match}>
+                                    <Route index element={<LibrarySettings />} />
+                                    <Route
+                                        path={AppRoutes.settings.children.library.children.duplicates.match}
+                                        element={<LibraryDuplicates />}
+                                    />
+                                    <Route
+                                        path={AppRoutes.settings.children.library.children.health.match}
+                                        element={<LibraryHealth />}
+                                    />
+                                </Route>
+                                <Route path={AppRoutes.settings.children.download.match}>
+                                    <Route index element={<DownloadSettings />} />
+                                    {/* TODO: deprecated - got moved to "settings/images/processing/downloads" */}
+                                    <Route
+                                        path={AppRoutes.settings.children.download.children.conversions.match}
+                                        element={
+                                            <Navigate
+                                                to={
+                                                    AppRoutes.settings.children.images.children.processingDownloads.path
+                                                }
+                                                replace
+                                            />
+                                        }
+                                    />
+                                </Route>
+                                <Route path={AppRoutes.settings.children.images.match}>
+                                    <Route index element={<ImagesSettings />} />
+                                    <Route
+                                        path={AppRoutes.settings.children.images.children.processingDownloads.match}
+                                        element={<ImageProcessingSetting type={ImageProcessingType.DOWNLOAD} />}
+                                    />
+                                    <Route
+                                        path={AppRoutes.settings.children.images.children.processingServe.match}
+                                        element={<ImageProcessingSetting type={ImageProcessingType.SERVE} />}
+                                    />
+                                </Route>
+                                <Route path={AppRoutes.settings.children.ai.match} element={<AiSettings />} />
+                                <Route path={AppRoutes.settings.children.backup.match} element={<Backup />} />
+                                <Route path={AppRoutes.settings.children.server.match} element={<ServerSettings />} />
+                                <Route path={AppRoutes.settings.children.webui.match} element={<WebUISettings />} />
+                                <Route path={AppRoutes.settings.children.browse.match}>
+                                    <Route index element={<BrowseSettings />} />
+                                    <Route
+                                        path={AppRoutes.settings.children.browse.children.extensionStores.match}
+                                        element={<ExtensionStores />}
+                                    />
+                                </Route>
+                                <Route path={AppRoutes.settings.children.history.match} element={<HistorySettings />} />
+                                <Route path={AppRoutes.settings.children.device.match} element={<DeviceSetting />} />
+                                <Route
+                                    path={AppRoutes.settings.children.tracking.match}
+                                    element={<TrackingSettings />}
+                                />
+                                <Route path={AppRoutes.settings.children.appearance.match} element={<Appearance />} />
+                            </Route>
+
+                            {/* Manga Routes */}
+
+                            <Route path={AppRoutes.sources.match}>
+                                {/* TODO: deprecated - "source" and "extension" page got merged into "browse" */}
+                                <Route
+                                    index
+                                    element={<Navigate to={AppRoutes.browse.path(BrowseTab.SOURCES)} replace />}
+                                />
+                                <Route path={AppRoutes.sources.children.browse.match} element={<SourceMangas />} />
+                                <Route
+                                    path={AppRoutes.sources.children.configure.match}
+                                    element={<SourceConfigure />}
+                                />
+                                <Route path={AppRoutes.sources.children.searchAll.match} element={<SearchAll />} />
+                            </Route>
+                            <Route path={AppRoutes.extension.match}>
+                                {/* TODO: deprecated - "source" and "extension" page got merged into "browse" */}
+                                <Route
+                                    index
+                                    element={<Navigate to={AppRoutes.browse.path(BrowseTab.EXTENSIONS)} replace />}
+                                />
+                                <Route path={AppRoutes.extension.children.info.match} element={<ExtensionInfo />} />
+                            </Route>
+                            <Route path={AppRoutes.downloads.match} element={<DownloadQueue />} />
+                            <Route path={AppRoutes.cloudflare.match} element={<CloudflareManager />} />
+                            <Route path={AppRoutes.manga.match}>
+                                <Route path={AppRoutes.manga.children.reader.match} element={null} />
+                                <Route index element={<Manga />} />
+                            </Route>
+                            <Route path={AppRoutes.library.match} element={<Library />} />
+                            <Route path={AppRoutes.updates.match} element={<Updates />} />
+                            {!hideHistory && <Route path={AppRoutes.history.match} element={<History />} />}
+                            <Route path={AppRoutes.browse.match} element={<Browse />} />
+                            <Route path={AppRoutes.discover.match} element={<Discover />} />
+                            <Route path={AppRoutes.trackerLists.match} element={<TrackerLists />} />
+                            <Route path={AppRoutes.migrate.match}>
+                                <Route index element={<Migration />} />
+                                <Route
+                                    path={AppRoutes.migrate.children.manualSearch.match}
+                                    element={<MigrationManualSearch />}
+                                />
+                            </Route>
+                            <Route path={AppRoutes.tracker.match} element={<TrackerOAuthLogin />} />
                         </Route>
-                        <Route path={AppRoutes.tracker.match} element={<TrackerOAuthLogin />} />
-                    </Route>
-                </Routes>
+                    </Routes>
+                </Box>
             </ErrorBoundary>
         </Box>
     );

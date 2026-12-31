@@ -150,7 +150,6 @@ export const LibraryHealth = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 1.5,
-                    borderRadius: 2,
                 }}
             >
                 <Box
@@ -161,7 +160,7 @@ export const LibraryHealth = () => {
                     sx={{
                         width: 44,
                         height: 64,
-                        borderRadius: 1,
+                        borderRadius: '8px',
                         objectFit: 'cover',
                         flexShrink: 0,
                         bgcolor: 'action.hover',
@@ -347,7 +346,7 @@ export const LibraryHealth = () => {
                         <EmptyView message={t`No duplicate titles detected in your library.`} />
                     ) : (
                         report.duplicateGroups.map((group) => (
-                            <Card key={group.normalizedTitle} variant="outlined" sx={{ p: 1.5, borderRadius: 2 }}>
+                            <Card key={group.normalizedTitle} variant="outlined" sx={{ p: 1.5 }}>
                                 <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>
                                     {group.displayTitle} ({group.mangas.length})
                                 </Typography>

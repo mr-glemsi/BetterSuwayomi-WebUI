@@ -18,7 +18,7 @@ import { TrackerCard, TrackerMode } from '@/features/tracker/components/cards/Tr
 import type { GetMangaTrackRecordsQuery, GetTrackersBindQuery } from '@/lib/graphql/generated/graphql.ts';
 import { GET_TRACKERS_BIND } from '@/lib/graphql/tracker/TrackerQuery.ts';
 import { GET_MANGA_TRACK_RECORDS } from '@/lib/graphql/manga/MangaQuery.ts';
-import type { MangaIdInfo, MangaTitleInfo } from '@/features/manga/Manga.types.ts';
+import type { MangaArtistInfo, MangaAuthorInfo, MangaIdInfo, MangaTitleInfo } from '@/features/manga/Manga.types.ts';
 import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { getErrorMessage } from '@/lib/HelperFunctions.ts';
 import { EmptyView } from '@/base/components/feedback/EmptyView.tsx';
@@ -38,7 +38,11 @@ const getTrackerMode = (id: number, trackersInUse: number[], searchModeForTracke
     return TrackerMode.UNTRACKED;
 };
 
-export const TrackManga = ({ manga }: { manga: MangaIdInfo & MangaTitleInfo }) => {
+export const TrackManga = ({
+    manga,
+}: {
+    manga: MangaIdInfo & MangaTitleInfo & Partial<MangaAuthorInfo & MangaArtistInfo>;
+}) => {
     const { t } = useLingui();
     const navigate = useNavigate();
 

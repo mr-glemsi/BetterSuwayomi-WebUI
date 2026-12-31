@@ -207,11 +207,33 @@ export const createTheme = (
     const doesDeviceSupportHover = window.matchMedia('hover: hover').matches;
 
     const dividerBorder = `1px solid ${themeForColors.vars?.palette?.divider ?? themeForColors.palette.divider}`;
+    const focusRingOutline = `2px solid ${themeForColors.vars?.palette?.primary?.main ?? themeForColors.palette.primary.main}`;
+    const selectionBg = `color-mix(in srgb, ${themeForColors.palette.primary.main} 28%, transparent)`;
+    const standardEasing = 'cubic-bezier(0.2, 0, 0, 1)';
+    const tactileTransition = `background-color 120ms ${standardEasing}, border-color 120ms ${standardEasing}, color 120ms ${standardEasing}, transform 110ms ${standardEasing}`;
 
     const suwayomiTheme = createMuiTheme(
         deepmerge(appColorTheme, {
             defaultColorScheme: mode,
             direction,
+            transitions: {
+                easing: {
+                    easeInOut: standardEasing,
+                    easeOut: 'cubic-bezier(0.05, 0.7, 0.1, 1)',
+                    easeIn: 'cubic-bezier(0.3, 0, 0.8, 0.15)',
+                    sharp: standardEasing,
+                },
+                duration: {
+                    shortest: 120,
+                    shorter: 140,
+                    short: 170,
+                    standard: 200,
+                    complex: 240,
+                    enteringScreen: 170,
+                    leavingScreen: 130,
+                },
+                ...appTheme.muiTheme.transitions,
+            },
             shape: {
                 borderRadius: 10,
                 ...appTheme.muiTheme.shape,
@@ -221,12 +243,53 @@ export const createTheme = (
                 ...appTheme.muiTheme.typography,
             },
             components: {
+                MuiButtonBase: {
+                    styleOverrides: {
+                        root: {
+                            '&:focus-visible': {
+                                outline: focusRingOutline,
+                                outlineOffset: 2,
+                            },
+                        },
+                    },
+                },
+                MuiTouchRipple: {
+                    styleOverrides: {
+                        rippleVisible: {
+                            animationDuration: '320ms',
+                        },
+                        childLeaving: {
+                            animationDuration: '240ms',
+                        },
+                    },
+                },
                 MuiButton: {
                     styleOverrides: {
                         root: {
                             textTransform: 'none',
                             fontWeight: 600,
                             borderRadius: 8,
+                            transition: tactileTransition,
+                            '&:active:not(:disabled)': {
+                                transform: 'scale(0.97)',
+                            },
+                        },
+                    },
+                },
+                MuiIconButton: {
+                    styleOverrides: {
+                        root: {
+                            transition: tactileTransition,
+                            '&:active:not(:disabled)': {
+                                transform: 'scale(0.94)',
+                            },
+                        },
+                    },
+                },
+                MuiTabs: {
+                    styleOverrides: {
+                        indicator: {
+                            transition: `all 180ms ${standardEasing}`,
                         },
                     },
                 },
@@ -236,6 +299,7 @@ export const createTheme = (
                             textTransform: 'none',
                             fontWeight: 600,
                             minHeight: 44,
+                            transition: `color 140ms ${standardEasing}, background-color 140ms ${standardEasing}`,
                         },
                     },
                 },
@@ -244,6 +308,20 @@ export const createTheme = (
                         root: {
                             borderRadius: 8,
                             fontWeight: 500,
+                            fontVariantNumeric: 'tabular-nums',
+                            transition: tactileTransition,
+                        },
+                        clickable: {
+                            '&:active': {
+                                transform: 'scale(0.97)',
+                            },
+                        },
+                    },
+                },
+                MuiOutlinedInput: {
+                    styleOverrides: {
+                        root: {
+                            borderRadius: 8,
                         },
                     },
                 },
@@ -253,6 +331,10 @@ export const createTheme = (
                             textTransform: 'none',
                             fontWeight: 600,
                             borderRadius: 8,
+                            transition: tactileTransition,
+                            '&:active:not(:disabled)': {
+                                transform: 'scale(0.97)',
+                            },
                         },
                     },
                 },
@@ -273,7 +355,36 @@ export const createTheme = (
                         },
                     },
                 },
+                MuiMenu: {
+                    defaultProps: {
+                        transitionDuration: { enter: 150, exit: 110 },
+                    },
+                    styleOverrides: {
+                        paper: {
+                            borderRadius: 10,
+                            border: dividerBorder,
+                            backgroundImage: 'none',
+                        },
+                    },
+                },
+                MuiPopover: {
+                    defaultProps: {
+                        transitionDuration: { enter: 150, exit: 110 },
+                    },
+                    styleOverrides: {
+                        paper: {
+                            borderRadius: 10,
+                            border: dividerBorder,
+                            backgroundImage: 'none',
+                        },
+                    },
+                },
                 MuiTooltip: {
+                    defaultProps: {
+                        enterDelay: 350,
+                        enterNextDelay: 150,
+                        leaveDelay: 0,
+                    },
                     styleOverrides: {
                         tooltip: {
                             borderRadius: 8,
@@ -302,6 +413,10 @@ export const createTheme = (
                     styleOverrides: {
                         root: {
                             borderRadius: 8,
+                            transition: tactileTransition,
+                            '&:active:not(:disabled)': {
+                                transform: 'scale(0.99)',
+                            },
                         },
                     },
                 },
@@ -322,6 +437,9 @@ export const createTheme = (
                     },
                 },
                 MuiDialog: {
+                    defaultProps: {
+                        transitionDuration: { enter: 170, exit: 130 },
+                    },
                     styleOverrides: {
                         paper: {
                             borderRadius: 14,
@@ -339,6 +457,14 @@ export const createTheme = (
                         typeof appTheme.muiTheme.components?.MuiCssBaseline?.styleOverrides === 'object'
                             ? {
                                   ...appTheme.muiTheme.components?.MuiCssBaseline?.styleOverrides,
+                                  '::selection': {
+                                      backgroundColor: selectionBg,
+                                  },
+                                  'a:focus-visible': {
+                                      outline: focusRingOutline,
+                                      outlineOffset: 2,
+                                      borderRadius: 6,
+                                  },
                                   '*::-webkit-scrollbar': applyStyles(doesDeviceSupportHover, {
                                       width: `${SCROLLBAR_SIZE}px`,
                                       height: `${SCROLLBAR_SIZE}px`,
@@ -366,6 +492,14 @@ export const createTheme = (
                                   }),
                               }
                             : `
+                        ::selection {
+                          background-color: ${selectionBg};
+                        }
+                        a:focus-visible {
+                          outline: ${focusRingOutline};
+                          outline-offset: 2px;
+                          border-radius: 6px;
+                        }
                         @media (hover: hover) {
                           *::-webkit-scrollbar {
                             width: ${SCROLLBAR_SIZE}px;

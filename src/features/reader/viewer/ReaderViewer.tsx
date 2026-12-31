@@ -33,7 +33,7 @@ import { useReaderHideCursorOnInactivity } from '@/features/reader/viewer/hooks/
 import { useReaderScrollToStartOnPageChange } from '@/features/reader/viewer/hooks/useReaderScrollToStartOnPageChange.ts';
 import { useReaderHandlePageSelection } from '@/features/reader/viewer/hooks/useReaderHandlePageSelection.ts';
 import { useReaderNextChapterPrefetch } from '@/features/reader/viewer/hooks/useReaderNextChapterPrefetch.ts';
-import { useReaderPageZoom } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
+import { isReaderZoomTransitionActive, useReaderPageZoom } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
 import {
     cancelAllAiUpscaleJobs,
     evictAiUpscaleChapterCache,
@@ -146,6 +146,7 @@ const BaseReaderViewer = ({
     const { resumeMode = ReaderResumeMode.START } = useLocation<RouteStateReader>().state ?? STABLE_EMPTY_OBJECT;
 
     const scrollElementRef = useRef<HTMLDivElement | null>(null);
+    const zoomStageRef = useRef<HTMLDivElement | null>(null);
     const mergedRef = useMergedRef(ref, scrollElementRef);
 
     const isContinuousVerticalReadingModeActive = isContinuousVerticalReadingMode(readingMode);
@@ -317,11 +318,17 @@ const BaseReaderViewer = ({
         [],
     );
     const handleReaderScroll = useCallback(() => {
+        if (isReaderZoomTransitionActive()) {
+            return;
+        }
         if (scrollRafRef.current !== null) {
             return;
         }
         scrollRafRef.current = window.requestAnimationFrame(() => {
             scrollRafRef.current = null;
+            if (isReaderZoomTransitionActive()) {
+                return;
+            }
             const {
                 lastPageIndex,
                 updateCurrentPageIndex: updateFn,
@@ -332,7 +339,7 @@ const BaseReaderViewer = ({
         });
     }, []);
 
-    const { hudZoom } = useReaderPageZoom(scrollElementRef);
+    const { hudZoom, isHudVisible } = useReaderPageZoom(scrollElementRef, zoomStageRef);
     useReaderPreserveScrollPosition(
         scrollElementRef,
         currentChapter?.id,
@@ -368,23 +375,6 @@ const BaseReaderViewer = ({
                 height: '100%',
                 overflow: 'auto',
                 flexWrap: 'nowrap',
-                ...applyStyles(
-                    isContinuousVerticalReadingModeActive && shouldApplyReaderWidth(readerWidth, pageScaleMode),
-                    { alignItems: 'center' },
-                ),
-                ...applyStyles(!isContinuousVerticalReadingModeActive, {
-                    ...applyStyles(themeDirection === 'ltr', {
-                        flexDirection: isLtrReadingDirection ? 'row' : 'row-reverse',
-                    }),
-                    ...applyStyles(themeDirection === 'rtl', {
-                        flexDirection: isLtrReadingDirection ? 'row-reverse' : 'row',
-                    }),
-                }),
-            }}
-            style={{
-                ...applyCSS(isContinuousReadingModeActive && !shouldShowTransitionPage, {
-                    gap: `${getPageGap(pageGap, readingMode)}px`,
-                }),
             }}
             onClick={(e) => {
                 if (isDragging) {
@@ -398,143 +388,184 @@ const BaseReaderViewer = ({
             }}
             onScroll={handleReaderScroll}
         >
-            {hudZoom !== null && (
-                <Box
-                    sx={{
-                        position: 'fixed',
-                        top: 20,
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        zIndex: (theme) => theme.zIndex.tooltip + 10,
-                        px: 2,
-                        py: 0.75,
-                        borderRadius: 99,
-                        bgcolor: 'rgba(18, 20, 26, 0.86)',
-                        color: '#fff',
-                        fontWeight: 700,
-                        fontSize: 14,
-                        pointerEvents: 'none',
-                        boxShadow: 4,
-                        border: '1px solid rgba(255,255,255,0.14)',
-                    }}
-                >
-                    {hudZoom}%
-                </Box>
-            )}
-            {chaptersToRender.map((_, index) => {
-                // chapters are sorted by latest to oldest, thus, loop over it in reversed order
-                const chapterIndex = Math.max(0, chaptersToRender.length - index - 1);
-                const chapter = chaptersToRender[chapterIndex];
+            <Box
+                aria-live="polite"
+                sx={{
+                    position: 'fixed',
+                    top: 20,
+                    left: '50%',
+                    transform: isHudVisible
+                        ? 'translateX(-50%) translateY(0) scale(1)'
+                        : 'translateX(-50%) translateY(-8px) scale(0.92)',
+                    opacity: isHudVisible ? 1 : 0,
+                    transition:
+                        'opacity 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    zIndex: (theme) => theme.zIndex.tooltip + 10,
+                    px: 2,
+                    py: 0.75,
+                    borderRadius: 99,
+                    bgcolor: 'rgba(18, 20, 26, 0.88)',
+                    backdropFilter: 'blur(8px)',
+                    color: '#fff',
+                    fontWeight: 700,
+                    fontSize: 14,
+                    fontVariantNumeric: 'tabular-nums',
+                    pointerEvents: 'none',
+                    boxShadow: 4,
+                    border: '1px solid rgba(255,255,255,0.14)',
+                }}
+            >
+                {hudZoom}%
+            </Box>
+            <Stack
+                ref={zoomStageRef}
+                sx={{
+                    flexShrink: 0,
+                    flexWrap: 'nowrap',
+                    minWidth: '100%',
+                    width: 'fit-content',
+                    ...applyStyles(isContinuousVerticalReadingModeActive, {
+                        margin: '0 auto',
+                    }),
+                    ...applyStyles(
+                        isContinuousVerticalReadingModeActive && shouldApplyReaderWidth(readerWidth, pageScaleMode),
+                        { alignItems: 'center' },
+                    ),
+                    ...applyStyles(!isContinuousVerticalReadingModeActive, {
+                        minHeight: '100%',
+                        height: 'fit-content',
+                        ...applyStyles(themeDirection === 'ltr', {
+                            flexDirection: isLtrReadingDirection ? 'row' : 'row-reverse',
+                        }),
+                        ...applyStyles(themeDirection === 'rtl', {
+                            flexDirection: isLtrReadingDirection ? 'row-reverse' : 'row',
+                        }),
+                    }),
+                }}
+                style={{
+                    ...applyCSS(isContinuousReadingModeActive && !shouldShowTransitionPage, {
+                        gap: `${getPageGap(pageGap, readingMode)}px`,
+                    }),
+                }}
+            >
+                {chaptersToRender.map((_, index) => {
+                    // chapters are sorted by latest to oldest, thus, loop over it in reversed order
+                    const chapterIndex = Math.max(0, chaptersToRender.length - index - 1);
+                    const chapter = chaptersToRender[chapterIndex];
 
-                const previousChapter =
-                    chaptersToRender[chapterIndex + 1] ?? chapters[initialChapterIndex + visibleChapters.leading + 1];
-                const nextChapter =
-                    chaptersToRender[chapterIndex - 1] ?? chapters[initialChapterIndex - visibleChapters.trailing - 1];
+                    const previousChapter =
+                        chaptersToRender[chapterIndex + 1] ??
+                        chapters[initialChapterIndex + visibleChapters.leading + 1];
+                    const nextChapter =
+                        chaptersToRender[chapterIndex - 1] ??
+                        chapters[initialChapterIndex - visibleChapters.trailing - 1];
 
-                const isChapterViewerSourceChapter = chapter.id === minChapterViewerSourceChapterId;
+                    const isChapterViewerSourceChapter = chapter.id === minChapterViewerSourceChapterId;
 
-                const isInitialChapter = chapter.id === initialChapter.id;
-                const isCurrentChapter = chapter.id === currentChapter.id;
-                const isPreviousChapter = chapter.id === chaptersToRender[currentChapterIndex + 1]?.id;
-                const isNextChapter = chapter.id === chaptersToRender[currentChapterIndex - 1]?.id;
-                const isAdjacentChapterToCurrentChapter = isPreviousChapter || isNextChapter;
+                    const isInitialChapter = chapter.id === initialChapter.id;
+                    const isCurrentChapter = chapter.id === currentChapter.id;
+                    const isPreviousChapter = chapter.id === chaptersToRender[currentChapterIndex + 1]?.id;
+                    const isNextChapter = chapter.id === chaptersToRender[currentChapterIndex - 1]?.id;
+                    const isAdjacentChapterToCurrentChapter = isPreviousChapter || isNextChapter;
 
-                const isLeadingChapter = initialChapter.sourceOrder > chapter.sourceOrder;
-                const isTrailingChapter = initialChapter.sourceOrder < chapter.sourceOrder;
-                const isLastLeadingChapter = visibleChapters.lastLeadingChapterSourceOrder === chapter.sourceOrder;
-                const isLastTrailingChapter = visibleChapters.lastTrailingChapterSourceOrder === chapter.sourceOrder;
+                    const isLeadingChapter = initialChapter.sourceOrder > chapter.sourceOrder;
+                    const isTrailingChapter = initialChapter.sourceOrder < chapter.sourceOrder;
+                    const isLastLeadingChapter = visibleChapters.lastLeadingChapterSourceOrder === chapter.sourceOrder;
+                    const isLastTrailingChapter =
+                        visibleChapters.lastTrailingChapterSourceOrder === chapter.sourceOrder;
 
-                const isPreloadMode =
-                    (isLastLeadingChapter && visibleChapters.isLeadingChapterPreloadMode) ||
-                    (isLastTrailingChapter && visibleChapters.isTrailingChapterPreloadMode);
+                    const isPreloadMode =
+                        (isLastLeadingChapter && visibleChapters.isLeadingChapterPreloadMode) ||
+                        (isLastTrailingChapter && visibleChapters.isTrailingChapterPreloadMode);
 
-                const previousNextChapterVisibility = getPreviousNextChapterVisibility(
-                    chapterIndex,
-                    chaptersToRender,
-                    visibleChapters,
-                );
+                    const previousNextChapterVisibility = getPreviousNextChapterVisibility(
+                        chapterIndex,
+                        chaptersToRender,
+                        visibleChapters,
+                    );
 
-                const currentChapterCurrentPageIndex = isAdjacentChapterToCurrentChapter
-                    ? getReaderChapterViewerCurrentPageIndex(
-                          currentPageIndex,
-                          currentChapter,
-                          currentChapter,
-                          true,
-                          isCurrentChapterReady,
-                          initialChapter.sourceOrder > currentChapter.sourceOrder,
-                          initialChapter.sourceOrder < currentChapter.sourceOrder,
-                          visibleChapters,
-                      )
-                    : -1;
-                const currentChapterCurrentPagesIndex = isAdjacentChapterToCurrentChapter
-                    ? getPage(currentChapterCurrentPageIndex, pages).pagesIndex
-                    : -1;
+                    const currentChapterCurrentPageIndex = isAdjacentChapterToCurrentChapter
+                        ? getReaderChapterViewerCurrentPageIndex(
+                              currentPageIndex,
+                              currentChapter,
+                              currentChapter,
+                              true,
+                              isCurrentChapterReady,
+                              initialChapter.sourceOrder > currentChapter.sourceOrder,
+                              initialChapter.sourceOrder < currentChapter.sourceOrder,
+                              visibleChapters,
+                          )
+                        : -1;
+                    const currentChapterCurrentPagesIndex = isAdjacentChapterToCurrentChapter
+                        ? getPage(currentChapterCurrentPageIndex, pages).pagesIndex
+                        : -1;
 
-                const currentChapterRemainingLeadingPages = currentChapterCurrentPagesIndex;
-                const currentChapterRemainingTrailingPages = pages.length - 1 - currentChapterCurrentPagesIndex;
+                    const currentChapterRemainingLeadingPages = currentChapterCurrentPagesIndex;
+                    const currentChapterRemainingTrailingPages = pages.length - 1 - currentChapterCurrentPagesIndex;
 
-                const currentChapterRemainingPages = isNextChapter
-                    ? currentChapterRemainingTrailingPages
-                    : currentChapterRemainingLeadingPages;
+                    const currentChapterRemainingPages = isNextChapter
+                        ? currentChapterRemainingTrailingPages
+                        : currentChapterRemainingLeadingPages;
 
-                return (
-                    <ReaderChapterViewer
-                        key={chapter.id}
-                        chapterId={chapter.id}
-                        previousChapterId={previousChapter?.id}
-                        nextChapterId={nextChapter?.id}
-                        isPreviousChapterVisible={previousNextChapterVisibility.previous}
-                        isNextChapterVisible={previousNextChapterVisibility.next}
-                        lastPageRead={coerceIn(chapter.lastPageRead, 0, chapter.pageCount - 1)}
-                        currentChapterRemainingPages={currentChapterRemainingPages}
-                        currentPageIndex={getReaderChapterViewerCurrentPageIndex(
-                            currentPageIndex,
-                            chapter,
-                            currentChapter,
-                            isCurrentChapter,
-                            isCurrentChapterReady,
-                            isLeadingChapter,
-                            isTrailingChapter,
-                            visibleChapters,
-                        )}
-                        isInitialChapter={isInitialChapter}
-                        isCurrentChapter={isCurrentChapter}
-                        isPreviousChapter={isPreviousChapter}
-                        isNextChapter={isNextChapter}
-                        isLeadingChapter={isLeadingChapter}
-                        isTrailingChapter={isTrailingChapter}
-                        isPreloadMode={isPreloadMode}
-                        imageRefs={imageRefs}
-                        transitionPageMode={transitionPageMode}
-                        retryFailedPagesKeyPrefix={retryFailedPagesKeyPrefix}
-                        readingMode={readingMode}
-                        readerWidth={readerWidth}
-                        safeAreaInset={safeAreaInset}
-                        pageScaleMode={pageScaleMode}
-                        shouldOffsetDoubleSpreads={shouldOffsetDoubleSpreads}
-                        readingDirection={readingDirection}
-                        updateCurrentPageIndex={isCurrentChapter ? updateCurrentPageIndex : noOp}
-                        scrollIntoView={isCurrentChapter && visibleChapters.scrollIntoView}
-                        resumeMode={getReaderChapterViewResumeMode(
-                            isCurrentChapter,
-                            isInitialChapter,
-                            isLeadingChapter,
-                            isTrailingChapter,
-                            visibleChapters.resumeMode,
-                            resumeMode,
-                        )}
-                        pageGap={pageGap}
-                        imagePreLoadAmount={imagePreLoadAmount}
-                        customFilter={customFilter}
-                        shouldStretchPage={shouldStretchPage}
-                        readerNavBarWidth={readerNavBarWidth}
-                        onSizeChange={onChapterViewerSizeChange}
-                        minWidth={isChapterViewerSourceChapter ? 0 : minChapterViewerWidth}
-                        minHeight={isChapterViewerSourceChapter ? 0 : minChapterViewerHeight}
-                        scrollElement={scrollElementRef.current}
-                    />
-                );
-            })}
+                    return (
+                        <ReaderChapterViewer
+                            key={chapter.id}
+                            chapterId={chapter.id}
+                            previousChapterId={previousChapter?.id}
+                            nextChapterId={nextChapter?.id}
+                            isPreviousChapterVisible={previousNextChapterVisibility.previous}
+                            isNextChapterVisible={previousNextChapterVisibility.next}
+                            lastPageRead={coerceIn(chapter.lastPageRead, 0, chapter.pageCount - 1)}
+                            currentChapterRemainingPages={currentChapterRemainingPages}
+                            currentPageIndex={getReaderChapterViewerCurrentPageIndex(
+                                currentPageIndex,
+                                chapter,
+                                currentChapter,
+                                isCurrentChapter,
+                                isCurrentChapterReady,
+                                isLeadingChapter,
+                                isTrailingChapter,
+                                visibleChapters,
+                            )}
+                            isInitialChapter={isInitialChapter}
+                            isCurrentChapter={isCurrentChapter}
+                            isPreviousChapter={isPreviousChapter}
+                            isNextChapter={isNextChapter}
+                            isLeadingChapter={isLeadingChapter}
+                            isTrailingChapter={isTrailingChapter}
+                            isPreloadMode={isPreloadMode}
+                            imageRefs={imageRefs}
+                            transitionPageMode={transitionPageMode}
+                            retryFailedPagesKeyPrefix={retryFailedPagesKeyPrefix}
+                            readingMode={readingMode}
+                            readerWidth={readerWidth}
+                            safeAreaInset={safeAreaInset}
+                            pageScaleMode={pageScaleMode}
+                            shouldOffsetDoubleSpreads={shouldOffsetDoubleSpreads}
+                            readingDirection={readingDirection}
+                            updateCurrentPageIndex={isCurrentChapter ? updateCurrentPageIndex : noOp}
+                            scrollIntoView={isCurrentChapter && visibleChapters.scrollIntoView}
+                            resumeMode={getReaderChapterViewResumeMode(
+                                isCurrentChapter,
+                                isInitialChapter,
+                                isLeadingChapter,
+                                isTrailingChapter,
+                                visibleChapters.resumeMode,
+                                resumeMode,
+                            )}
+                            pageGap={pageGap}
+                            imagePreLoadAmount={imagePreLoadAmount}
+                            customFilter={customFilter}
+                            shouldStretchPage={shouldStretchPage}
+                            readerNavBarWidth={readerNavBarWidth}
+                            onSizeChange={onChapterViewerSizeChange}
+                            minWidth={isChapterViewerSourceChapter ? 0 : minChapterViewerWidth}
+                            minHeight={isChapterViewerSourceChapter ? 0 : minChapterViewerHeight}
+                            scrollElement={scrollElementRef.current}
+                        />
+                    );
+                })}
+            </Stack>
             <ReaderAiProgressToasts />
         </Stack>
     );

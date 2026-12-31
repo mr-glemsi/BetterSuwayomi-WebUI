@@ -74,6 +74,7 @@ export const LibraryToolbarMenu = ({
         <>
             <CustomTooltip title={t`Open random entry`} disabled={!mangas.length}>
                 <IconButton
+                    aria-label={t`Open random entry`}
                     disabled={!mangas.length}
                     onClick={async () => {
                         try {
@@ -92,7 +93,11 @@ export const LibraryToolbarMenu = ({
                 </IconButton>
             </CustomTooltip>
             <CustomTooltip title={t`Settings`}>
-                <IconButton onClick={() => setOpen(!open)} color={active ? 'warning' : 'inherit'}>
+                <IconButton
+                    aria-label={t`Settings`}
+                    onClick={() => setOpen(!open)}
+                    color={active ? 'warning' : 'inherit'}
+                >
                     <FilterList />
                 </IconButton>
             </CustomTooltip>

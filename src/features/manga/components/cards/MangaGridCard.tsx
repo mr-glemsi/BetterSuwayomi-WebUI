@@ -27,6 +27,7 @@ import { MANGA_COVER_ASPECT_RATIO } from '@/features/manga/Manga.constants.ts';
 import { GridLayout } from '@/base/Base.types.ts';
 import { MediaQuery } from '@/base/utils/MediaQuery.tsx';
 import { MUIUtil } from '@/lib/mui/MUI.util.ts';
+import { preloadRoutePath } from '@/base/AppRoutePreload.ts';
 
 const BottomGradient = styled('div')({
     position: 'absolute',
@@ -75,20 +76,34 @@ export const MangaGridCard = memo(
                 {...longPressBind(() => popupState.open(optionButtonRef.current))}
                 to={mangaLinkTo}
                 state={Mangas.createLocationState(manga, mode)}
-                sx={MUIUtil.mergeSx(MediaQuery.preventMobileContextMenuSx(), { textDecoration: 'none' })}
+                onPointerEnter={() => preloadRoutePath(mangaLinkTo)}
+                onFocus={() => preloadRoutePath(mangaLinkTo)}
+                sx={MUIUtil.mergeSx(MediaQuery.preventMobileContextMenuSx(), {
+                    textDecoration: 'none',
+                    '&:active:not(:has(button:active, .MuiChip-root:active)) .manga-card-surface': {
+                        transform: 'scale(0.985)',
+                    },
+                })}
             >
                 <Box
                     sx={{
                         display: 'flex',
                         flexDirection: 'column',
                         m: 0.25,
-                        outline: selected ? '4px solid' : undefined,
-                        borderRadius: selected ? '1px' : undefined,
+                        outline: selected ? '3px solid' : undefined,
+                        outlineOffset: selected ? '1px' : undefined,
+                        borderRadius: selected ? '12px' : undefined,
                         outlineColor: (theme) => theme.vars.palette.primary.main,
                         backgroundColor: (theme) => (selected ? theme.vars.palette.primary.main : undefined),
                         '@media (hover: hover) and (pointer: fine)': {
-                            '&:hover .manga-option-button': {
-                                visibility: 'visible',
+                            '&:hover .manga-card-surface': {
+                                borderColor: 'primary.main',
+                            },
+                            '&:hover .manga-card-surface img': {
+                                transform: 'scale(1.025)',
+                            },
+                            '&:hover .manga-option-button, &:focus-within .manga-option-button': {
+                                opacity: 1,
                                 pointerEvents: 'all',
                             },
                             '&:hover .source-manga-library-state-button': {
@@ -97,11 +112,7 @@ export const MangaGridCard = memo(
                             '&:hover .source-manga-library-state-indicator': {
                                 display: mode === 'source' ? 'none' : 'flex',
                             },
-                            '&:hover .source-picker-button': {
-                                opacity: 1,
-                                pointerEvents: 'all',
-                            },
-                            '&:focus-within .source-picker-button': {
+                            '&:hover .source-picker-button, &:focus-within .source-picker-button': {
                                 opacity: 1,
                                 pointerEvents: 'all',
                             },
@@ -109,10 +120,14 @@ export const MangaGridCard = memo(
                     }}
                 >
                     <Card
+                        className="manga-card-surface"
                         sx={{
                             // force standard aspect ratio of manga covers
                             aspectRatio: MANGA_COVER_ASPECT_RATIO,
                             display: 'flex',
+                            overflow: 'hidden',
+                            transition:
+                                'border-color 140ms cubic-bezier(0.2, 0, 0, 1), transform 120ms cubic-bezier(0.2, 0, 0, 1)',
                         }}
                     >
                         <Box
@@ -125,20 +140,13 @@ export const MangaGridCard = memo(
                             <SpinnerImage
                                 alt={title}
                                 src={Mangas.getThumbnailUrl(manga)}
-                                imgSx={
-                                    inLibraryIndicator && isInLibrary
-                                        ? {
-                                              height: '100%',
-                                              width: '100%',
-                                              objectFit: 'cover',
-                                              filter: 'brightness(0.4)',
-                                          }
-                                        : {
-                                              height: '100%',
-                                              width: '100%',
-                                              objectFit: 'cover',
-                                          }
-                                }
+                                imgSx={{
+                                    height: '100%',
+                                    width: '100%',
+                                    objectFit: 'cover',
+                                    transition: 'transform 180ms cubic-bezier(0.2, 0, 0, 1)',
+                                    ...(inLibraryIndicator && isInLibrary ? { filter: 'brightness(0.4)' } : undefined),
+                                }}
                                 spinnerSx={{
                                     display: 'grid',
                                     placeItems: 'center',
@@ -241,6 +249,7 @@ export const MangaGridCard = memo(
                                             <TypographyMaxLines
                                                 component="h3"
                                                 sx={{
+                                                    minWidth: 0,
                                                     color: 'white',
                                                     textShadow: '0px 0px 3px #000000',
                                                 }}

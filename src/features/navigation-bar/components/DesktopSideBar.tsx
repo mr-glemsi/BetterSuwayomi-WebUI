@@ -15,6 +15,7 @@ import Divider from '@mui/material/Divider';
 import { styled } from '@mui/material/styles';
 import { useCallback, useRef } from 'react';
 import Box from '@mui/material/Box';
+import { useLingui } from '@lingui/react/macro';
 import { useGetOptionForDirection } from '@/features/theme/services/ThemeCreator.ts';
 import { useNavBarContext } from '@/features/navigation-bar/NavbarContext.tsx';
 import { useResizeObserver } from '@/base/hooks/useResizeObserver.tsx';
@@ -37,6 +38,7 @@ const MIN_WIDTH_EXTENDED = 240;
 const MAX_WIDTH_EXTENDED = 400;
 
 export const DesktopSideBar = ({ navBarItems }: { navBarItems: NavbarItem[] }) => {
+    const { t } = useLingui();
     const { isCollapsed, setIsCollapsed, navBarWidth, setNavBarWidth } = useNavBarContext();
     const isMobileWidth = MediaQuery.useIsMobileWidth();
     const isTabletWidth = MediaQuery.useIsTabletWidth();
@@ -77,7 +79,7 @@ export const DesktopSideBar = ({ navBarItems }: { navBarItems: NavbarItem[] }) =
                 }}
             >
                 <DrawerHeader>
-                    <IconButton onClick={() => setIsCollapsed(true)}>
+                    <IconButton aria-label={t`Close`} onClick={() => setIsCollapsed(true)}>
                         {getOptionForDirection(<ChevronLeftIcon />, <ChevronRightIcon />)}
                     </IconButton>
                 </DrawerHeader>

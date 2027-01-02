@@ -47,6 +47,7 @@ interface ReaderStore
     };
     settings: IReaderSettingsWithDefaultFlag & {
         setSettings: (settings: IReaderSettingsWithDefaultFlag) => void;
+        setPageZoom: (pageZoom: number) => void;
     };
 }
 
@@ -129,6 +130,17 @@ const readerStore = create<ReaderStore>()(
                             },
                             undefined,
                             createActionName('settings', 'setSettings'),
+                        ),
+                    setPageZoom: (pageZoom) =>
+                        set(
+                            (draft) => {
+                                draft.settings.pageZoom = {
+                                    value: pageZoom,
+                                    isDefault: false,
+                                };
+                            },
+                            undefined,
+                            createActionName('settings', 'setPageZoom'),
                         ),
                 },
                 ...createReaderOverlayStoreSlice(createActionNameCreator('overlay'), set, get, store),

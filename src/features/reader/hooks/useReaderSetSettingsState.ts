@@ -14,6 +14,7 @@ import { ReadingMode } from '@/features/reader/Reader.types.ts';
 import type { GetMangaReaderQuery } from '@/lib/graphql/generated/graphql.ts';
 import type { requestManager } from '@/lib/requests/RequestManager.ts';
 import { getReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
+import { getPendingReaderPageZoom } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
 
 export const useReaderSetSettingsState = (
     mangaResponse: ReturnType<typeof requestManager.useGetManga<GetMangaReaderQuery>>,
@@ -53,7 +54,18 @@ export const useReaderSetSettingsState = (
         );
 
         const finalSettings = getReaderSettingsFor(mangaFromResponse, profileSettings);
-        getReaderSettingsStore().setSettings(finalSettings);
+        const pendingZoom = getPendingReaderPageZoom();
+        const effectiveSettings =
+            pendingZoom !== null
+                ? {
+                      ...finalSettings,
+                      pageZoom: {
+                          value: pendingZoom,
+                          isDefault: false,
+                      },
+                  }
+                : finalSettings;
+        getReaderSettingsStore().setSettings(effectiveSettings);
         setAreSettingsSet(true);
     }, [mangaResponse.data?.manga, defaultSettings]);
 };

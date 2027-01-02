@@ -20,7 +20,11 @@ import { ReaderControls } from '@/features/reader/services/ReaderControls.ts';
 import { d } from 'koration';
 import { maybeExecuteWithDelay } from '@/lib/HelperFunctions.ts';
 import { usePrevious } from '@mantine/hooks';
-import { isReaderZoomTransitionActive } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
+import {
+    canTriggerInfiniteScrollChapterTransition,
+    isReaderZoomChapterLockActive,
+    isReaderZoomTransitionActive,
+} from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
 
 interface ElementIntersection {
     start: boolean;
@@ -280,7 +284,7 @@ export const useReaderInfiniteScrollUpdateChapter = (
         }
 
         const onScroll = () => {
-            if (isReaderZoomTransitionActive()) {
+            if (isReaderZoomTransitionActive() || isReaderZoomChapterLockActive()) {
                 return;
             }
             const THRESHOLD = 1;
@@ -300,8 +304,9 @@ export const useReaderInfiniteScrollUpdateChapter = (
             const isAtStart = isContinuousVerticalReadingModeActive ? isAtStartY : isAtStartX;
             const isAtEnd = isContinuousVerticalReadingModeActive ? isAtEndY : isAtEndX;
 
-            const loadPreviousChapter = pageType === 'first' && isAtStart;
-            const loadNextChapter = pageType === 'last' && isAtEnd;
+            const loadPreviousChapter =
+                pageType === 'first' && isAtStart && canTriggerInfiniteScrollChapterTransition('previous');
+            const loadNextChapter = pageType === 'last' && isAtEnd && canTriggerInfiniteScrollChapterTransition('next');
 
             const loadChapter = loadPreviousChapter || loadNextChapter;
             if (loadChapter) {
@@ -338,7 +343,7 @@ export const useReaderInfiniteScrollUpdateChapter = (
         image,
         useCallback(
             (entries) => {
-                if (isReaderZoomTransitionActive()) {
+                if (isReaderZoomTransitionActive() || isReaderZoomChapterLockActive()) {
                     return;
                 }
                 if (
@@ -374,9 +379,20 @@ export const useReaderInfiniteScrollUpdateChapter = (
                 // the first page only opens the previous chapter in case it hasn't been loaded yet, otherwise, the last
                 // page handles setting the correct chapter
                 const initialOpenPreviousChapter =
-                    pageType === 'first' && isStartIntersecting && !isChapterToOpenVisible;
-                const openPreviousChapter = pageType === 'last' && !isCurrentChapter && isEndIntersecting;
-                const openNextChapter = pageType === 'last' && isEndIntersecting && wasPageScrolledOutOfView;
+                    pageType === 'first' &&
+                    isStartIntersecting &&
+                    !isChapterToOpenVisible &&
+                    canTriggerInfiniteScrollChapterTransition('previous');
+                const openPreviousChapter =
+                    pageType === 'last' &&
+                    !isCurrentChapter &&
+                    isEndIntersecting &&
+                    canTriggerInfiniteScrollChapterTransition('previous');
+                const openNextChapter =
+                    pageType === 'last' &&
+                    isEndIntersecting &&
+                    wasPageScrolledOutOfView &&
+                    canTriggerInfiniteScrollChapterTransition('next');
 
                 const openChapterToOpen = initialOpenPreviousChapter || openNextChapter;
                 if (openChapterToOpen) {

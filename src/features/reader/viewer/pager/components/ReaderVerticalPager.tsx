@@ -18,8 +18,8 @@ const CURRENT_CHAPTER_KEEP_WINDOW = 30;
 const ADJACENT_CHAPTER_EDGE_KEEP = 8;
 
 interface MeasuredPageBox {
-    width: number;
-    height: number;
+    baseWidth: number;
+    baseHeight: number;
 }
 
 const BaseReaderVerticalPager = ({
@@ -45,28 +45,13 @@ const BaseReaderVerticalPager = ({
 
     const measuredSizesRef = useRef<Map<number, MeasuredPageBox>>(new Map());
     const elementRefsRef = useRef<Map<number, HTMLElement>>(new Map());
-    const prevPageZoomRef = useRef<number>(pageZoom);
+    const pageZoomRef = useRef<number>(pageZoom);
+    pageZoomRef.current = pageZoom;
 
     useEffect(() => {
         measuredSizesRef.current.clear();
         elementRefsRef.current.clear();
     }, [pages, readingMode]);
-
-    // Synchronously rescale cached virtualized page boxes before rendering JSX so virtualized
-    // placeholders above the viewport update in the exact same commit as live images (zero scroll jump).
-    if (prevPageZoomRef.current !== pageZoom) {
-        const prevZoom = prevPageZoomRef.current;
-        prevPageZoomRef.current = pageZoom;
-        if (prevZoom > 0 && pageZoom > 0) {
-            const ratio = pageZoom / prevZoom;
-            measuredSizesRef.current.forEach((box, key) => {
-                measuredSizesRef.current.set(key, {
-                    width: Math.max(20, Math.round(box.width * ratio)),
-                    height: Math.max(20, Math.round(box.height * ratio)),
-                });
-            });
-        }
-    }
 
     useEffect(() => {
         const handleResize = () => {
@@ -83,10 +68,11 @@ const BaseReaderVerticalPager = ({
         }
         elementRefsRef.current.set(pagesIndex, element);
         const rect = element.getBoundingClientRect();
+        const zoomFactor = Math.max(0.1, pageZoomRef.current / 100);
         if (rect.width > 20 && rect.height > 20) {
             measuredSizesRef.current.set(pagesIndex, {
-                width: Math.round(rect.width),
-                height: Math.round(rect.height),
+                baseWidth: rect.width / zoomFactor,
+                baseHeight: rect.height / zoomFactor,
             });
         }
     }, []);
@@ -133,14 +119,17 @@ const BaseReaderVerticalPager = ({
 
                 if (shouldUnloadPage(pagesIndex, isLoaded)) {
                     const locked = measuredSizesRef.current.get(pagesIndex)!;
+                    const zoomFactor = Math.max(0.1, pageZoom / 100);
+                    const lockedWidth = Math.max(20, Math.round(locked.baseWidth * zoomFactor));
+                    const lockedHeight = Math.max(20, Math.round(locked.baseHeight * zoomFactor));
                     return (
                         <Box
                             key={`${page.primary.url}-virtual`}
                             ref={(el: HTMLElement | null) => setRef(pagesIndex, el)}
                             sx={{
-                                width: `${locked.width}px`,
-                                height: `${locked.height}px`,
-                                minHeight: `${locked.height}px`,
+                                width: `${lockedWidth}px`,
+                                height: `${lockedHeight}px`,
+                                minHeight: `${lockedHeight}px`,
                                 marginTop: `${marginTop}px`,
                                 backgroundColor: 'background.paper',
                                 flexShrink: 0,

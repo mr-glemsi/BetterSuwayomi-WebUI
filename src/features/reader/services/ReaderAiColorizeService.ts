@@ -110,7 +110,7 @@ export const useAiColorizePageStatuses = (
 };
 
 let activeReaderPageIndex = 0;
-let activeColorizeModelId: string = 'colorunet-manga-61m';
+let activeColorizeModelId: string = 'manga-light-v6';
 let runningCount = 0;
 let forwardWindowSize = getAiColorizeForwardBuffer();
 let lastOverloadNoticeAt = 0;

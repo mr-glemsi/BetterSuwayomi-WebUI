@@ -24,6 +24,7 @@ import {
 import { getPreviousNextChapterVisibility } from '@/features/reader/Reader.utils.ts';
 import type { ChapterIdInfo, TChapterReader } from '@/features/chapter/Chapter.types.ts';
 import { getReaderPagesStore, getReaderSettingsStore } from '@/features/reader/stores/ReaderStore.ts';
+import { isReaderZoomTransitionActive } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
 
 const shouldPreserveOnResizeChange = (
     readingMode: ReadingMode,
@@ -213,6 +214,9 @@ const usePreserveOnLeadingPageRender = (
         }
 
         const preserveScrollPosition: ResizeObserverCallback = (entries) => {
+            if (isReaderZoomTransitionActive()) {
+                return;
+            }
             const { left, top, visibleElement, visibleElementOffsetLeft, visibleElementOffsetTop } =
                 preservationDataRef.current;
 
@@ -293,6 +297,9 @@ const usePreserveOnInfiniteScrollPreviousChapterInitialRender = (
     const preservationDataRef = useScrollPreservationData(scrollElementRef);
 
     const preserveScrollPosition = (): boolean => {
+        if (isReaderZoomTransitionActive()) {
+            return false;
+        }
         const scrollElement = scrollElementRef.current;
         const { left, top, visibleElementOffsetLeft, visibleElementOffsetTop, visibleElement } =
             preservationDataRef.current;

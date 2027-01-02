@@ -38,9 +38,10 @@ import { useHiddenReaderAiModels } from '@/features/reader/services/ReaderAiPref
 
 const COLORIZE_MODEL_ORDER: Array<{ id: string; label: string }> = [
     { id: 'manga-color-v2-int8', label: 'Colorizer INT8 (Fastest)' },
-    { id: 'manga-color-v2-fp16', label: 'Colorizer FP16 (Fast)' },
+    { id: 'manga-color-v2-fp16', label: 'Colorizer FP16 (Vivid)' },
     { id: 'ddcolor-tiny', label: 'DDColor Tiny (Balanced)' },
-    { id: 'colorunet-manga-61m', label: 'ColorUNet 61M (High)' },
+    { id: 'colorunet-manga-61m', label: 'ColorUNet 61M (Pastel)' },
+    { id: 'manga-light-v6', label: 'Manga Light V6 (High)' },
 ];
 
 export const ReaderNavBarDesktopAiColorize = () => {
@@ -51,7 +52,7 @@ export const ReaderNavBarDesktopAiColorize = () => {
     const [setupDialogOpen, setSetupDialogOpen] = useState(false);
     const [colorizeModels, setColorizeModels] = useState<AiModelEntryPayload[]>([]);
     const [selectedModelId, setSelectedModelId] = useState<string>(
-        () => getActiveColorizeModelId() || 'colorunet-manga-61m',
+        () => getActiveColorizeModelId() || 'manga-light-v6',
     );
     const hiddenReaderModels = useHiddenReaderAiModels();
     const userSelectedModelRef = useRef<string | null>(null);
@@ -73,7 +74,7 @@ export const ReaderNavBarDesktopAiColorize = () => {
                 setColorizeModels(models);
                 if (userSelectedModelRef.current === null) {
                     const activeId =
-                        catalog.activeColorizeModelId || models.find((m) => m.installed)?.id || 'colorunet-manga-61m';
+                        catalog.activeColorizeModelId || models.find((m) => m.installed)?.id || 'manga-light-v6';
                     setSelectedModelId(activeId);
                     setActiveColorizeModelId(activeId, false);
                 }

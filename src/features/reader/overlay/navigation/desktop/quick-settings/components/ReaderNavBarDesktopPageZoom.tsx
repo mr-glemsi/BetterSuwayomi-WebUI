@@ -21,11 +21,12 @@ import { coerceIn } from '@/lib/HelperFunctions.ts';
 import { ReaderService } from '@/features/reader/services/ReaderService.ts';
 import { setSourceDefaultZoom } from '@/features/reader/services/ReaderSourceZoom.ts';
 import { useReaderSettingsStore, useReaderStore } from '@/features/reader/stores/ReaderStore.ts';
+import { triggerReaderPageZoom } from '@/features/reader/viewer/hooks/useReaderPageZoom.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
 
 const updateZoom = (next: number) => {
     const clamped = coerceIn(next, PAGE_ZOOM.min, PAGE_ZOOM.max);
-    ReaderService.updateSetting('pageZoom', clamped, true);
+    triggerReaderPageZoom(clamped, true);
 };
 
 export const ReaderNavBarDesktopPageZoom = () => {
@@ -48,7 +49,7 @@ export const ReaderNavBarDesktopPageZoom = () => {
     };
 
     return (
-        <Stack sx={{ gap: 0.75 }}>
+        <Stack sx={{ gap: 0.75 }} data-reader-zoom-control="true">
             <Stack sx={{ flexDirection: 'row', alignItems: 'center', gap: 0.5 }}>
                 <CustomTooltip title={t`Zoom out (Ctrl + Scroll)`}>
                     <span>

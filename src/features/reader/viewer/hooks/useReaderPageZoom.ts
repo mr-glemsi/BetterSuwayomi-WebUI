@@ -12,139 +12,154 @@ import { PAGE_ZOOM } from '@/features/reader/settings/ReaderSettings.constants.t
 import { coerceIn } from '@/lib/HelperFunctions.ts';
 import { ReaderService } from '@/features/reader/services/ReaderService.ts';
 import { getSourceDefaultZoom } from '@/features/reader/services/ReaderSourceZoom.ts';
-import { useReaderSettingsStore, useReaderStore } from '@/features/reader/stores/ReaderStore.ts';
+import {
+    getReaderSettingsStore,
+    useReaderChaptersStore,
+    useReaderPagesStore,
+    useReaderSettingsStore,
+    useReaderStore,
+} from '@/features/reader/stores/ReaderStore.ts';
+import type {
+    CandidateElementRect,
+    ScrollContainerMetrics,
+    ScrollDirectionSign,
+    ViewportZoomAnchor,
+} from '@/features/reader/viewer/hooks/ReaderZoomAnchor.ts';
+import {
+    computeRestoredScrollPosition,
+    computeViewportZoomAnchor,
+    shouldAllowInfiniteScrollChapterTransition,
+} from '@/features/reader/viewer/hooks/ReaderZoomAnchor.ts';
 
 const COMMIT_PERSIST_DEBOUNCE_MS = 450;
+const PENDING_ZOOM_CLEAR_DELAY_MS = 350;
 const HUD_HIDE_MS = 1050;
-const ZOOM_SETTLE_DELAY_MS = 110;
-const ZOOM_GUARD_HOLD_MS = 320;
-const ZOOM_EASE_RATE = 22; // ~95% settled in ~135ms regardless of 60Hz/144Hz refresh rate
+const ZOOM_GUARD_HOLD_MS = 420;
+const ZOOM_UNLOCK_COOLDOWN_MS = 160;
 
 let zoomGuardUntilMs = 0;
+let lastZoomActionAtMs = 0;
+let zoomChapterLockActive = false;
+let lastUserScrollDirection: ScrollDirectionSign = 0;
+let pendingReaderPageZoom: number | null = null;
+let activeZoomApplier: ((nextRaw: number, immediatePersist?: boolean) => void) | null = null;
 
 export const markReaderZoomTransitionActive = (durationMs: number = ZOOM_GUARD_HOLD_MS) => {
-    zoomGuardUntilMs = Math.max(zoomGuardUntilMs, Date.now() + durationMs);
+    const now = Date.now();
+    lastZoomActionAtMs = now;
+    zoomGuardUntilMs = Math.max(zoomGuardUntilMs, now + durationMs);
+    zoomChapterLockActive = true;
+    lastUserScrollDirection = 0;
 };
 
 export const clearReaderZoomTransition = () => {
     zoomGuardUntilMs = 0;
+    zoomChapterLockActive = false;
+    lastUserScrollDirection = 0;
 };
 
 export const isReaderZoomTransitionActive = (): boolean => Date.now() < zoomGuardUntilMs;
 
-interface ZoomAnchor {
-    element: HTMLElement | null;
-    relY: number;
-    relX: number;
-    fallbackRatioY: number;
-    fallbackRatioX: number;
-}
+export const isReaderZoomChapterLockActive = (): boolean => zoomChapterLockActive;
 
-const captureViewportZoomAnchor = (scrollEl: HTMLElement): ZoomAnchor => {
-    const scrollRect = scrollEl.getBoundingClientRect();
-    const viewportCenterY = scrollRect.top + scrollRect.height * 0.5;
-    const viewportCenterX = scrollRect.left + scrollRect.width * 0.5;
+export const getPendingReaderPageZoom = (): number | null => pendingReaderPageZoom;
 
-    const images = scrollEl.querySelectorAll<HTMLImageElement>('img:not([aria-hidden="true"])');
-    let bestEl: HTMLElement | null = null;
-    let bestDistance = Number.POSITIVE_INFINITY;
+export const canTriggerInfiniteScrollChapterTransition = (direction: 'previous' | 'next'): boolean =>
+    shouldAllowInfiniteScrollChapterTransition({
+        direction,
+        isZoomTransitionActive: isReaderZoomTransitionActive(),
+        isZoomChapterLockActive: zoomChapterLockActive,
+        lastUserScrollDirection,
+    });
 
-    for (const img of images) {
-        const rect = img.getBoundingClientRect();
-        if (rect.height < 20 || rect.width < 20) {
-            continue;
-        }
-        const distY =
-            viewportCenterY >= rect.top && viewportCenterY <= rect.bottom
-                ? 0
-                : Math.min(Math.abs(viewportCenterY - rect.top), Math.abs(viewportCenterY - rect.bottom));
-        const distX =
-            viewportCenterX >= rect.left && viewportCenterX <= rect.right
-                ? 0
-                : Math.min(Math.abs(viewportCenterX - rect.left), Math.abs(viewportCenterX - rect.right));
-        const dist = distY + distX * 0.1;
-        if (dist < bestDistance) {
-            bestDistance = dist;
-            bestEl = img;
-            if (dist === 0) {
-                break;
-            }
-        }
+export const triggerReaderPageZoom = (nextRaw: number, immediatePersist: boolean = true): void => {
+    const clamped = coerceIn(Math.round(nextRaw), PAGE_ZOOM.min, PAGE_ZOOM.max);
+    if (activeZoomApplier) {
+        activeZoomApplier(clamped, immediatePersist);
+        return;
     }
+    markReaderZoomTransitionActive(ZOOM_GUARD_HOLD_MS);
+    getReaderSettingsStore().setPageZoom(clamped);
+    ReaderService.updateSetting('pageZoom', clamped, immediatePersist);
+};
 
-    let relY = 0.5;
-    let relX = 0.5;
-    if (bestEl) {
-        const rect = bestEl.getBoundingClientRect();
-        relY = coerceIn((viewportCenterY - rect.top) / Math.max(1, rect.height), 0, 1);
-        relX = coerceIn((viewportCenterX - rect.left) / Math.max(1, rect.width), 0, 1);
-    }
-
-    const fallbackRatioY =
-        scrollEl.scrollHeight > 0 ? (scrollEl.scrollTop + scrollEl.clientHeight * 0.5) / scrollEl.scrollHeight : 0;
-    const fallbackRatioX =
-        scrollEl.scrollWidth > 0 ? (scrollEl.scrollLeft + scrollEl.clientWidth * 0.5) / scrollEl.scrollWidth : 0.5;
-
+const readScrollMetrics = (scrollEl: HTMLElement): ScrollContainerMetrics => {
+    const r = scrollEl.getBoundingClientRect();
     return {
-        element: bestEl,
-        relY,
-        relX,
-        fallbackRatioY,
-        fallbackRatioX,
+        rect: {
+            top: r.top,
+            left: r.left,
+            right: r.right,
+            bottom: r.bottom,
+            width: r.width,
+            height: r.height,
+        },
+        scrollTop: scrollEl.scrollTop,
+        scrollLeft: scrollEl.scrollLeft,
+        scrollHeight: scrollEl.scrollHeight,
+        scrollWidth: scrollEl.scrollWidth,
+        clientHeight: scrollEl.clientHeight,
+        clientWidth: scrollEl.clientWidth,
     };
 };
 
-const restoreViewportZoomAnchor = (scrollEl: HTMLElement, anchor: ZoomAnchor) => {
-    const maxScrollTop = Math.max(0, scrollEl.scrollHeight - scrollEl.clientHeight);
-    const maxScrollLeft = Math.max(0, scrollEl.scrollWidth - scrollEl.clientWidth);
+const captureViewportZoomAnchor = (scrollEl: HTMLElement): ViewportZoomAnchor<HTMLElement> => {
+    const scroll = readScrollMetrics(scrollEl);
+    const images = scrollEl.querySelectorAll<HTMLImageElement>('img:not([aria-hidden="true"])');
+    const candidates: CandidateElementRect<HTMLElement>[] = [];
 
+    for (const img of images) {
+        const r = img.getBoundingClientRect();
+        if (r.height < 20 || r.width < 20) {
+            continue;
+        }
+        candidates.push({
+            element: img,
+            rect: {
+                top: r.top,
+                left: r.left,
+                right: r.right,
+                bottom: r.bottom,
+                width: r.width,
+                height: r.height,
+            },
+        });
+    }
+
+    return computeViewportZoomAnchor(scroll, candidates);
+};
+
+const toScrollDirectionSign = (delta: number, threshold: number = 0): ScrollDirectionSign => {
+    if (delta > threshold) {
+        return 1;
+    }
+    if (delta < -threshold) {
+        return -1;
+    }
+    return 0;
+};
+
+const restoreViewportZoomAnchor = (scrollEl: HTMLElement, anchor: ViewportZoomAnchor<HTMLElement>) => {
+    const scroll = readScrollMetrics(scrollEl);
+    let elementRect = null;
     if (anchor.element && anchor.element.isConnected) {
-        const elRect = anchor.element.getBoundingClientRect();
-        if (elRect.height >= 20 && elRect.width >= 20) {
-            const scrollRect = scrollEl.getBoundingClientRect();
-            const elTopInScroll = elRect.top - scrollRect.top + scrollEl.scrollTop;
-            const targetTop = coerceIn(
-                Math.round(elTopInScroll + anchor.relY * elRect.height - scrollEl.clientHeight * 0.5),
-                0,
-                maxScrollTop,
-            );
-            let targetLeft = scrollEl.scrollLeft;
-            if (maxScrollLeft > 4) {
-                const elLeftInScroll = elRect.left - scrollRect.left + scrollEl.scrollLeft;
-                targetLeft = coerceIn(
-                    Math.round(elLeftInScroll + anchor.relX * elRect.width - scrollEl.clientWidth * 0.5),
-                    0,
-                    maxScrollLeft,
-                );
-            }
-            scrollEl.scrollTo({ top: targetTop, left: targetLeft, behavior: 'instant' });
-            return;
+        const r = anchor.element.getBoundingClientRect();
+        if (r.height >= 20 && r.width >= 20) {
+            elementRect = {
+                top: r.top,
+                left: r.left,
+                right: r.right,
+                bottom: r.bottom,
+                width: r.width,
+                height: r.height,
+            };
         }
     }
 
-    const targetTop = coerceIn(
-        Math.round(anchor.fallbackRatioY * scrollEl.scrollHeight - scrollEl.clientHeight * 0.5),
-        0,
-        maxScrollTop,
-    );
-    const targetLeft =
-        maxScrollLeft > 4
-            ? coerceIn(
-                  Math.round(anchor.fallbackRatioX * scrollEl.scrollWidth - scrollEl.clientWidth * 0.5),
-                  0,
-                  maxScrollLeft,
-              )
-            : scrollEl.scrollLeft;
-    scrollEl.scrollTo({ top: targetTop, left: targetLeft, behavior: 'instant' });
-};
-
-const clearStagePreviewTransform = (stageEl: HTMLElement | null) => {
-    if (!stageEl) {
-        return;
+    const { top, left } = computeRestoredScrollPosition(scroll, anchor, elementRect);
+    if (Math.abs(scrollEl.scrollTop - top) >= 1 || Math.abs(scrollEl.scrollLeft - left) >= 1) {
+        scrollEl.scrollTo({ top, left, behavior: 'instant' });
     }
-    stageEl.style.removeProperty('transform');
-    stageEl.style.removeProperty('transform-origin');
-    stageEl.style.removeProperty('will-change');
 };
 
 export const useReaderPageZoom = (
@@ -152,34 +167,27 @@ export const useReaderPageZoom = (
     zoomStageRef?: RefObject<HTMLDivElement | null>,
 ) => {
     const manga = useReaderStore('manga');
+    const currentChapterId = useReaderChaptersStore((state) => state.currentChapter?.id);
+    const pageToScrollToIndex = useReaderPagesStore((state) => state.pageToScrollToIndex);
     const pageZoomSetting = useReaderSettingsStore('pageZoom');
     const pageZoom = pageZoomSetting.value;
 
     const [hudZoom, setHudZoom] = useState<number>(pageZoom);
     const [isHudVisible, setIsHudVisible] = useState<boolean>(false);
 
-    const committedZoomRef = useRef<number>(pageZoom);
-    const targetZoomRef = useRef<number>(pageZoom);
-    const displayZoomRef = useRef<number>(pageZoom);
-    const lastHudShownRef = useRef<number>(pageZoom);
-    const activeAnchorRef = useRef<ZoomAnchor | null>(null);
-    const isGestureActiveRef = useRef<boolean>(false);
-    const lastWheelInputMsRef = useRef<number>(0);
-    const animRafRef = useRef<number | null>(null);
-    const animLastTimeRef = useRef<number>(0);
-    const anchorClearTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const latestZoomRef = useRef<number>(pageZoom);
+    const activeAnchorRef = useRef<ViewportZoomAnchor<HTMLElement> | null>(null);
     const persistTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const pendingClearTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const hudTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
     const appliedSourceForMangaRef = useRef<number | null>(null);
+    const lastTouchYRef = useRef<number | null>(null);
 
-    committedZoomRef.current = pageZoom;
+    latestZoomRef.current = pageZoom;
 
     const showZoomHud = useCallback((value: number) => {
         const rounded = Math.round(value);
-        if (lastHudShownRef.current !== rounded) {
-            lastHudShownRef.current = rounded;
-            setHudZoom(rounded);
-        }
+        setHudZoom(rounded);
         setIsHudVisible(true);
         clearTimeout(hudTimerRef.current);
         hudTimerRef.current = setTimeout(() => {
@@ -189,154 +197,81 @@ export const useReaderPageZoom = (
 
     const schedulePersist = useCallback((zoomValue: number, immediate: boolean) => {
         clearTimeout(persistTimerRef.current);
-        if (immediate) {
+        clearTimeout(pendingClearTimerRef.current);
+        pendingReaderPageZoom = zoomValue;
+
+        const flushPersist = () => {
             ReaderService.updateSetting('pageZoom', zoomValue, true);
+            pendingClearTimerRef.current = setTimeout(() => {
+                if (pendingReaderPageZoom === zoomValue) {
+                    pendingReaderPageZoom = null;
+                }
+            }, PENDING_ZOOM_CLEAR_DELAY_MS);
+        };
+
+        if (immediate) {
+            flushPersist();
             return;
         }
-        persistTimerRef.current = setTimeout(() => {
-            ReaderService.updateSetting('pageZoom', zoomValue, true);
-        }, COMMIT_PERSIST_DEBOUNCE_MS);
+        persistTimerRef.current = setTimeout(flushPersist, COMMIT_PERSIST_DEBOUNCE_MS);
     }, []);
 
-    const commitAnimatedZoom = useCallback(
-        (immediatePersist: boolean) => {
-            if (animRafRef.current !== null) {
-                window.cancelAnimationFrame(animRafRef.current);
-                animRafRef.current = null;
-            }
-            const finalZoom = coerceIn(Math.round(targetZoomRef.current), PAGE_ZOOM.min, PAGE_ZOOM.max);
-            targetZoomRef.current = finalZoom;
-            displayZoomRef.current = finalZoom;
-            isGestureActiveRef.current = false;
-            showZoomHud(finalZoom);
-
-            if (finalZoom === committedZoomRef.current) {
-                clearStagePreviewTransform(zoomStageRef?.current ?? null);
-                activeAnchorRef.current = null;
-                return;
-            }
-
-            markReaderZoomTransitionActive(ZOOM_GUARD_HOLD_MS);
-            clearTimeout(anchorClearTimerRef.current);
-            anchorClearTimerRef.current = setTimeout(() => {
-                activeAnchorRef.current = null;
-            }, ZOOM_GUARD_HOLD_MS);
-
-            // Commit real CSS layout zoom; useLayoutEffect clears GPU transform & restores scrollTop before paint.
-            ReaderService.updateSetting('pageZoom', finalZoom, immediatePersist);
-            if (!immediatePersist) {
-                schedulePersist(finalZoom, false);
-            }
-        },
-        [schedulePersist, showZoomHud, zoomStageRef],
-    );
-
-    const startSmoothZoomLoop = useCallback(
-        (immediatePersistOnSettle: boolean) => {
-            if (animRafRef.current !== null) {
-                return;
-            }
-            animLastTimeRef.current = performance.now();
-
-            const step = (now: number) => {
-                const stageEl = zoomStageRef?.current ?? null;
-                if (!stageEl) {
-                    animRafRef.current = null;
-                    commitAnimatedZoom(immediatePersistOnSettle);
-                    return;
-                }
-
-                const dt = Math.min(0.05, Math.max(0.001, (now - animLastTimeRef.current) / 1000));
-                animLastTimeRef.current = now;
-
-                const target = targetZoomRef.current;
-                const { current: currentDisplay } = displayZoomRef;
-                const alpha = 1 - Math.exp(-ZOOM_EASE_RATE * dt);
-                const nextDisplay = currentDisplay + (target - currentDisplay) * alpha;
-                displayZoomRef.current = nextDisplay;
-
-                const baseZoom = Math.max(1, committedZoomRef.current);
-                const previewScale = nextDisplay / baseZoom;
-                stageEl.style.transform = `scale(${previewScale.toFixed(5)})`;
-
-                const roundedHud = Math.round(nextDisplay);
-                if (lastHudShownRef.current !== roundedHud) {
-                    lastHudShownRef.current = roundedHud;
-                    setHudZoom(roundedHud);
-                }
-                markReaderZoomTransitionActive(ZOOM_GUARD_HOLD_MS);
-
-                const settledValue = Math.abs(target - nextDisplay) < 0.2;
-                const wheelQuiet = now - lastWheelInputMsRef.current >= ZOOM_SETTLE_DELAY_MS;
-                if (settledValue && wheelQuiet) {
-                    animRafRef.current = null;
-                    commitAnimatedZoom(immediatePersistOnSettle);
-                    return;
-                }
-
-                animRafRef.current = window.requestAnimationFrame(step);
-            };
-
-            animRafRef.current = window.requestAnimationFrame(step);
-        },
-        [commitAnimatedZoom, zoomStageRef],
-    );
-
     const applyZoom = useCallback(
-        (nextRaw: number, immediateCommit = false) => {
+        (nextRaw: number, immediatePersist = false) => {
             const next = coerceIn(Math.round(nextRaw), PAGE_ZOOM.min, PAGE_ZOOM.max);
             const scrollEl = scrollElementRef.current;
-            const stageEl = zoomStageRef?.current ?? null;
 
-            if (!scrollEl || !stageEl) {
-                targetZoomRef.current = next;
-                displayZoomRef.current = next;
-                showZoomHud(next);
-                if (next !== committedZoomRef.current) {
-                    ReaderService.updateSetting('pageZoom', next, immediateCommit);
-                    if (!immediateCommit) {
-                        schedulePersist(next, false);
-                    }
+            // Lock onto the starting scene ONCE for the entire zoom session until user scrolls normally.
+            // Keeps exact page & scene fixed across repeated zoom-in / zoom-out steps (zero cumulative drift).
+            if (scrollEl && !activeAnchorRef.current) {
+                activeAnchorRef.current = captureViewportZoomAnchor(scrollEl);
+            }
+
+            markReaderZoomTransitionActive(ZOOM_GUARD_HOLD_MS);
+            showZoomHud(next);
+
+            if (next === latestZoomRef.current) {
+                if (scrollEl && activeAnchorRef.current) {
+                    restoreViewportZoomAnchor(scrollEl, activeAnchorRef.current);
+                }
+                if (immediatePersist) {
+                    schedulePersist(next, true);
                 }
                 return;
             }
 
-            // Initialize GPU transform origin & anchor once at the start of a zoom gesture (zero layout thrash).
-            if (!isGestureActiveRef.current) {
-                isGestureActiveRef.current = true;
-                displayZoomRef.current = committedZoomRef.current;
-                activeAnchorRef.current = captureViewportZoomAnchor(scrollEl);
-
-                const scrollRect = scrollEl.getBoundingClientRect();
-                const stageRect = stageEl.getBoundingClientRect();
-                const originX = scrollRect.left + scrollRect.width * 0.5 - stageRect.left;
-                const originY = scrollRect.top + scrollRect.height * 0.5 - stageRect.top;
-                stageEl.style.transformOrigin = `${originX.toFixed(1)}px ${originY.toFixed(1)}px`;
-                stageEl.style.willChange = 'transform';
-            }
-
-            targetZoomRef.current = next;
-            lastWheelInputMsRef.current = performance.now();
-            markReaderZoomTransitionActive(ZOOM_GUARD_HOLD_MS);
-            showZoomHud(displayZoomRef.current);
-
-            if (next === committedZoomRef.current && Math.abs(displayZoomRef.current - next) < 0.2) {
-                commitAnimatedZoom(immediateCommit);
-                return;
-            }
-
-            startSmoothZoomLoop(immediateCommit);
+            latestZoomRef.current = next;
+            // Synchronous Zustand update -> crisp real CSS layout in the exact same frame (no transform scale hack).
+            pendingReaderPageZoom = next;
+            getReaderSettingsStore().setPageZoom(next);
+            schedulePersist(next, immediatePersist);
         },
-        [commitAnimatedZoom, schedulePersist, scrollElementRef, showZoomHud, startSmoothZoomLoop, zoomStageRef],
+        [schedulePersist, scrollElementRef, showZoomHud],
     );
 
-    // Synchronously swap GPU preview transform for crisp real CSS layout before paint (0 flicker, 0 jump).
-    useLayoutEffect(() => {
-        clearStagePreviewTransform(zoomStageRef?.current ?? null);
-        if (!isGestureActiveRef.current) {
-            targetZoomRef.current = pageZoom;
-            displayZoomRef.current = pageZoom;
+    useEffect(() => {
+        activeZoomApplier = applyZoom;
+        return () => {
+            if (activeZoomApplier === applyZoom) {
+                activeZoomApplier = null;
+            }
+        };
+    }, [applyZoom]);
+
+    // Clear locked zoom anchor when navigating to a different chapter or explicitly jumping to a page.
+    useEffect(() => {
+        activeAnchorRef.current = null;
+    }, [currentChapterId]);
+
+    useEffect(() => {
+        if (pageToScrollToIndex !== null) {
+            activeAnchorRef.current = null;
+            zoomChapterLockActive = false;
         }
+    }, [pageToScrollToIndex]);
+
+    // Synchronously restore exact anchored scene pixel BEFORE browser paint after pageZoom updates.
+    useLayoutEffect(() => {
         const anchor = activeAnchorRef.current;
         const el = scrollElementRef.current;
         if (!anchor || !el) {
@@ -349,7 +284,28 @@ export const useReaderPageZoom = (
             }
         });
         return () => window.cancelAnimationFrame(rafId);
-    }, [pageZoom, scrollElementRef, zoomStageRef]);
+    }, [pageZoom, scrollElementRef]);
+
+    // Keep the anchored scene pinned if child ResizeObservers (e.g. minChapterViewerWidth or image decode)
+    // reflow the zoom stage right after a zoom step, until the user explicitly scrolls/interacts.
+    useEffect(() => {
+        const stageEl = zoomStageRef?.current;
+        if (!stageEl || typeof ResizeObserver === 'undefined') {
+            return undefined;
+        }
+
+        const observer = new ResizeObserver(() => {
+            const anchor = activeAnchorRef.current;
+            const scrollEl = scrollElementRef.current;
+            if (!anchor || !scrollEl) {
+                return;
+            }
+            restoreViewportZoomAnchor(scrollEl, anchor);
+        });
+        observer.observe(stageEl);
+
+        return () => observer.disconnect();
+    }, [scrollElementRef, zoomStageRef]);
 
     // Apply saved per-source default zoom automatically when a manga has no custom zoom override.
     useEffect(() => {
@@ -368,26 +324,33 @@ export const useReaderPageZoom = (
                     activeAnchorRef.current = captureViewportZoomAnchor(scrollElementRef.current);
                     markReaderZoomTransitionActive(ZOOM_GUARD_HOLD_MS);
                 }
-                targetZoomRef.current = sourceDefault;
-                displayZoomRef.current = sourceDefault;
+                latestZoomRef.current = sourceDefault;
+                pendingReaderPageZoom = sourceDefault;
+                getReaderSettingsStore().setPageZoom(sourceDefault);
                 ReaderService.updateSetting('pageZoom', sourceDefault, false);
             }
         }
     }, [manga, pageZoomSetting.isDefault, pageZoomSetting.value, scrollElementRef]);
 
     // Intercept Ctrl + Mouse Wheel in window capture phase so neither native scroll nor browser UI zoom leaks through.
+    // Release zoom anchor immediately on real non-Ctrl user scroll/drag/keys while preserving chapter-jump guards.
     useEffect(() => {
+        const unlockOnRealUserScroll = (direction: ScrollDirectionSign) => {
+            activeAnchorRef.current = null;
+            if (direction !== 0) {
+                lastUserScrollDirection = direction;
+            }
+            // Only release the infinite-scroll chapter lock after a brief cooldown so an accidental
+            // Ctrl release mid-wheel-spin can never snap to the previous/next chapter.
+            if (Date.now() - lastZoomActionAtMs >= ZOOM_UNLOCK_COOLDOWN_MS) {
+                zoomChapterLockActive = false;
+            }
+        };
+
         const onWheel = (event: WheelEvent) => {
             if (!event.ctrlKey) {
-                if (isGestureActiveRef.current) {
-                    // User released Ctrl and started normal scrolling: commit cleanly immediately.
-                    commitAnimatedZoom(false);
-                    clearReaderZoomTransition();
-                } else if (activeAnchorRef.current) {
-                    activeAnchorRef.current = null;
-                    clearTimeout(anchorClearTimerRef.current);
-                    clearReaderZoomTransition();
-                }
+                const primaryDelta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+                unlockOnRealUserScroll(toScrollDirectionSign(primaryDelta));
                 return;
             }
             if (!scrollElementRef.current) {
@@ -400,50 +363,83 @@ export const useReaderPageZoom = (
                 return;
             }
 
-            const baseTarget = isGestureActiveRef.current ? targetZoomRef.current : committedZoomRef.current;
-            // Fine smooth steps for trackpad pinch/scroll; crisp proportional steps for mouse wheel notches.
+            const base = latestZoomRef.current;
             const isFineTrackpad = event.deltaMode === 0 && Math.abs(event.deltaY) < 40;
             const rawStep = isFineTrackpad
                 ? coerceIn(-event.deltaY * 0.4, -12, 12)
-                : (event.deltaY < 0 ? 1 : -1) * Math.max(5, Math.round((baseTarget * 0.09) / 5) * 5);
+                : (event.deltaY < 0 ? 1 : -1) * Math.max(5, Math.round((base * 0.09) / 5) * 5);
 
-            applyZoom(baseTarget + rawStep, false);
+            applyZoom(base + rawStep, false);
         };
 
-        window.addEventListener('wheel', onWheel, { passive: false, capture: true });
-        return () => {
-            window.removeEventListener('wheel', onWheel, true);
+        const onPointerDown = (event: PointerEvent) => {
+            if (event.target instanceof Element && event.target.closest('[data-reader-zoom-control="true"]')) {
+                return;
+            }
+            activeAnchorRef.current = null;
+            if (Date.now() - lastZoomActionAtMs >= ZOOM_UNLOCK_COOLDOWN_MS) {
+                zoomChapterLockActive = false;
+            }
         };
-    }, [scrollElementRef, applyZoom, commitAnimatedZoom]);
 
-    // Intercept Ctrl + 0 to smoothly animate reader page zoom back to 100%.
-    useEffect(() => {
+        const onTouchStart = (event: TouchEvent) => {
+            if (event.touches.length === 1) {
+                lastTouchYRef.current = event.touches[0].clientY;
+                activeAnchorRef.current = null;
+            }
+        };
+
+        const onTouchMove = (event: TouchEvent) => {
+            if (event.touches.length === 1 && lastTouchYRef.current !== null) {
+                const dy = lastTouchYRef.current - event.touches[0].clientY;
+                lastTouchYRef.current = event.touches[0].clientY;
+                unlockOnRealUserScroll(toScrollDirectionSign(dy, 1));
+            }
+        };
+
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.ctrlKey && !event.altKey && !event.shiftKey && event.key === '0') {
                 event.preventDefault();
                 applyZoom(PAGE_ZOOM.default, true);
+                return;
+            }
+            if (event.ctrlKey || event.altKey || event.metaKey) {
+                return;
+            }
+            if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ' || event.key === 'End') {
+                unlockOnRealUserScroll(1);
+            } else if (event.key === 'ArrowUp' || event.key === 'PageUp' || event.key === 'Home') {
+                unlockOnRealUserScroll(-1);
+            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                unlockOnRealUserScroll(0);
             }
         };
 
+        window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+        window.addEventListener('pointerdown', onPointerDown, { passive: true });
+        window.addEventListener('touchstart', onTouchStart, { passive: true });
+        window.addEventListener('touchmove', onTouchMove, { passive: true });
         window.addEventListener('keydown', onKeyDown);
+
         return () => {
+            window.removeEventListener('wheel', onWheel, true);
+            window.removeEventListener('pointerdown', onPointerDown);
+            window.removeEventListener('touchstart', onTouchStart);
+            window.removeEventListener('touchmove', onTouchMove);
             window.removeEventListener('keydown', onKeyDown);
         };
-    }, [applyZoom]);
+    }, [scrollElementRef, applyZoom]);
 
     useEffect(
         () => () => {
-            if (animRafRef.current !== null) {
-                window.cancelAnimationFrame(animRafRef.current);
-                animRafRef.current = null;
-            }
-            clearStagePreviewTransform(zoomStageRef?.current ?? null);
             clearTimeout(persistTimerRef.current);
+            clearTimeout(pendingClearTimerRef.current);
             clearTimeout(hudTimerRef.current);
-            clearTimeout(anchorClearTimerRef.current);
+            pendingReaderPageZoom = null;
+            activeAnchorRef.current = null;
             clearReaderZoomTransition();
         },
-        [zoomStageRef],
+        [],
     );
 
     return { hudZoom, isHudVisible, applyZoom };

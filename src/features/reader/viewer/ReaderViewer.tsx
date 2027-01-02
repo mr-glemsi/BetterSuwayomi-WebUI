@@ -374,6 +374,7 @@ const BaseReaderViewer = ({
                 width: '100%',
                 height: '100%',
                 overflow: 'auto',
+                overflowAnchor: 'none',
                 flexWrap: 'nowrap',
             }}
             onClick={(e) => {
@@ -422,6 +423,7 @@ const BaseReaderViewer = ({
                 sx={{
                     flexShrink: 0,
                     flexWrap: 'nowrap',
+                    overflowAnchor: 'none',
                     minWidth: '100%',
                     width: 'fit-content',
                     ...applyStyles(isContinuousVerticalReadingModeActive, {
